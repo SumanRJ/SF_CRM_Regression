@@ -3,7 +3,7 @@ Library               RequestsLibrary
 #Scenario1 - Validate Sale,opportunity  for a Homeowner when Sale is created without Quote id and less than $100
 
 *** Variables ***
-#Declare test data for Sale and opportunity validation
+#Declare test data for Sale and opportunity validation test
 ${expected_written amount}   ${15.0}
 ${expected_transaction_id}  6015917068
 ${expected_store}       789
