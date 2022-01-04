@@ -1,0 +1,617 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<robot generator="Robot 3.2 (Python 3.8.7 on win32)" generated="20220104 11:49:37.957" rpa="false">
+<suite id="s1" name="SalesforceRegressionSuite" source="C:\Users\kd059223\eclipse-workspace\SalesforceRegressionSuite">
+<suite id="s1-s1" name="TestCases" source="C:\Users\kd059223\eclipse-workspace\SalesforceRegressionSuite\TestCases">
+<suite id="s1-s1-s1" name="Salevalidation1" source="C:\Users\kd059223\eclipse-workspace\SalesforceRegressionSuite\TestCases\Salevalidation1.robot">
+<test id="s1-s1-s1-t1" name="Sale Token API">
+<kw name="POST" library="RequestsLibrary">
+<doc>Sends a POST request.</doc>
+<arguments>
+<arg>https://flooranddecor--devint.my.salesforce.com/services/oauth2/token</arg>
+<arg>params=${param}</arg>
+<arg>expected_status=200</arg>
+</arguments>
+<assign>
+<var>${response}</var>
+</assign>
+<msg timestamp="20220104 11:49:38.764" level="INFO">POST Request : url=https://flooranddecor--devint.my.salesforce.com/services/oauth2/token?grant_type=password&amp;username=***REMOVED_SERVICE_ACCOUNT***&amp;password=***REMOVED_SF_AUTH_PASSWORD***&amp;client_id=***REMOVED_SF_CLIENT_ID***&amp;client_secret=***REMOVED_SF_CLIENT_SECRET*** 
+ path_url=/services/oauth2/token?grant_type=password&amp;username=***REMOVED_SERVICE_ACCOUNT***&amp;password=***REMOVED_SF_AUTH_PASSWORD***&amp;client_id=***REMOVED_SF_CLIENT_ID***&amp;client_secret=***REMOVED_SF_CLIENT_SECRET*** 
+ headers={'User-Agent': 'python-requests/2.26.0', 'Accept-Encoding': 'gzip, deflate', 'Accept': '*/*', 'Connection': 'keep-alive', 'Content-Length': '0'} 
+ body=None 
+ </msg>
+<msg timestamp="20220104 11:49:38.765" level="INFO">POST Response : url=https://flooranddecor--devint.my.salesforce.com/services/oauth2/token?grant_type=password&amp;username=***REMOVED_SERVICE_ACCOUNT***&amp;password=***REMOVED_SF_AUTH_PASSWORD***&amp;client_id=***REMOVED_SF_CLIENT_ID***&amp;client_secret=***REMOVED_SF_CLIENT_SECRET*** 
+ status=200, reason=OK 
+ headers={'Date': 'Tue, 04 Jan 2022 16:49:38 GMT', 'Set-Cookie': 'CookieConsentPolicy=0:1; domain=flooranddecor--devint.my.salesforce.com; path=/; expires=Wed, 04-Jan-2023 16:49:38 GMT; Max-Age=31536000, LSKey-c$CookieConsentPolicy=0:1; domain=flooranddecor--devint.my.salesforce.com; path=/; expires=Wed, 04-Jan-2023 16:49:38 GMT; Max-Age=31536000, BrowserId=Tictqm1-EeyTyn8AOerdLQ; domain=.salesforce.com; path=/; expires=Wed, 04-Jan-2023 16:49:38 GMT; Max-Age=31536000', 'Strict-Transport-Security': 'max-age=31536000; includeSubDomains', 'X-Robots-Tag': 'none', 'Cache-Control': 'no-cache,must-revalidate,max-age=0,no-store,private', 'Expires': 'Thu, 01 Jan 1970 00:00:00 GMT', 'X-ReadOnlyMode': 'false', 'Content-Type': 'application/json;charset=UTF-8', 'Vary': 'Accept-Encoding', 'Content-Encoding': 'gzip', 'Transfer-Encoding': 'chunked'} 
+ body={"access_token":"00D2900000010qC!ARUAQEDBKAfg11dX4JIIsm_3QuxOcwclkNM417m0s1tf0SxIGPJvyIotboNuyjXqyqpsJsBYzq53mhwuG6DFO249eQ_Zraql","instance_url":"https://flooranddecor--DevInt.my.salesforce.com","id":"https://test.salesforce.com/id/00D2900000010qCEAQ/0050a00000J1XKAAA3","token_type":"Bearer","issued_at":"1641314978722","signature":"yW4yZghwdzfZMCn6FSiwSS8n8kJiG/USpPnoMSFjteI="} 
+ </msg>
+<msg timestamp="20220104 11:49:38.766" level="INFO">${response} = &lt;Response [200]&gt;</msg>
+<status status="PASS" starttime="20220104 11:49:38.229" endtime="20220104 11:49:38.766"></status>
+</kw>
+<kw name="Set Variable" library="BuiltIn">
+<doc>Returns the given values which can then be assigned to a variables.</doc>
+<arguments>
+<arg>${response.json()['access_token']}</arg>
+</arguments>
+<assign>
+<var>${access_token}</var>
+</assign>
+<msg timestamp="20220104 11:49:38.768" level="INFO">${access_token} = 00D2900000010qC!ARUAQEDBKAfg11dX4JIIsm_3QuxOcwclkNM417m0s1tf0SxIGPJvyIotboNuyjXqyqpsJsBYzq53mhwuG6DFO249eQ_Zraql</msg>
+<status status="PASS" starttime="20220104 11:49:38.767" endtime="20220104 11:49:38.768"></status>
+</kw>
+<kw name="Log" library="BuiltIn">
+<doc>Logs the given message with the given level.</doc>
+<arguments>
+<arg>${access_token}</arg>
+</arguments>
+<msg timestamp="20220104 11:49:38.769" level="INFO">00D2900000010qC!ARUAQEDBKAfg11dX4JIIsm_3QuxOcwclkNM417m0s1tf0SxIGPJvyIotboNuyjXqyqpsJsBYzq53mhwuG6DFO249eQ_Zraql</msg>
+<status status="PASS" starttime="20220104 11:49:38.768" endtime="20220104 11:49:38.769"></status>
+</kw>
+<kw name="Create Dictionary" library="BuiltIn">
+<doc>Creates and returns a dictionary based on the given ``items``.</doc>
+<arguments>
+<arg>customerNumber__c</arg>
+<arg>${expected_customer}</arg>
+<arg>pickupCustomerNumber__c</arg>
+<arg>null</arg>
+<arg>transactionNumber__c</arg>
+<arg>${expected_transaction_id}</arg>
+<arg>created__c</arg>
+<arg>2021-08-17</arg>
+<arg>deliveredTotal__c</arg>
+<arg>100.00</arg>
+<arg>writtenTotal__c</arg>
+<arg>${expected_written_amount}</arg>
+<arg>storeNum__c</arg>
+<arg>${expected_store}</arg>
+<arg>associateId__c</arg>
+<arg>102</arg>
+<arg>associateName__c</arg>
+<arg>System Administrator</arg>
+<arg>transactionLines__c</arg>
+<arg>[{"skuNumber" : "100112689","quantity" : 10,"eachPrice" : 0.85,"originalTransactionNumber" : "8888901591705673","originalTransactionTimestamp" : "","orderNumber" : "RB078901591706894","sample" : false},{"skuNumber" : "100584390","quantity" : 5,"eachPrice" : 5.0,"originalTransactionNumber" : "8888901591705673","originalTransactionTimestamp" : "","orderNumber" : "RB078901591706894","sample" : false}]</arg>
+<arg>sample__c</arg>
+<arg>${expected_sampleflag1}</arg>
+<arg>contractor_number__c</arg>
+<arg>0101010802</arg>
+</arguments>
+<assign>
+<var>${body}</var>
+</assign>
+<msg timestamp="20220104 11:49:38.772" level="INFO">${body} = {'customerNumber__c': '104075499', 'pickupCustomerNumber__c': 'null', 'transactionNumber__c': '6015917068', 'created__c': '2021-08-17', 'deliveredTotal__c': '100.00', 'writtenTotal__c': 15.0, 'storeNu...</msg>
+<status status="PASS" starttime="20220104 11:49:38.770" endtime="20220104 11:49:38.772"></status>
+</kw>
+<kw name="Create Dictionary" library="BuiltIn">
+<doc>Creates and returns a dictionary based on the given ``items``.</doc>
+<arguments>
+<arg>Authorization</arg>
+<arg>Bearer ${access_token}</arg>
+</arguments>
+<assign>
+<var>${headers}</var>
+</assign>
+<msg timestamp="20220104 11:49:38.773" level="INFO">${headers} = {'Authorization': 'Bearer 00D2900000010qC!ARUAQEDBKAfg11dX4JIIsm_3QuxOcwclkNM417m0s1tf0SxIGPJvyIotboNuyjXqyqpsJsBYzq53mhwuG6DFO249eQ_Zraql'}</msg>
+<status status="PASS" starttime="20220104 11:49:38.772" endtime="20220104 11:49:38.773"></status>
+</kw>
+<kw name="POST" library="RequestsLibrary">
+<doc>Sends a POST request.</doc>
+<arguments>
+<arg>https://flooranddecor--devint.my.salesforce.com/services/data/v41.0/sobjects/newsale__e</arg>
+<arg>json=${body}</arg>
+<arg>headers=${headers}</arg>
+<arg>expected_status=201</arg>
+</arguments>
+<assign>
+<var>${response2}</var>
+</assign>
+<msg timestamp="20220104 11:49:39.210" level="INFO">POST Request : url=https://flooranddecor--devint.my.salesforce.com/services/data/v41.0/sobjects/newsale__e 
+ path_url=/services/data/v41.0/sobjects/newsale__e 
+ headers={'User-Agent': 'python-requests/2.26.0', 'Accept-Encoding': 'gzip, deflate', 'Accept': '*/*', 'Connection': 'keep-alive', 'Authorization': 'Bearer 00D2900000010qC!ARUAQEDBKAfg11dX4JIIsm_3QuxOcwclkNM417m0s1tf0SxIGPJvyIotboNuyjXqyqpsJsBYzq53mhwuG6DFO249eQ_Zraql', 'Content-Length': '812', 'Content-Type': 'application/json'} 
+ body=b'{"customerNumber__c": "104075499", "pickupCustomerNumber__c": "null", "transactionNumber__c": "6015917068", "created__c": "2021-08-17", "deliveredTotal__c": "100.00", "writtenTotal__c": 15.0, "storeNum__c": "789", "associateId__c": "102", "associateName__c": "System Administrator", "transactionLines__c": "[{\\"skuNumber\\" : \\"100112689\\",\\"quantity\\" : 10,\\"eachPrice\\" : 0.85,\\"originalTransactionNumber\\" : \\"8888901591705673\\",\\"originalTransactionTimestamp\\" : \\"\\",\\"orderNumber\\" : \\"RB078901591706894\\",\\"sample\\" : false},{\\"skuNumber\\" : \\"100584390\\",\\"quantity\\" : 5,\\"eachPrice\\" : 5.0,\\"originalTransactionNumber\\" : \\"8888901591705673\\",\\"originalTransactionTimestamp\\" : \\"\\",\\"orderNumber\\" : \\"RB078901591706894\\",\\"sample\\" : false}]", "sample__c": false, "contractor_number__c": "0101010802"}' 
+ </msg>
+<msg timestamp="20220104 11:49:39.211" level="INFO">POST Response : url=https://flooranddecor--devint.my.salesforce.com/services/data/v41.0/sobjects/newsale__e 
+ status=201, reason=Created 
+ headers={'Date': 'Tue, 04 Jan 2022 16:49:39 GMT', 'Set-Cookie': 'CookieConsentPolicy=0:1; domain=flooranddecor--devint.my.salesforce.com; path=/; expires=Wed, 04-Jan-2023 16:49:39 GMT; Max-Age=31536000, LSKey-c$CookieConsentPolicy=0:1; domain=flooranddecor--devint.my.salesforce.com; path=/; expires=Wed, 04-Jan-2023 16:49:39 GMT; Max-Age=31536000, BrowserId=Tm2s421-EeyPUvlvu2Ny5g; domain=.salesforce.com; path=/; expires=Wed, 04-Jan-2023 16:49:39 GMT; Max-Age=31536000', 'Strict-Transport-Security': 'max-age=31536000; includeSubDomains', 'X-Robots-Tag': 'none', 'Cache-Control': 'no-cache,must-revalidate,max-age=0,no-store,private', 'Sforce-Limit-Info': 'api-usage=7704/10717000', 'Location': '/services/data/v41.0/sobjects/newSale__e/e00xx0000000001AAA', 'Content-Type': 'application/json;charset=UTF-8', 'Vary': 'Accept-Encoding', 'Content-Encoding': 'gzip', 'Transfer-Encoding': 'chunked'} 
+ body={"id":"e00xx0000000001AAA","success":true,"errors":[]} 
+ </msg>
+<msg timestamp="20220104 11:49:39.212" level="INFO">${response2} = &lt;Response [201]&gt;</msg>
+<status status="PASS" starttime="20220104 11:49:38.773" endtime="20220104 11:49:39.213"></status>
+</kw>
+<kw name="Log" library="BuiltIn">
+<doc>Logs the given message with the given level.</doc>
+<arguments>
+<arg>${response2}</arg>
+</arguments>
+<msg timestamp="20220104 11:49:39.214" level="INFO">&lt;Response [201]&gt;</msg>
+<status status="PASS" starttime="20220104 11:49:39.213" endtime="20220104 11:49:39.214"></status>
+</kw>
+<kw name="Set Variable" library="BuiltIn">
+<doc>Returns the given values which can then be assigned to a variables.</doc>
+<arguments>
+<arg>${response2.json()['success']}</arg>
+</arguments>
+<assign>
+<var>${actual_response_status}</var>
+</assign>
+<msg timestamp="20220104 11:49:39.216" level="INFO">${actual_response_status} = True</msg>
+<status status="PASS" starttime="20220104 11:49:39.215" endtime="20220104 11:49:39.216"></status>
+</kw>
+<kw name="Should Be True" library="BuiltIn">
+<doc>Fails if the given condition is not true.</doc>
+<arguments>
+<arg>${actual_response_status}</arg>
+</arguments>
+<status status="PASS" starttime="20220104 11:49:39.217" endtime="20220104 11:49:39.218"></status>
+</kw>
+<kw name="Sleep" library="BuiltIn">
+<doc>Pauses the test executed for the given time.</doc>
+<arguments>
+<arg>1m</arg>
+</arguments>
+<msg timestamp="20220104 11:50:39.219" level="INFO">Slept 1 minute</msg>
+<status status="PASS" starttime="20220104 11:49:39.218" endtime="20220104 11:50:39.219"></status>
+</kw>
+<kw name="GET" library="RequestsLibrary">
+<doc>Sends a GET request.</doc>
+<arguments>
+<arg>https://flooranddecor--devint.my.salesforce.com/services/data/v52.0/query/</arg>
+<arg>headers=${headers}</arg>
+<arg>params=q=SELECT+Id,+Sale__r.Sample__c,+Sale__r.CSTAMT__c,+Sale__r.Contractor_Number__c,+Sale__r.CSCUST__c,+Sale__r.Project__c,Sale__r.CSSTOR__c,+Sale__r.POSTRANSACTION__c,+Total__c,+SKU__c,+Unit_Price__c,+Quantity__c+FROM+JDA_Line__c+WHERE+Sale__r.POSTRANSACTION__c+=+%27${expected_transaction_id}%27</arg>
+<arg>expected_status=200</arg>
+</arguments>
+<assign>
+<var>${response3}</var>
+</assign>
+<msg timestamp="20220104 11:50:39.857" level="INFO">GET Request : url=https://flooranddecor--devint.my.salesforce.com/services/data/v52.0/query/?q=SELECT+Id,+Sale__r.Sample__c,+Sale__r.CSTAMT__c,+Sale__r.Contractor_Number__c,+Sale__r.CSCUST__c,+Sale__r.Project__c,Sale__r.CSSTOR__c,+Sale__r.POSTRANSACTION__c,+Total__c,+SKU__c,+Unit_Price__c,+Quantity__c+FROM+JDA_Line__c+WHERE+Sale__r.POSTRANSACTION__c+=+%276015917068%27 
+ path_url=/services/data/v52.0/query/?q=SELECT+Id,+Sale__r.Sample__c,+Sale__r.CSTAMT__c,+Sale__r.Contractor_Number__c,+Sale__r.CSCUST__c,+Sale__r.Project__c,Sale__r.CSSTOR__c,+Sale__r.POSTRANSACTION__c,+Total__c,+SKU__c,+Unit_Price__c,+Quantity__c+FROM+JDA_Line__c+WHERE+Sale__r.POSTRANSACTION__c+=+%276015917068%27 
+ headers={'User-Agent': 'python-requests/2.26.0', 'Accept-Encoding': 'gzip, deflate', 'Accept': '*/*', 'Connection': 'keep-alive', 'Authorization': 'Bearer 00D2900000010qC!ARUAQEDBKAfg11dX4JIIsm_3QuxOcwclkNM417m0s1tf0SxIGPJvyIotboNuyjXqyqpsJsBYzq53mhwuG6DFO249eQ_Zraql'} 
+ body=None 
+ </msg>
+<msg timestamp="20220104 11:50:39.857" level="INFO">GET Response : url=https://flooranddecor--devint.my.salesforce.com/services/data/v52.0/query/?q=SELECT+Id,+Sale__r.Sample__c,+Sale__r.CSTAMT__c,+Sale__r.Contractor_Number__c,+Sale__r.CSCUST__c,+Sale__r.Project__c,Sale__r.CSSTOR__c,+Sale__r.POSTRANSACTION__c,+Total__c,+SKU__c,+Unit_Price__c,+Quantity__c+FROM+JDA_Line__c+WHERE+Sale__r.POSTRANSACTION__c+=+%276015917068%27 
+ status=200, reason=OK 
+ headers={'Date': 'Tue, 04 Jan 2022 16:50:39 GMT', 'Set-Cookie': 'CookieConsentPolicy=0:1; domain=flooranddecor--devint.my.salesforce.com; path=/; expires=Wed, 04-Jan-2023 16:50:39 GMT; Max-Age=31536000, LSKey-c$CookieConsentPolicy=0:1; domain=flooranddecor--devint.my.salesforce.com; path=/; expires=Wed, 04-Jan-2023 16:50:39 GMT; Max-Age=31536000, BrowserId=cnwsRm1-EeyTzKMf3S_2Cw; domain=.salesforce.com; path=/; expires=Wed, 04-Jan-2023 16:50:39 GMT; Max-Age=31536000', 'Strict-Transport-Security': 'max-age=31536000; includeSubDomains', 'X-Robots-Tag': 'none', 'Cache-Control': 'no-cache,must-revalidate,max-age=0,no-store,private', 'Sforce-Limit-Info': 'api-usage=7711/10717000', 'Content-Type': 'application/json;charset=UTF-8', 'Vary': 'Accept-Encoding', 'Content-Encoding': 'gzip', 'Transfer-Encoding': 'chunked'} 
+ body={"totalSize":2,"done":true,"records":[{"attributes":{"type":"JDA_Line__c","url":"/services/data/v52.0/sobjects/JDA_Line__c/a1F29000002ydLhEAI"},"Id":"a1F29000002ydLhEAI","Sale__r":{"attributes":{"type":"JDA_Sale__c","url":"/services/data/v52.0/sobjects/JDA_Sale__c/a01290000058KOKAA2"},"Sample__c":false,"CSTAMT__c":15.0,"Contractor_Number__c":"0032900000ZwDXPAA3","CSCUST__c":"104075499","Project__c":"0062900000DiczyAAB","CSSTOR__c":"789","POSTRANSACTION__c":"6015917068"},"Total__c":8.5,"SKU__c":"100112689","Unit_Price__c":0.85,"Quantity__c":10.0},{"attributes":{"type":"JDA_Line__c","url":"/services/data/v52.0/sobjects/JDA_Line__c/a1F29000002ydLiEAI"},"Id":"a1F29000002ydLiEAI","Sale__r":{"attributes":{"type":"JDA_Sale__c","url":"/services/data/v52.0/sobjects/JDA_Sale__c/a01290000058KOKAA2"},"Sample__c":false,"CSTAMT__c":15.0,"Contractor_Number__c":"0032900000ZwDXPAA3","CSCUST__c":"104075499","Project__c":"0062900000DiczyAAB","CSSTOR__c":"789","POSTRANSACTION__c":"6015917068"},"Total__c":25.0,"SKU__c":"100584390","Unit_Price__c":5.0,"Quantity__c":5.0}]} 
+ </msg>
+<msg timestamp="20220104 11:50:39.858" level="INFO">${response3} = &lt;Response [200]&gt;</msg>
+<status status="PASS" starttime="20220104 11:50:39.220" endtime="20220104 11:50:39.858"></status>
+</kw>
+<kw name="Log" library="BuiltIn">
+<doc>Logs the given message with the given level.</doc>
+<arguments>
+<arg>${response3}</arg>
+</arguments>
+<msg timestamp="20220104 11:50:39.859" level="INFO">&lt;Response [200]&gt;</msg>
+<status status="PASS" starttime="20220104 11:50:39.859" endtime="20220104 11:50:39.860"></status>
+</kw>
+<kw name="Set Variable" library="BuiltIn">
+<doc>Returns the given values which can then be assigned to a variables.</doc>
+<arguments>
+<arg>${response3.json()['records'][0]['Sale__r']['POSTRANSACTION__c']}</arg>
+</arguments>
+<assign>
+<var>${actual_transaction_id}</var>
+</assign>
+<msg timestamp="20220104 11:50:39.862" level="INFO">${actual_transaction_id} = 6015917068</msg>
+<status status="PASS" starttime="20220104 11:50:39.860" endtime="20220104 11:50:39.862"></status>
+</kw>
+<kw name="Should Be Equal" library="BuiltIn">
+<doc>Fails if the given objects are unequal.</doc>
+<arguments>
+<arg>${expected_transaction_id}</arg>
+<arg>${actual_transaction_id}</arg>
+</arguments>
+<status status="PASS" starttime="20220104 11:50:39.863" endtime="20220104 11:50:39.864"></status>
+</kw>
+<kw name="Set Variable" library="BuiltIn">
+<doc>Returns the given values which can then be assigned to a variables.</doc>
+<arguments>
+<arg>${response3.json()['records'][0]['Sale__r']['CSTAMT__c']}</arg>
+</arguments>
+<assign>
+<var>${actual_written_amount}</var>
+</assign>
+<msg timestamp="20220104 11:50:39.866" level="INFO">${actual_written_amount} = 15.0</msg>
+<status status="PASS" starttime="20220104 11:50:39.864" endtime="20220104 11:50:39.866"></status>
+</kw>
+<kw name="Should Be Equal" library="BuiltIn">
+<doc>Fails if the given objects are unequal.</doc>
+<arguments>
+<arg>$${expected_written_amount}</arg>
+<arg>$${actual_written_amount}</arg>
+</arguments>
+<status status="PASS" starttime="20220104 11:50:39.866" endtime="20220104 11:50:39.867"></status>
+</kw>
+<kw name="Set Variable" library="BuiltIn">
+<doc>Returns the given values which can then be assigned to a variables.</doc>
+<arguments>
+<arg>${response3.json()['records'][0]['Sale__r']['CSSTOR__c']}</arg>
+</arguments>
+<assign>
+<var>${actual_store}</var>
+</assign>
+<msg timestamp="20220104 11:50:39.869" level="INFO">${actual_store} = 789</msg>
+<status status="PASS" starttime="20220104 11:50:39.868" endtime="20220104 11:50:39.869"></status>
+</kw>
+<kw name="Should Be Equal" library="BuiltIn">
+<doc>Fails if the given objects are unequal.</doc>
+<arguments>
+<arg>${expected_store}</arg>
+<arg>${actual_store}</arg>
+</arguments>
+<status status="PASS" starttime="20220104 11:50:39.869" endtime="20220104 11:50:39.870"></status>
+</kw>
+<kw name="Set Variable" library="BuiltIn">
+<doc>Returns the given values which can then be assigned to a variables.</doc>
+<arguments>
+<arg>${response3.json()['records'][0]['SKU__c']}</arg>
+</arguments>
+<assign>
+<var>${actual_sku1}</var>
+</assign>
+<msg timestamp="20220104 11:50:39.871" level="INFO">${actual_sku1} = 100112689</msg>
+<status status="PASS" starttime="20220104 11:50:39.871" endtime="20220104 11:50:39.871"></status>
+</kw>
+<kw name="Should Be Equal" library="BuiltIn">
+<doc>Fails if the given objects are unequal.</doc>
+<arguments>
+<arg>${expected_skunumber1}</arg>
+<arg>${actual_sku1}</arg>
+</arguments>
+<status status="PASS" starttime="20220104 11:50:39.872" endtime="20220104 11:50:39.872"></status>
+</kw>
+<kw name="Set Variable" library="BuiltIn">
+<doc>Returns the given values which can then be assigned to a variables.</doc>
+<arguments>
+<arg>${response3.json()['records'][1]['SKU__c']}</arg>
+</arguments>
+<assign>
+<var>${actual_sku2}</var>
+</assign>
+<msg timestamp="20220104 11:50:39.873" level="INFO">${actual_sku2} = 100584390</msg>
+<status status="PASS" starttime="20220104 11:50:39.873" endtime="20220104 11:50:39.873"></status>
+</kw>
+<kw name="Should Be Equal" library="BuiltIn">
+<doc>Fails if the given objects are unequal.</doc>
+<arguments>
+<arg>${expected_skunumber2}</arg>
+<arg>${actual_sku2}</arg>
+</arguments>
+<status status="PASS" starttime="20220104 11:50:39.874" endtime="20220104 11:50:39.874"></status>
+</kw>
+<kw name="Set Variable" library="BuiltIn">
+<doc>Returns the given values which can then be assigned to a variables.</doc>
+<arguments>
+<arg>${response3.json()['records'][0]['Sale__r']['Sample__c']}</arg>
+</arguments>
+<assign>
+<var>${actual_sampleflag1}</var>
+</assign>
+<msg timestamp="20220104 11:50:39.875" level="INFO">${actual_sampleflag1} = False</msg>
+<status status="PASS" starttime="20220104 11:50:39.875" endtime="20220104 11:50:39.875"></status>
+</kw>
+<kw name="Should Be Equal" library="BuiltIn">
+<doc>Fails if the given objects are unequal.</doc>
+<arguments>
+<arg>${expected_sampleflag1}</arg>
+<arg>${actual_sampleflag1}</arg>
+</arguments>
+<status status="PASS" starttime="20220104 11:50:39.876" endtime="20220104 11:50:39.876"></status>
+</kw>
+<kw name="Set Variable" library="BuiltIn">
+<doc>Returns the given values which can then be assigned to a variables.</doc>
+<arguments>
+<arg>${response3.json()['records'][1]['Sale__r']['Sample__c']}</arg>
+</arguments>
+<assign>
+<var>${actual_sampleflag2}</var>
+</assign>
+<msg timestamp="20220104 11:50:39.877" level="INFO">${actual_sampleflag2} = False</msg>
+<status status="PASS" starttime="20220104 11:50:39.877" endtime="20220104 11:50:39.877"></status>
+</kw>
+<kw name="Should Be Equal" library="BuiltIn">
+<doc>Fails if the given objects are unequal.</doc>
+<arguments>
+<arg>${expected_sampleflag2}</arg>
+<arg>${actual_sampleflag2}</arg>
+</arguments>
+<status status="PASS" starttime="20220104 11:50:39.878" endtime="20220104 11:50:39.878"></status>
+</kw>
+<kw name="Set Variable" library="BuiltIn">
+<doc>Returns the given values which can then be assigned to a variables.</doc>
+<arguments>
+<arg>${response3.json()['records'][0]['Sale__r']['CSCUST__c']}</arg>
+</arguments>
+<assign>
+<var>${actual_customer}</var>
+</assign>
+<msg timestamp="20220104 11:50:39.879" level="INFO">${actual_customer} = 104075499</msg>
+<status status="PASS" starttime="20220104 11:50:39.878" endtime="20220104 11:50:39.879"></status>
+</kw>
+<kw name="Should Be Equal" library="BuiltIn">
+<doc>Fails if the given objects are unequal.</doc>
+<arguments>
+<arg>${expected_customer}</arg>
+<arg>${actual_customer}</arg>
+</arguments>
+<status status="PASS" starttime="20220104 11:50:39.879" endtime="20220104 11:50:39.880"></status>
+</kw>
+<kw name="Set Variable" library="BuiltIn">
+<doc>Returns the given values which can then be assigned to a variables.</doc>
+<arguments>
+<arg>${response3.json()['records'][0]['Quantity__c']}</arg>
+</arguments>
+<assign>
+<var>${actual_qty1}</var>
+</assign>
+<msg timestamp="20220104 11:50:39.880" level="INFO">${actual_qty1} = 10.0</msg>
+<status status="PASS" starttime="20220104 11:50:39.880" endtime="20220104 11:50:39.880"></status>
+</kw>
+<kw name="Should Be Equal" library="BuiltIn">
+<doc>Fails if the given objects are unequal.</doc>
+<arguments>
+<arg>${expected_qty1}</arg>
+<arg>${actual_qty1}</arg>
+</arguments>
+<status status="PASS" starttime="20220104 11:50:39.881" endtime="20220104 11:50:39.881"></status>
+</kw>
+<kw name="Set Variable" library="BuiltIn">
+<doc>Returns the given values which can then be assigned to a variables.</doc>
+<arguments>
+<arg>${response3.json()['records'][1]['Quantity__c']}</arg>
+</arguments>
+<assign>
+<var>${actual_qty2}</var>
+</assign>
+<msg timestamp="20220104 11:50:39.882" level="INFO">${actual_qty2} = 5.0</msg>
+<status status="PASS" starttime="20220104 11:50:39.881" endtime="20220104 11:50:39.882"></status>
+</kw>
+<kw name="Should Be Equal" library="BuiltIn">
+<doc>Fails if the given objects are unequal.</doc>
+<arguments>
+<arg>${expected_qty2}</arg>
+<arg>${actual_qty2}</arg>
+</arguments>
+<status status="PASS" starttime="20220104 11:50:39.882" endtime="20220104 11:50:39.882"></status>
+</kw>
+<kw name="Set Variable" library="BuiltIn">
+<doc>Returns the given values which can then be assigned to a variables.</doc>
+<arguments>
+<arg>${response3.json()['records'][0]['Sale__r']['Contractor_Number__c']}</arg>
+</arguments>
+<assign>
+<var>${actual_contractor}</var>
+</assign>
+<msg timestamp="20220104 11:50:39.883" level="INFO">${actual_contractor} = 0032900000ZwDXPAA3</msg>
+<status status="PASS" starttime="20220104 11:50:39.883" endtime="20220104 11:50:39.883"></status>
+</kw>
+<kw name="Should Be Equal" library="BuiltIn">
+<doc>Fails if the given objects are unequal.</doc>
+<arguments>
+<arg>${expected_contractor}</arg>
+<arg>${actual_contractor}</arg>
+</arguments>
+<status status="PASS" starttime="20220104 11:50:39.883" endtime="20220104 11:50:39.884"></status>
+</kw>
+<kw name="Set Variable" library="BuiltIn">
+<doc>Returns the given values which can then be assigned to a variables.</doc>
+<arguments>
+<arg>${response3.json()['records'][0]['Sale__r']['Project__c']}</arg>
+</arguments>
+<assign>
+<var>${actual_project id}</var>
+</assign>
+<msg timestamp="20220104 11:50:39.884" level="INFO">${actual_project id} = 0062900000DiczyAAB</msg>
+<status status="PASS" starttime="20220104 11:50:39.884" endtime="20220104 11:50:39.884"></status>
+</kw>
+<kw name="Should Not Be Empty" library="BuiltIn">
+<doc>Verifies that the given item is not empty.</doc>
+<arguments>
+<arg>${actual_project id}</arg>
+</arguments>
+<msg timestamp="20220104 11:50:39.885" level="INFO">Length is 18</msg>
+<status status="PASS" starttime="20220104 11:50:39.885" endtime="20220104 11:50:39.885"></status>
+</kw>
+<kw name="Set Variable" library="BuiltIn">
+<doc>Returns the given values which can then be assigned to a variables.</doc>
+<arguments>
+<arg>${response3.json()['records'][0]['Unit_Price__c']}</arg>
+</arguments>
+<assign>
+<var>${actual_unitprice1}</var>
+</assign>
+<msg timestamp="20220104 11:50:39.886" level="INFO">${actual_unitprice1} = 0.85</msg>
+<status status="PASS" starttime="20220104 11:50:39.885" endtime="20220104 11:50:39.886"></status>
+</kw>
+<kw name="Should Be Equal" library="BuiltIn">
+<doc>Fails if the given objects are unequal.</doc>
+<arguments>
+<arg>${expected_unitprice1}</arg>
+<arg>${actual_unitprice1}</arg>
+</arguments>
+<status status="PASS" starttime="20220104 11:50:39.886" endtime="20220104 11:50:39.886"></status>
+</kw>
+<kw name="Set Variable" library="BuiltIn">
+<doc>Returns the given values which can then be assigned to a variables.</doc>
+<arguments>
+<arg>${response3.json()['records'][1]['Unit_Price__c']}</arg>
+</arguments>
+<assign>
+<var>${actual_unitprice2}</var>
+</assign>
+<msg timestamp="20220104 11:50:39.887" level="INFO">${actual_unitprice2} = 5.0</msg>
+<status status="PASS" starttime="20220104 11:50:39.887" endtime="20220104 11:50:39.887"></status>
+</kw>
+<kw name="Should Be Equal" library="BuiltIn">
+<doc>Fails if the given objects are unequal.</doc>
+<arguments>
+<arg>${expected_unitprice2}</arg>
+<arg>${actual_unitprice2}</arg>
+</arguments>
+<status status="PASS" starttime="20220104 11:50:39.888" endtime="20220104 11:50:39.888"></status>
+</kw>
+<kw name="POST" library="RequestsLibrary">
+<doc>Sends a POST request.</doc>
+<arguments>
+<arg>https://flooranddecor--devint.my.salesforce.com/services/oauth2/token?</arg>
+<arg>params=grant_type=password&amp;username=svc_moquote@flooranddecor.com.devint&amp;password=4ABKH29mqS8M7NtZFSFb3vn3CAfMO8gS2NqJg4rTU2nExCQjG&amp;client_id=***REMOVED_SF_CLIENT_ID***&amp;client_secret=***REMOVED_SF_CLIENT_SECRET***</arg>
+<arg>expected_status=200</arg>
+</arguments>
+<assign>
+<var>${response4}</var>
+</assign>
+<msg timestamp="20220104 11:50:40.398" level="INFO">POST Request : url=https://flooranddecor--devint.my.salesforce.com/services/oauth2/token?grant_type=password&amp;username=svc_moquote@flooranddecor.com.devint&amp;password=4ABKH29mqS8M7NtZFSFb3vn3CAfMO8gS2NqJg4rTU2nExCQjG&amp;client_id=***REMOVED_SF_CLIENT_ID***&amp;client_secret=***REMOVED_SF_CLIENT_SECRET*** 
+ path_url=/services/oauth2/token?grant_type=password&amp;username=svc_moquote@flooranddecor.com.devint&amp;password=4ABKH29mqS8M7NtZFSFb3vn3CAfMO8gS2NqJg4rTU2nExCQjG&amp;client_id=***REMOVED_SF_CLIENT_ID***&amp;client_secret=***REMOVED_SF_CLIENT_SECRET*** 
+ headers={'User-Agent': 'python-requests/2.26.0', 'Accept-Encoding': 'gzip, deflate', 'Accept': '*/*', 'Connection': 'keep-alive', 'Content-Length': '0'} 
+ body=None 
+ </msg>
+<msg timestamp="20220104 11:50:40.398" level="INFO">POST Response : url=https://flooranddecor--devint.my.salesforce.com/services/oauth2/token?grant_type=password&amp;username=svc_moquote@flooranddecor.com.devint&amp;password=4ABKH29mqS8M7NtZFSFb3vn3CAfMO8gS2NqJg4rTU2nExCQjG&amp;client_id=***REMOVED_SF_CLIENT_ID***&amp;client_secret=***REMOVED_SF_CLIENT_SECRET*** 
+ status=200, reason=OK 
+ headers={'Date': 'Tue, 04 Jan 2022 16:50:40 GMT', 'Set-Cookie': 'CookieConsentPolicy=0:1; domain=flooranddecor--devint.my.salesforce.com; path=/; expires=Wed, 04-Jan-2023 16:50:40 GMT; Max-Age=31536000, LSKey-c$CookieConsentPolicy=0:1; domain=flooranddecor--devint.my.salesforce.com; path=/; expires=Wed, 04-Jan-2023 16:50:40 GMT; Max-Age=31536000, BrowserId=ctmOYW1-Eey0Hods94QDDQ; domain=.salesforce.com; path=/; expires=Wed, 04-Jan-2023 16:50:40 GMT; Max-Age=31536000', 'Strict-Transport-Security': 'max-age=31536000; includeSubDomains', 'X-Robots-Tag': 'none', 'Cache-Control': 'no-cache,must-revalidate,max-age=0,no-store,private', 'Expires': 'Thu, 01 Jan 1970 00:00:00 GMT', 'X-ReadOnlyMode': 'false', 'Content-Type': 'application/json;charset=UTF-8', 'Vary': 'Accept-Encoding', 'Content-Encoding': 'gzip', 'Transfer-Encoding': 'chunked'} 
+ body={"access_token":"00D2900000010qC!ARUAQMka6iw_l22yg_Y2x4FfQxKsW5xVd.gFPZ5859Pa1KoE_8lPS3kxowCfOKtK0bETisPHWDgALCHDzGBnWRcb2HI4eY7l","instance_url":"https://flooranddecor--DevInt.my.salesforce.com","id":"https://test.salesforce.com/id/00D2900000010qCEAQ/0050a00000KJL9eAAH","token_type":"Bearer","issued_at":"1641315040361","signature":"WuOQlY8wlZTnFykkawb78KXzyXfa/yyius72H1TkaEw="} 
+ </msg>
+<msg timestamp="20220104 11:50:40.398" level="INFO">${response4} = &lt;Response [200]&gt;</msg>
+<status status="PASS" starttime="20220104 11:50:39.888" endtime="20220104 11:50:40.398"></status>
+</kw>
+<kw name="Set Variable" library="BuiltIn">
+<doc>Returns the given values which can then be assigned to a variables.</doc>
+<arguments>
+<arg>${response4.json()['access_token']}</arg>
+</arguments>
+<assign>
+<var>${access_token2}</var>
+</assign>
+<msg timestamp="20220104 11:50:40.399" level="INFO">${access_token2} = 00D2900000010qC!ARUAQMka6iw_l22yg_Y2x4FfQxKsW5xVd.gFPZ5859Pa1KoE_8lPS3kxowCfOKtK0bETisPHWDgALCHDzGBnWRcb2HI4eY7l</msg>
+<status status="PASS" starttime="20220104 11:50:40.399" endtime="20220104 11:50:40.399"></status>
+</kw>
+<kw name="Log" library="BuiltIn">
+<doc>Logs the given message with the given level.</doc>
+<arguments>
+<arg>${access_token2}</arg>
+</arguments>
+<msg timestamp="20220104 11:50:40.400" level="INFO">00D2900000010qC!ARUAQMka6iw_l22yg_Y2x4FfQxKsW5xVd.gFPZ5859Pa1KoE_8lPS3kxowCfOKtK0bETisPHWDgALCHDzGBnWRcb2HI4eY7l</msg>
+<status status="PASS" starttime="20220104 11:50:40.399" endtime="20220104 11:50:40.400"></status>
+</kw>
+<kw name="Create Dictionary" library="BuiltIn">
+<doc>Creates and returns a dictionary based on the given ``items``.</doc>
+<arguments>
+<arg>Authorization</arg>
+<arg>Bearer ${access_token2}</arg>
+</arguments>
+<assign>
+<var>${headers2}</var>
+</assign>
+<msg timestamp="20220104 11:50:40.400" level="INFO">${headers2} = {'Authorization': 'Bearer 00D2900000010qC!ARUAQMka6iw_l22yg_Y2x4FfQxKsW5xVd.gFPZ5859Pa1KoE_8lPS3kxowCfOKtK0bETisPHWDgALCHDzGBnWRcb2HI4eY7l'}</msg>
+<status status="PASS" starttime="20220104 11:50:40.400" endtime="20220104 11:50:40.400"></status>
+</kw>
+<kw name="GET" library="RequestsLibrary">
+<doc>Sends a GET request.</doc>
+<arguments>
+<arg>https://flooranddecor--devint.my.salesforce.com/services/data/v50.0/query/</arg>
+<arg>params=${params2}</arg>
+<arg>headers=${headers2}</arg>
+<arg>expected_status=200</arg>
+</arguments>
+<assign>
+<var>${response5}</var>
+</assign>
+<msg timestamp="20220104 11:50:40.790" level="INFO">GET Request : url=https://flooranddecor--devint.my.salesforce.com/services/data/v50.0/query/?q=SELECT+StageName,+TotalSales__c,+IsConverted__c+FROM+Opportunity+WHERE+Id=%270062900000Diczy%27 
+ path_url=/services/data/v50.0/query/?q=SELECT+StageName,+TotalSales__c,+IsConverted__c+FROM+Opportunity+WHERE+Id=%270062900000Diczy%27 
+ headers={'User-Agent': 'python-requests/2.26.0', 'Accept-Encoding': 'gzip, deflate', 'Accept': '*/*', 'Connection': 'keep-alive', 'Authorization': 'Bearer 00D2900000010qC!ARUAQMka6iw_l22yg_Y2x4FfQxKsW5xVd.gFPZ5859Pa1KoE_8lPS3kxowCfOKtK0bETisPHWDgALCHDzGBnWRcb2HI4eY7l'} 
+ body=None 
+ </msg>
+<msg timestamp="20220104 11:50:40.791" level="INFO">GET Response : url=https://flooranddecor--devint.my.salesforce.com/services/data/v50.0/query/?q=SELECT+StageName,+TotalSales__c,+IsConverted__c+FROM+Opportunity+WHERE+Id=%270062900000Diczy%27 
+ status=200, reason=OK 
+ headers={'Date': 'Tue, 04 Jan 2022 16:50:40 GMT', 'Set-Cookie': 'CookieConsentPolicy=0:1; domain=flooranddecor--devint.my.salesforce.com; path=/; expires=Wed, 04-Jan-2023 16:50:40 GMT; Max-Age=31536000, LSKey-c$CookieConsentPolicy=0:1; domain=flooranddecor--devint.my.salesforce.com; path=/; expires=Wed, 04-Jan-2023 16:50:40 GMT; Max-Age=31536000, BrowserId=cyc5xG1-EeyPUvlvu2Ny5g; domain=.salesforce.com; path=/; expires=Wed, 04-Jan-2023 16:50:40 GMT; Max-Age=31536000', 'Strict-Transport-Security': 'max-age=31536000; includeSubDomains', 'X-Robots-Tag': 'none', 'Cache-Control': 'no-cache,must-revalidate,max-age=0,no-store,private', 'Sforce-Limit-Info': 'api-usage=7711/10717000', 'Content-Type': 'application/json;charset=UTF-8', 'Vary': 'Accept-Encoding', 'Content-Encoding': 'gzip', 'Transfer-Encoding': 'chunked'} 
+ body={"totalSize":1,"done":true,"records":[{"attributes":{"type":"Opportunity","url":"/services/data/v50.0/sobjects/Opportunity/0062900000DiczyAAB"},"StageName":"Purchasing","TotalSales__c":15.0,"IsConverted__c":false}]} 
+ </msg>
+<msg timestamp="20220104 11:50:40.791" level="INFO">${response5} = &lt;Response [200]&gt;</msg>
+<status status="PASS" starttime="20220104 11:50:40.401" endtime="20220104 11:50:40.792"></status>
+</kw>
+<kw name="Log" library="BuiltIn">
+<doc>Logs the given message with the given level.</doc>
+<arguments>
+<arg>${response5}</arg>
+</arguments>
+<msg timestamp="20220104 11:50:40.793" level="INFO">&lt;Response [200]&gt;</msg>
+<status status="PASS" starttime="20220104 11:50:40.792" endtime="20220104 11:50:40.793"></status>
+</kw>
+<kw name="Set Variable" library="BuiltIn">
+<doc>Returns the given values which can then be assigned to a variables.</doc>
+<arguments>
+<arg>${response5.json()['records'][0]['StageName']}</arg>
+</arguments>
+<assign>
+<var>${actual_stage}</var>
+</assign>
+<msg timestamp="20220104 11:50:40.795" level="INFO">${actual_stage} = Purchasing</msg>
+<status status="PASS" starttime="20220104 11:50:40.794" endtime="20220104 11:50:40.795"></status>
+</kw>
+<kw name="Should Be Equal" library="BuiltIn">
+<doc>Fails if the given objects are unequal.</doc>
+<arguments>
+<arg>${expected_stage}</arg>
+<arg>${actual_stage}</arg>
+</arguments>
+<status status="PASS" starttime="20220104 11:50:40.795" endtime="20220104 11:50:40.796"></status>
+</kw>
+<kw name="Set Variable" library="BuiltIn">
+<doc>Returns the given values which can then be assigned to a variables.</doc>
+<arguments>
+<arg>${response5.json()['records'][0]['IsConverted__c']}</arg>
+</arguments>
+<assign>
+<var>${actual_convertedflag}</var>
+</assign>
+<msg timestamp="20220104 11:50:40.797" level="INFO">${actual_convertedflag} = False</msg>
+<status status="PASS" starttime="20220104 11:50:40.797" endtime="20220104 11:50:40.797"></status>
+</kw>
+<kw name="Should Be Equal" library="BuiltIn">
+<doc>Fails if the given objects are unequal.</doc>
+<arguments>
+<arg>${expected_convertedflag}</arg>
+<arg>${actual_convertedflag}</arg>
+</arguments>
+<status status="PASS" starttime="20220104 11:50:40.798" endtime="20220104 11:50:40.798"></status>
+</kw>
+<kw name="Set Variable" library="BuiltIn">
+<doc>Returns the given values which can then be assigned to a variables.</doc>
+<arguments>
+<arg>${response5.json()['records'][0]['TotalSales__c']}</arg>
+</arguments>
+<assign>
+<var>${actual_saleamount}</var>
+</assign>
+<msg timestamp="20220104 11:50:40.799" level="INFO">${actual_saleamount} = 15.0</msg>
+<status status="PASS" starttime="20220104 11:50:40.799" endtime="20220104 11:50:40.800"></status>
+</kw>
+<kw name="Should Be Equal" library="BuiltIn">
+<doc>Fails if the given objects are unequal.</doc>
+<arguments>
+<arg>${expected_written amount}</arg>
+<arg>${actual_saleamount}</arg>
+</arguments>
+<status status="PASS" starttime="20220104 11:50:40.800" endtime="20220104 11:50:40.801"></status>
+</kw>
+<status status="PASS" starttime="20220104 11:49:38.226" endtime="20220104 11:50:40.801" critical="yes"></status>
+</test>
+<status status="PASS" starttime="20220104 11:49:38.059" endtime="20220104 11:50:40.802"></status>
+</suite>
+<status status="PASS" starttime="20220104 11:49:38.054" endtime="20220104 11:50:40.804"></status>
+</suite>
+<status status="PASS" starttime="20220104 11:49:38.032" endtime="20220104 11:50:40.806"></status>
+</suite>
+<statistics>
+<total>
+<stat pass="1" fail="0">Critical Tests</stat>
+<stat pass="1" fail="0">All Tests</stat>
+</total>
+<tag>
+</tag>
+<suite>
+<stat pass="1" fail="0" id="s1" name="SalesforceRegressionSuite">SalesforceRegressionSuite</stat>
+<stat pass="1" fail="0" id="s1-s1" name="TestCases">SalesforceRegressionSuite.TestCases</stat>
+<stat pass="1" fail="0" id="s1-s1-s1" name="Salevalidation1">SalesforceRegressionSuite.TestCases.Salevalidation1</stat>
+</suite>
+</statistics>
+<errors>
+</errors>
+</robot>
