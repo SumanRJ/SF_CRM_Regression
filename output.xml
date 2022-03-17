@@ -1,235 +1,797 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<robot generator="Robot 3.2 (Python 3.8.7 on win32)" generated="20220104 11:49:37.957" rpa="false">
+<robot generator="Robot 3.2 (Python 3.8.7 on win32)" generated="20220316 09:53:06.599" rpa="false">
 <suite id="s1" name="SalesforceRegressionSuite" source="C:\Users\kd059223\eclipse-workspace\SalesforceRegressionSuite">
 <suite id="s1-s1" name="TestCases" source="C:\Users\kd059223\eclipse-workspace\SalesforceRegressionSuite\TestCases">
-<suite id="s1-s1-s1" name="Salevalidation1" source="C:\Users\kd059223\eclipse-workspace\SalesforceRegressionSuite\TestCases\Salevalidation1.robot">
-<test id="s1-s1-s1-t1" name="Sale Token API">
-<kw name="POST" library="RequestsLibrary">
-<doc>Sends a POST request.</doc>
+<suite id="s1-s1-s1" name="Myprojectcreation" source="C:\Users\kd059223\eclipse-workspace\SalesforceRegressionSuite\TestCases\Myprojectcreation.robot">
+<test id="s1-s1-s1-t1" name="Myproject API">
+<kw name="Create Dictionary" library="BuiltIn">
+<doc>Creates and returns a dictionary based on the given ``items``.</doc>
 <arguments>
-<arg>https://flooranddecor--devint.my.salesforce.com/services/oauth2/token</arg>
-<arg>params=${param}</arg>
-<arg>expected_status=200</arg>
+<arg>id</arg>
+<arg>102</arg>
 </arguments>
 <assign>
-<var>${response}</var>
+<var>${associate}</var>
 </assign>
-<msg timestamp="20220104 11:49:38.764" level="INFO">POST Request : url=https://flooranddecor--devint.my.salesforce.com/services/oauth2/token?grant_type=password&amp;username=***REMOVED_SERVICE_ACCOUNT***&amp;password=***REMOVED_SF_AUTH_PASSWORD***&amp;client_id=***REMOVED_SF_CLIENT_ID***&amp;client_secret=***REMOVED_SF_CLIENT_SECRET*** 
- path_url=/services/oauth2/token?grant_type=password&amp;username=***REMOVED_SERVICE_ACCOUNT***&amp;password=***REMOVED_SF_AUTH_PASSWORD***&amp;client_id=***REMOVED_SF_CLIENT_ID***&amp;client_secret=***REMOVED_SF_CLIENT_SECRET*** 
- headers={'User-Agent': 'python-requests/2.26.0', 'Accept-Encoding': 'gzip, deflate', 'Accept': '*/*', 'Connection': 'keep-alive', 'Content-Length': '0'} 
- body=None 
- </msg>
-<msg timestamp="20220104 11:49:38.765" level="INFO">POST Response : url=https://flooranddecor--devint.my.salesforce.com/services/oauth2/token?grant_type=password&amp;username=***REMOVED_SERVICE_ACCOUNT***&amp;password=***REMOVED_SF_AUTH_PASSWORD***&amp;client_id=***REMOVED_SF_CLIENT_ID***&amp;client_secret=***REMOVED_SF_CLIENT_SECRET*** 
- status=200, reason=OK 
- headers={'Date': 'Tue, 04 Jan 2022 16:49:38 GMT', 'Set-Cookie': 'CookieConsentPolicy=0:1; domain=flooranddecor--devint.my.salesforce.com; path=/; expires=Wed, 04-Jan-2023 16:49:38 GMT; Max-Age=31536000, LSKey-c$CookieConsentPolicy=0:1; domain=flooranddecor--devint.my.salesforce.com; path=/; expires=Wed, 04-Jan-2023 16:49:38 GMT; Max-Age=31536000, BrowserId=Tictqm1-EeyTyn8AOerdLQ; domain=.salesforce.com; path=/; expires=Wed, 04-Jan-2023 16:49:38 GMT; Max-Age=31536000', 'Strict-Transport-Security': 'max-age=31536000; includeSubDomains', 'X-Robots-Tag': 'none', 'Cache-Control': 'no-cache,must-revalidate,max-age=0,no-store,private', 'Expires': 'Thu, 01 Jan 1970 00:00:00 GMT', 'X-ReadOnlyMode': 'false', 'Content-Type': 'application/json;charset=UTF-8', 'Vary': 'Accept-Encoding', 'Content-Encoding': 'gzip', 'Transfer-Encoding': 'chunked'} 
- body={"access_token":"00D2900000010qC!ARUAQEDBKAfg11dX4JIIsm_3QuxOcwclkNM417m0s1tf0SxIGPJvyIotboNuyjXqyqpsJsBYzq53mhwuG6DFO249eQ_Zraql","instance_url":"https://flooranddecor--DevInt.my.salesforce.com","id":"https://test.salesforce.com/id/00D2900000010qCEAQ/0050a00000J1XKAAA3","token_type":"Bearer","issued_at":"1641314978722","signature":"yW4yZghwdzfZMCn6FSiwSS8n8kJiG/USpPnoMSFjteI="} 
- </msg>
-<msg timestamp="20220104 11:49:38.766" level="INFO">${response} = &lt;Response [200]&gt;</msg>
-<status status="PASS" starttime="20220104 11:49:38.229" endtime="20220104 11:49:38.766"></status>
-</kw>
-<kw name="Set Variable" library="BuiltIn">
-<doc>Returns the given values which can then be assigned to a variables.</doc>
-<arguments>
-<arg>${response.json()['access_token']}</arg>
-</arguments>
-<assign>
-<var>${access_token}</var>
-</assign>
-<msg timestamp="20220104 11:49:38.768" level="INFO">${access_token} = 00D2900000010qC!ARUAQEDBKAfg11dX4JIIsm_3QuxOcwclkNM417m0s1tf0SxIGPJvyIotboNuyjXqyqpsJsBYzq53mhwuG6DFO249eQ_Zraql</msg>
-<status status="PASS" starttime="20220104 11:49:38.767" endtime="20220104 11:49:38.768"></status>
-</kw>
-<kw name="Log" library="BuiltIn">
-<doc>Logs the given message with the given level.</doc>
-<arguments>
-<arg>${access_token}</arg>
-</arguments>
-<msg timestamp="20220104 11:49:38.769" level="INFO">00D2900000010qC!ARUAQEDBKAfg11dX4JIIsm_3QuxOcwclkNM417m0s1tf0SxIGPJvyIotboNuyjXqyqpsJsBYzq53mhwuG6DFO249eQ_Zraql</msg>
-<status status="PASS" starttime="20220104 11:49:38.768" endtime="20220104 11:49:38.769"></status>
+<msg timestamp="20220316 09:53:06.891" level="INFO">${associate} = {'id': '102'}</msg>
+<status status="PASS" starttime="20220316 09:53:06.889" endtime="20220316 09:53:06.891"></status>
 </kw>
 <kw name="Create Dictionary" library="BuiltIn">
 <doc>Creates and returns a dictionary based on the given ``items``.</doc>
 <arguments>
-<arg>customerNumber__c</arg>
-<arg>${expected_customer}</arg>
-<arg>pickupCustomerNumber__c</arg>
-<arg>null</arg>
-<arg>transactionNumber__c</arg>
-<arg>${expected_transaction_id}</arg>
-<arg>created__c</arg>
-<arg>2021-08-17</arg>
-<arg>deliveredTotal__c</arg>
-<arg>100.00</arg>
-<arg>writtenTotal__c</arg>
-<arg>${expected_written_amount}</arg>
-<arg>storeNum__c</arg>
-<arg>${expected_store}</arg>
-<arg>associateId__c</arg>
-<arg>102</arg>
-<arg>associateName__c</arg>
+<arg>customerNumber</arg>
+<arg>${expected_customernumber}</arg>
+<arg>name</arg>
+<arg>TestMaster</arg>
+<arg>role</arg>
+<arg>HOMEOWNER</arg>
+</arguments>
+<assign>
+<var>${initiatingCustomer}</var>
+</assign>
+<msg timestamp="20220316 09:53:06.892" level="INFO">${initiatingCustomer} = {'customerNumber': '910004769', 'name': 'TestMaster', 'role': 'HOMEOWNER'}</msg>
+<status status="PASS" starttime="20220316 09:53:06.891" endtime="20220316 09:53:06.892"></status>
+</kw>
+<kw name="Create Dictionary" library="BuiltIn">
+<doc>Creates and returns a dictionary based on the given ``items``.</doc>
+<arguments>
+<arg>name</arg>
 <arg>System Administrator</arg>
-<arg>transactionLines__c</arg>
-<arg>[{"skuNumber" : "100112689","quantity" : 10,"eachPrice" : 0.85,"originalTransactionNumber" : "8888901591705673","originalTransactionTimestamp" : "","orderNumber" : "RB078901591706894","sample" : false},{"skuNumber" : "100584390","quantity" : 5,"eachPrice" : 5.0,"originalTransactionNumber" : "8888901591705673","originalTransactionTimestamp" : "","orderNumber" : "RB078901591706894","sample" : false}]</arg>
-<arg>sample__c</arg>
-<arg>${expected_sampleflag1}</arg>
-<arg>contractor_number__c</arg>
-<arg>0101010802</arg>
+<arg>id</arg>
+<arg>102</arg>
+<arg>timestamp</arg>
+<arg>102020-11-16T14:09:34.064</arg>
+<arg>type</arg>
+<arg>SYSTEM</arg>
+<arg>system</arg>
+<arg>MY_PROJECT</arg>
+</arguments>
+<assign>
+<var>${lastModifiedBy}</var>
+</assign>
+<msg timestamp="20220316 09:53:06.893" level="INFO">${lastModifiedBy} = {'name': 'System Administrator', 'id': '102', 'timestamp': '102020-11-16T14:09:34.064', 'type': 'SYSTEM', 'system': 'MY_PROJECT'}</msg>
+<status status="PASS" starttime="20220316 09:53:06.892" endtime="20220316 09:53:06.893"></status>
+</kw>
+<kw name="Create Dictionary" library="BuiltIn">
+<doc>Creates and returns a dictionary based on the given ``items``.</doc>
+<arguments>
+<arg>name</arg>
+<arg>System Administrator</arg>
+<arg>id</arg>
+<arg>102</arg>
+<arg>timestamp</arg>
+<arg>102020-11-16T14:09:34.064</arg>
+<arg>type</arg>
+<arg>SYSTEM</arg>
+<arg>system</arg>
+<arg>MY_PROJECT</arg>
+</arguments>
+<assign>
+<var>${createdBy}</var>
+</assign>
+<msg timestamp="20220316 09:53:06.894" level="INFO">${createdBy} = {'name': 'System Administrator', 'id': '102', 'timestamp': '102020-11-16T14:09:34.064', 'type': 'SYSTEM', 'system': 'MY_PROJECT'}</msg>
+<status status="PASS" starttime="20220316 09:53:06.893" endtime="20220316 09:53:06.894"></status>
+</kw>
+<kw name="Create Dictionary" library="BuiltIn">
+<doc>Creates and returns a dictionary based on the given ``items``.</doc>
+<arguments>
+<arg>name</arg>
+<arg>${expected_projectname}</arg>
+<arg>jobName</arg>
+<arg>test</arg>
+<arg>jobNumber</arg>
+<arg>12345</arg>
+<arg>note</arg>
+<arg>project note</arg>
+<arg>associate</arg>
+<arg>${associate}</arg>
+<arg>initiatingCustomer</arg>
+<arg>${initiatingCustomer}</arg>
+<arg>lastModifiedBy</arg>
+<arg>${lastModifiedBy}</arg>
+<arg>createdBy</arg>
+<arg>${createdBy}</arg>
 </arguments>
 <assign>
 <var>${body}</var>
 </assign>
-<msg timestamp="20220104 11:49:38.772" level="INFO">${body} = {'customerNumber__c': '104075499', 'pickupCustomerNumber__c': 'null', 'transactionNumber__c': '6015917068', 'created__c': '2021-08-17', 'deliveredTotal__c': '100.00', 'writtenTotal__c': 15.0, 'storeNu...</msg>
-<status status="PASS" starttime="20220104 11:49:38.770" endtime="20220104 11:49:38.772"></status>
+<msg timestamp="20220316 09:53:06.895" level="INFO">${body} = {'name': 'automateproject4', 'jobName': 'test', 'jobNumber': '12345', 'note': 'project note', 'associate': {'id': '102'}, 'initiatingCustomer': {'customerNumber': '910004769', 'name': 'TestMaster', 'r...</msg>
+<status status="PASS" starttime="20220316 09:53:06.895" endtime="20220316 09:53:06.896"></status>
+</kw>
+<kw name="Log" library="BuiltIn">
+<doc>Logs the given message with the given level.</doc>
+<arguments>
+<arg>${body}</arg>
+</arguments>
+<msg timestamp="20220316 09:53:06.897" level="INFO">{'name': 'automateproject4', 'jobName': 'test', 'jobNumber': '12345', 'note': 'project note', 'associate': {'id': '102'}, 'initiatingCustomer': {'customerNumber': '910004769', 'name': 'TestMaster', 'role': 'HOMEOWNER'}, 'lastModifiedBy': {'name': 'System Administrator', 'id': '102', 'timestamp': '102020-11-16T14:09:34.064', 'type': 'SYSTEM', 'system': 'MY_PROJECT'}, 'createdBy': {'name': 'System Administrator', 'id': '102', 'timestamp': '102020-11-16T14:09:34.064', 'type': 'SYSTEM', 'system': 'MY_PROJECT'}}</msg>
+<status status="PASS" starttime="20220316 09:53:06.896" endtime="20220316 09:53:06.897"></status>
 </kw>
 <kw name="Create Dictionary" library="BuiltIn">
 <doc>Creates and returns a dictionary based on the given ``items``.</doc>
 <arguments>
-<arg>Authorization</arg>
-<arg>Bearer ${access_token}</arg>
+<arg>Ocp-Apim-Subscription-Key</arg>
+<arg>***REMOVED_SUBSCRIPTION_KEY***</arg>
 </arguments>
 <assign>
 <var>${headers}</var>
 </assign>
-<msg timestamp="20220104 11:49:38.773" level="INFO">${headers} = {'Authorization': 'Bearer 00D2900000010qC!ARUAQEDBKAfg11dX4JIIsm_3QuxOcwclkNM417m0s1tf0SxIGPJvyIotboNuyjXqyqpsJsBYzq53mhwuG6DFO249eQ_Zraql'}</msg>
-<status status="PASS" starttime="20220104 11:49:38.772" endtime="20220104 11:49:38.773"></status>
+<msg timestamp="20220316 09:53:06.898" level="INFO">${headers} = {'Ocp-Apim-Subscription-Key': '***REMOVED_SUBSCRIPTION_KEY***'}</msg>
+<status status="PASS" starttime="20220316 09:53:06.897" endtime="20220316 09:53:06.898"></status>
+</kw>
+<kw name="Log" library="BuiltIn">
+<doc>Logs the given message with the given level.</doc>
+<arguments>
+<arg>${headers}</arg>
+</arguments>
+<msg timestamp="20220316 09:53:06.899" level="INFO">{'Ocp-Apim-Subscription-Key': '***REMOVED_SUBSCRIPTION_KEY***'}</msg>
+<status status="PASS" starttime="20220316 09:53:06.898" endtime="20220316 09:53:06.899"></status>
 </kw>
 <kw name="POST" library="RequestsLibrary">
 <doc>Sends a POST request.</doc>
 <arguments>
-<arg>https://flooranddecor--devint.my.salesforce.com/services/data/v41.0/sobjects/newsale__e</arg>
+<arg>https://fdazapidev.azure-api.net/universal-project-service-qa/v1/create-project</arg>
 <arg>json=${body}</arg>
+<arg>headers=${headers}</arg>
+<arg>expected_status=201</arg>
+</arguments>
+<assign>
+<var>${response}</var>
+</assign>
+<msg timestamp="20220316 09:53:08.027" level="INFO">POST Request : url=https://fdazapidev.azure-api.net/universal-project-service-qa/v1/create-project 
+ path_url=/universal-project-service-qa/v1/create-project 
+ headers={'User-Agent': 'python-requests/2.26.0', 'Accept-Encoding': 'gzip, deflate', 'Accept': '*/*', 'Connection': 'keep-alive', 'Ocp-Apim-Subscription-Key': '***REMOVED_SUBSCRIPTION_KEY***', 'Content-Length': '512', 'Content-Type': 'application/json'} 
+ body=b'{"name": "automateproject4", "jobName": "test", "jobNumber": "12345", "note": "project note", "associate": {"id": "102"}, "initiatingCustomer": {"customerNumber": "910004769", "name": "TestMaster", "role": "HOMEOWNER"}, "lastModifiedBy": {"name": "System Administrator", "id": "102", "timestamp": "102020-11-16T14:09:34.064", "type": "SYSTEM", "system": "MY_PROJECT"}, "createdBy": {"name": "System Administrator", "id": "102", "timestamp": "102020-11-16T14:09:34.064", "type": "SYSTEM", "system": "MY_PROJECT"}}' 
+ </msg>
+<msg timestamp="20220316 09:53:08.027" level="INFO">POST Response : url=https://fdazapidev.azure-api.net/universal-project-service-qa/v1/create-project 
+ status=201, reason=Created 
+ headers={'Content-Length': '723', 'Content-Type': 'application/json', 'Vary': 'Origin,Access-Control-Request-Method,Access-Control-Request-Headers', 'Date': 'Wed, 16 Mar 2022 13:53:07 GMT'} 
+ body={"responseCode":201,"message":"Success","data":{"id":"f72d4839-0a57-4a37-b40b-1c6e40770c14","referenceId":"MP102VFBQD6T8BN","name":"automateproject4","associateId":"102","store":"102","jobName":"test","jobNumber":"12345","initiatingCustomer":{"customerNumber":"910004769","name":"TestMaster","role":"HOMEOWNER"},"rooms":[],"quotes":[],"createdBy":{"name":"System Administrator","id":"102","timestamp":"2022-03-16T13:53:07.613211767Z","type":"SYSTEM","system":"MY_PROJECT"},"lastModifiedBy":{"name":"System Administrator","id":"102","timestamp":"2022-03-16T13:53:07.613211767Z","type":"SYSTEM","system":"MY_PROJECT"},"status":"RESEARCH_GATHERING","customerFacingStatus":"New","stakeholders":[],"attachments":[]},"errors":[]} 
+ </msg>
+<msg timestamp="20220316 09:53:08.027" level="INFO">${response} = &lt;Response [201]&gt;</msg>
+<status status="PASS" starttime="20220316 09:53:06.899" endtime="20220316 09:53:08.028"></status>
+</kw>
+<kw name="Log" library="BuiltIn">
+<doc>Logs the given message with the given level.</doc>
+<arguments>
+<arg>${response}</arg>
+</arguments>
+<msg timestamp="20220316 09:53:08.028" level="INFO">&lt;Response [201]&gt;</msg>
+<status status="PASS" starttime="20220316 09:53:08.028" endtime="20220316 09:53:08.028"></status>
+</kw>
+<kw name="Set Variable" library="BuiltIn">
+<doc>Returns the given values which can then be assigned to a variables.</doc>
+<arguments>
+<arg>${response.json()['data']['id']}</arg>
+</arguments>
+<assign>
+<var>${project_id}</var>
+</assign>
+<msg timestamp="20220316 09:53:08.029" level="INFO">${project_id} = f72d4839-0a57-4a37-b40b-1c6e40770c14</msg>
+<status status="PASS" starttime="20220316 09:53:08.029" endtime="20220316 09:53:08.029"></status>
+</kw>
+<kw name="Log" library="BuiltIn">
+<doc>Logs the given message with the given level.</doc>
+<arguments>
+<arg>${project_id}</arg>
+</arguments>
+<msg timestamp="20220316 09:53:08.029" level="INFO">f72d4839-0a57-4a37-b40b-1c6e40770c14</msg>
+<status status="PASS" starttime="20220316 09:53:08.029" endtime="20220316 09:53:08.029"></status>
+</kw>
+<kw name="Create Dictionary" library="BuiltIn">
+<doc>Creates and returns a dictionary based on the given ``items``.</doc>
+<arguments>
+<arg>name</arg>
+<arg>Automation</arg>
+<arg>id</arg>
+<arg>102</arg>
+<arg>type</arg>
+<arg>ASSOCIATE</arg>
+<arg>system</arg>
+<arg>MY_PROJECT</arg>
+</arguments>
+<assign>
+<var>${createdBy}</var>
+</assign>
+<msg timestamp="20220316 09:53:08.030" level="INFO">${createdBy} = {'name': 'Automation', 'id': '102', 'type': 'ASSOCIATE', 'system': 'MY_PROJECT'}</msg>
+<status status="PASS" starttime="20220316 09:53:08.030" endtime="20220316 09:53:08.030"></status>
+</kw>
+<kw name="Create Dictionary" library="BuiltIn">
+<doc>Creates and returns a dictionary based on the given ``items``.</doc>
+<arguments>
+<arg>projectId</arg>
+<arg>${project_id}</arg>
+<arg>active</arg>
+<arg>true</arg>
+<arg>type</arg>
+<arg>KITCHEN</arg>
+<arg>name</arg>
+<arg>Kitchen Room01</arg>
+<arg>lengthFt</arg>
+<arg>15ft</arg>
+<arg>widthFt</arg>
+<arg>20ft</arg>
+<arg>sqFt</arg>
+<arg>200</arg>
+<arg>createdBy</arg>
+<arg>${createdBy}</arg>
+</arguments>
+<assign>
+<var>${body1}</var>
+</assign>
+<msg timestamp="20220316 09:53:08.031" level="INFO">${body1} = {'projectId': 'f72d4839-0a57-4a37-b40b-1c6e40770c14', 'active': 'true', 'type': 'KITCHEN', 'name': 'Kitchen Room01', 'lengthFt': '15ft', 'widthFt': '20ft', 'sqFt': '200', 'createdBy': {'name': 'Automa...</msg>
+<status status="PASS" starttime="20220316 09:53:08.031" endtime="20220316 09:53:08.031"></status>
+</kw>
+<kw name="Log" library="BuiltIn">
+<doc>Logs the given message with the given level.</doc>
+<arguments>
+<arg>${body1}</arg>
+</arguments>
+<msg timestamp="20220316 09:53:08.032" level="INFO">{'projectId': 'f72d4839-0a57-4a37-b40b-1c6e40770c14', 'active': 'true', 'type': 'KITCHEN', 'name': 'Kitchen Room01', 'lengthFt': '15ft', 'widthFt': '20ft', 'sqFt': '200', 'createdBy': {'name': 'Automation', 'id': '102', 'type': 'ASSOCIATE', 'system': 'MY_PROJECT'}}</msg>
+<status status="PASS" starttime="20220316 09:53:08.032" endtime="20220316 09:53:08.032"></status>
+</kw>
+<kw name="Create Dictionary" library="BuiltIn">
+<doc>Creates and returns a dictionary based on the given ``items``.</doc>
+<arguments>
+<arg>Ocp-Apim-Subscription-Key</arg>
+<arg>***REMOVED_SUBSCRIPTION_KEY***</arg>
+</arguments>
+<assign>
+<var>${headers}</var>
+</assign>
+<msg timestamp="20220316 09:53:08.033" level="INFO">${headers} = {'Ocp-Apim-Subscription-Key': '***REMOVED_SUBSCRIPTION_KEY***'}</msg>
+<status status="PASS" starttime="20220316 09:53:08.032" endtime="20220316 09:53:08.033"></status>
+</kw>
+<kw name="Log" library="BuiltIn">
+<doc>Logs the given message with the given level.</doc>
+<arguments>
+<arg>${headers}</arg>
+</arguments>
+<msg timestamp="20220316 09:53:08.034" level="INFO">{'Ocp-Apim-Subscription-Key': '***REMOVED_SUBSCRIPTION_KEY***'}</msg>
+<status status="PASS" starttime="20220316 09:53:08.034" endtime="20220316 09:53:08.034"></status>
+</kw>
+<kw name="POST" library="RequestsLibrary">
+<doc>Sends a POST request.</doc>
+<arguments>
+<arg>https://fdazapidev.azure-api.net/universal-project-service-qa/v1/create-project-room</arg>
+<arg>json=${body1}</arg>
+<arg>headers=${headers}</arg>
+<arg>expected_status=201</arg>
+</arguments>
+<assign>
+<var>${response1}</var>
+</assign>
+<msg timestamp="20220316 09:53:08.232" level="INFO">POST Request : url=https://fdazapidev.azure-api.net/universal-project-service-qa/v1/create-project-room 
+ path_url=/universal-project-service-qa/v1/create-project-room 
+ headers={'User-Agent': 'python-requests/2.26.0', 'Accept-Encoding': 'gzip, deflate', 'Accept': '*/*', 'Connection': 'keep-alive', 'Ocp-Apim-Subscription-Key': '***REMOVED_SUBSCRIPTION_KEY***', 'Content-Length': '265', 'Content-Type': 'application/json'} 
+ body=b'{"projectId": "f72d4839-0a57-4a37-b40b-1c6e40770c14", "active": "true", "type": "KITCHEN", "name": "Kitchen Room01", "lengthFt": "15ft", "widthFt": "20ft", "sqFt": "200", "createdBy": {"name": "Automation", "id": "102", "type": "ASSOCIATE", "system": "MY_PROJECT"}}' 
+ </msg>
+<msg timestamp="20220316 09:53:08.232" level="INFO">POST Response : url=https://fdazapidev.azure-api.net/universal-project-service-qa/v1/create-project-room 
+ status=201, reason=Created 
+ headers={'Content-Length': '105', 'Content-Type': 'application/json', 'Vary': 'Origin,Access-Control-Request-Method,Access-Control-Request-Headers', 'Date': 'Wed, 16 Mar 2022 13:53:08 GMT'} 
+ body={"responseCode":201,"message":"Success","data":{"id":"7ee03b1b-f9a6-4156-b10b-eab39c6d5524"},"errors":[]} 
+ </msg>
+<msg timestamp="20220316 09:53:08.232" level="INFO">${response1} = &lt;Response [201]&gt;</msg>
+<status status="PASS" starttime="20220316 09:53:08.035" endtime="20220316 09:53:08.232"></status>
+</kw>
+<kw name="Log" library="BuiltIn">
+<doc>Logs the given message with the given level.</doc>
+<arguments>
+<arg>${response1}</arg>
+</arguments>
+<msg timestamp="20220316 09:53:08.233" level="INFO">&lt;Response [201]&gt;</msg>
+<status status="PASS" starttime="20220316 09:53:08.233" endtime="20220316 09:53:08.233"></status>
+</kw>
+<kw name="Set Variable" library="BuiltIn">
+<doc>Returns the given values which can then be assigned to a variables.</doc>
+<arguments>
+<arg>${response1.json()['data']['id']}</arg>
+</arguments>
+<assign>
+<var>${project_roomid}</var>
+</assign>
+<msg timestamp="20220316 09:53:08.234" level="INFO">${project_roomid} = 7ee03b1b-f9a6-4156-b10b-eab39c6d5524</msg>
+<status status="PASS" starttime="20220316 09:53:08.233" endtime="20220316 09:53:08.234"></status>
+</kw>
+<kw name="Log" library="BuiltIn">
+<doc>Logs the given message with the given level.</doc>
+<arguments>
+<arg>${project_roomid}</arg>
+</arguments>
+<msg timestamp="20220316 09:53:08.235" level="INFO">7ee03b1b-f9a6-4156-b10b-eab39c6d5524</msg>
+<status status="PASS" starttime="20220316 09:53:08.234" endtime="20220316 09:53:08.235"></status>
+</kw>
+<kw name="Create Dictionary" library="BuiltIn">
+<doc>Creates and returns a dictionary based on the given ``items``.</doc>
+<arguments>
+<arg>name</arg>
+<arg>Automation</arg>
+<arg>id</arg>
+<arg>102</arg>
+<arg>type</arg>
+<arg>ASSOCIATE</arg>
+<arg>system</arg>
+<arg>MY_PROJECT</arg>
+</arguments>
+<assign>
+<var>${createdBy}</var>
+</assign>
+<msg timestamp="20220316 09:53:08.236" level="INFO">${createdBy} = {'name': 'Automation', 'id': '102', 'type': 'ASSOCIATE', 'system': 'MY_PROJECT'}</msg>
+<status status="PASS" starttime="20220316 09:53:08.235" endtime="20220316 09:53:08.236"></status>
+</kw>
+<kw name="Create Dictionary" library="BuiltIn">
+<doc>Creates and returns a dictionary based on the given ``items``.</doc>
+<arguments>
+<arg>roomId</arg>
+<arg>${project_roomid}</arg>
+<arg>active</arg>
+<arg>true</arg>
+<arg>type</arg>
+<arg>FLOOR</arg>
+<arg>name</arg>
+<arg>Floor Room01</arg>
+<arg>lengthFt</arg>
+<arg>15</arg>
+<arg>widthFt</arg>
+<arg>20</arg>
+<arg>sqFt</arg>
+<arg>200</arg>
+<arg>createdBy</arg>
+<arg>${createdBy}</arg>
+</arguments>
+<assign>
+<var>${body2}</var>
+</assign>
+<msg timestamp="20220316 09:53:08.238" level="INFO">${body2} = {'roomId': '7ee03b1b-f9a6-4156-b10b-eab39c6d5524', 'active': 'true', 'type': 'FLOOR', 'name': 'Floor Room01', 'lengthFt': '15', 'widthFt': '20', 'sqFt': '200', 'createdBy': {'name': 'Automation', 'id'...</msg>
+<status status="PASS" starttime="20220316 09:53:08.237" endtime="20220316 09:53:08.238"></status>
+</kw>
+<kw name="Log" library="BuiltIn">
+<doc>Logs the given message with the given level.</doc>
+<arguments>
+<arg>${body2}</arg>
+</arguments>
+<msg timestamp="20220316 09:53:08.239" level="INFO">{'roomId': '7ee03b1b-f9a6-4156-b10b-eab39c6d5524', 'active': 'true', 'type': 'FLOOR', 'name': 'Floor Room01', 'lengthFt': '15', 'widthFt': '20', 'sqFt': '200', 'createdBy': {'name': 'Automation', 'id': '102', 'type': 'ASSOCIATE', 'system': 'MY_PROJECT'}}</msg>
+<status status="PASS" starttime="20220316 09:53:08.238" endtime="20220316 09:53:08.239"></status>
+</kw>
+<kw name="Create Dictionary" library="BuiltIn">
+<doc>Creates and returns a dictionary based on the given ``items``.</doc>
+<arguments>
+<arg>Ocp-Apim-Subscription-Key</arg>
+<arg>***REMOVED_SUBSCRIPTION_KEY***</arg>
+</arguments>
+<assign>
+<var>${headers}</var>
+</assign>
+<msg timestamp="20220316 09:53:08.240" level="INFO">${headers} = {'Ocp-Apim-Subscription-Key': '***REMOVED_SUBSCRIPTION_KEY***'}</msg>
+<status status="PASS" starttime="20220316 09:53:08.239" endtime="20220316 09:53:08.240"></status>
+</kw>
+<kw name="Log" library="BuiltIn">
+<doc>Logs the given message with the given level.</doc>
+<arguments>
+<arg>${headers}</arg>
+</arguments>
+<msg timestamp="20220316 09:53:08.241" level="INFO">{'Ocp-Apim-Subscription-Key': '***REMOVED_SUBSCRIPTION_KEY***'}</msg>
+<status status="PASS" starttime="20220316 09:53:08.240" endtime="20220316 09:53:08.241"></status>
+</kw>
+<kw name="POST" library="RequestsLibrary">
+<doc>Sends a POST request.</doc>
+<arguments>
+<arg>https://fdazapidev.azure-api.net/universal-project-service-qa/v1/create-project-area</arg>
+<arg>json=${body2}</arg>
 <arg>headers=${headers}</arg>
 <arg>expected_status=201</arg>
 </arguments>
 <assign>
 <var>${response2}</var>
 </assign>
-<msg timestamp="20220104 11:49:39.210" level="INFO">POST Request : url=https://flooranddecor--devint.my.salesforce.com/services/data/v41.0/sobjects/newsale__e 
- path_url=/services/data/v41.0/sobjects/newsale__e 
- headers={'User-Agent': 'python-requests/2.26.0', 'Accept-Encoding': 'gzip, deflate', 'Accept': '*/*', 'Connection': 'keep-alive', 'Authorization': 'Bearer 00D2900000010qC!ARUAQEDBKAfg11dX4JIIsm_3QuxOcwclkNM417m0s1tf0SxIGPJvyIotboNuyjXqyqpsJsBYzq53mhwuG6DFO249eQ_Zraql', 'Content-Length': '812', 'Content-Type': 'application/json'} 
- body=b'{"customerNumber__c": "104075499", "pickupCustomerNumber__c": "null", "transactionNumber__c": "6015917068", "created__c": "2021-08-17", "deliveredTotal__c": "100.00", "writtenTotal__c": 15.0, "storeNum__c": "789", "associateId__c": "102", "associateName__c": "System Administrator", "transactionLines__c": "[{\\"skuNumber\\" : \\"100112689\\",\\"quantity\\" : 10,\\"eachPrice\\" : 0.85,\\"originalTransactionNumber\\" : \\"8888901591705673\\",\\"originalTransactionTimestamp\\" : \\"\\",\\"orderNumber\\" : \\"RB078901591706894\\",\\"sample\\" : false},{\\"skuNumber\\" : \\"100584390\\",\\"quantity\\" : 5,\\"eachPrice\\" : 5.0,\\"originalTransactionNumber\\" : \\"8888901591705673\\",\\"originalTransactionTimestamp\\" : \\"\\",\\"orderNumber\\" : \\"RB078901591706894\\",\\"sample\\" : false}]", "sample__c": false, "contractor_number__c": "0101010802"}' 
+<msg timestamp="20220316 09:53:08.423" level="INFO">POST Request : url=https://fdazapidev.azure-api.net/universal-project-service-qa/v1/create-project-area 
+ path_url=/universal-project-service-qa/v1/create-project-area 
+ headers={'User-Agent': 'python-requests/2.26.0', 'Accept-Encoding': 'gzip, deflate', 'Accept': '*/*', 'Connection': 'keep-alive', 'Ocp-Apim-Subscription-Key': '***REMOVED_SUBSCRIPTION_KEY***', 'Content-Length': '254', 'Content-Type': 'application/json'} 
+ body=b'{"roomId": "7ee03b1b-f9a6-4156-b10b-eab39c6d5524", "active": "true", "type": "FLOOR", "name": "Floor Room01", "lengthFt": "15", "widthFt": "20", "sqFt": "200", "createdBy": {"name": "Automation", "id": "102", "type": "ASSOCIATE", "system": "MY_PROJECT"}}' 
  </msg>
-<msg timestamp="20220104 11:49:39.211" level="INFO">POST Response : url=https://flooranddecor--devint.my.salesforce.com/services/data/v41.0/sobjects/newsale__e 
+<msg timestamp="20220316 09:53:08.423" level="INFO">POST Response : url=https://fdazapidev.azure-api.net/universal-project-service-qa/v1/create-project-area 
  status=201, reason=Created 
- headers={'Date': 'Tue, 04 Jan 2022 16:49:39 GMT', 'Set-Cookie': 'CookieConsentPolicy=0:1; domain=flooranddecor--devint.my.salesforce.com; path=/; expires=Wed, 04-Jan-2023 16:49:39 GMT; Max-Age=31536000, LSKey-c$CookieConsentPolicy=0:1; domain=flooranddecor--devint.my.salesforce.com; path=/; expires=Wed, 04-Jan-2023 16:49:39 GMT; Max-Age=31536000, BrowserId=Tm2s421-EeyPUvlvu2Ny5g; domain=.salesforce.com; path=/; expires=Wed, 04-Jan-2023 16:49:39 GMT; Max-Age=31536000', 'Strict-Transport-Security': 'max-age=31536000; includeSubDomains', 'X-Robots-Tag': 'none', 'Cache-Control': 'no-cache,must-revalidate,max-age=0,no-store,private', 'Sforce-Limit-Info': 'api-usage=7704/10717000', 'Location': '/services/data/v41.0/sobjects/newSale__e/e00xx0000000001AAA', 'Content-Type': 'application/json;charset=UTF-8', 'Vary': 'Accept-Encoding', 'Content-Encoding': 'gzip', 'Transfer-Encoding': 'chunked'} 
- body={"id":"e00xx0000000001AAA","success":true,"errors":[]} 
+ headers={'Content-Length': '105', 'Content-Type': 'application/json', 'Vary': 'Origin,Access-Control-Request-Method,Access-Control-Request-Headers', 'Date': 'Wed, 16 Mar 2022 13:53:07 GMT'} 
+ body={"responseCode":201,"message":"Success","data":{"id":"3b53e1b1-463b-4f57-a89a-82e8d0be5b90"},"errors":[]} 
  </msg>
-<msg timestamp="20220104 11:49:39.212" level="INFO">${response2} = &lt;Response [201]&gt;</msg>
-<status status="PASS" starttime="20220104 11:49:38.773" endtime="20220104 11:49:39.213"></status>
+<msg timestamp="20220316 09:53:08.423" level="INFO">${response2} = &lt;Response [201]&gt;</msg>
+<status status="PASS" starttime="20220316 09:53:08.241" endtime="20220316 09:53:08.423"></status>
 </kw>
 <kw name="Log" library="BuiltIn">
 <doc>Logs the given message with the given level.</doc>
 <arguments>
 <arg>${response2}</arg>
 </arguments>
-<msg timestamp="20220104 11:49:39.214" level="INFO">&lt;Response [201]&gt;</msg>
-<status status="PASS" starttime="20220104 11:49:39.213" endtime="20220104 11:49:39.214"></status>
+<msg timestamp="20220316 09:53:08.424" level="INFO">&lt;Response [201]&gt;</msg>
+<status status="PASS" starttime="20220316 09:53:08.424" endtime="20220316 09:53:08.424"></status>
 </kw>
 <kw name="Set Variable" library="BuiltIn">
 <doc>Returns the given values which can then be assigned to a variables.</doc>
 <arguments>
-<arg>${response2.json()['success']}</arg>
+<arg>${response2.json()['data']['id']}</arg>
 </arguments>
 <assign>
-<var>${actual_response_status}</var>
+<var>${project_areaid}</var>
 </assign>
-<msg timestamp="20220104 11:49:39.216" level="INFO">${actual_response_status} = True</msg>
-<status status="PASS" starttime="20220104 11:49:39.215" endtime="20220104 11:49:39.216"></status>
+<msg timestamp="20220316 09:53:08.425" level="INFO">${project_areaid} = 3b53e1b1-463b-4f57-a89a-82e8d0be5b90</msg>
+<status status="PASS" starttime="20220316 09:53:08.424" endtime="20220316 09:53:08.426"></status>
 </kw>
-<kw name="Should Be True" library="BuiltIn">
-<doc>Fails if the given condition is not true.</doc>
+<kw name="Log" library="BuiltIn">
+<doc>Logs the given message with the given level.</doc>
 <arguments>
-<arg>${actual_response_status}</arg>
+<arg>${project_areaid}</arg>
 </arguments>
-<status status="PASS" starttime="20220104 11:49:39.217" endtime="20220104 11:49:39.218"></status>
+<msg timestamp="20220316 09:53:08.427" level="INFO">3b53e1b1-463b-4f57-a89a-82e8d0be5b90</msg>
+<status status="PASS" starttime="20220316 09:53:08.426" endtime="20220316 09:53:08.427"></status>
+</kw>
+<kw name="Create Dictionary" library="BuiltIn">
+<doc>Creates and returns a dictionary based on the given ``items``.</doc>
+<arguments>
+<arg>name</arg>
+<arg>Automation</arg>
+<arg>id</arg>
+<arg>102</arg>
+<arg>type</arg>
+<arg>ASSOCIATE</arg>
+<arg>system</arg>
+<arg>MY_PROJECT</arg>
+</arguments>
+<assign>
+<var>${createdBy}</var>
+</assign>
+<msg timestamp="20220316 09:53:08.428" level="INFO">${createdBy} = {'name': 'Automation', 'id': '102', 'type': 'ASSOCIATE', 'system': 'MY_PROJECT'}</msg>
+<status status="PASS" starttime="20220316 09:53:08.427" endtime="20220316 09:53:08.428"></status>
+</kw>
+<kw name="Create Dictionary" library="BuiltIn">
+<doc>Creates and returns a dictionary based on the given ``items``.</doc>
+<arguments>
+<arg>id</arg>
+<arg>102</arg>
+<arg>name</arg>
+<arg>quote one</arg>
+</arguments>
+<assign>
+<var>${associate}</var>
+</assign>
+<msg timestamp="20220316 09:53:08.429" level="INFO">${associate} = {'id': '102', 'name': 'quote one'}</msg>
+<status status="PASS" starttime="20220316 09:53:08.428" endtime="20220316 09:53:08.429"></status>
+</kw>
+<kw name="Create Dictionary" library="BuiltIn">
+<doc>Creates and returns a dictionary based on the given ``items``.</doc>
+<arguments>
+<arg>projectId</arg>
+<arg>${project_id}</arg>
+<arg>active</arg>
+<arg>true</arg>
+<arg>associateId</arg>
+<arg>102</arg>
+<arg>store</arg>
+<arg>104</arg>
+<arg>name</arg>
+<arg>My Quote</arg>
+<arg>status</arg>
+<arg>DRAFT</arg>
+<arg>subTotalPrice</arg>
+<arg>100</arg>
+<arg>sqFt</arg>
+<arg>200</arg>
+<arg>associate</arg>
+<arg>${associate}</arg>
+<arg>quote area</arg>
+<arg>${project_areaid}</arg>
+<arg>createdBy</arg>
+<arg>${createdBy}</arg>
+<arg>note</arg>
+<arg>quote notes</arg>
+</arguments>
+<assign>
+<var>${body4}</var>
+</assign>
+<msg timestamp="20220316 09:53:08.430" level="INFO">${body4} = {'projectId': 'f72d4839-0a57-4a37-b40b-1c6e40770c14', 'active': 'true', 'associateId': '102', 'store': '104', 'name': 'My Quote', 'status': 'DRAFT', 'subTotalPrice': '100', 'sqFt': '200', 'associate':...</msg>
+<status status="PASS" starttime="20220316 09:53:08.429" endtime="20220316 09:53:08.430"></status>
+</kw>
+<kw name="Log" library="BuiltIn">
+<doc>Logs the given message with the given level.</doc>
+<arguments>
+<arg>${body4}</arg>
+</arguments>
+<msg timestamp="20220316 09:53:08.431" level="INFO">{'projectId': 'f72d4839-0a57-4a37-b40b-1c6e40770c14', 'active': 'true', 'associateId': '102', 'store': '104', 'name': 'My Quote', 'status': 'DRAFT', 'subTotalPrice': '100', 'sqFt': '200', 'associate': {'id': '102', 'name': 'quote one'}, 'quote area': '3b53e1b1-463b-4f57-a89a-82e8d0be5b90', 'createdBy': {'name': 'Automation', 'id': '102', 'type': 'ASSOCIATE', 'system': 'MY_PROJECT'}, 'note': 'quote notes'}</msg>
+<status status="PASS" starttime="20220316 09:53:08.430" endtime="20220316 09:53:08.431"></status>
+</kw>
+<kw name="Create Dictionary" library="BuiltIn">
+<doc>Creates and returns a dictionary based on the given ``items``.</doc>
+<arguments>
+<arg>Ocp-Apim-Subscription-Key</arg>
+<arg>***REMOVED_SUBSCRIPTION_KEY***</arg>
+</arguments>
+<assign>
+<var>${headers}</var>
+</assign>
+<msg timestamp="20220316 09:53:08.432" level="INFO">${headers} = {'Ocp-Apim-Subscription-Key': '***REMOVED_SUBSCRIPTION_KEY***'}</msg>
+<status status="PASS" starttime="20220316 09:53:08.431" endtime="20220316 09:53:08.432"></status>
+</kw>
+<kw name="Log" library="BuiltIn">
+<doc>Logs the given message with the given level.</doc>
+<arguments>
+<arg>${headers}</arg>
+</arguments>
+<msg timestamp="20220316 09:53:08.433" level="INFO">{'Ocp-Apim-Subscription-Key': '***REMOVED_SUBSCRIPTION_KEY***'}</msg>
+<status status="PASS" starttime="20220316 09:53:08.432" endtime="20220316 09:53:08.433"></status>
+</kw>
+<kw name="POST" library="RequestsLibrary">
+<doc>Sends a POST request.</doc>
+<arguments>
+<arg>https://fdazapidev.azure-api.net/universal-project-service-qa/v1/create-project-quote</arg>
+<arg>json=${body4}</arg>
+<arg>headers=${headers}</arg>
+<arg>expected_status=201</arg>
+</arguments>
+<assign>
+<var>${response4}</var>
+</assign>
+<msg timestamp="20220316 09:53:08.619" level="INFO">POST Request : url=https://fdazapidev.azure-api.net/universal-project-service-qa/v1/create-project-quote 
+ path_url=/universal-project-service-qa/v1/create-project-quote 
+ headers={'User-Agent': 'python-requests/2.26.0', 'Accept-Encoding': 'gzip, deflate', 'Accept': '*/*', 'Connection': 'keep-alive', 'Ocp-Apim-Subscription-Key': '***REMOVED_SUBSCRIPTION_KEY***', 'Content-Length': '408', 'Content-Type': 'application/json'} 
+ body=b'{"projectId": "f72d4839-0a57-4a37-b40b-1c6e40770c14", "active": "true", "associateId": "102", "store": "104", "name": "My Quote", "status": "DRAFT", "subTotalPrice": "100", "sqFt": "200", "associate": {"id": "102", "name": "quote one"}, "quote area": "3b53e1b1-463b-4f57-a89a-82e8d0be5b90", "createdBy": {"name": "Automation", "id": "102", "type": "ASSOCIATE", "system": "MY_PROJECT"}, "note": "quote notes"}' 
+ </msg>
+<msg timestamp="20220316 09:53:08.619" level="INFO">POST Response : url=https://fdazapidev.azure-api.net/universal-project-service-qa/v1/create-project-quote 
+ status=201, reason=Created 
+ headers={'Content-Length': '993', 'Content-Type': 'application/json', 'Vary': 'Origin,Access-Control-Request-Method,Access-Control-Request-Headers', 'Date': 'Wed, 16 Mar 2022 13:53:07 GMT'} 
+ body={"responseCode":201,"message":"Success","data":{"id":"2662ac35-9421-4ca6-856a-92bb5da7c46e","referenceId":"MQ104ZRYZHRQQ3J","projectId":"f72d4839-0a57-4a37-b40b-1c6e40770c14","name":"My Quote","store":"104","associateId":"102","active":true,"rooms":[{"id":"7ee03b1b-f9a6-4156-b10b-eab39c6d5524","projectId":"f72d4839-0a57-4a37-b40b-1c6e40770c14","areas":[{"id":"3b53e1b1-463b-4f57-a89a-82e8d0be5b90","roomId":"7ee03b1b-f9a6-4156-b10b-eab39c6d5524","note":null,"subTotalPrice":0}],"subTotalPrice":0}],"lineItems":[],"fulfillments":[],"subTotalPrice":0,"totalPrice":0,"totalWeightLbs":0,"taxPrice":0,"shippingPrice":0,"lastModifiedBy":{"name":"Automation","id":"102","timestamp":"2022-03-16T13:53:08.575649945Z","type":"ASSOCIATE","system":"MY_PROJECT"},"createdBy":{"name":"Automation","id":"102","timestamp":"2022-03-16T13:53:08.575649945Z","type":"ASSOCIATE","system":"MY_PROJECT"},"note":"quote notes","amountOfTimesCopied":0,"defaultQuoteAreaId":{"present":true,"empty":false}},"errors":[]} 
+ </msg>
+<msg timestamp="20220316 09:53:08.619" level="INFO">${response4} = &lt;Response [201]&gt;</msg>
+<status status="PASS" starttime="20220316 09:53:08.433" endtime="20220316 09:53:08.620"></status>
+</kw>
+<kw name="Log" library="BuiltIn">
+<doc>Logs the given message with the given level.</doc>
+<arguments>
+<arg>${response4}</arg>
+</arguments>
+<msg timestamp="20220316 09:53:08.621" level="INFO">&lt;Response [201]&gt;</msg>
+<status status="PASS" starttime="20220316 09:53:08.620" endtime="20220316 09:53:08.621"></status>
+</kw>
+<kw name="Set Variable" library="BuiltIn">
+<doc>Returns the given values which can then be assigned to a variables.</doc>
+<arguments>
+<arg>${response4.json()['data']['id']}</arg>
+</arguments>
+<assign>
+<var>${quote_id}</var>
+</assign>
+<msg timestamp="20220316 09:53:08.622" level="INFO">${quote_id} = 2662ac35-9421-4ca6-856a-92bb5da7c46e</msg>
+<status status="PASS" starttime="20220316 09:53:08.621" endtime="20220316 09:53:08.622"></status>
+</kw>
+<kw name="Log" library="BuiltIn">
+<doc>Logs the given message with the given level.</doc>
+<arguments>
+<arg>${quote_id}</arg>
+</arguments>
+<msg timestamp="20220316 09:53:08.623" level="INFO">2662ac35-9421-4ca6-856a-92bb5da7c46e</msg>
+<status status="PASS" starttime="20220316 09:53:08.623" endtime="20220316 09:53:08.623"></status>
+</kw>
+<kw name="Create Dictionary" library="BuiltIn">
+<doc>Creates and returns a dictionary based on the given ``items``.</doc>
+<arguments>
+<arg>name</arg>
+<arg>Automation</arg>
+<arg>id</arg>
+<arg>102</arg>
+<arg>type</arg>
+<arg>ASSOCIATE</arg>
+<arg>system</arg>
+<arg>MY_PROJECT</arg>
+</arguments>
+<assign>
+<var>${createdBy}</var>
+</assign>
+<msg timestamp="20220316 09:53:08.625" level="INFO">${createdBy} = {'name': 'Automation', 'id': '102', 'type': 'ASSOCIATE', 'system': 'MY_PROJECT'}</msg>
+<status status="PASS" starttime="20220316 09:53:08.624" endtime="20220316 09:53:08.625"></status>
+</kw>
+<kw name="Create Dictionary" library="BuiltIn">
+<doc>Creates and returns a dictionary based on the given ``items``.</doc>
+<arguments>
+<arg>skuNumber</arg>
+<arg>${expected_SKU1}</arg>
+<arg>quantity</arg>
+<arg>10</arg>
+<arg>areaId</arg>
+<arg>${project_areaid}</arg>
+<arg>fulfillment</arg>
+<arg>false</arg>
+</arguments>
+<assign>
+<var>${SKU1}</var>
+</assign>
+<msg timestamp="20220316 09:53:08.627" level="INFO">${SKU1} = {'skuNumber': '100080639', 'quantity': '10', 'areaId': '3b53e1b1-463b-4f57-a89a-82e8d0be5b90', 'fulfillment': 'false'}</msg>
+<status status="PASS" starttime="20220316 09:53:08.626" endtime="20220316 09:53:08.627"></status>
+</kw>
+<kw name="Create List" library="BuiltIn">
+<doc>Returns a list containing given items.</doc>
+<arguments>
+<arg>${SKU1}</arg>
+</arguments>
+<assign>
+<var>${lineItems}</var>
+</assign>
+<msg timestamp="20220316 09:53:08.628" level="INFO">${lineItems} = [{'skuNumber': '100080639', 'quantity': '10', 'areaId': '3b53e1b1-463b-4f57-a89a-82e8d0be5b90', 'fulfillment': 'false'}]</msg>
+<status status="PASS" starttime="20220316 09:53:08.628" endtime="20220316 09:53:08.628"></status>
+</kw>
+<kw name="Create Dictionary" library="BuiltIn">
+<doc>Creates and returns a dictionary based on the given ``items``.</doc>
+<arguments>
+<arg>quoteId</arg>
+<arg>${quote_id}</arg>
+<arg>lineItems</arg>
+<arg>${lineItems}</arg>
+<arg>createdBy</arg>
+<arg>${createdBy}</arg>
+</arguments>
+<assign>
+<var>${body5}</var>
+</assign>
+<msg timestamp="20220316 09:53:08.629" level="INFO">${body5} = {'quoteId': '2662ac35-9421-4ca6-856a-92bb5da7c46e', 'lineItems': [{'skuNumber': '100080639', 'quantity': '10', 'areaId': '3b53e1b1-463b-4f57-a89a-82e8d0be5b90', 'fulfillment': 'false'}], 'createdBy': ...</msg>
+<status status="PASS" starttime="20220316 09:53:08.629" endtime="20220316 09:53:08.630"></status>
+</kw>
+<kw name="Log" library="BuiltIn">
+<doc>Logs the given message with the given level.</doc>
+<arguments>
+<arg>${body5}</arg>
+</arguments>
+<msg timestamp="20220316 09:53:08.630" level="INFO">{'quoteId': '2662ac35-9421-4ca6-856a-92bb5da7c46e', 'lineItems': [{'skuNumber': '100080639', 'quantity': '10', 'areaId': '3b53e1b1-463b-4f57-a89a-82e8d0be5b90', 'fulfillment': 'false'}], 'createdBy': {'name': 'Automation', 'id': '102', 'type': 'ASSOCIATE', 'system': 'MY_PROJECT'}}</msg>
+<status status="PASS" starttime="20220316 09:53:08.630" endtime="20220316 09:53:08.631"></status>
+</kw>
+<kw name="Create Dictionary" library="BuiltIn">
+<doc>Creates and returns a dictionary based on the given ``items``.</doc>
+<arguments>
+<arg>Ocp-Apim-Subscription-Key</arg>
+<arg>***REMOVED_SUBSCRIPTION_KEY***</arg>
+</arguments>
+<assign>
+<var>${headers}</var>
+</assign>
+<msg timestamp="20220316 09:53:08.631" level="INFO">${headers} = {'Ocp-Apim-Subscription-Key': '***REMOVED_SUBSCRIPTION_KEY***'}</msg>
+<status status="PASS" starttime="20220316 09:53:08.631" endtime="20220316 09:53:08.632"></status>
+</kw>
+<kw name="Log" library="BuiltIn">
+<doc>Logs the given message with the given level.</doc>
+<arguments>
+<arg>${headers}</arg>
+</arguments>
+<msg timestamp="20220316 09:53:08.632" level="INFO">{'Ocp-Apim-Subscription-Key': '***REMOVED_SUBSCRIPTION_KEY***'}</msg>
+<status status="PASS" starttime="20220316 09:53:08.632" endtime="20220316 09:53:08.633"></status>
+</kw>
+<kw name="POST" library="RequestsLibrary">
+<doc>Sends a POST request.</doc>
+<arguments>
+<arg>https://fdazapidev.azure-api.net/universal-project-service-qa/v1/create-quote-line-items</arg>
+<arg>json=${body5}</arg>
+<arg>headers=${headers}</arg>
+<arg>expected_status=201</arg>
+</arguments>
+<assign>
+<var>${response5}</var>
+</assign>
+<msg timestamp="20220316 09:53:09.227" level="INFO">POST Request : url=https://fdazapidev.azure-api.net/universal-project-service-qa/v1/create-quote-line-items 
+ path_url=/universal-project-service-qa/v1/create-quote-line-items 
+ headers={'User-Agent': 'python-requests/2.26.0', 'Accept-Encoding': 'gzip, deflate', 'Accept': '*/*', 'Connection': 'keep-alive', 'Ocp-Apim-Subscription-Key': '***REMOVED_SUBSCRIPTION_KEY***', 'Content-Length': '281', 'Content-Type': 'application/json'} 
+ body=b'{"quoteId": "2662ac35-9421-4ca6-856a-92bb5da7c46e", "lineItems": [{"skuNumber": "100080639", "quantity": "10", "areaId": "3b53e1b1-463b-4f57-a89a-82e8d0be5b90", "fulfillment": "false"}], "createdBy": {"name": "Automation", "id": "102", "type": "ASSOCIATE", "system": "MY_PROJECT"}}' 
+ </msg>
+<msg timestamp="20220316 09:53:09.228" level="INFO">POST Response : url=https://fdazapidev.azure-api.net/universal-project-service-qa/v1/create-quote-line-items 
+ status=201, reason=Created 
+ headers={'Content-Length': '1262', 'Content-Type': 'application/json', 'Vary': 'Origin,Access-Control-Request-Method,Access-Control-Request-Headers', 'Date': 'Wed, 16 Mar 2022 13:53:09 GMT'} 
+ body={"responseCode":201,"message":"Success","data":[{"id":"bb6880a2-08f4-4b14-ad81-73e6bd265d69","skuNumber":"100080639","quantity":10,"createdDate":"2022-03-16T13:53:08.807062538Z","areaId":"3b53e1b1-463b-4f57-a89a-82e8d0be5b90","fulfillmentId":"8815d1a3-f419-4269-8f13-dcf68efe8d98","fulfillment":false,"bufferPercentage":0.0,"roundedToBoxes":false,"price":19.99,"originalPrice":19.99,"product":{"storeProductKey":"104-100080639","storeNumber":104,"skuNumber":"100080639","upc":"8413797619133","skuOverview":{"title":"Rubi Dry Resin 100 Grit Polishing Pad","description":"Rubi Dry Resin 100 Grit Polishing Pad","sizeDescription":"4in.","variant":null},"measurements":{"weightLbs":0.176,"sqftRatio":1.0,"boxQty":1,"boxLength":6.3,"boxWidth":7.1},"media":{"displayImage":{"src":"https://i1b.adis.ws/i/flooranddecor/100080639_rubi-dry-resin-100-grit-polishing-pad_1","type":"img","height":2500,"width":2500}},"store":{"pricing":{"active":{"USD":{"eachPrice":19.99,"sqftPrice":19.99,"linearPrice":null,"boxPrice":19.99}}},"itemPrompts":null,"requiredSkuNumbers":null,"suggestedSkuNumbers":null},"hierarchy":{"departmentName":"INSTALLATION MATERIALS","subDepartmentName":"GENERAL USE","className":"TILE SAWS AND CUTTERS","subClassName":"POLISHING PADS"}}}],"errors":[]} 
+ </msg>
+<msg timestamp="20220316 09:53:09.228" level="INFO">${response5} = &lt;Response [201]&gt;</msg>
+<status status="PASS" starttime="20220316 09:53:08.633" endtime="20220316 09:53:09.228"></status>
+</kw>
+<kw name="Log" library="BuiltIn">
+<doc>Logs the given message with the given level.</doc>
+<arguments>
+<arg>${response5}</arg>
+</arguments>
+<msg timestamp="20220316 09:53:09.229" level="INFO">&lt;Response [201]&gt;</msg>
+<status status="PASS" starttime="20220316 09:53:09.229" endtime="20220316 09:53:09.230"></status>
 </kw>
 <kw name="Sleep" library="BuiltIn">
 <doc>Pauses the test executed for the given time.</doc>
 <arguments>
 <arg>1m</arg>
 </arguments>
-<msg timestamp="20220104 11:50:39.219" level="INFO">Slept 1 minute</msg>
-<status status="PASS" starttime="20220104 11:49:39.218" endtime="20220104 11:50:39.219"></status>
+<msg timestamp="20220316 09:54:09.231" level="INFO">Slept 1 minute</msg>
+<status status="PASS" starttime="20220316 09:53:09.230" endtime="20220316 09:54:09.231"></status>
 </kw>
-<kw name="GET" library="RequestsLibrary">
-<doc>Sends a GET request.</doc>
+<kw name="Create Dictionary" library="BuiltIn">
+<doc>Creates and returns a dictionary based on the given ``items``.</doc>
 <arguments>
-<arg>https://flooranddecor--devint.my.salesforce.com/services/data/v52.0/query/</arg>
+<arg>Ocp-Apim-Subscription-Key</arg>
+<arg>***REMOVED_SUBSCRIPTION_KEY***</arg>
+</arguments>
+<assign>
+<var>${headers}</var>
+</assign>
+<msg timestamp="20220316 09:54:09.232" level="INFO">${headers} = {'Ocp-Apim-Subscription-Key': '***REMOVED_SUBSCRIPTION_KEY***'}</msg>
+<status status="PASS" starttime="20220316 09:54:09.231" endtime="20220316 09:54:09.232"></status>
+</kw>
+<kw name="Log" library="BuiltIn">
+<doc>Logs the given message with the given level.</doc>
+<arguments>
+<arg>${headers}</arg>
+</arguments>
+<msg timestamp="20220316 09:54:09.233" level="INFO">{'Ocp-Apim-Subscription-Key': '***REMOVED_SUBSCRIPTION_KEY***'}</msg>
+<status status="PASS" starttime="20220316 09:54:09.232" endtime="20220316 09:54:09.233"></status>
+</kw>
+<kw name="Create Dictionary" library="BuiltIn">
+<doc>Creates and returns a dictionary based on the given ``items``.</doc>
+<arguments>
+<arg>query</arg>
+<arg>{project(id: "${project_id}"){id, name, status, store, jobName, initiatingCustomer{name, role} rooms {id type areas {type lengthFt widthFt sqFt id}}}}</arg>
+</arguments>
+<assign>
+<var>${body3}</var>
+</assign>
+<msg timestamp="20220316 09:54:09.233" level="INFO">${body3} = {'query': '{project(id: "f72d4839-0a57-4a37-b40b-1c6e40770c14"){id, name, status, store, jobName, initiatingCustomer{name, role} rooms {id type areas {type lengthFt widthFt sqFt id}}}}'}</msg>
+<status status="PASS" starttime="20220316 09:54:09.233" endtime="20220316 09:54:09.233"></status>
+</kw>
+<kw name="POST" library="RequestsLibrary">
+<doc>Sends a POST request.</doc>
+<arguments>
+<arg>https://fdazapidev.azure-api.net/graphql-universal-project-service-qa/v1/query</arg>
+<arg>json=${body3}</arg>
 <arg>headers=${headers}</arg>
-<arg>params=q=SELECT+Id,+Sale__r.Sample__c,+Sale__r.CSTAMT__c,+Sale__r.Contractor_Number__c,+Sale__r.CSCUST__c,+Sale__r.Project__c,Sale__r.CSSTOR__c,+Sale__r.POSTRANSACTION__c,+Total__c,+SKU__c,+Unit_Price__c,+Quantity__c+FROM+JDA_Line__c+WHERE+Sale__r.POSTRANSACTION__c+=+%27${expected_transaction_id}%27</arg>
 <arg>expected_status=200</arg>
 </arguments>
 <assign>
 <var>${response3}</var>
 </assign>
-<msg timestamp="20220104 11:50:39.857" level="INFO">GET Request : url=https://flooranddecor--devint.my.salesforce.com/services/data/v52.0/query/?q=SELECT+Id,+Sale__r.Sample__c,+Sale__r.CSTAMT__c,+Sale__r.Contractor_Number__c,+Sale__r.CSCUST__c,+Sale__r.Project__c,Sale__r.CSSTOR__c,+Sale__r.POSTRANSACTION__c,+Total__c,+SKU__c,+Unit_Price__c,+Quantity__c+FROM+JDA_Line__c+WHERE+Sale__r.POSTRANSACTION__c+=+%276015917068%27 
- path_url=/services/data/v52.0/query/?q=SELECT+Id,+Sale__r.Sample__c,+Sale__r.CSTAMT__c,+Sale__r.Contractor_Number__c,+Sale__r.CSCUST__c,+Sale__r.Project__c,Sale__r.CSSTOR__c,+Sale__r.POSTRANSACTION__c,+Total__c,+SKU__c,+Unit_Price__c,+Quantity__c+FROM+JDA_Line__c+WHERE+Sale__r.POSTRANSACTION__c+=+%276015917068%27 
- headers={'User-Agent': 'python-requests/2.26.0', 'Accept-Encoding': 'gzip, deflate', 'Accept': '*/*', 'Connection': 'keep-alive', 'Authorization': 'Bearer 00D2900000010qC!ARUAQEDBKAfg11dX4JIIsm_3QuxOcwclkNM417m0s1tf0SxIGPJvyIotboNuyjXqyqpsJsBYzq53mhwuG6DFO249eQ_Zraql'} 
- body=None 
+<msg timestamp="20220316 09:54:09.534" level="INFO">POST Request : url=https://fdazapidev.azure-api.net/graphql-universal-project-service-qa/v1/query 
+ path_url=/graphql-universal-project-service-qa/v1/query 
+ headers={'User-Agent': 'python-requests/2.26.0', 'Accept-Encoding': 'gzip, deflate', 'Accept': '*/*', 'Connection': 'keep-alive', 'Ocp-Apim-Subscription-Key': '***REMOVED_SUBSCRIPTION_KEY***', 'Content-Length': '188', 'Content-Type': 'application/json'} 
+ body=b'{"query": "{project(id: \\"f72d4839-0a57-4a37-b40b-1c6e40770c14\\"){id, name, status, store, jobName, initiatingCustomer{name, role} rooms {id type areas {type lengthFt widthFt sqFt id}}}}"}' 
  </msg>
-<msg timestamp="20220104 11:50:39.857" level="INFO">GET Response : url=https://flooranddecor--devint.my.salesforce.com/services/data/v52.0/query/?q=SELECT+Id,+Sale__r.Sample__c,+Sale__r.CSTAMT__c,+Sale__r.Contractor_Number__c,+Sale__r.CSCUST__c,+Sale__r.Project__c,Sale__r.CSSTOR__c,+Sale__r.POSTRANSACTION__c,+Total__c,+SKU__c,+Unit_Price__c,+Quantity__c+FROM+JDA_Line__c+WHERE+Sale__r.POSTRANSACTION__c+=+%276015917068%27 
+<msg timestamp="20220316 09:54:09.534" level="INFO">POST Response : url=https://fdazapidev.azure-api.net/graphql-universal-project-service-qa/v1/query 
  status=200, reason=OK 
- headers={'Date': 'Tue, 04 Jan 2022 16:50:39 GMT', 'Set-Cookie': 'CookieConsentPolicy=0:1; domain=flooranddecor--devint.my.salesforce.com; path=/; expires=Wed, 04-Jan-2023 16:50:39 GMT; Max-Age=31536000, LSKey-c$CookieConsentPolicy=0:1; domain=flooranddecor--devint.my.salesforce.com; path=/; expires=Wed, 04-Jan-2023 16:50:39 GMT; Max-Age=31536000, BrowserId=cnwsRm1-EeyTzKMf3S_2Cw; domain=.salesforce.com; path=/; expires=Wed, 04-Jan-2023 16:50:39 GMT; Max-Age=31536000', 'Strict-Transport-Security': 'max-age=31536000; includeSubDomains', 'X-Robots-Tag': 'none', 'Cache-Control': 'no-cache,must-revalidate,max-age=0,no-store,private', 'Sforce-Limit-Info': 'api-usage=7711/10717000', 'Content-Type': 'application/json;charset=UTF-8', 'Vary': 'Accept-Encoding', 'Content-Encoding': 'gzip', 'Transfer-Encoding': 'chunked'} 
- body={"totalSize":2,"done":true,"records":[{"attributes":{"type":"JDA_Line__c","url":"/services/data/v52.0/sobjects/JDA_Line__c/a1F29000002ydLhEAI"},"Id":"a1F29000002ydLhEAI","Sale__r":{"attributes":{"type":"JDA_Sale__c","url":"/services/data/v52.0/sobjects/JDA_Sale__c/a01290000058KOKAA2"},"Sample__c":false,"CSTAMT__c":15.0,"Contractor_Number__c":"0032900000ZwDXPAA3","CSCUST__c":"104075499","Project__c":"0062900000DiczyAAB","CSSTOR__c":"789","POSTRANSACTION__c":"6015917068"},"Total__c":8.5,"SKU__c":"100112689","Unit_Price__c":0.85,"Quantity__c":10.0},{"attributes":{"type":"JDA_Line__c","url":"/services/data/v52.0/sobjects/JDA_Line__c/a1F29000002ydLiEAI"},"Id":"a1F29000002ydLiEAI","Sale__r":{"attributes":{"type":"JDA_Sale__c","url":"/services/data/v52.0/sobjects/JDA_Sale__c/a01290000058KOKAA2"},"Sample__c":false,"CSTAMT__c":15.0,"Contractor_Number__c":"0032900000ZwDXPAA3","CSCUST__c":"104075499","Project__c":"0062900000DiczyAAB","CSSTOR__c":"789","POSTRANSACTION__c":"6015917068"},"Total__c":25.0,"SKU__c":"100584390","Unit_Price__c":5.0,"Quantity__c":5.0}]} 
+ headers={'Content-Length': '333', 'Content-Type': 'application/json', 'Content-Encoding': 'gzip', 'Vary': 'origin,access-control-request-method,access-control-request-headers,accept-encoding', 'Server-Timing': 'dtRpid;desc="548847364",dtSInfo;desc="0"', 'X-Oneagent-Js-Injection': 'true', 'Set-Cookie': 'dtCookie=v_4_srv_7_sn_361EFB303C56635CB4D5747713BC838D_perc_100000_ol_0_mul_1_app-3Aea7c4b59f27d43eb_1; Path=/; Domain=.floordecor.com', 'Date': 'Wed, 16 Mar 2022 13:54:08 GMT'} 
+ body={"data":{"project":{"id":"f72d4839-0a57-4a37-b40b-1c6e40770c14","name":"automateproject4","status":"PURCHASING","store":"102","jobName":"test","initiatingCustomer":{"name":"automate project","role":"HOMEOWNER"},"rooms":[{"id":"7ee03b1b-f9a6-4156-b10b-eab39c6d5524","type":"KITCHEN","areas":[{"type":"FLOOR","lengthFt":15.0,"widthFt":20.0,"sqFt":200.0,"id":"3b53e1b1-463b-4f57-a89a-82e8d0be5b90"}]}]}},"errors":[],"dataPresent":true,"extensions":null} 
  </msg>
-<msg timestamp="20220104 11:50:39.858" level="INFO">${response3} = &lt;Response [200]&gt;</msg>
-<status status="PASS" starttime="20220104 11:50:39.220" endtime="20220104 11:50:39.858"></status>
+<msg timestamp="20220316 09:54:09.535" level="INFO">${response3} = &lt;Response [200]&gt;</msg>
+<status status="PASS" starttime="20220316 09:54:09.234" endtime="20220316 09:54:09.535"></status>
 </kw>
 <kw name="Log" library="BuiltIn">
 <doc>Logs the given message with the given level.</doc>
 <arguments>
 <arg>${response3}</arg>
 </arguments>
-<msg timestamp="20220104 11:50:39.859" level="INFO">&lt;Response [200]&gt;</msg>
-<status status="PASS" starttime="20220104 11:50:39.859" endtime="20220104 11:50:39.860"></status>
+<msg timestamp="20220316 09:54:09.535" level="INFO">&lt;Response [200]&gt;</msg>
+<status status="PASS" starttime="20220316 09:54:09.535" endtime="20220316 09:54:09.535"></status>
 </kw>
 <kw name="Set Variable" library="BuiltIn">
 <doc>Returns the given values which can then be assigned to a variables.</doc>
 <arguments>
-<arg>${response3.json()['records'][0]['Sale__r']['POSTRANSACTION__c']}</arg>
+<arg>${response3.json()['data']['project']['status']}</arg>
 </arguments>
 <assign>
-<var>${actual_transaction_id}</var>
+<var>${actual_status}</var>
 </assign>
-<msg timestamp="20220104 11:50:39.862" level="INFO">${actual_transaction_id} = 6015917068</msg>
-<status status="PASS" starttime="20220104 11:50:39.860" endtime="20220104 11:50:39.862"></status>
+<msg timestamp="20220316 09:54:09.536" level="INFO">${actual_status} = PURCHASING</msg>
+<status status="PASS" starttime="20220316 09:54:09.536" endtime="20220316 09:54:09.536"></status>
 </kw>
 <kw name="Should Be Equal" library="BuiltIn">
 <doc>Fails if the given objects are unequal.</doc>
 <arguments>
-<arg>${expected_transaction_id}</arg>
-<arg>${actual_transaction_id}</arg>
+<arg>${expected_status}</arg>
+<arg>${actual_status}</arg>
 </arguments>
-<status status="PASS" starttime="20220104 11:50:39.863" endtime="20220104 11:50:39.864"></status>
+<status status="PASS" starttime="20220316 09:54:09.537" endtime="20220316 09:54:09.538"></status>
 </kw>
 <kw name="Set Variable" library="BuiltIn">
 <doc>Returns the given values which can then be assigned to a variables.</doc>
 <arguments>
-<arg>${response3.json()['records'][0]['Sale__r']['CSTAMT__c']}</arg>
-</arguments>
-<assign>
-<var>${actual_written_amount}</var>
-</assign>
-<msg timestamp="20220104 11:50:39.866" level="INFO">${actual_written_amount} = 15.0</msg>
-<status status="PASS" starttime="20220104 11:50:39.864" endtime="20220104 11:50:39.866"></status>
-</kw>
-<kw name="Should Be Equal" library="BuiltIn">
-<doc>Fails if the given objects are unequal.</doc>
-<arguments>
-<arg>$${expected_written_amount}</arg>
-<arg>$${actual_written_amount}</arg>
-</arguments>
-<status status="PASS" starttime="20220104 11:50:39.866" endtime="20220104 11:50:39.867"></status>
-</kw>
-<kw name="Set Variable" library="BuiltIn">
-<doc>Returns the given values which can then be assigned to a variables.</doc>
-<arguments>
-<arg>${response3.json()['records'][0]['Sale__r']['CSSTOR__c']}</arg>
+<arg>${response3.json()['data']['project']['store']}</arg>
 </arguments>
 <assign>
 <var>${actual_store}</var>
 </assign>
-<msg timestamp="20220104 11:50:39.869" level="INFO">${actual_store} = 789</msg>
-<status status="PASS" starttime="20220104 11:50:39.868" endtime="20220104 11:50:39.869"></status>
+<msg timestamp="20220316 09:54:09.539" level="INFO">${actual_store} = 102</msg>
+<status status="PASS" starttime="20220316 09:54:09.538" endtime="20220316 09:54:09.539"></status>
 </kw>
 <kw name="Should Be Equal" library="BuiltIn">
 <doc>Fails if the given objects are unequal.</doc>
@@ -237,367 +799,192 @@
 <arg>${expected_store}</arg>
 <arg>${actual_store}</arg>
 </arguments>
-<status status="PASS" starttime="20220104 11:50:39.869" endtime="20220104 11:50:39.870"></status>
+<status status="PASS" starttime="20220316 09:54:09.540" endtime="20220316 09:54:09.540"></status>
 </kw>
 <kw name="Set Variable" library="BuiltIn">
 <doc>Returns the given values which can then be assigned to a variables.</doc>
 <arguments>
-<arg>${response3.json()['records'][0]['SKU__c']}</arg>
+<arg>${response3.json()['data']['project']['name']}</arg>
 </arguments>
 <assign>
-<var>${actual_sku1}</var>
+<var>${actual_projectname}</var>
 </assign>
-<msg timestamp="20220104 11:50:39.871" level="INFO">${actual_sku1} = 100112689</msg>
-<status status="PASS" starttime="20220104 11:50:39.871" endtime="20220104 11:50:39.871"></status>
+<msg timestamp="20220316 09:54:09.541" level="INFO">${actual_projectname} = automateproject4</msg>
+<status status="PASS" starttime="20220316 09:54:09.541" endtime="20220316 09:54:09.541"></status>
 </kw>
 <kw name="Should Be Equal" library="BuiltIn">
 <doc>Fails if the given objects are unequal.</doc>
 <arguments>
-<arg>${expected_skunumber1}</arg>
-<arg>${actual_sku1}</arg>
+<arg>${expected_projectname}</arg>
+<arg>${actual_projectname}</arg>
 </arguments>
-<status status="PASS" starttime="20220104 11:50:39.872" endtime="20220104 11:50:39.872"></status>
+<status status="PASS" starttime="20220316 09:54:09.541" endtime="20220316 09:54:09.542"></status>
 </kw>
 <kw name="Set Variable" library="BuiltIn">
 <doc>Returns the given values which can then be assigned to a variables.</doc>
 <arguments>
-<arg>${response3.json()['records'][1]['SKU__c']}</arg>
+<arg>${response3.json()['data']['project']['initiatingCustomer']['name']}</arg>
 </arguments>
 <assign>
-<var>${actual_sku2}</var>
+<var>${actual_initiatingcustomer}</var>
 </assign>
-<msg timestamp="20220104 11:50:39.873" level="INFO">${actual_sku2} = 100584390</msg>
-<status status="PASS" starttime="20220104 11:50:39.873" endtime="20220104 11:50:39.873"></status>
+<msg timestamp="20220316 09:54:09.544" level="INFO">${actual_initiatingcustomer} = automate project</msg>
+<status status="PASS" starttime="20220316 09:54:09.543" endtime="20220316 09:54:09.544"></status>
 </kw>
 <kw name="Should Be Equal" library="BuiltIn">
 <doc>Fails if the given objects are unequal.</doc>
 <arguments>
-<arg>${expected_skunumber2}</arg>
-<arg>${actual_sku2}</arg>
+<arg>${expected_initiatingcustomer}</arg>
+<arg>${actual_initiatingcustomer}</arg>
 </arguments>
-<status status="PASS" starttime="20220104 11:50:39.874" endtime="20220104 11:50:39.874"></status>
+<status status="PASS" starttime="20220316 09:54:09.544" endtime="20220316 09:54:09.544"></status>
 </kw>
 <kw name="Set Variable" library="BuiltIn">
 <doc>Returns the given values which can then be assigned to a variables.</doc>
 <arguments>
-<arg>${response3.json()['records'][0]['Sale__r']['Sample__c']}</arg>
+<arg>${response3.json()['data']['project']['initiatingCustomer']['role']}</arg>
 </arguments>
 <assign>
-<var>${actual_sampleflag1}</var>
+<var>${actual_role}</var>
 </assign>
-<msg timestamp="20220104 11:50:39.875" level="INFO">${actual_sampleflag1} = False</msg>
-<status status="PASS" starttime="20220104 11:50:39.875" endtime="20220104 11:50:39.875"></status>
+<msg timestamp="20220316 09:54:09.546" level="INFO">${actual_role} = HOMEOWNER</msg>
+<status status="PASS" starttime="20220316 09:54:09.545" endtime="20220316 09:54:09.546"></status>
 </kw>
 <kw name="Should Be Equal" library="BuiltIn">
 <doc>Fails if the given objects are unequal.</doc>
 <arguments>
-<arg>${expected_sampleflag1}</arg>
-<arg>${actual_sampleflag1}</arg>
+<arg>${expected_role}</arg>
+<arg>${actual_role}</arg>
 </arguments>
-<status status="PASS" starttime="20220104 11:50:39.876" endtime="20220104 11:50:39.876"></status>
+<status status="PASS" starttime="20220316 09:54:09.547" endtime="20220316 09:54:09.548"></status>
 </kw>
 <kw name="Set Variable" library="BuiltIn">
 <doc>Returns the given values which can then be assigned to a variables.</doc>
 <arguments>
-<arg>${response3.json()['records'][1]['Sale__r']['Sample__c']}</arg>
+<arg>${response3.json()['data']['project']['rooms'][0]['id']}</arg>
 </arguments>
 <assign>
-<var>${actual_sampleflag2}</var>
+<var>${actual_roomid}</var>
 </assign>
-<msg timestamp="20220104 11:50:39.877" level="INFO">${actual_sampleflag2} = False</msg>
-<status status="PASS" starttime="20220104 11:50:39.877" endtime="20220104 11:50:39.877"></status>
+<msg timestamp="20220316 09:54:09.549" level="INFO">${actual_roomid} = 7ee03b1b-f9a6-4156-b10b-eab39c6d5524</msg>
+<status status="PASS" starttime="20220316 09:54:09.548" endtime="20220316 09:54:09.549"></status>
 </kw>
 <kw name="Should Be Equal" library="BuiltIn">
 <doc>Fails if the given objects are unequal.</doc>
 <arguments>
-<arg>${expected_sampleflag2}</arg>
-<arg>${actual_sampleflag2}</arg>
+<arg>${project_roomid}</arg>
+<arg>${actual_roomid}</arg>
 </arguments>
-<status status="PASS" starttime="20220104 11:50:39.878" endtime="20220104 11:50:39.878"></status>
+<status status="PASS" starttime="20220316 09:54:09.550" endtime="20220316 09:54:09.550"></status>
 </kw>
 <kw name="Set Variable" library="BuiltIn">
 <doc>Returns the given values which can then be assigned to a variables.</doc>
 <arguments>
-<arg>${response3.json()['records'][0]['Sale__r']['CSCUST__c']}</arg>
+<arg>${response3.json()['data']['project']['rooms'][0]['type']}</arg>
 </arguments>
 <assign>
-<var>${actual_customer}</var>
+<var>${actual_roomtype}</var>
 </assign>
-<msg timestamp="20220104 11:50:39.879" level="INFO">${actual_customer} = 104075499</msg>
-<status status="PASS" starttime="20220104 11:50:39.878" endtime="20220104 11:50:39.879"></status>
+<msg timestamp="20220316 09:54:09.551" level="INFO">${actual_roomtype} = KITCHEN</msg>
+<status status="PASS" starttime="20220316 09:54:09.551" endtime="20220316 09:54:09.551"></status>
 </kw>
 <kw name="Should Be Equal" library="BuiltIn">
 <doc>Fails if the given objects are unequal.</doc>
 <arguments>
-<arg>${expected_customer}</arg>
-<arg>${actual_customer}</arg>
+<arg>${expected_roomtype}</arg>
+<arg>${actual_roomtype}</arg>
 </arguments>
-<status status="PASS" starttime="20220104 11:50:39.879" endtime="20220104 11:50:39.880"></status>
+<status status="PASS" starttime="20220316 09:54:09.552" endtime="20220316 09:54:09.552"></status>
 </kw>
 <kw name="Set Variable" library="BuiltIn">
 <doc>Returns the given values which can then be assigned to a variables.</doc>
 <arguments>
-<arg>${response3.json()['records'][0]['Quantity__c']}</arg>
+<arg>${response3.json()['data']['project']['rooms'][0]['areas'][0]['id']}</arg>
 </arguments>
 <assign>
-<var>${actual_qty1}</var>
+<var>${actual_areaid}</var>
 </assign>
-<msg timestamp="20220104 11:50:39.880" level="INFO">${actual_qty1} = 10.0</msg>
-<status status="PASS" starttime="20220104 11:50:39.880" endtime="20220104 11:50:39.880"></status>
+<msg timestamp="20220316 09:54:09.553" level="INFO">${actual_areaid} = 3b53e1b1-463b-4f57-a89a-82e8d0be5b90</msg>
+<status status="PASS" starttime="20220316 09:54:09.553" endtime="20220316 09:54:09.553"></status>
 </kw>
 <kw name="Should Be Equal" library="BuiltIn">
 <doc>Fails if the given objects are unequal.</doc>
 <arguments>
-<arg>${expected_qty1}</arg>
-<arg>${actual_qty1}</arg>
+<arg>${project_areaid}</arg>
+<arg>${actual_areaid}</arg>
 </arguments>
-<status status="PASS" starttime="20220104 11:50:39.881" endtime="20220104 11:50:39.881"></status>
+<status status="PASS" starttime="20220316 09:54:09.554" endtime="20220316 09:54:09.554"></status>
 </kw>
 <kw name="Set Variable" library="BuiltIn">
 <doc>Returns the given values which can then be assigned to a variables.</doc>
 <arguments>
-<arg>${response3.json()['records'][1]['Quantity__c']}</arg>
+<arg>${response3.json()['data']['project']['rooms'][0]['areas'][0]['type']}</arg>
 </arguments>
 <assign>
-<var>${actual_qty2}</var>
+<var>${actual_areatype}</var>
 </assign>
-<msg timestamp="20220104 11:50:39.882" level="INFO">${actual_qty2} = 5.0</msg>
-<status status="PASS" starttime="20220104 11:50:39.881" endtime="20220104 11:50:39.882"></status>
+<msg timestamp="20220316 09:54:09.555" level="INFO">${actual_areatype} = FLOOR</msg>
+<status status="PASS" starttime="20220316 09:54:09.554" endtime="20220316 09:54:09.555"></status>
 </kw>
 <kw name="Should Be Equal" library="BuiltIn">
 <doc>Fails if the given objects are unequal.</doc>
 <arguments>
-<arg>${expected_qty2}</arg>
-<arg>${actual_qty2}</arg>
+<arg>${expected_areatype}</arg>
+<arg>${actual_areatype}</arg>
 </arguments>
-<status status="PASS" starttime="20220104 11:50:39.882" endtime="20220104 11:50:39.882"></status>
+<status status="PASS" starttime="20220316 09:54:09.555" endtime="20220316 09:54:09.556"></status>
 </kw>
 <kw name="Set Variable" library="BuiltIn">
 <doc>Returns the given values which can then be assigned to a variables.</doc>
 <arguments>
-<arg>${response3.json()['records'][0]['Sale__r']['Contractor_Number__c']}</arg>
+<arg>${response3.json()['data']['project']['rooms'][0]['areas'][0]['lengthFt']}</arg>
 </arguments>
 <assign>
-<var>${actual_contractor}</var>
+<var>${actual_lengthFt}</var>
 </assign>
-<msg timestamp="20220104 11:50:39.883" level="INFO">${actual_contractor} = 0032900000ZwDXPAA3</msg>
-<status status="PASS" starttime="20220104 11:50:39.883" endtime="20220104 11:50:39.883"></status>
+<msg timestamp="20220316 09:54:09.557" level="INFO">${actual_lengthFt} = 15.0</msg>
+<status status="PASS" starttime="20220316 09:54:09.556" endtime="20220316 09:54:09.557"></status>
 </kw>
 <kw name="Should Be Equal" library="BuiltIn">
 <doc>Fails if the given objects are unequal.</doc>
 <arguments>
-<arg>${expected_contractor}</arg>
-<arg>${actual_contractor}</arg>
+<arg>${expected_lengthFt}</arg>
+<arg>${actual_lengthFt}</arg>
 </arguments>
-<status status="PASS" starttime="20220104 11:50:39.883" endtime="20220104 11:50:39.884"></status>
+<msg timestamp="20220316 09:54:09.558" level="INFO">Argument types are:
+&lt;class 'int'&gt;
+&lt;class 'float'&gt;</msg>
+<status status="PASS" starttime="20220316 09:54:09.557" endtime="20220316 09:54:09.558"></status>
 </kw>
 <kw name="Set Variable" library="BuiltIn">
 <doc>Returns the given values which can then be assigned to a variables.</doc>
 <arguments>
-<arg>${response3.json()['records'][0]['Sale__r']['Project__c']}</arg>
+<arg>${response3.json()['data']['project']['rooms'][0]['areas'][0]['widthFt']}</arg>
 </arguments>
 <assign>
-<var>${actual_project id}</var>
+<var>${actual_widthFt}</var>
 </assign>
-<msg timestamp="20220104 11:50:39.884" level="INFO">${actual_project id} = 0062900000DiczyAAB</msg>
-<status status="PASS" starttime="20220104 11:50:39.884" endtime="20220104 11:50:39.884"></status>
-</kw>
-<kw name="Should Not Be Empty" library="BuiltIn">
-<doc>Verifies that the given item is not empty.</doc>
-<arguments>
-<arg>${actual_project id}</arg>
-</arguments>
-<msg timestamp="20220104 11:50:39.885" level="INFO">Length is 18</msg>
-<status status="PASS" starttime="20220104 11:50:39.885" endtime="20220104 11:50:39.885"></status>
-</kw>
-<kw name="Set Variable" library="BuiltIn">
-<doc>Returns the given values which can then be assigned to a variables.</doc>
-<arguments>
-<arg>${response3.json()['records'][0]['Unit_Price__c']}</arg>
-</arguments>
-<assign>
-<var>${actual_unitprice1}</var>
-</assign>
-<msg timestamp="20220104 11:50:39.886" level="INFO">${actual_unitprice1} = 0.85</msg>
-<status status="PASS" starttime="20220104 11:50:39.885" endtime="20220104 11:50:39.886"></status>
+<msg timestamp="20220316 09:54:09.559" level="INFO">${actual_widthFt} = 20.0</msg>
+<status status="PASS" starttime="20220316 09:54:09.558" endtime="20220316 09:54:09.560"></status>
 </kw>
 <kw name="Should Be Equal" library="BuiltIn">
 <doc>Fails if the given objects are unequal.</doc>
 <arguments>
-<arg>${expected_unitprice1}</arg>
-<arg>${actual_unitprice1}</arg>
+<arg>${expected_widthFt}</arg>
+<arg>${actual_widthFt}</arg>
 </arguments>
-<status status="PASS" starttime="20220104 11:50:39.886" endtime="20220104 11:50:39.886"></status>
+<msg timestamp="20220316 09:54:09.560" level="INFO">Argument types are:
+&lt;class 'int'&gt;
+&lt;class 'float'&gt;</msg>
+<status status="PASS" starttime="20220316 09:54:09.560" endtime="20220316 09:54:09.561"></status>
 </kw>
-<kw name="Set Variable" library="BuiltIn">
-<doc>Returns the given values which can then be assigned to a variables.</doc>
-<arguments>
-<arg>${response3.json()['records'][1]['Unit_Price__c']}</arg>
-</arguments>
-<assign>
-<var>${actual_unitprice2}</var>
-</assign>
-<msg timestamp="20220104 11:50:39.887" level="INFO">${actual_unitprice2} = 5.0</msg>
-<status status="PASS" starttime="20220104 11:50:39.887" endtime="20220104 11:50:39.887"></status>
-</kw>
-<kw name="Should Be Equal" library="BuiltIn">
-<doc>Fails if the given objects are unequal.</doc>
-<arguments>
-<arg>${expected_unitprice2}</arg>
-<arg>${actual_unitprice2}</arg>
-</arguments>
-<status status="PASS" starttime="20220104 11:50:39.888" endtime="20220104 11:50:39.888"></status>
-</kw>
-<kw name="POST" library="RequestsLibrary">
-<doc>Sends a POST request.</doc>
-<arguments>
-<arg>https://flooranddecor--devint.my.salesforce.com/services/oauth2/token?</arg>
-<arg>params=grant_type=password&amp;username=svc_moquote@flooranddecor.com.devint&amp;password=4ABKH29mqS8M7NtZFSFb3vn3CAfMO8gS2NqJg4rTU2nExCQjG&amp;client_id=***REMOVED_SF_CLIENT_ID***&amp;client_secret=***REMOVED_SF_CLIENT_SECRET***</arg>
-<arg>expected_status=200</arg>
-</arguments>
-<assign>
-<var>${response4}</var>
-</assign>
-<msg timestamp="20220104 11:50:40.398" level="INFO">POST Request : url=https://flooranddecor--devint.my.salesforce.com/services/oauth2/token?grant_type=password&amp;username=svc_moquote@flooranddecor.com.devint&amp;password=4ABKH29mqS8M7NtZFSFb3vn3CAfMO8gS2NqJg4rTU2nExCQjG&amp;client_id=***REMOVED_SF_CLIENT_ID***&amp;client_secret=***REMOVED_SF_CLIENT_SECRET*** 
- path_url=/services/oauth2/token?grant_type=password&amp;username=svc_moquote@flooranddecor.com.devint&amp;password=4ABKH29mqS8M7NtZFSFb3vn3CAfMO8gS2NqJg4rTU2nExCQjG&amp;client_id=***REMOVED_SF_CLIENT_ID***&amp;client_secret=***REMOVED_SF_CLIENT_SECRET*** 
- headers={'User-Agent': 'python-requests/2.26.0', 'Accept-Encoding': 'gzip, deflate', 'Accept': '*/*', 'Connection': 'keep-alive', 'Content-Length': '0'} 
- body=None 
- </msg>
-<msg timestamp="20220104 11:50:40.398" level="INFO">POST Response : url=https://flooranddecor--devint.my.salesforce.com/services/oauth2/token?grant_type=password&amp;username=svc_moquote@flooranddecor.com.devint&amp;password=4ABKH29mqS8M7NtZFSFb3vn3CAfMO8gS2NqJg4rTU2nExCQjG&amp;client_id=***REMOVED_SF_CLIENT_ID***&amp;client_secret=***REMOVED_SF_CLIENT_SECRET*** 
- status=200, reason=OK 
- headers={'Date': 'Tue, 04 Jan 2022 16:50:40 GMT', 'Set-Cookie': 'CookieConsentPolicy=0:1; domain=flooranddecor--devint.my.salesforce.com; path=/; expires=Wed, 04-Jan-2023 16:50:40 GMT; Max-Age=31536000, LSKey-c$CookieConsentPolicy=0:1; domain=flooranddecor--devint.my.salesforce.com; path=/; expires=Wed, 04-Jan-2023 16:50:40 GMT; Max-Age=31536000, BrowserId=ctmOYW1-Eey0Hods94QDDQ; domain=.salesforce.com; path=/; expires=Wed, 04-Jan-2023 16:50:40 GMT; Max-Age=31536000', 'Strict-Transport-Security': 'max-age=31536000; includeSubDomains', 'X-Robots-Tag': 'none', 'Cache-Control': 'no-cache,must-revalidate,max-age=0,no-store,private', 'Expires': 'Thu, 01 Jan 1970 00:00:00 GMT', 'X-ReadOnlyMode': 'false', 'Content-Type': 'application/json;charset=UTF-8', 'Vary': 'Accept-Encoding', 'Content-Encoding': 'gzip', 'Transfer-Encoding': 'chunked'} 
- body={"access_token":"00D2900000010qC!ARUAQMka6iw_l22yg_Y2x4FfQxKsW5xVd.gFPZ5859Pa1KoE_8lPS3kxowCfOKtK0bETisPHWDgALCHDzGBnWRcb2HI4eY7l","instance_url":"https://flooranddecor--DevInt.my.salesforce.com","id":"https://test.salesforce.com/id/00D2900000010qCEAQ/0050a00000KJL9eAAH","token_type":"Bearer","issued_at":"1641315040361","signature":"WuOQlY8wlZTnFykkawb78KXzyXfa/yyius72H1TkaEw="} 
- </msg>
-<msg timestamp="20220104 11:50:40.398" level="INFO">${response4} = &lt;Response [200]&gt;</msg>
-<status status="PASS" starttime="20220104 11:50:39.888" endtime="20220104 11:50:40.398"></status>
-</kw>
-<kw name="Set Variable" library="BuiltIn">
-<doc>Returns the given values which can then be assigned to a variables.</doc>
-<arguments>
-<arg>${response4.json()['access_token']}</arg>
-</arguments>
-<assign>
-<var>${access_token2}</var>
-</assign>
-<msg timestamp="20220104 11:50:40.399" level="INFO">${access_token2} = 00D2900000010qC!ARUAQMka6iw_l22yg_Y2x4FfQxKsW5xVd.gFPZ5859Pa1KoE_8lPS3kxowCfOKtK0bETisPHWDgALCHDzGBnWRcb2HI4eY7l</msg>
-<status status="PASS" starttime="20220104 11:50:40.399" endtime="20220104 11:50:40.399"></status>
-</kw>
-<kw name="Log" library="BuiltIn">
-<doc>Logs the given message with the given level.</doc>
-<arguments>
-<arg>${access_token2}</arg>
-</arguments>
-<msg timestamp="20220104 11:50:40.400" level="INFO">00D2900000010qC!ARUAQMka6iw_l22yg_Y2x4FfQxKsW5xVd.gFPZ5859Pa1KoE_8lPS3kxowCfOKtK0bETisPHWDgALCHDzGBnWRcb2HI4eY7l</msg>
-<status status="PASS" starttime="20220104 11:50:40.399" endtime="20220104 11:50:40.400"></status>
-</kw>
-<kw name="Create Dictionary" library="BuiltIn">
-<doc>Creates and returns a dictionary based on the given ``items``.</doc>
-<arguments>
-<arg>Authorization</arg>
-<arg>Bearer ${access_token2}</arg>
-</arguments>
-<assign>
-<var>${headers2}</var>
-</assign>
-<msg timestamp="20220104 11:50:40.400" level="INFO">${headers2} = {'Authorization': 'Bearer 00D2900000010qC!ARUAQMka6iw_l22yg_Y2x4FfQxKsW5xVd.gFPZ5859Pa1KoE_8lPS3kxowCfOKtK0bETisPHWDgALCHDzGBnWRcb2HI4eY7l'}</msg>
-<status status="PASS" starttime="20220104 11:50:40.400" endtime="20220104 11:50:40.400"></status>
-</kw>
-<kw name="GET" library="RequestsLibrary">
-<doc>Sends a GET request.</doc>
-<arguments>
-<arg>https://flooranddecor--devint.my.salesforce.com/services/data/v50.0/query/</arg>
-<arg>params=${params2}</arg>
-<arg>headers=${headers2}</arg>
-<arg>expected_status=200</arg>
-</arguments>
-<assign>
-<var>${response5}</var>
-</assign>
-<msg timestamp="20220104 11:50:40.790" level="INFO">GET Request : url=https://flooranddecor--devint.my.salesforce.com/services/data/v50.0/query/?q=SELECT+StageName,+TotalSales__c,+IsConverted__c+FROM+Opportunity+WHERE+Id=%270062900000Diczy%27 
- path_url=/services/data/v50.0/query/?q=SELECT+StageName,+TotalSales__c,+IsConverted__c+FROM+Opportunity+WHERE+Id=%270062900000Diczy%27 
- headers={'User-Agent': 'python-requests/2.26.0', 'Accept-Encoding': 'gzip, deflate', 'Accept': '*/*', 'Connection': 'keep-alive', 'Authorization': 'Bearer 00D2900000010qC!ARUAQMka6iw_l22yg_Y2x4FfQxKsW5xVd.gFPZ5859Pa1KoE_8lPS3kxowCfOKtK0bETisPHWDgALCHDzGBnWRcb2HI4eY7l'} 
- body=None 
- </msg>
-<msg timestamp="20220104 11:50:40.791" level="INFO">GET Response : url=https://flooranddecor--devint.my.salesforce.com/services/data/v50.0/query/?q=SELECT+StageName,+TotalSales__c,+IsConverted__c+FROM+Opportunity+WHERE+Id=%270062900000Diczy%27 
- status=200, reason=OK 
- headers={'Date': 'Tue, 04 Jan 2022 16:50:40 GMT', 'Set-Cookie': 'CookieConsentPolicy=0:1; domain=flooranddecor--devint.my.salesforce.com; path=/; expires=Wed, 04-Jan-2023 16:50:40 GMT; Max-Age=31536000, LSKey-c$CookieConsentPolicy=0:1; domain=flooranddecor--devint.my.salesforce.com; path=/; expires=Wed, 04-Jan-2023 16:50:40 GMT; Max-Age=31536000, BrowserId=cyc5xG1-EeyPUvlvu2Ny5g; domain=.salesforce.com; path=/; expires=Wed, 04-Jan-2023 16:50:40 GMT; Max-Age=31536000', 'Strict-Transport-Security': 'max-age=31536000; includeSubDomains', 'X-Robots-Tag': 'none', 'Cache-Control': 'no-cache,must-revalidate,max-age=0,no-store,private', 'Sforce-Limit-Info': 'api-usage=7711/10717000', 'Content-Type': 'application/json;charset=UTF-8', 'Vary': 'Accept-Encoding', 'Content-Encoding': 'gzip', 'Transfer-Encoding': 'chunked'} 
- body={"totalSize":1,"done":true,"records":[{"attributes":{"type":"Opportunity","url":"/services/data/v50.0/sobjects/Opportunity/0062900000DiczyAAB"},"StageName":"Purchasing","TotalSales__c":15.0,"IsConverted__c":false}]} 
- </msg>
-<msg timestamp="20220104 11:50:40.791" level="INFO">${response5} = &lt;Response [200]&gt;</msg>
-<status status="PASS" starttime="20220104 11:50:40.401" endtime="20220104 11:50:40.792"></status>
-</kw>
-<kw name="Log" library="BuiltIn">
-<doc>Logs the given message with the given level.</doc>
-<arguments>
-<arg>${response5}</arg>
-</arguments>
-<msg timestamp="20220104 11:50:40.793" level="INFO">&lt;Response [200]&gt;</msg>
-<status status="PASS" starttime="20220104 11:50:40.792" endtime="20220104 11:50:40.793"></status>
-</kw>
-<kw name="Set Variable" library="BuiltIn">
-<doc>Returns the given values which can then be assigned to a variables.</doc>
-<arguments>
-<arg>${response5.json()['records'][0]['StageName']}</arg>
-</arguments>
-<assign>
-<var>${actual_stage}</var>
-</assign>
-<msg timestamp="20220104 11:50:40.795" level="INFO">${actual_stage} = Purchasing</msg>
-<status status="PASS" starttime="20220104 11:50:40.794" endtime="20220104 11:50:40.795"></status>
-</kw>
-<kw name="Should Be Equal" library="BuiltIn">
-<doc>Fails if the given objects are unequal.</doc>
-<arguments>
-<arg>${expected_stage}</arg>
-<arg>${actual_stage}</arg>
-</arguments>
-<status status="PASS" starttime="20220104 11:50:40.795" endtime="20220104 11:50:40.796"></status>
-</kw>
-<kw name="Set Variable" library="BuiltIn">
-<doc>Returns the given values which can then be assigned to a variables.</doc>
-<arguments>
-<arg>${response5.json()['records'][0]['IsConverted__c']}</arg>
-</arguments>
-<assign>
-<var>${actual_convertedflag}</var>
-</assign>
-<msg timestamp="20220104 11:50:40.797" level="INFO">${actual_convertedflag} = False</msg>
-<status status="PASS" starttime="20220104 11:50:40.797" endtime="20220104 11:50:40.797"></status>
-</kw>
-<kw name="Should Be Equal" library="BuiltIn">
-<doc>Fails if the given objects are unequal.</doc>
-<arguments>
-<arg>${expected_convertedflag}</arg>
-<arg>${actual_convertedflag}</arg>
-</arguments>
-<status status="PASS" starttime="20220104 11:50:40.798" endtime="20220104 11:50:40.798"></status>
-</kw>
-<kw name="Set Variable" library="BuiltIn">
-<doc>Returns the given values which can then be assigned to a variables.</doc>
-<arguments>
-<arg>${response5.json()['records'][0]['TotalSales__c']}</arg>
-</arguments>
-<assign>
-<var>${actual_saleamount}</var>
-</assign>
-<msg timestamp="20220104 11:50:40.799" level="INFO">${actual_saleamount} = 15.0</msg>
-<status status="PASS" starttime="20220104 11:50:40.799" endtime="20220104 11:50:40.800"></status>
-</kw>
-<kw name="Should Be Equal" library="BuiltIn">
-<doc>Fails if the given objects are unequal.</doc>
-<arguments>
-<arg>${expected_written amount}</arg>
-<arg>${actual_saleamount}</arg>
-</arguments>
-<status status="PASS" starttime="20220104 11:50:40.800" endtime="20220104 11:50:40.801"></status>
-</kw>
-<status status="PASS" starttime="20220104 11:49:38.226" endtime="20220104 11:50:40.801" critical="yes"></status>
+<status status="PASS" starttime="20220316 09:53:06.888" endtime="20220316 09:54:09.561" critical="yes"></status>
 </test>
-<status status="PASS" starttime="20220104 11:49:38.059" endtime="20220104 11:50:40.802"></status>
+<status status="PASS" starttime="20220316 09:53:06.713" endtime="20220316 09:54:09.562"></status>
 </suite>
-<status status="PASS" starttime="20220104 11:49:38.054" endtime="20220104 11:50:40.804"></status>
+<status status="PASS" starttime="20220316 09:53:06.706" endtime="20220316 09:54:09.564"></status>
 </suite>
-<status status="PASS" starttime="20220104 11:49:38.032" endtime="20220104 11:50:40.806"></status>
+<status status="PASS" starttime="20220316 09:53:06.669" endtime="20220316 09:54:09.566"></status>
 </suite>
 <statistics>
 <total>
@@ -609,7 +996,7 @@
 <suite>
 <stat pass="1" fail="0" id="s1" name="SalesforceRegressionSuite">SalesforceRegressionSuite</stat>
 <stat pass="1" fail="0" id="s1-s1" name="TestCases">SalesforceRegressionSuite.TestCases</stat>
-<stat pass="1" fail="0" id="s1-s1-s1" name="Salevalidation1">SalesforceRegressionSuite.TestCases.Salevalidation1</stat>
+<stat pass="1" fail="0" id="s1-s1-s1" name="Myprojectcreation">SalesforceRegressionSuite.TestCases.Myprojectcreation</stat>
 </suite>
 </statistics>
 <errors>
