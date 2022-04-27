@@ -10,6 +10,7 @@ ${Customer_Profile_FirstName_Text}      id:dwfrm_profile_customer_firstname
 ${Customer_Number_Label}                xpath://*[@id="RegistrationForm"]/div[1]/span[2]
 ${MY_Account_Header}                    class:b-header_account-control
 ${Customer_Logout_Link}                 link:Log Out
+${Customer_Store_List}                  id:homeStore
 
 *** Keywords ***
 
@@ -25,11 +26,20 @@ Get The Customer Number
     ${Customer_Number} =  get element attribute  ${Customer_Number_Label}  innerHTML
     ${Customer_Number_Ecomm} =  Strip String  ${Customer_Number}
     log  ${Customer_Number_Ecomm}
-    set suite variable  ${Customer_Number_Ecomm}
+    [Return]    ${Customer_Number_Ecomm}
 
 Click On My Account
     click element  ${MY_Account_Header}
+    
 Click On Logout
     click link  ${Customer_Logout_Link}
+    
 Verify Ecomm Login Page Is Displayed
     page should contain  Login To My Account
+    
+
+Get The Home Store Of The Customer
+    [Documentation]    Returns The Assigned Home Store For The Customer
+    ${Customer_PrimaryStore_Ecomm} =    Get Selected List Value  ${Customer_Store_List}
+    Set Suite Variable    ${Customer_PrimaryStore_Ecomm}    
+    [Return]    ${Customer_PrimaryStore_Ecomm}

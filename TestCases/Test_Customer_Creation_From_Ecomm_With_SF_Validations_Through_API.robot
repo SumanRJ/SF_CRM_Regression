@@ -34,11 +34,11 @@ Verify Customer Registration As Homeowner In Ecomm
     Register A Customer As  Homeowner
     Get The Customer Number From Account Overview Page
     Logout From Ecomm
-    Make A Get Request To The ES CRM API To Get The Customer Contact Details Created In Ecomm
+    Make A Get Request To The ES CRM API To Get The Customer Contact Details    ${Customer_Number_Ecomm}
     Verify The Customer Contact Details From CRM Matches With Values Created In Ecomm
-    Validate The Customer Contact Details In Salesforce Through API's
-    Delete The Customer From Salesforce Through API
-    Delete The Customer From CRM Through Through API
+    Validate The Customer Contact Details Created In Ecomm In Salesforce Through API's    ${Customer_Number_Ecomm}
+    Delete The Customer From Salesforce Through API    ${Customer_Number_Ecomm}
+    Delete The Customer From CRM Through Through API  ${Customer_Number_Ecomm}
 
 Verify Customer Registration As Pro In Ecomm
     [Documentation]  Register a new customer as pro and verify the details in CRM and Salesforce Through API's
@@ -49,11 +49,11 @@ Verify Customer Registration As Pro In Ecomm
     Register A Customer As  "Pro"
     Get The Customer Number From Account Overview Page
     Logout From Ecomm
-    Make A Get Request To The ES CRM API To Get The Customer Contact Details Created In Ecomm
-    Verify The Customer Contact Details From CRM Matches With Values Created In Ecomm
-    Validate The Customer Contact Details In Salesforce Through API's
-    Delete The Customer From Salesforce Through API
-    Delete The Customer From CRM Through Through API
+    Make A Get Request To The ES CRM API To Get The Customer Contact Details    ${Customer_Number_Ecomm}
+    Verify The Customer Contact Details From CRM Matches With Values Created In Ecomm  
+    Validate The Customer Contact Details Created In Ecomm In Salesforce Through API's    ${Customer_Number_Ecomm}
+    Delete The Customer From Salesforce Through API    ${Customer_Number_Ecomm}
+    Delete The Customer From CRM Through Through API    ${Customer_Number_Ecomm}
 
 *** Keywords ***
 
@@ -71,7 +71,10 @@ Initialize Test Data Homeowner
     ${Cust_CompanyName} =  Catenate	    SEPARATOR=${SPACE}  ${Cust_Last_Name_Ecomm}  Household
     ${Cust_Password_Ecomm} =  Catenate	    SEPARATOR=  TestAutomation123!
     ${Cust_Marketing_Opt_In_Ecomm} =  convert to boolean  True
-
+    ${Cust_Pro_SubType_HO_SF_Expected} =  Set Variable    Unknown
+    ${Cust_OriginSystem_Ecomm} =  Catenate	 SEPARATOR=   Website - Account Creation
+    ${Cust_LastSystemUpdated_Ecomm} =  Catenate	 SEPARATOR=   Website - Account Creation
+    
     set suite variable  ${Cust_First_Name_Ecomm}
     set suite variable  ${Cust_Last_Name_Ecomm}
     set suite variable  ${Cust_Email_Id_Ecomm}
@@ -81,7 +84,9 @@ Initialize Test Data Homeowner
     set suite variable  ${Cust_Marketing_Opt_In_Ecomm}
     set suite variable  ${Cust_Name_Ecomm}
     set suite variable  ${Cust_CompanyName}
-    
+    Set Suite Variable  ${Cust_OriginSystem_Ecomm}
+    Set Suite Variable  ${Cust_LastSystemUpdated_Ecomm}       
+    Set Suite Variable  ${Cust_Pro_SubType_HO_SF_Expected}   
     
 
 Initialize Test Data Pro
@@ -97,6 +102,11 @@ Initialize Test Data Pro
     ${Cust_Password_Ecomm} =  Catenate	    SEPARATOR=  TestAutomation123!
     ${Cust_Marketing_Opt_In_Ecomm} =  convert to boolean  True
     ${Cust_CompanyName} =  Catenate	    SEPARATOR=${SPACE}  ${Cust_Last_Name_Ecomm}  Household
+    ${Cust_LastSystemUpdated_Ecomm} =  Catenate	 SEPARATOR=   Website - Account Creation
+    ${Cust_OriginSystem_Ecomm} =  Catenate	 SEPARATOR=   Website - Account Creation
+    ${Cust_Pro_SubType_Pro_SF_Expected} =  Set Variable    Unknown
+
+    
     
     set suite variable  ${Cust_First_Name_Ecomm}
     set suite variable  ${Cust_Last_Name_Ecomm}
@@ -107,6 +117,10 @@ Initialize Test Data Pro
     set suite variable  ${Cust_Marketing_Opt_In_Ecomm}
     set suite variable  ${Cust_Name_Ecomm}
     set suite variable  ${Cust_CompanyName}
+    Set Suite Variable  ${Cust_OriginSystem_Ecomm}
+    Set Suite Variable  ${Cust_LastSystemUpdated_Ecomm}       
+    Set Suite Variable  ${Cust_Pro_SubType_Pro_SF_Expected}    
+    
     
 
 Initialize Suite Variables

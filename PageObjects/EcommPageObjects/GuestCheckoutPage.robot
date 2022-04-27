@@ -1,0 +1,127 @@
+*** Settings ***
+Documentation    All Objects Related To The Guest Checkout Page Are Located Here
+Library               SeleniumLibrary
+
+*** Variables ***
+${AddTo_Cart_Button}                xpath=//button[@name='dwfrm_addToCart_add']
+${View_Cart_Link}                   css=.b-pdp_added-btns_view
+${Checkout_Link}                    xpath=(//a[contains(text(),'Checkout')])[2]
+${Continue_As_Guest_Button}         xpath=//*[@id="dwfrm_loginGuest_guest"]
+${Billing_Details_Button}           name=dwfrm_checkoutPickUpShipments_next
+${FirstName_Text}                   id=dwfrm_billingAddressForm_firstName
+${LastName_Text}                    id=dwfrm_billingAddressForm_lastName
+${Customer_Address1_Text}           id=dwfrm_billingAddressForm_address1
+${Customer_City_Text}               id=dwfrm_billingAddressForm_city
+${Customer_State_ListValue}         //*[@id="dwfrm_billingAddressOptions"]/article[1]/div/div/div/div[6]/div/select
+${Customer_Zipcode_Text}            id=dwfrm_billingAddressForm_postalCode
+${Customer_PhoneNumber_Text}        id=dwfrm_billingAddressForm_phone
+${CheckOut_Customer_Email_Text}     xpath://*[@id="dwfrm_billingEmailForm_emailAddress"]
+${Email_OptIn_Checkbox}             id=dwfrm_billingEmailForm_addToEmailList
+${Ho_Radio_Btn}                     id=dwfrm_billingEmailForm_fieldUserType_0
+${P_Radio_Btn}                      id=dwfrm_billingEmailForm_fieldUserType_1
+${Credit_Card_Number}               4012000033330026
+${Credit_Card_ExpiryMonth}          4
+${Credit_Card_ExpiryYear}           2025
+${Credit_Card_CVV}                  351
+
+${Credit_Number_Text}               id=dwfrm_creditCard_creditCardFields_cardNumber
+${Credit_Owner_Text}                id=dwfrm_creditCard_creditCardFields_cardOwner
+${Expiry_Month_ListValue}           name=dwfrm_creditCard_creditCardFields_expirationMonth
+${Expiry_Year_ListValue}            name=dwfrm_creditCard_creditCardFields_expirationYear
+${Security_Code_Text}               id=dwfrm_creditCard_creditCardFields_securityCode
+${Place_Order_Button}               id=dwfrm_billingAddressOptions_next
+${Order_Confirmation_Title}         css=.b-checkout_confirmation-title
+
+*** Keywords ***
+Add The Item To The Cart
+    ${AddCart_Button}    Get WebElement         ${AddTo_Cart_Button}
+    Execute Javascript    arguments[0].click();     ARGUMENTS    ${AddCart_Button}
+    #Click Button    ${AddTo_Cart_Button}
+    Click Link      ${View_Cart_Link}
+    
+Checkout The Item And Continue As Guest
+    Click Link    ${Checkout_Link}
+    Click Button  ${Continue_As_Guest_Button}
+
+Click Next To Enter Customer Billing Details
+    Click Button    ${Billing_Details_Button}   
+
+Enter Customer FirstName
+    Input Text    ${FirstName_Text}    ${Cust_First_Name_Ecomm}
+    
+Enter Customer LastName 
+    Input Text    ${LastName_Text}    ${Cust_Last_Name_Ecomm}
+    
+Enter Customer Address1
+    Input Text    ${Customer_Address1_Text}    ${Cust_Address1_Ecomm}    
+
+Enter Customer City
+    Input Text    ${Customer_City_Text}    ${Cust_City_Ecomm}    
+
+Enter Customer State
+    
+    #Scroll Element Into View    ${Customer_Zipcode_Text}
+    #Wait Until Element Is Visible    ${Customer_State_ListValue}   timeout=20 seconds 
+    #Select From List By Label    ${Customer_State_ListValue}    ${Cust_State_Ecomm} 
+    ${Select_State_List}    Get WebElement         ${Customer_State_ListValue}
+    Execute Javascript    arguments[0].selectedIndex = 47;     ARGUMENTS    ${Select_State_List}
+    #ARGUMENTS    ${Select_State_List}
+   
+Enter Customer Zipcode
+    Input Text    ${Customer_Zipcode_Text}    ${Cust_Zipcode_Ecomm}
+    
+Enter Customer PhoneNumber
+    Input Text    ${Customer_PhoneNumber_Text}    ${Cust_PhoneNumber_Ecomm}
+    
+Enter Customer Email
+    Input Text    ${CheckOut_Customer_Email_Text}    ${Cust_Email_Id_Ecomm}
+    
+Unsuscribe From Email OptIn 
+    #Unselect Checkbox    ${Email_OptIn_Checkbox}
+    ${Email_OptIn}    Get WebElement    ${Email_OptIn_Checkbox}
+    Execute Javascript    arguments[0].click();     ARGUMENTS    ${Email_OptIn}
+    
+    
+Suscribe To Email OptIn
+    Select Checkbox    ${Email_OptIn_Checkbox}
+    
+Select Customer Type As Homeowner
+    ${Homeowner_RadioBtn}    Get WebElement    ${Ho_Radio_Btn}
+    Execute Javascript    arguments[0].click();     ARGUMENTS    ${Homeowner_RadioBtn}
+    capture page screenshot  Ecomm_GuestCheckOutHO_CustomerDetails.png
+
+
+Select Customer Type As Pro
+    ${Pro_RadioBtn}    Get WebElement    ${P_Radio_Btn}
+    Execute Javascript    arguments[0].click();     ARGUMENTS    ${Pro_RadioBtn}
+    capture page screenshot  Ecomm_GuestCheckOutPro_CustomerDetails.png
+
+Enter Credit Card Number
+    Input Text    ${Credit_Number_Text}    ${Credit_Card_Number}
+       
+Enter Name On The Card
+    Input Text    ${Credit_Owner_Text}    ${Cust_Name_Ecomm}   
+
+Enter Expiration Date For The Card
+    ${Select_Month}    Get WebElement         ${Expiry_Month_ListValue}
+    Execute Javascript    arguments[0].selectedIndex = 4;     ARGUMENTS    ${Select_Month}
+    
+    ${Select_Year}    Get WebElement         ${Expiry_Year_ListValue}
+    Execute Javascript    arguments[0].selectedIndex = 4;     ARGUMENTS    ${Select_Year}
+    
+    #Select From List By Label    ${Expiry_Month_ListValue}    ${Credit_Card_ExpiryMonth}
+    #Select From List By Label    ${Expiry_Year_ListValue}    ${Credit_Card_ExpiryYear}    
+
+Enter Security Code For The Card
+    Input Text    ${Security_Code_Text}    ${Credit_Card_CVV}
+   
+Click On Place Order
+    #Click Button    ${Place_Order_Button}
+    
+    ${Place_Order}    Get WebElement    ${Place_Order_Button}
+    Execute Javascript    arguments[0].click();     ARGUMENTS    ${Place_Order}
+
+Verify Order Is Placed Successfully
+    Wait Until Page Contains Element    ${Order_Confirmation_Title}     timeout=30 seconds   
+
+

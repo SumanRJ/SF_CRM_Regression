@@ -1,0 +1,127 @@
+*** Settings ***
+Documentation    All The Keywords Related To The CRM API Response Validations Are Located Here
+Library          String
+Library          RequestsLibrary
+
+*** Variables ***
+
+*** Keywords ***
+Verify CustomerNumber Value From The Response Matches With The Value
+    [Documentation]    Checks If The Customer Number Created In The Origin System Matches With The Customer Number In CRM
+    [Arguments]    ${Customer_Number}
+    ${Customer_Number_CRM} =  set variable  ${Customer_Response.json()[0]['customerNumber']}
+    RUN KEYWORD AND CONTINUE ON FAILURE  should be true  ${Customer_Number_CRM} == ${Customer_Number}
+    Set Suite Variable    ${Customer_Number_CRM}    
+    
+Verify FirstName LastName From The Response Matches With The Values
+    [Documentation]    Checks If The Customer FirstName and LastName Created In The Origin System Matches With The Customer In CRM
+    [Arguments]    ${Customer_FirstName}  ${Customer_LastName}
+    
+    ${Customer_FirstName_CRM} =  set variable  ${Customer_Response.json()[0]['firstName']}
+    ${Customer_LastName_CRM} =  set variable  ${Customer_Response.json()[0]['lastName']}
+    ${Customer_Name_CRM} =  Catenate	    SEPARATOR=${SPACE}  ${Customer_FirstName_CRM}  ${Customer_LastName_CRM}
+    set suite variable  ${Customer_Name_CRM}
+
+    RUN KEYWORD AND CONTINUE ON FAILURE  should be true  '${Customer_FirstName_CRM}' == '${Customer_FirstName}'
+    RUN KEYWORD AND CONTINUE ON FAILURE  should be true  '${Customer_LastName_CRM}' == '${Customer_LastName}'
+    
+Verify Email From The Response Matches With The Value
+    [Documentation]    Checks If The Customer Email Created In The Origin System Matches With The Customer Email In CRM
+    [Arguments]    ${Customer_Email}
+    ${Customer_Email_CRM} =  set variable  ${Customer_Response.json()[0]['emailAddress']}
+    set suite variable  ${Customer_Email_CRM}
+    RUN KEYWORD AND CONTINUE ON FAILURE  should be true  '${Customer_Email_CRM}' == '${Customer_Email}'
+
+    
+Verify CustomerType From The Response Matches With The Value
+    [Documentation]    Checks If The Customer Type Created In The Origin System Matches With The Customer Type In CRM
+    [Arguments]    ${Customer_Type}
+    
+    ${Customer_CustType_CRM} =  set variable  ${Customer_Response.json()[0]['customerType']}
+    set suite variable  ${Customer_CustType_CRM}
+    run keyword and continue on failure  Should Be Equal As Strings  ${Customer_CustType_CRM}  ${Customer_Type}  ignore_case=True
+    
+Verify IsPro Value From The Response Matches With The Value
+    [Documentation]    Checks If The Customer IsPro Value From The Origin System Matches With The Customer IsPro In CRM
+    [Arguments]    ${Customer_IsPro}
+    
+    ${Customer_IsPro_CRM} =  set variable  ${Customer_Response.json()[0]['isPro']}
+    set suite variable  ${Customer_IsPro_CRM}
+    RUN KEYWORD AND CONTINUE ON FAILURE  should be true  ${Customer_IsPro_CRM} == ${Customer_IsPro}
+
+Verify Customer EmailMarketingOptIn Value From The Response Matches With The Value
+    [Documentation]    Checks If The Customer EmailMarketOptIn Value From The Origin System Matches With The Customer EmailMarketOptIn In CRM
+    [Arguments]    ${Customer_EmailMarketOptIn}
+    
+    ${Customer_MarketOptIn_CRM} =  set variable  ${Customer_Response.json()[0]['preferences']['generalMarketingOptIn']}
+    set suite variable  ${Customer_MarketOptIn_CRM}
+    RUN KEYWORD AND CONTINUE ON FAILURE  should be true  ${Customer_MarketOptIn_CRM} == ${Customer_EmailMarketOptIn}
+
+Verify Customer OriginSystem Value From The Response Matches With The value
+    [Documentation]    Checks If The Customer OriginSystem Value Matches With The Customer OriginSystem Value In CRM
+    [Arguments]    ${Customer_OriginSystem}
+    
+    ${Customer_OriginSystem_CRM} =  set variable  ${Customer_Response.json()[0]['originSystem']}
+    set suite variable  ${Customer_OriginSystem_CRM}
+    RUN KEYWORD AND CONTINUE ON FAILURE  should be true  '${Customer_OriginSystem_CRM}' == '${Customer_OriginSystem}'
+
+Verify Customer LastUpdatedSystem Value From The Response Matches With The value
+    [Documentation]    Checks If The Customer LastUpdatedSystem Value Matches With The Customer LastUpdatedSystem Value In CRM
+    [Arguments]    ${Customer_LastUpdatedSystem}
+    ${Customer_lastUpdatedSystem_CRM} =  set variable  ${Customer_Response.json()[0]['lastUpdatedSystem']}
+    set suite variable  ${Customer_lastUpdatedSystem_CRM}
+    RUN KEYWORD AND CONTINUE ON FAILURE  should be true  '${Customer_lastUpdatedSystem_CRM}' == '${Customer_LastUpdatedSystem}'
+
+
+Verify Customer ProSubType Value From The Response Is Null
+    [Documentation]    Verify Pro SubType Is Null When No ProSubType Is Given In OriginSystem
+    ${Customer_ProSubType_CRM} =  set variable  ${Customer_Response.json()[0]['proSubtype']}
+    set suite variable  ${Customer_ProSubType_CRM}
+    run keyword and continue on failure  Should Be Equal As Strings  ${Customer_ProSubType_CRM}  None  ignore_case=True
+    
+Verify Customer ProSubType Value From The Response Matches With The Value
+    [Documentation]    Verify Pro SubType Matches With The Expected Value From Ecomm.For HO The ProSubtype Is Null
+    [Arguments]    ${Cust_Pro_SubType}
+    
+    #${Cust_Pro_SubType} =  Run Keyword And Return If    '${Cust_Pro_SubType}' == 'None'    Set Customer ProSubType To Empty And Validate Pro SubType
+    ${Customer_ProSubType_CRM} =  set variable  ${Customer_Response.json()[0]['proSubtype']}
+    set suite variable  ${Customer_ProSubType_CRM}
+    run keyword and continue on failure  Should Be Equal As Strings  ${Customer_ProSubType_CRM}  ${Cust_Pro_SubType}  ignore_case=True
+    
+Get EcommID Of The Customer In CRM 
+    [Documentation]    Returns The Ecomm Id Value In CRM Response   
+    ${Customer_EcommId_CRM} =  set variable  ${Customer_Response.json()[0]['ecommId']}
+    set suite variable  ${Customer_EcommId_CRM}
+    [Return]    ${Customer_EcommId_CRM}
+    
+Verify Customer PrimaryStore Value From The Response Matches With The value
+    [Documentation]    Verifies Customer Assigned Store From Ecomm Matches With Value In CRM
+    [Arguments]    ${Primary_Store_Origin}
+    ${Customer_PrimaryStore_CRM} =  set variable  ${Customer_Response.json()[0]['assignedStore']}
+    set suite variable  ${Customer_PrimaryStore_CRM}
+    run keyword and continue on failure  Should Be Equal As Strings  ${Customer_PrimaryStore_CRM}  ${Primary_Store_Origin}    ignore_case=True
+    
+Verify Customer CompanyName From Response Matches With The Value
+    [Documentation]    Verifies The Customer CompanyName From SF Contact Details Matches With Customer LastName Household
+    [Arguments]    ${Customer_Company_Name}
+    ${Customer_CompanyName_CRM} =  set variable  ${Customer_Response.json()[0]['companyName']}
+    log  ${Customer_CompanyName_CRM}
+    Set Suite Variable    ${Customer_CompanyName_CRM}    
+    run keyword and continue on failure  Should Be Equal As Strings  ${Customer_CompanyName_CRM}  ${Customer_Company_Name}  ignore_case=True
+    #run keyword and continue on failure  Should Be Equal As Strings  ${Customer_Type_SF}  ${Cust_CustType_Ecomm}    ignore_case=True
+
+Get The Customer Number Of The Customer From The Response
+    [Documentation]  Returns The Customer Number From The CRM Response
+    ${Customer_Number_CRM} =  set variable  ${Customer_Response.json()[0]['customerNumber']}
+    Set Suite Variable    ${Customer_Number_CRM}    
+    [Return]    ${Customer_Number_CRM}
+    
+Set Customer ProSubType To Empty
+    ${Cust_Pro_SubType} =  Set Variable    ${EMPTY}
+    [Return]    ${Cust_Pro_SubType}
+    
+Get The Assigned Store Number From The Response
+    [Documentation]  Returns The Assigned Store Number For The Customer From The Response
+    ${Customer_AssignedStore_CRM} =  set variable  ${Customer_Response.json()[0]['assignedStore']}
+    set suite variable  ${Customer_AssignedStore_CRM}
+    [Return]    ${Customer_AssignedStore_CRM}

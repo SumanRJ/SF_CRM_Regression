@@ -1,0 +1,140 @@
+*** Settings ***
+
+Documentation    All The Keywords Related To The SF COntact API Response Validations Are Located Here
+Library          String
+Library          RequestsLibrary
+
+*** Variables ***
+
+*** Keywords ***
+Verify Customer Name From Response Matches With The Name From
+    [Documentation]    Verifies The Customer Name From SF Contact Details Matches With Customer Origin System And CRM
+    [Arguments]    ${Customer_Name_Origin}    ${Customer_Name_CRM}
+    ${Customer_Name_SF} =  set variable  ${GET_SF_Contact_Response.json()['records'][0]["Name"]}
+    log  ${Customer_Name_SF}
+    run keyword and continue on failure  SHOULD BE TRUE  '${Customer_Name_SF}' == '${Customer_Name_Origin}'
+    run keyword and continue on failure  SHOULD BE TRUE  '${Customer_Name_SF}' == '${Customer_Name_CRM}'
+
+
+Verify Customer Email From Response And Verify Value Matches With
+    [Documentation]    Verifies The Customer Email From SF Contact Details Matches With Customer Origin System And CRM
+    [Arguments]    ${Customer_Email_Origin}    ${Customer_Email_CRM}
+    ${Customer_Email_SF} =  set variable  ${GET_SF_Contact_Response.json()['records'][0]["Email"]}
+    log  ${Customer_Email_SF}
+    run keyword and continue on failure  SHOULD BE TRUE  '${Customer_Email_SF}' == '${Customer_Email_Origin}'
+    run keyword and continue on failure  SHOULD BE TRUE  '${Customer_Email_SF}' == '${Customer_Email_CRM}'
+
+Verify Customer Type From Response And Verify Value Matches With
+    [Documentation]    Verifies The Customer Type From SF Contact Details Matches With Customer Origin System And CRM
+    [Arguments]    ${Customer_Type_Origin}    ${Customer_Type_CRM}
+
+    ${Customer_Type_SF} =  set variable  ${GET_SF_Contact_Response.json()['records'][0]["Customer_Type__c"]}
+    log  ${Customer_Type_SF}
+    run keyword and continue on failure  Should Be Equal As Strings  ${Customer_Type_SF}  ${Customer_Type_Origin}  ignore_case=True
+    run keyword and continue on failure  Should Be Equal As Strings  ${Customer_Type_SF}  ${Customer_Type_CRM}    ignore_case=True
+
+Verify Customer CompanyName From Response Is LastName Household When The Company Name Is Not Set
+    [Documentation]    Verifies The Customer CompanyName From SF Contact Details Matches With Customer LastName Household
+    [Arguments]    ${Customer_Company_Name}
+    ${Customer_CompanyName_SF} =  set variable  ${GET_SF_Contact_Response.json()['records'][0]["Company_Name_Migration__c"]}
+    log  ${Customer_CompanyName_SF}
+    run keyword and continue on failure  Should Be Equal As Strings  ${Customer_CompanyName_SF}  ${Customer_Company_Name}  ignore_case=True
+    #run keyword and continue on failure  Should Be Equal As Strings  ${Customer_Type_SF}  ${Cust_CustType_Ecomm}    ignore_case=True
+
+
+Verify Customer EcommID From Response And Verify Value Matches With CRM
+    [Documentation]    Verifies The Customer EcommID From SF Contact Details Matches With EcommID From CRM
+    [Arguments]    ${Customer_EcommID_CRM}
+    ${Customer_EcommID_SF} =  set variable  ${GET_SF_Contact_Response.json()['records'][0]["ecommID__c"]}
+    log  ${Customer_EcommID_SF}
+    run keyword and continue on failure  SHOULD BE TRUE  '${Customer_EcommID_SF}' == '${Customer_EcommID_CRM}'
+
+Verify Customer IsPro From Response And Verify Value Matches With
+    [Documentation]    Verifies The Customer IsPro From SF Contact Details Matches With Customer IsPro From Origin And CRM
+    [Arguments]    ${Customer_IsPro_Origin}    ${Customer_IsPro_CRM}
+    
+    ${Customer_IsPro_SF} =  set variable  ${GET_SF_Contact_Response.json()['records'][0]["PRO__c"]}
+    log  ${Customer_IsPro_SF}
+    run keyword and continue on failure  SHOULD BE TRUE  ${Customer_IsPro_SF} == ${Customer_IsPro_Origin}
+    run keyword and continue on failure  SHOULD BE TRUE  ${Customer_IsPro_SF} == ${Customer_IsPro_CRM}
+
+Verify Customer Origin System From Response And Verify Value Matches With
+    [Documentation]    Verifies The Customer OriginSystem From SF Contact Details Matches With Customer OriginSystem and CRM
+    [Arguments]    ${Customer_OriginSystem_Origin}    ${Customer_OriginSystem_CRM}
+    ${Customer_OriginSystem_SF} =  set variable  ${GET_SF_Contact_Response.json()['records'][0]["Origin_System__c"]}
+    log  ${Customer_OriginSystem_SF}
+    run keyword and continue on failure  SHOULD BE TRUE  '${Customer_OriginSystem_SF}' == '${Customer_OriginSystem_Origin}'
+    run keyword and continue on failure  SHOULD BE TRUE  '${Customer_OriginSystem_SF}' == '${Customer_OriginSystem_CRM}'
+
+Verify Customer Marketing Email Opt In Value From Response And Verify The Value Matches With
+    [Documentation]    Verifies The Customer EmailOptIn From SF Contact Details Matches With Customer OriginSystem and CRM
+    [Arguments]    ${Customer_Number}    ${Customer_EmailOptin_Origin}    ${Customer_EmailOptin_CRM}
+
+    ${SF_Contact_MarketingOptIn_Query} =  Catenate	  SEPARATOR=+	q=SELECT  General_Marketing_Opt_In__c  FROM  Communication_Preference__c  WHERE  Contact__r.CUSTOMERNUMBER__c='${Customer_Number}'
+    ${GET_SF_Contact_OptIn_Response} =  Get  url=${SF_Query_URL}  params=${SF_Contact_MarketingOptIn_Query}  headers=${SF_Authorization_Header}  expected_status=any
+    Status Should Be    200    ${GET_SF_Contact_OptIn_Response}
+    ${Customer_EmailMarketingOptIn_SF} =  set variable  ${GET_SF_Contact_OptIn_Response.json()['records'][0]["General_Marketing_Opt_In__c"]}
+    log  ${Customer_EmailMarketingOptIn_SF}
+    run keyword and continue on failure  SHOULD BE TRUE  ${Customer_EmailMarketingOptIn_SF} == ${Customer_EmailOptin_Origin}
+    run keyword and continue on failure  SHOULD BE TRUE  ${Customer_EmailMarketingOptIn_SF} == ${Customer_EmailOptin_CRM}
+
+Verify Customer Last System Updated From Response And Verify Value Matches With
+    [Documentation]    Verifies The Customer LastUpdatedSystem From SF Contact Details Matches With LastUpdatedSystem In CRM
+    [Arguments]    ${Customer_LastUpdatedSystem_Origin}    ${Customer_LastUpdatedSystem_CRM}
+
+    ${Customer_LastUpdatedSystem_SF} =  set variable  ${GET_SF_Contact_Response.json()['records'][0]["Last_System_Updated__c"]}
+    log  ${Customer_LastUpdatedSystem_SF}
+    run keyword and continue on failure  SHOULD BE TRUE  '${Customer_LastUpdatedSystem_SF}' == '${Customer_LastUpdatedSystem_CRM}'
+    run keyword and continue on failure  SHOULD BE TRUE  '${Customer_LastUpdatedSystem_SF}' == '${Customer_LastUpdatedSystem_Origin}'
+
+Verify Customer ProSubType From Response And Verify Value Is Null
+    [Documentation]    Verifies The Customer ProSubType Is Unknown When Not Set
+
+    ${Customer_ProSubType_SF} =  set variable  ${GET_SF_Contact_Response.json()['records'][0]["Type_of_Pro__c"]}
+    log  ${Customer_ProSubType_SF}
+    run keyword and continue on failure  SHOULD BE TRUE  '${Customer_ProSubType_SF}' == 'Unknown'
+    
+Verify Customer ProSubType From Response And Verify Value Matches With
+    [Documentation]    Verifies The Customer ProSubType From The Response Matches With The Value From Origin System
+    [Arguments]    ${Customer_ProSubType_Expected}
+    
+    ${Customer_ProSubType_SF} =  set variable  ${GET_SF_Contact_Response.json()['records'][0]["Type_of_Pro__c"]}
+    log  ${Customer_ProSubType_SF}
+    run keyword and continue on failure  Should Be Equal As Strings  ${Customer_ProSubType_Expected}  ${Customer_ProSubType_SF}    ignore_case=True
+    
+Verify Customer Primary Store Number Value From Response And Verify The Value Matches With
+    [Documentation]    Verifies The Customer Primary Store In SF Matches With The Primary Store In Origin And CRM
+    [Arguments]    ${Customer_PrimaryStore_Origin}    ${Customer_PrimaryStore_CRM}
+    
+    ${Customer_PrimaryStore_SF} =  set variable  ${GET_SF_Contact_Response.json()['records'][0]["Primary_Store_Number__c"]}
+    log  ${Customer_PrimaryStore_SF}
+    run keyword and continue on failure  SHOULD BE TRUE  '${Customer_PrimaryStore_SF}' == '${Customer_PrimaryStore_Origin}'
+    run keyword and continue on failure  SHOULD BE TRUE  '${Customer_PrimaryStore_SF}' == '${Customer_PrimaryStore_CRM}'
+
+Verify Customer Company Name From Response And Verify Value Matches With
+    [Documentation]    Verifies The Customer Primary Store In SF Matches With The Primary Store In Origin And CRM
+    [Arguments]    ${Customer_CompanyName_Ecomm}    ${Customer_CompanyName_CRM}
+    ${Customer_CompanyName_SF} =  set variable  ${GET_SF_Contact_Response.json()['records'][0]["Company_Name_Migration__c"]}
+    log  ${Customer_CompanyName_SF}
+    run keyword and continue on failure  Should Be Equal As Strings  ${Customer_CompanyName_SF}  ${Customer_CompanyName_Ecomm}  ignore_case=True
+    run keyword and continue on failure  Should Be Equal As Strings  ${Customer_CompanyName_SF}  ${Customer_CompanyName_CRM}  ignore_case=True
+    
+    #run keyword and continue on failure  Should Be Equal As Strings  ${Customer_Type_SF}  ${Cust_CustType_Ecomm}    ignore_case=True
+
+Verify Preferred Store Number From Response Matches With
+    [Documentation]    Verifies The Customer Preferred Store In SF Matches With The Assigned Store In CRM
+    [Arguments]    ${Customer_Assigned_Store_CRM}
+    ${Customer_PreferredStoreNumber_SF} =  set variable  ${GET_SF_Contact_Response.json()['records'][0]["Preferred_Store_Number__c"]}
+    log  ${Customer_PreferredStoreNumber_SF}
+    run keyword and continue on failure  Should Be Equal As Strings  ${Customer_PreferredStoreNumber_SF}  ${Customer_Assigned_Store_CRM}
+
+Verify Customer PhoneNumber From Response Matches With
+    [Documentation]    Verifies The Customer PhoneNumber In SF Matches With The Ecomm Phone Number 
+    [Arguments]    ${Customer_PhoneNumber}
+    
+    ${Customer_PhoneNumber_SF} =  set variable  ${GET_SF_Contact_Response.json()['records'][0]["Phone"]}
+    log  ${Customer_PhoneNumber_SF}
+    ${PhoneNumber_LastFour_Ecomm} =	Get Substring	${Customer_PhoneNumber}	 -4	
+    ${PhoneNumber_LastFour_SF} =	Get Substring	${Customer_PhoneNumber_SF}	 -4	
+
+    run keyword and continue on failure  Should Be Equal As Strings  ${PhoneNumber_LastFour_SF}  ${PhoneNumber_LastFour_Ecomm}

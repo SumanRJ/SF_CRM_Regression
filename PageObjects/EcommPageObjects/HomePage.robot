@@ -3,12 +3,20 @@ Documentation    All Objects Related To The Ecomm Home Page Are Located Here
 Library               SeleniumLibrary
 
 *** Variables ***
-${Accept_Cookies_Button}                xpath://*[@id="onetrust-accept-btn-handler"]
-${Catalog_Close_Button}                 xpath:/html/body/div[10]/div/button
+${Accept_Cookies_Button}                    xpath://*[@id="onetrust-accept-btn-handler"]
+${Catalog_Close_Button}                     xpath:/html/body/div[10]/div/button
+${Newsletter_FirstName_Text}                //*[@id="newsletter_firstname"]
+${Newsletter_LastName_Text}                 //*[@id="newsletter_lastname"]
+${Newsletter_Email_Text}                    //*[@id="newsletter_email"]
+${Newsletter_CustType_HO_RadioButton}       //*[@id="homeowner"]
+${Newsletter_CustType_Pro_RadioButton}       //*[@id="professional"]
+${Newsletter_SignUp_Button}                  //*[@id="submitBtn-m"]
+
+
 
 *** Keywords ***
 Open The Ecomm App On The Chrome Browser
-    OPEN BROWSER  ${ECOMM_URL}  ${BROWSER}  alias=MY_CHROME  options=add_argument("--disable-popup-blocking"); add_argument("--disable-notifications"); add_argument("--disable-infobars"); add_argument("--disable-geolocation")
+    OPEN BROWSER  ${ECOMM_URL}  ${BROWSER}    alias=My_Chrome    options=add_argument("--disable-popup-blocking"); add_argument("--disable-notifications"); add_argument("--disable-infobars"); add_argument("--disable-geolocation")
     MAXIMIZE BROWSER WINDOW
 
 Click Accept Cookies On The Ecomm Site
@@ -27,5 +35,47 @@ Close The Catalog Popup
     Run Keyword If  ${Catalog_Close_Count} == 1
                       ...   click element  ${Catalog_Close_Button}
 
+Enter The SKU Number In The Search To Add The Item In the Cart
+    [Arguments]    ${SKU_Number}
+    Click Element    xpath://input[@name='q']
+    Input Text    xpath://input[@name='q']    ${SKU_Number}
 
 
+Click On The Sku Item
+    Click Element    css=.b-result_products-item_link
+    
+Scroll To Newsletter Signup
+    Scroll To Element    ${Newsletter_FirstName_Text}
+    
+Enter FirstName In The Newsletter Signup
+    Input Text    ${Newsletter_FirstName_Text}    ${Cust_First_Name_Ecomm}    
+    
+Enter LastName In The Newsletter Signup
+    Input Text    ${Newsletter_LastName_Text}    ${Cust_Last_Name_Ecomm}    
+
+Enter Email In The Newsletter Signup
+    Input Text    ${Newsletter_Email_Text}    ${Cust_Email_Id_Ecomm}
+    
+Select Customer Type In The Newsletter Signup As Homeowner
+                        
+    ${Ho_Radio_Button}    Get WebElement    ${Newsletter_CustType_HO_RadioButton}
+    Execute Javascript    arguments[0].click();     ARGUMENTS    ${Ho_Radio_Button}
+    
+Select Customer Type In The Newsletter Signup As Pro
+    ${Pro_Radio_Button}    Get WebElement    ${Newsletter_CustType_Pro_RadioButton}
+    Execute Javascript    arguments[0].click();     ARGUMENTS    ${Pro_Radio_Button}
+    
+Click SignUp Button
+    ${SignUp_Button}    Get WebElement    ${Newsletter_SignUp_Button}
+    Execute Javascript    arguments[0].click();     ARGUMENTS    ${SignUp_Button}
+    
+Verify Customer Signed Up Successfully
+    Wait Until Page Contains    THANK YOU FOR SIGNING UP   timeout=20 seconds
+
+
+Scroll To Element
+    [Arguments]    ${locator}
+    ${x}=        Get Horizontal Position  ${locator}
+    ${y}=        Get Vertical Position    ${locator}
+    Execute Javascript  window.scrollTo(${x}, ${y})
+ 

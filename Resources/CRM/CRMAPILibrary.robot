@@ -2,6 +2,7 @@
 Documentation    All The Keywords Related To The CRM API Are Located Here
 Library          String
 Library          RequestsLibrary
+Resource         CRMAPIResponseValidate.robot
 
 *** Variables ***
 
@@ -13,77 +14,123 @@ Make A Get Request To The ES CRM API To Get The Customer Contact Details Created
     should be true  ${Customer_Response.status_code} == 200
     set suite variable  ${Customer_Response}
     
-Verify The Customer Contact Details From CRM Matches With Values Created In Ecomm
-    Verify CustomerNumber Value From The Response Matches With The Value From Ecomm
-    Verify FirstName LastName From The Response Matches With The Values From Ecomm
-    Verify Email From The Response Matches With The Value From Ecomm
-    Verify CustomerType From The Response Matches With The Value From Ecomm
-    Verify IsPro Value From The Response Matches With The Value From Ecomm
-    Verify Customer EmailMarketingOptIn Value From The Response Matches With The Value From Ecomm
-    Verify Customer OriginSystem Value From The Response Matches With The value 'Website - Account Creation'
-    Verify Customer LastUpdatedSystem Value From The Response Matches With The value 'Website - Account Creation'
+Make A Get Request To ES CRM API TO Get Contact Details By Email
+    [Documentation]  Sends A Get Request To The ES CRM Search Email API And Verifies Response Returned Is Successfull.
+    [Arguments]     ${Customer_Email}
+
+    ${Customer_Email_Parsed} =	Replace String	${Customer_Email}	@	%40
+    ${Customer_Param} =  convert to string  email=${Customer_Email_Parsed}
+    ${Customer_Response} =  GET   http://fd-dcwebcon1-dev.floordecor.com:8090/es/search-email  params=${Customer_Param}
+    should be true  ${Customer_Response.status_code} == 200
+    set suite variable  ${Customer_Response}
+    
+Make A Get Request To The ES CRM API To Get The Customer Contact Details
+    [Documentation]  Sends A Get Request To The ES CRM Search CustomerNumber API And Verifies Response Returned Is Successfull.
+    [Arguments]     ${Customer_Number}
+    
+    ${Customer_Param} =  convert to string  customerNumber=${Customer_Number}
+    ${Customer_Response} =  GET   http://fd-dcwebcon1-dev.floordecor.com:8090/es/search-customernumber  params=${Customer_Param}
+    should be true  ${Customer_Response.status_code} == 200
+    set suite variable  ${Customer_Response}
+    
+Verify The Customer Contact Details In CRM Matches With Values Created In Cto Connect
+    [Documentation]  The Customer Details Created In Cto Connect Are Verified In CRM For The Customer Number Passed
+    [Arguments]    ${Customer_Number}  
+    Verify CustomerNumber Value From The Response Matches With The Value  ${Customer_Number}
+    Verify FirstName LastName From The Response Matches With The Values  ${Cust_First_Name_CtoConnect}  ${Cust_Last_Name_CtoConnect}
+    Verify Email From The Response Matches With The Value    ${Cust_Email_Id_CtoConnect}
+    Verify CustomerType From The Response Matches With The Value    ${Cust_CustType_CtoConnect}
+    Verify IsPro Value From The Response Matches With The Value    ${Cust_Is_Pro_CtoConnect}
+    Verify Customer EmailMarketingOptIn Value From The Response Matches With The Value    ${Cust_Marketing_Opt_In_CtoConnect}
+    Verify Customer OriginSystem Value From The Response Matches With The value   ${Cust_OriginSystem_CtoConnect}
     Verify Customer ProSubType Value From The Response Is Null
-    Get EcommID Of The Customer In CRM    
-
-
-Verify CustomerNumber Value From The Response Matches With The Value From Ecomm
-    ${Customer_Number_CRM} =  set variable  ${Customer_Response.json()[0]['customerNumber']}
-    RUN KEYWORD AND CONTINUE ON FAILURE  should be true  ${Customer_Number_CRM} == ${Customer_Number_Ecomm}
+    Verify Customer PrimaryStore Value From The Response Matches With The value    ${Customer_PrimaryStore_Ecomm}
     
-Verify FirstName LastName From The Response Matches With The Values From Ecomm
-    ${Customer_FirstName_CRM} =  set variable  ${Customer_Response.json()[0]['firstName']}
-    ${Customer_LastName_CRM} =  set variable  ${Customer_Response.json()[0]['lastName']}
-    ${Customer_Name_CRM} =  Catenate	    SEPARATOR=${SPACE}  ${Customer_FirstName_CRM}  ${Customer_LastName_CRM}
-    set suite variable  ${Customer_Name_CRM}
-
-    RUN KEYWORD AND CONTINUE ON FAILURE  should be true  '${Customer_FirstName_CRM}' == '${Cust_First_Name_Ecomm}'
-    RUN KEYWORD AND CONTINUE ON FAILURE  should be true  '${Customer_LastName_CRM}' == '${Cust_Last_Name_Ecomm}'
+Verify The Customer Contact Details From CRM Matches With Values Created In Ecomm
+    [Documentation]  The Customer Details Created In ECOMM Are Verified In CRM For The Customer Number Passed
+   
+    Verify CustomerNumber Value From The Response Matches With The Value    ${Customer_Number_Ecomm}
+    Verify FirstName LastName From The Response Matches With The Values    ${Cust_First_Name_Ecomm}    ${Cust_Last_Name_Ecomm}
+    Verify Email From The Response Matches With The Value    ${Cust_Email_Id_Ecomm}
+    Verify CustomerType From The Response Matches With The Value    ${Cust_CustType_Ecomm}
+    Verify IsPro Value From The Response Matches With The Value    ${Cust_Is_Pro_Ecomm}
+    Verify Customer EmailMarketingOptIn Value From The Response Matches With The Value    ${Cust_Marketing_Opt_In_Ecomm}
+    Verify Customer OriginSystem Value From The Response Matches With The value  ${Cust_OriginSystem_Ecomm}
+    Verify Customer LastUpdatedSystem Value From The Response Matches With The value   ${Cust_OriginSystem_Ecomm}
+    Verify Customer ProSubType Value From The Response Is Null
+    Verify Customer CompanyName From Response Matches With The Value    ${Cust_CompanyName}
+    Get EcommID Of The Customer In CRM
     
-Verify Email From The Response Matches With The Value From Ecomm
-    ${Customer_Email_CRM} =  set variable  ${Customer_Response.json()[0]['emailAddress']}
-    set suite variable  ${Customer_Email_CRM}
-    RUN KEYWORD AND CONTINUE ON FAILURE  should be true  '${Customer_Email_CRM}' == '${Cust_Email_Id_Ecomm}'
-
+Verify The Customer Contact Details In CRM Matches With Values Created In Ecomm Through Design Services
+    [Documentation]  The Customer Details Created In ECOMM Through Design ServicesAre Verified In CRM For The Customer Email Passed
     
-Verify CustomerType From The Response Matches With The Value From Ecomm
-    ${Customer_CustType_CRM} =  set variable  ${Customer_Response.json()[0]['customerType']}
-    set suite variable  ${Customer_CustType_CRM}
-    run keyword and continue on failure  Should Be Equal As Strings  ${Customer_CustType_CRM}  ${Cust_CustType_Ecomm}  ignore_case=True
+    Verify FirstName LastName From The Response Matches With The Values    ${Cust_First_Name_Ecomm}    ${Cust_Last_Name_Ecomm}
+    Verify Email From The Response Matches With The Value    ${Cust_Email_Id_Ecomm}
+    Verify CustomerType From The Response Matches With The Value    ${Cust_CustType_Ecomm}
+    Verify IsPro Value From The Response Matches With The Value    ${Cust_Is_Pro_Ecomm}
+    Verify Customer EmailMarketingOptIn Value From The Response Matches With The Value    ${Cust_Marketing_Opt_In_Ecomm}
+    Verify Customer OriginSystem Value From The Response Matches With The value  ${Cust_OriginSystem_Ecomm}
+    Verify Customer LastUpdatedSystem Value From The Response Matches With The value   ${Cust_LastSystemUpdated_Ecomm}
     
-Verify IsPro Value From The Response Matches With The Value From Ecomm
-    ${Customer_IsPro_CRM} =  set variable  ${Customer_Response.json()[0]['isPro']}
-    set suite variable  ${Customer_IsPro_CRM}
-    RUN KEYWORD AND CONTINUE ON FAILURE  should be true  ${Customer_IsPro_CRM} == ${Cust_Is_Pro_Ecomm}
-
-Verify Customer EmailMarketingOptIn Value From The Response Matches With The Value From Ecomm
-    ${Customer_MarketOptIn_CRM} =  set variable  ${Customer_Response.json()[0]['preferences']['generalMarketingOptIn']}
-    set suite variable  ${Customer_MarketOptIn_CRM}
-    RUN KEYWORD AND CONTINUE ON FAILURE  should be true  ${Customer_MarketOptIn_CRM} == ${Cust_Marketing_Opt_In_Ecomm}
-
-Verify Customer OriginSystem Value From The Response Matches With The value 'Website - Account Creation'
-    ${Customer_OriginSysten_CRM} =  set variable  ${Customer_Response.json()[0]['originSystem']}
-    set suite variable  ${Customer_OriginSysten_CRM}
-    RUN KEYWORD AND CONTINUE ON FAILURE  should be true  '${Customer_OriginSysten_CRM}' == 'Website - Account Creation'
-
-Verify Customer LastUpdatedSystem Value From The Response Matches With The value 'Website - Account Creation'
-    ${Customer_lastUpdatedSystem_CRM} =  set variable  ${Customer_Response.json()[0]['lastUpdatedSystem']}
-    set suite variable  ${Customer_lastUpdatedSystem_CRM}
-    RUN KEYWORD AND CONTINUE ON FAILURE  should be true  '${Customer_lastUpdatedSystem_CRM}' == 'Website - Account Creation'
-
-
-Verify Customer ProSubType Value From The Response Is Null
-    ${Customer_ProSubType_CRM} =  set variable  ${Customer_Response.json()[0]['proSubtype']}
-    set suite variable  ${Customer_ProSubType_CRM}
-    run keyword and continue on failure  Should Be Equal As Strings  ${Customer_ProSubType_CRM}  None  ignore_case=True
+    Run Keyword If  '${Cust_CustType_Ecomm}' == 'Homeowner'
+                    ...  Verify Customer ProSubType Value From The Response Matches With The Value    ${Cust_Pro_SubType_HO_CRM_Expected}  
     
+    Run Keyword If  '${Cust_CustType_Ecomm}' == 'Pro'
+                    ...  Verify Customer ProSubType Value From The Response Matches With The Value    ${Cust_Pro_SubType}
+    
+    Verify Customer CompanyName From Response Matches With The Value    ${Cust_CompanyName}
+    Get EcommID Of The Customer In CRM
+    Get The Customer Number Of The Customer From The Response
 
-Get EcommID Of The Customer In CRM    
-    ${Customer_EcommId_CRM} =  set variable  ${Customer_Response.json()[0]['ecommId']}
-    set suite variable  ${Customer_EcommId_CRM}
+Verify The Customer Contact Details In CRM Matches With Values Created In Ecomm Through Guest Checkout
+    [Documentation]  The Customer Details Created In ECOMM Through Guest Chekout Are Verified In CRM For The Customer Email Passed
+    
+    Verify FirstName LastName From The Response Matches With The Values    ${Cust_First_Name_Ecomm}    ${Cust_Last_Name_Ecomm}
+    Verify Email From The Response Matches With The Value    ${Cust_Email_Id_Ecomm}
+    Verify CustomerType From The Response Matches With The Value    ${Cust_CustType_Ecomm}
+    Verify IsPro Value From The Response Matches With The Value    ${Cust_Is_Pro_Ecomm}
+    Verify Customer EmailMarketingOptIn Value From The Response Matches With The Value    ${Cust_Marketing_Opt_In_Ecomm}
+    Verify Customer OriginSystem Value From The Response Matches With The value  ${Cust_OriginSystem_Ecomm}
+    Verify Customer LastUpdatedSystem Value From The Response Matches With The value   ${Cust_LastSystemUpdated_Ecomm}
+    
+    Run Keyword If  '${Cust_CustType_Ecomm}' == 'Homeowner'
+                    ...  Verify Customer ProSubType Value From The Response Matches With The Value    ${Cust_Pro_SubType_HO_CRM_Expected}  
+    
+    Run Keyword If  '${Cust_CustType_Ecomm}' == 'Pro'
+                    ...  Verify Customer ProSubType Value From The Response Matches With The Value    ${Cust_Pro_SubType_Pro_CRM_Expected}
+    
+    Verify Customer CompanyName From Response Matches With The Value    ${Cust_CompanyName}
+    Get EcommID Of The Customer In CRM
+    Get The Customer Number Of The Customer From The Response
+    Get The Assigned Store Number From The Response
+    
+Verify The Customer Contact Details In CRM Matches With Values Created In Ecomm Through Newsletter Signup
+    [Documentation]  The Customer Details Created In ECOMM Through Newsletter Signup Are Verified In CRM For The Customer Email Passed
 
+    Verify FirstName LastName From The Response Matches With The Values    ${Cust_First_Name_Ecomm}    ${Cust_Last_Name_Ecomm}
+    Verify Email From The Response Matches With The Value    ${Cust_Email_Id_Ecomm}
+    Verify CustomerType From The Response Matches With The Value    ${Cust_CustType_Ecomm}
+    Verify IsPro Value From The Response Matches With The Value    ${Cust_Is_Pro_Ecomm}
+    Verify Customer EmailMarketingOptIn Value From The Response Matches With The Value    ${Cust_Marketing_Opt_In_Ecomm}
+    Verify Customer OriginSystem Value From The Response Matches With The value  ${Cust_OriginSystem_Ecomm}
+    Verify Customer LastUpdatedSystem Value From The Response Matches With The value   ${Cust_LastSystemUpdated_Ecomm}
+    
+    Run Keyword If  '${Cust_CustType_Ecomm}' == 'Homeowner'
+                    ...  Verify Customer ProSubType Value From The Response Matches With The Value    ${Cust_Pro_SubType_HO_CRM_Expected}  
+    
+    Run Keyword If  '${Cust_CustType_Ecomm}' == 'Pro'
+                    ...  Verify Customer ProSubType Value From The Response Matches With The Value    ${Cust_Pro_SubType_Pro_CRM_Expected}
+    
+    Verify Customer CompanyName From Response Matches With The Value    ${Cust_CompanyName}
+    Get EcommID Of The Customer In CRM
+    Get The Customer Number Of The Customer From The Response
+    Get The Assigned Store Number From The Response
+    
 Delete The Customer From CRM Through Through API
+    [Documentation]    Deletes The Customer Number From CRM
+    [Arguments]    ${Customer_Number}
     
-    ${customer_param} =  convert to string  customerNumber=${Customer_Number_Ecomm}
+    ${customer_param} =  convert to string  customerNumber=${Customer_Number}
     ${Delete_customer_response} =  DELETE   http://fd-dcwebcon1-dev.floordecor.com:8090/es/delete-customer  params=${customer_param}
     should be true  ${Delete_customer_response.status_code} == 200
 

@@ -1,0 +1,47 @@
+*** Settings ***
+Documentation    All The Keywords Related To The CtoCoonect Website Are Located Here
+Library               SeleniumLibrary
+Resource        ../../PageObjects/EcommPageObjects/HomePage.robot
+Resource        ../../PageObjects/EcommPageObjects/CtoConnectPage.robot
+Resource        ../../PageObjects/EcommPageObjects/LoginPage.robot
+
+
+*** Variables ***
+
+*** Keywords ***
+Open Cto Connect App
+    
+    ${Implicit_Wait_Time} =  Set Selenium Implicit Wait	 20 seconds
+    set suite variable  ${Implicit_Wait_Time}
+    
+    Open The Ecomm App On The Chrome Browser
+    Click Accept Cookies On The Ecomm Site
+    Verify Cto Connect App Is Dispalyed
+    
+    
+Register A Customer On Cto Connect As
+    [Documentation]    Register A Customer As Either Homeowner/Pro In Cto C
+    [Arguments]  ${CustType}
+    Enter FirstName
+    Enter LastName
+    Enter Email
+    Run Keyword If  '${Cust_CustType_CtoConnect}' == 'Homeowner'
+                    ...  Select Customer Type As Homeowner  
+    
+    Run Keyword If  '${Cust_CustType_CtoConnect}' == 'Pro'
+                    ...  Select Customer Type As Pro   
+    
+    Run Keyword If  ${Cust_Marketing_Opt_In_CtoConnect} == False
+                    ...  ClickEmailOptIn
+    
+    Run Keyword If  ${Cust_Marketing_Opt_In_CtoConnect} == True
+                    ...  Log    Marketing Email OptIn Is Already Selected    
+    
+    Click Next To Enter Customer Phone Details
+    Verify Contact Phone Details Page Is Displayed
+    Enter Phone
+    Enter Password    
+    Enter Confirm Password
+    Click Submit Button
+    Verify Login Page Is Displayed
+    #Close The Catalog Popup
