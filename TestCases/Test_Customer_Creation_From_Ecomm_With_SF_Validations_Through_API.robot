@@ -21,7 +21,7 @@ ${DEV_Salesforce_URL}                          https://flooranddecor--devint.my.
 ${BROWSER}                                     Chrome
 ${ECOMM_URL}                                   https://staging-web-flooranddecor.demandware.net/
 ${SF_USERNAME}                                 suman.juvvadi@flooranddecor.com
-${SF_PASSWORD}                                 Juvvadi@1
+
 
 
 *** Test Cases ***
