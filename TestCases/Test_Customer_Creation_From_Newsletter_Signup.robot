@@ -3,7 +3,7 @@
 Documentation    Verify Customer Registered From Ecomm Through Newsletter Signup Is Validated In Both CRM and Salesforce Through API's
 Library               RequestsLibrary
 Library               SeleniumLibrary
-Library               BuiltIn
+#Library               BuiltIn
 Library               String
 Library               DateTime
 Resource              ../Resources/Ecomm/EcommLibrary.robot
@@ -83,6 +83,7 @@ Initialize Test Data Homeowner
     Set Suite Variable  ${Cust_LastSystemUpdated_Ecomm}
     Set Suite Variable  ${Cust_Pro_SubType_HO_CRM_Expected}
     Set Suite Variable  ${Cust_Pro_SubType_HO_SF_Expected}
+
     
 Initialize Test Data Pro
 

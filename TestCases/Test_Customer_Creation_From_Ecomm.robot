@@ -101,8 +101,7 @@ Initialize Suite Variables
     SET GLOBAL VARIABLE  ${BROWSER}             Chrome
     SET GLOBAL VARIABLE  ${ECOMM_URL}           https://staging-web-flooranddecor.demandware.net/
     SET GLOBAL VARIABLE  ${SF_USERNAME}         suman.juvvadi@flooranddecor.com
-    SET GLOBAL VARIABLE  ${SF_PASSWORD}         Juvvadi@1
-    
+
 
 Cleanup Resources
     close all browsers

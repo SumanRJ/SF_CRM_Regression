@@ -126,7 +126,8 @@ Initialize Test Data Pro
     Set Suite Variable  ${Cust_LastSystemUpdated_Ecomm}
     Set Suite Variable  ${Cust_Pro_SubType}
     Set Suite Variable  ${Cust_PhoneNumber_Ecomm}           
-    Set Suite Variable  ${Cust_Pro_SubType_Pro_SF_Expected}           
+    Set Suite Variable  ${Cust_Pro_SubType_Pro_SF_Expected}
+
 
 
 Initialize Suite Variables
@@ -135,6 +136,5 @@ Initialize Suite Variables
     SET GLOBAL VARIABLE  ${BROWSER}             Chrome
     SET GLOBAL VARIABLE  ${ECOMM_URL}           https://staging-web-flooranddecor.demandware.net/
     SET GLOBAL VARIABLE  ${SF_USERNAME}         suman.juvvadi@flooranddecor.com
-    SET GLOBAL VARIABLE  ${SF_PASSWORD}         Juvvadi@1
     ${Implicit_Wait_Time} =  Set Selenium Implicit Wait	15 seconds
     set global variable  ${Implicit_Wait_Time}
