@@ -14,7 +14,7 @@ Register A Customer In Ecomm On The Design Scheduler As
     Enter The Customer Details In The Design Appointment Page
     Select Design Appointment InStore And Select Time
     Confirm And Submit The Design Appointment
-    Sleep    60s    
+    Sleep    30s
     
 Navigate To Design Services Schedule Appointment Page
     Click On Design Services Header In The Ecomm Home Page

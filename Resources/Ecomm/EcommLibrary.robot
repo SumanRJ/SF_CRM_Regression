@@ -4,6 +4,7 @@ Resource        ../../PageObjects/EcommPageObjects/HomePage.robot
 Resource        ../../PageObjects/EcommPageObjects/RegisterCustomerPage.robot
 Resource        ../../PageObjects/EcommPageObjects/AccountOverviewPage.robot
 Resource        ../../PageObjects/EcommPageObjects/LoginPage.robot
+Resource        ../../PageObjects/EcommPageObjects/CatalogPage.robot
 
 *** Variables ***
 
@@ -21,19 +22,20 @@ Register A Customer As
 
     RegisterCustomerPage.Click On My Account
     Click On Register
-    Enter Customer First Name
-    Enter Customer Last Name
+    RegisterCustomerPage.Enter Customer First Name
+    RegisterCustomerPage.Enter Customer Last Name
     RegisterCustomerPage.Enter Customer Email
-    Confirm Customer Email
+    RegisterCustomerPage.Confirm Customer Email
     RegisterCustomerPage.Enter Customer Password
-    Confirm Customer Password
+    RegisterCustomerPage.Confirm Customer Password
     Run Keyword If  '${Cust_CustType_Ecomm}' == 'Homeowner'
-                    ...  Select Customer Type As  "Homeowner"
+                    ...  RegisterCustomerPage.Select Customer Type As  "Homeowner"
 
     Run Keyword If  '${Cust_CustType_Ecomm}' == 'Pro'
-                    ...  Select Customer Type As  "Pro"
-    Select Email Opt In For Customer
-    Click Submit To Register The Customer
+                    ...  RegisterCustomerPage.Select Customer Type As  "Pro"
+    RegisterCustomerPage.Select Email Opt In For Customer
+    RegisterCustomerPage.Click Submit To Register The Customer
+    
 
 
 Get The Customer Number From Account Overview Page
@@ -76,4 +78,22 @@ Register A Customer In Ecomm Through Newsletter Signup As
     
     HomePage.Click SignUp Button
     HomePage.Verify Customer Signed Up Successfully
-    Sleep    60 s    
+    Sleep    60 s
+
+Register A Customer In Ecomm Through Catalog Request As Homeowner
+   [Documentation]  Register Customer As Homeowner Through Catalog Request
+   Open The Staging Ecomm
+   HomePage.Scroll To Newsletter Signup
+   HomePage.Click On The Request Catalog Link
+   CatalogPage.Enter Customer First Name
+   CatalogPage.Enter Customer Last Name
+   CatalogPage.Enter Customer Address 1
+   CatalogPage.Enter Customer City
+   CatalogPage.Enter Customer State
+   CatalogPage.Enter Customer Zipcode
+   CatalogPage.Enter Customer Email
+   CatalogPage.Enter Customer PhoneNumber
+   CatalogPage.Click Email OptIn For The Customer
+   CatalogPage.Click Request Catalog Button
+   CatalogPage.Verify Registration Successfull
+   Sleep    30 seconds

@@ -1,0 +1,92 @@
+*** Settings ***
+Documentation    Verify Customer Registered From Ecomm Through Catalog Request Is Validated In Both CRM and Salesforce Through API's
+
+Resource              ../Resources/Ecomm/EcommLibrary.robot
+Resource              ../Resources/CRM/CRMAPILibrary.robot
+Resource              ../Resources/Salesforce/SalesforceContactAPI.robot
+Resource              ../Resources/Salesforce/SalesforceDeleteCustomerAPI.robot
+Resource               ../Resources/IME/IMEAPI_Customer_Creation.robot
+
+Suite Setup           Initialize Suite Variables
+Suite Teardown        Close All Browsers
+
+*** Variables ***
+
+${BROWSER}                                     Chrome
+${ECOMM_URL}                                   https://staging-web-flooranddecor.demandware.net/
+
+*** Test Cases ***
+
+Verify Customer Registration As Homeowner In Ecomm Through Catalog Request
+    [Documentation]  Register A New Customer As Homeowner In Ecomm Through Catalog Request And Verify The Details In CRM And Salesforce Through API's
+    [Tags]    test_homeowner
+
+    Initialize Test Data Homeowner
+    Open The Staging Ecomm
+    Register A Customer In Ecomm Through Catalog Request As Homeowner
+    Make A Get Request To ES CRM API TO Get Contact Details By Email  ${Cust_Email_Id_Ecomm}
+    Verify The Customer Contact Details In CRM Matches With Values Created In Ecomm Through Catalog Request
+    Validate The Customer Contact Details Created Through Catalog Request In Ecomm In Salesforce Through API's    ${Customer_Number_CRM}
+    Delete The Customer From Salesforce Through API    ${Customer_Number_CRM}
+    Delete The Customer From CRM Through Through API   ${Customer_Number_CRM}
+
+Verify Customer Registration Through IME API
+    [Documentation]  Register A New Customer By Making A Post Request Through IME API And Verify Details IN CRM And SF
+    [Tags]    IME_Cust_Registration
+    Initialize Post Data For Customer Creation To Send The Post Request For The IME API
+    Make The Post Request To The IME API Endpoint For Customer Creation
+    ${Customer_Number_IME} =  Get The Customer Number From The IME Post Response
+    Make A Get Request To The ES CRM API To Get The Customer Contact Details  ${Customer_Number_IME}
+    Verify The Customer Contact Details In CRM Matches With Values Created Through IME API
+    Validate The Customer Contact Details Created Through IME API In Salesforce Through API's    ${Customer_Number_IME}
+    Delete The Customer From Salesforce Through API    ${Customer_Number_IME}
+    Delete The Customer From CRM Through Through API   ${Customer_Number_IME}
+
+*** Keywords ***
+
+Initialize Test Data Homeowner
+
+    ${Timestamp} =  Evaluate    '{dt.month}{dt.day}{dt.year}{dt.hour}{dt.minute}{dt.second}'.format(dt=datetime.datetime.now())    modules=datetime
+    log  ${Timestamp}
+
+    ${Cust_First_Name_Ecomm} =  Catenate	SEPARATOR=	testHOFN
+    ${Cust_Last_Name_Ecomm} =  Catenate	SEPARATOR=  testHOLN
+    ${Cust_Email_Id_Ecomm} =  Catenate	    SEPARATOR=@  testhots${timestamp}  test.com
+    ${Cust_CustType_Ecomm} =  Catenate	    SEPARATOR=  Homeowner
+    ${Cust_Is_Pro_Ecomm} =  convert to boolean  False
+    ${Cust_Name_Ecomm} =  Catenate	    SEPARATOR=${SPACE}  ${Cust_First_Name_Ecomm}  ${Cust_Last_Name_Ecomm}
+    ${Cust_CompanyName} =  Catenate	    SEPARATOR=${SPACE}  ${Cust_Last_Name_Ecomm}  Household
+    ${Cust_Marketing_Opt_In_Ecomm} =  convert to boolean  True
+    ${Cust_OriginSystem_Ecomm} =  Catenate	 SEPARATOR=   Website - Catalog
+    ${Cust_LastSystemUpdated_Ecomm} =  Catenate	 SEPARATOR=   Website - Catalog
+    ${Cust_PhoneNumber_Ecomm} =  Generate Random String    length=10  chars=[NUMBERS]
+    ${Cust_Pro_SubType_HO_CRM_Expected} =  Set Variable    None
+    ${Cust_Pro_SubType_HO_SF_Expected} =  Set Variable    Unknown
+    ${Cust_Address1_Ecomm} =  Generate Random String    length=10  chars=[NUMBERS][LETTERS]
+    ${Cust_City_Ecomm} =  Set Variable    Dallas
+    ${Cust_Zipcode_Ecomm} =  Set Variable    75234
+    ${Cust_State_Ecomm} =  Set Variable    Texas
+
+    set suite variable  ${Cust_First_Name_Ecomm}
+    set suite variable  ${Cust_Last_Name_Ecomm}
+    set suite variable  ${Cust_Email_Id_Ecomm}
+    set suite variable  ${Cust_Is_Pro_Ecomm}
+    set suite variable  ${Cust_CustType_Ecomm}
+    set suite variable  ${Cust_Marketing_Opt_In_Ecomm}
+    set suite variable  ${Cust_Name_Ecomm}
+    set suite variable  ${Cust_CompanyName}
+    Set Suite Variable  ${Cust_OriginSystem_Ecomm}
+    Set Suite Variable  ${Cust_LastSystemUpdated_Ecomm}
+    Set Suite Variable  ${Cust_PhoneNumber_Ecomm}
+    Set Suite Variable  ${Cust_Pro_SubType_HO_CRM_Expected}
+    Set Suite Variable  ${Cust_Pro_SubType_HO_SF_Expected}
+
+    Set Suite Variable  ${Cust_Address1_Ecomm}
+    Set Suite Variable  ${Cust_City_Ecomm}
+    Set Suite Variable  ${Cust_Zipcode_Ecomm}
+    Set Suite Variable  ${Cust_State_Ecomm}
+
+Initialize Suite Variables
+
+    ${Implicit_Wait_Time} =  Set Selenium Implicit Wait	15 seconds
+    set global variable  ${Implicit_Wait_Time}

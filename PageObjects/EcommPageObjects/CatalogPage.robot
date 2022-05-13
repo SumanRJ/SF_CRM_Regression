@@ -1,0 +1,61 @@
+*** Settings ***
+Documentation    All Objects Related To The Catalog Page Are Located Here
+Library               SeleniumLibrary
+
+*** Variables ***
+${Catalog_Customer_FirstName_Text}                   id=dwfrm_catalogrequest_firstname
+${Catalog_Customer_LastName_Text}                    id=dwfrm_catalogrequest_lastname
+${Catalog_Customer_Address1_Text}                    id=dwfrm_catalogrequest_address1
+${Catalog_Customer_City_Text}                        id=dwfrm_catalogrequest_city
+${Catalog_Customer_State_ListValue}                  id=dwfrm_catalogrequest_states_state
+${Catalog_Customer_Zipcode_Text}                     id=dwfrm_catalogrequest_zip
+${Catalog_Customer_PhoneNumber_Text}                 id=dwfrm_catalogrequest_phone
+${Catalog_Customer_Email_Text}                       id=dwfrm_catalogrequest_email
+${Catalog_Email_OptIn_Checkbox}                      id=dwfrm_catalogrequest_addToEmailList
+${Request_Catalog_Button}                            name=dwfrm_catalogrequest_request
+${Invalid_Address_Button}                            //*[@id="address-confirm-container"]/div[2]/div[3]/div/button
+
+*** Keywords ***
+Enter Customer First Name
+    Input Text    ${Catalog_Customer_FirstName_Text}    ${Cust_First_Name_Ecomm}
+
+Enter Customer Last Name
+    Input Text    ${Catalog_Customer_LastName_Text}    ${Cust_Last_Name_Ecomm}
+
+Enter Customer Address 1
+    Input Text    ${Catalog_Customer_Address1_Text}    ${Cust_Address1_Ecomm}
+
+Enter Customer City
+    Input Text    ${Catalog_Customer_City_Text}    ${Cust_City_Ecomm}
+
+Enter Customer State
+    ${Select_State_List}    Get WebElement         ${Catalog_Customer_State_ListValue}
+    Execute Javascript    arguments[0].selectedIndex = 47;     ARGUMENTS    ${Select_State_List}
+
+Enter Customer Zipcode
+    Input Text    ${Catalog_Customer_Zipcode_Text}    ${Cust_Zipcode_Ecomm}
+
+Enter Customer Email
+    Input Text    ${Catalog_Customer_Email_Text}    ${Cust_Email_Id_Ecomm}
+
+Enter Customer PhoneNumber
+    Input Text    ${Catalog_Customer_PhoneNumber_Text}    ${Cust_PhoneNumber_Ecomm}
+
+Click Email OptIn For The Customer
+    Select Checkbox    ${Catalog_Email_OptIn_Checkbox}
+
+Click Request Catalog Button
+    ${Request_Catalog}    Get WebElement    ${Request_Catalog_Button}
+    Execute Javascript    arguments[0].click();     ARGUMENTS    ${Request_Catalog}
+    ${Address_Confirm_Popup}=  Get Element Count   ${Invalid_Address_Button}
+
+    IF    ${Address_Confirm_Popup} > 0
+            Select Radio Button    group_name=badRadio    value=badAddressText
+            ${Select_Button}    Get WebElement    ${Invalid_Address_Button}
+            Execute Javascript    arguments[0].click();     ARGUMENTS    ${Select_Button}
+    END
+    #${Request_Catalog}    Get WebElement    ${Request_Catalog_Button}
+    #Execute Javascript    arguments[0].click();     ARGUMENTS    ${Request_Catalog}
+
+Verify Registration Successfull
+    Wait Until Page Contains    text=Your request has been submitted   timeout=15 seconds

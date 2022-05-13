@@ -74,6 +74,46 @@ Validate The Customer Contact Details Created In CtoConnect In Salesforce Throug
     Verify Customer ProSubType From Response And Verify Value Is Null
     Verify Customer PhoneNumber From Response Matches With  ${Cust_PhoneNumber_CtoConnect}
 
+Validate The Customer Contact Details Created Through Catalog Request In Ecomm In Salesforce Through API's
+    [Documentation]    The Customer Details Created For The Customer In The Ecomm Through Catalog Request Are Verified In SF For The Customer Number Passed
+    [Arguments]    ${Customer_Number}
+    Get The Salesforce Authorization Token
+    Make A Get Request To The Salesforce Contact API For The Ecomm Customer Created Through Guest Checkout And Verify The Response     ${Customer_Number}
+    Verify Customer Name From Response Matches With The Name From  ${Cust_Name_Ecomm}  ${Customer_Name_CRM}
+    Verify Customer Email From Response And Verify Value Matches With    ${Cust_Email_Id_Ecomm}    ${Customer_Email_CRM}
+    Verify Customer Type From Response And Verify Value Matches With    ${Cust_CustType_Ecomm}    ${Customer_CustType_CRM}
+    Verify Customer EcommID From Response And Verify Value Matches With CRM    ${Customer_EcommId_CRM}
+    Verify Customer IsPro From Response And Verify Value Matches With  ${Cust_Is_Pro_Ecomm}    ${Customer_IsPro_CRM}
+    Verify Customer Origin System From Response And Verify Value Matches With    ${Cust_OriginSystem_Ecomm}    ${Customer_OriginSystem_CRM}
+    Verify Customer Marketing Email Opt In Value From Response And Verify The Value Matches With  ${Customer_Number}    ${Cust_Marketing_Opt_In_Ecomm}    ${Customer_MarketOptIn_CRM}
+    Verify Customer Last System Updated From Response And Verify Value Matches With    ${Cust_LastSystemUpdated_Ecomm}    ${Customer_lastUpdatedSystem_CRM}
+
+    Run Keyword If  '${Cust_CustType_Ecomm}' == 'Homeowner'
+                    ...      Verify Customer ProSubType From Response And Verify Value Matches With  ${Cust_Pro_SubType_HO_SF_Expected}
+
+    Run Keyword If  '${Cust_CustType_Ecomm}' == 'Pro'
+                    ...      Verify Customer ProSubType From Response And Verify Value Matches With  ${Cust_Pro_SubType_Pro_SF_Expected}
+
+    Verify Customer Company Name From Response And Verify Value Matches With    ${Cust_CompanyName}   ${Customer_CompanyName_CRM}
+    Verify Preferred Store Number From Response Matches With  ${Customer_AssignedStore_CRM}
+    Verify Customer PhoneNumber From Response Matches With  ${Cust_PhoneNumber_Ecomm}
+
+Validate The Customer Contact Details Created In MyProject In Salesforce Through API's
+    [Documentation]    The Customer Details Created For The Customer In MyProject Are Verified In SF For The Customer Number Passed
+    [Arguments]    ${Customer_Number}
+    Get The Salesforce Authorization Token
+    Make A Get Request To The Salesforce Contact API For The MyProject Customer And Verify The Response     ${Customer_Number}
+    Verify Customer Name From Response Matches With The Name From  ${Cust_Name_MyProject}  ${Customer_Name_CRM}
+    Verify Customer Email From Response And Verify Value Matches With    ${Cust_Email_Id_MyProject}    ${Customer_Email_CRM}
+    Verify Customer Type From Response And Verify Value Matches With    ${Cust_CustType_MyProject}    ${Customer_CustType_CRM}
+    Verify Customer IsPro From Response And Verify Value Matches With  ${Cust_Is_Pro_MyProject}    ${Customer_IsPro_CRM}
+    Verify Customer Origin System From Response And Verify Value Matches With    ${Cust_OriginSystem_Expected}    ${Customer_OriginSystem_CRM}
+    Verify Customer Last System Updated From Response And Verify Value Matches With     ${Cust_LastSystemUpdated_Expected}    ${Customer_lastUpdatedSystem_CRM}
+    Verify Customer Marketing Email Opt In Value From Response And Verify The Value Matches With  ${Customer_Number}    ${Cust_Marketing_Opt_In_MyProject}    ${Customer_MarketOptIn_CRM}
+    Verify Customer Primary Store Number Value From Response And Verify The Value Matches With  ${Cust_Primary_Store_Expected}  ${Customer_AssignedStore_CRM}
+    Verify Customer ProSubType From Response And Verify Value Matches With  ${Cust_Pro_SubType_MyProject_SF_Expected}
+    Verify Customer PhoneNumber From Response Matches With  ${Cust_PhoneNumber_MyProject}
+
 Get The Salesforce Authorization Token
     [Documentation]    Creates a SalesForce Authorization Token And Sets The SF_Authorization_Header As A Global Variable
     
@@ -121,6 +161,26 @@ Make A Get Request To The Salesforce Contact API For The Ecomm Customer Created 
     [Arguments]    ${Customer_Number}
     ${SF_Query_URL} =  set variable            https://flooranddecor--devint.my.salesforce.com/services/data/v50.0/query/
     ${SF_Contact_Query} =  CATENATE  SEPARATOR=+  q=SELECT  Name,  Email,  Phone,  Customer_Type__c,  Company_Name_Migration__c,  PRO__c,  ecommID__c,  Last_System_Updated__c,  Origin_System__c,  Preferred_Store_Number__c,  Type_of_Pro__c  FROM  Contact  WHERE  CUSTOMERNUMBER__c='${Customer_Number}'
+    ${GET_SF_Contact_Response} =  Get  url=${SF_Query_URL}  params=${SF_Contact_Query}  headers=${SF_Authorization_Header}  expected_status=any
+    Status Should Be    200    ${GET_SF_Contact_Response}
+    set suite variable  ${GET_SF_Contact_Response}
+    set global variable  ${SF_Query_URL}
+
+Make A Get Request To The Salesforce Contact API For The MyProject Customer And Verify The Response
+    [Documentation]    Sends A Get Request To The SalesForce Query URL By Passing A Contact Query And Verifies Response Is Successfull
+    [Arguments]    ${Customer_Number}
+    ${SF_Query_URL} =  set variable            https://flooranddecor--devint.my.salesforce.com/services/data/v50.0/query/
+    ${SF_Contact_Query} =  CATENATE  SEPARATOR=+  q=SELECT  Name,  Email,  Phone,  Customer_Type__c,  Company_Name_Migration__c,  PRO__c,  ecommID__c,  Last_System_Updated__c,  Origin_System__c,  Primary_Store_Number__c,  Type_of_Pro__c  FROM  Contact  WHERE  CUSTOMERNUMBER__c='${Customer_Number}'
+    ${GET_SF_Contact_Response} =  Get  url=${SF_Query_URL}  params=${SF_Contact_Query}  headers=${SF_Authorization_Header}  expected_status=any
+    Status Should Be    200    ${GET_SF_Contact_Response}
+    set suite variable  ${GET_SF_Contact_Response}
+    set global variable  ${SF_Query_URL}
+
+Make A Get Request To The Salesforce Contact API For The IME Customer And Verify The Response
+    [Documentation]    Sends A Get Request To The SalesForce Query URL By Passing A Contact Query For IME Customer And Verifies Response Is Successfull
+    [Arguments]    ${Customer_Number}
+    ${SF_Query_URL} =  set variable            https://flooranddecor--devint.my.salesforce.com/services/data/v50.0/query/
+    ${SF_Contact_Query} =  CATENATE  SEPARATOR=+  q=SELECT  Name,  Email,  Phone,  Customer_Type__c,  Company_Name_Migration__c,  PRO__c,  ecommID__c,  Last_System_Updated__c,  Origin_System__c,  Primary_Store_Number__c,  Type_of_Pro__c  FROM  Contact  WHERE  CUSTOMERNUMBER__c='${Customer_Number}'
     ${GET_SF_Contact_Response} =  Get  url=${SF_Query_URL}  params=${SF_Contact_Query}  headers=${SF_Authorization_Header}  expected_status=any
     Status Should Be    200    ${GET_SF_Contact_Response}
     set suite variable  ${GET_SF_Contact_Response}

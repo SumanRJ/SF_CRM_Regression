@@ -4,19 +4,19 @@ Library               SeleniumLibrary
 
 *** Variables ***
 ${Accept_Cookies_Button}                    xpath://*[@id="onetrust-accept-btn-handler"]
-${Catalog_Close_Button}                     xpath:/html/body/div[10]/div/button
+${Catalog_Close_Button}                     xpath:/html/body/div[11]/div/button
 ${Newsletter_FirstName_Text}                //*[@id="newsletter_firstname"]
 ${Newsletter_LastName_Text}                 //*[@id="newsletter_lastname"]
 ${Newsletter_Email_Text}                    //*[@id="newsletter_email"]
 ${Newsletter_CustType_HO_RadioButton}       //*[@id="homeowner"]
 ${Newsletter_CustType_Pro_RadioButton}       //*[@id="professional"]
 ${Newsletter_SignUp_Button}                  //*[@id="submitBtn-m"]
-
+${Request_Catalog_Link}                     link:Request a Catalog
 
 
 *** Keywords ***
 Open The Ecomm App On The Chrome Browser
-    OPEN BROWSER  ${ECOMM_URL}  ${BROWSER}    alias=My_Chrome    options=add_argument("--disable-popup-blocking"); add_argument("--disable-notifications"); add_argument("--disable-infobars"); add_argument("--disable-geolocation")
+    OPEN BROWSER  ${ECOMM_URL}  ${BROWSER}    alias=My_Chrome    options=add_argument("--disable-popup-blocking"); add_argument("--disable-notifications"); add_argument("--disable-infobars"); add_argument("--disable-geolocation"); add_experimental_option('excludeSwitches', ['enable-logging'])
     MAXIMIZE BROWSER WINDOW
 
 Click Accept Cookies On The Ecomm Site
@@ -78,4 +78,8 @@ Scroll To Element
     ${x}=        Get Horizontal Position  ${locator}
     ${y}=        Get Vertical Position    ${locator}
     Execute Javascript  window.scrollTo(${x}, ${y})
- 
+
+Click On The Request Catalog Link
+    #Click Link    ${Request_Catalog_Link}
+    ${Catalog_Link}    Get WebElement    ${Request_Catalog_Link}
+    Execute Javascript    arguments[0].click();     ARGUMENTS    ${Catalog_Link}

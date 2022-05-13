@@ -125,7 +125,44 @@ Verify The Customer Contact Details In CRM Matches With Values Created In Ecomm 
     Get EcommID Of The Customer In CRM
     Get The Customer Number Of The Customer From The Response
     Get The Assigned Store Number From The Response
-    
+
+Verify The Customer Contact Details In CRM Matches With Values Created In Ecomm Through Catalog Request
+    [Documentation]  The Customer Details Created In ECOMM Through Catalog Request Are Verified In CRM For The Customer Email Passed
+
+    Verify FirstName LastName From The Response Matches With The Values    ${Cust_First_Name_Ecomm}    ${Cust_Last_Name_Ecomm}
+    Verify Email From The Response Matches With The Value    ${Cust_Email_Id_Ecomm}
+    Verify CustomerType From The Response Matches With The Value    ${Cust_CustType_Ecomm}
+    Verify IsPro Value From The Response Matches With The Value    ${Cust_Is_Pro_Ecomm}
+    Verify Customer EmailMarketingOptIn Value From The Response Matches With The Value    ${Cust_Marketing_Opt_In_Ecomm}
+    Verify Customer OriginSystem Value From The Response Matches With The value  ${Cust_OriginSystem_Ecomm}
+    Verify Customer LastUpdatedSystem Value From The Response Matches With The value   ${Cust_LastSystemUpdated_Ecomm}
+
+    Run Keyword If  '${Cust_CustType_Ecomm}' == 'Homeowner'
+                    ...  Verify Customer ProSubType Value From The Response Matches With The Value    ${Cust_Pro_SubType_HO_CRM_Expected}
+
+    Run Keyword If  '${Cust_CustType_Ecomm}' == 'Pro'
+                    ...  Verify Customer ProSubType Value From The Response Matches With The Value    ${Cust_Pro_SubType_Pro_CRM_Expected}
+
+    Verify Customer CompanyName From Response Matches With The Value    ${Cust_CompanyName}
+    Get EcommID Of The Customer In CRM
+    Get The Customer Number Of The Customer From The Response
+    Get The Assigned Store Number From The Response
+
+Verify The Customer Contact Details In CRM Matches With Values Created In MyProject Through Customer Creation
+    [Documentation]  The Customer Details Created In MyProject Are Verified In ES CRM For The Customer
+
+    Verify FirstName LastName From The Response Matches With The Values    ${Cust_First_Name_MyProject}    ${Cust_Last_Name_MyProject}
+    Verify Email From The Response Matches With The Value    ${Cust_Email_Id_MyProject}
+    Verify CustomerType From The Response Matches With The Value    ${Cust_CustType_MyProject}
+    Verify IsPro Value From The Response Matches With The Value    ${Cust_Is_Pro_MyProject}
+    Verify Customer EmailMarketingOptIn Value From The Response Matches With The Value    ${Cust_Marketing_Opt_In_MyProject}
+    Verify Customer OriginSystem Value From The Response Matches With The value  ${Cust_OriginSystem_Expected}
+    Verify Customer LastUpdatedSystem Value From The Response Matches With The value   ${Cust_LastSystemUpdated_Expected}
+    Verify Customer ProSubType Value From The Response Matches With The Value    ${Cust_Pro_SubType_MyProject_CRM_Expected}
+    Verify Customer CompanyName From Response Matches With The Value    ${Cust_CompanyName_MyProject}
+    Get EcommID Of The Customer In CRM
+    Get The Assigned Store Number From The Response
+
 Delete The Customer From CRM Through Through API
     [Documentation]    Deletes The Customer Number From CRM
     [Arguments]    ${Customer_Number}

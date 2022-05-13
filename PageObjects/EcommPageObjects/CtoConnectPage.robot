@@ -10,11 +10,11 @@ ${Email_Text}                        id:signup_email
 ${Homeowner_RadioButton}             id:signup_homeowner
 ${Pro_RadioButton}                   id:signup_pro
 ${Email_OptIn_Checkbox}              id:signup_optin
-${Next_Button}                       xpath:/html/body/div[10]/div/div/div/div[1]/div[2]/div/form/div[5]/button
+${Next_Button}                       xpath:/html/body/div[11]/div/div/div/div[1]/div[2]/div/form/div[5]/button
 ${PhoneNumber_Text}                  id:create_phone
 ${Password_Text}                     id:create_password
 ${Password_ConfirmText}              id:create_confirmPassword
-${Create_Contact_Button}             xpath:/html/body/div[10]/div/div/div/div[2]/div[2]/div[2]/form/div[4]/button[2]
+${Create_Contact_Button}             xpath:/html/body/div[11]/div/div/div/div[2]/div[2]/div[2]/form/div[4]/button[2]
 ${Login_Link}                        link:Login
 
 *** Keywords ***

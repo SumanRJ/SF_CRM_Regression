@@ -1,0 +1,36 @@
+*** Settings ***
+Documentation   All The Objects And The Opertions Related To The MyProject Login Screen Are Displayed Here
+
+Library          SeleniumLibrary
+
+
+*** Variables ***
+${MyProject_UserName_Text}          xpath://input[@name='username']
+${MyProject_Password_Text}          xpath://input[@name='password']
+${MyProject_Store_Select}           //ion-select[@id='login-store']
+${MyProject_Login_Button}           //ion-button[@type='submit']
+
+*** Keywords ***
+
+Verify Login Page Is Displayed
+    Wait Until Page Contains Element  ${MyProject_UserName_Text}
+
+Enter MyProject UserName
+    [Arguments]  ${Username}
+    Input Text    ${MyProject_UserName_Text}    ${Username}
+
+Enter MyProject Password
+    [Arguments]  ${Password}
+    Input Password    ${MyProject_Password_Text}    ${Password}
+
+Enter MyProject Store
+    [Arguments]  ${Store}
+    ${Select_Store_Input}    Get WebElement           ${MyProject_Store_Select}
+    Execute Javascript    arguments[0].value = 104;     ARGUMENTS    ${Select_Store_Input}
+
+Click Login Button
+    Click Element    ${MyProject_Login_Button}
+    sleep  5 seconds
+    Press Keys    None    ESC
+    Wait Until Page Contains Element  //*[@id="main"]/div/ion-content/ion-grid/ion-row[4]/ion-col/ion-button  timeout=10 seconds
+    #Sleep    30 seconds

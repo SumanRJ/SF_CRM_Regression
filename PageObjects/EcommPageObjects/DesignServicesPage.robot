@@ -25,7 +25,9 @@ ${Marketing_OptIn_CheckBox}             id:ds-optin-checkbox
     
 Click On Design Services Header In The Ecomm Home Page
     Click Element    ${Design_Services_Header}
-    
+    #${Design_Services_H}    Get WebElement    ${Design_Services_Header}
+    #Execute Javascript    arguments[0].click();     ARGUMENTS    ${Design_Services_H}
+
 Click On Design Appointment
     Click Link    ${Design_Appointment_Link}
     
@@ -94,7 +96,7 @@ Click On InStore
     #Click Button    id:in-store
     
 Select Available Date From Calendar
-    ${Calendar_Date_Button}    Get WebElement    id:dsCalCellBtn28
+    ${Calendar_Date_Button}    Get WebElement    id:dsCalCellBtn24
     Execute Javascript    arguments[0].click();     ARGUMENTS    ${Calendar_Date_Button}
 
 Select Available Time From Calendar

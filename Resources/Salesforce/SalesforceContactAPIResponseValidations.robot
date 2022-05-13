@@ -138,3 +138,9 @@ Verify Customer PhoneNumber From Response Matches With
     ${PhoneNumber_LastFour_SF} =	Get Substring	${Customer_PhoneNumber_SF}	 -4	
 
     run keyword and continue on failure  Should Be Equal As Strings  ${PhoneNumber_LastFour_SF}  ${PhoneNumber_LastFour_Ecomm}
+
+Verify Customer Type From Response And Verify Value Is Homeowner
+    [Arguments]     ${Customer_Type}
+    ${Customer_Type_SF} =  set variable  ${GET_SF_Contact_Response.json()['records'][0]["Customer_Type__c"]}
+    log  ${Customer_Type_SF}
+    run keyword and continue on failure  Should Be Equal As Strings  ${Customer_Type_SF}  ${Customer_Type}  ignore_case=True
