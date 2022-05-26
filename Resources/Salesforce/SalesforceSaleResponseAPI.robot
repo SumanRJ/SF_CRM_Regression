@@ -13,6 +13,7 @@ ${expected_sampleflag1}  ${false}
 ${expected_sampleflag2}  ${false}
 ${expected_customer_withoutquote}      104075499
 ${expected_customer_withquote}         910002267
+${expected_procustomer_withquote}      104075532
 ${expected_moQuoteId__c}          MQ104HJKAUEFX3K
 ${expected_qty1}        ${10.0}
 ${expected_qty2}        ${5.0}
@@ -22,11 +23,13 @@ ${expected_contractor}  0032900000ZwDXPAA3
 ${expected_stage}       Purchasing
 ${expected_convertedflag}   ${false}
 ${response3}            None
+${expected_event_points}  ${33.5}
 
 
-${params_opportunity_withoutquote}=   q=SELECT+StageName,+TotalSales__c,+IsConverted__c+FROM+Opportunity+WHERE+Id=%270062900000DjiMF%27
-${params_opportunity_withquote} =   q=SELECT+StageName,+TotalSales__c,+Percent_Converted__c,+Total_Project_Room_Count__c,+Remaining_Project_Room_Count__c,+Estimated_Remaining_Value__c,+IsConverted__c+FROM+Opportunity+WHERE+Id=%270062900000Dj7qD%27
-*** Keywords *** 
+##${params_opportunity_withoutquote}=   q=SELECT+StageName,+TotalSales__c,+IsConverted__c+FROM+Opportunity+WHERE+Id=%270062900000DjiMF%27
+##${params_opportunity_withquote} =   q=SELECT+StageName,+TotalSales__c,+Percent_Converted__c,+Total_Project_Room_Count__c,+Remaining_Project_Room_Count__c,+Estimated_Remaining_Value__c,+IsConverted__c+FROM+Opportunity+WHERE+Id=%270062900000DjkVs%27
+${params_pointevents}=                         q=SELECT+Points__c+from+Point_Event__c+where+Sale_Customer_Number__c+=+%27104075532%27
+*** Keywords ***
 
 Initialize Sale Data
     [arguments]  ${expected_customer}  ${expected_amount}
@@ -37,9 +40,9 @@ Initialize Sale Data
     ${Timestamp} =  Evaluate    '{dt.month}{dt.day}{dt.year}{dt.hour}{dt.minute}{dt.second}'.format(dt=datetime.datetime.now())    modules=datetime
     log  ${Timestamp}
     ${expected_transaction_id} =  Convert To Integer  ${Timestamp}
-    Set Test Variable    ${expected_transaction_id}    
+    Set Test Variable    ${expected_transaction_id}
     &{body}=  Create Dictionary
-        
+
         ...    customerNumber__c              ${expected_customer}
         ...    pickupCustomerNumber__c        null
         ...    transactionNumber__c           ${expected_transaction_id}
@@ -49,22 +52,26 @@ Initialize Sale Data
         ...    storeNum__c                    ${expected_store}
         ...    associateId__c                 102
         ...    associateName__c               System Administrator
-        ...    transactionLines__c            [{"skuNumber" : "100112689","quantity" : 10,"eachPrice" : 0.85,"originalTransactionNumber" : "8888901591705673","originalTransactionTimestamp" : "","orderNumber" : "RB078901591706894","sample" : false},{"skuNumber" : "100584390","quantity" : 5,"eachPrice" : 5.0,"originalTransactionNumber" : "8888901591705673","originalTransactionTimestamp" : "","orderNumber" : "RB078901591706894","sample" : false}]           
+        ...    transactionLines__c            [{"skuNumber" : "100112689","quantity" : 10,"eachPrice" : 0.85,"originalTransactionNumber" : "8888901591705673","originalTransactionTimestamp" : "","orderNumber" : "RB078901591706894","sample" : false},{"skuNumber" : "100584390","quantity" : 5,"eachPrice" : 5.0,"originalTransactionNumber" : "8888901591705673","originalTransactionTimestamp" : "","orderNumber" : "RB078901591706894","sample" : false}]
         ...    sample__c                      ${expected_sampleflag1}
         ...    contractor_number__c           0101010802
     set suite variable  ${body}
-    
+
 Initialize Sale Data With Quote
-    [arguments]  ${expected_customer}  ${expected_amount}
+    [arguments]  ${expected_customer}  ${expected_amount}  ${expected_moQuoteId__c}
     ${expected_customer} =  Set Variable  ${expected_customer}
     Set Test Variable  ${expected_customer}
     ${expected_written_amount} =  Set Variable    ${expected_amount}
-    Set Test Variable    ${expected_written_amount}    
+    Set Test Variable    ${expected_written_amount}
     ${Timestamp} =  Evaluate    '{dt.month}{dt.day}{dt.year}{dt.hour}{dt.minute}{dt.second}'.format(dt=datetime.datetime.now())    modules=datetime
     log  ${Timestamp}
     ${expected_transaction_id} =  Convert To Integer  ${Timestamp}
     Set Test Variable    ${expected_transaction_id}
-    &{body}=  Create Dictionary 
+
+    ${expected_moQuoteId__c} =  Set Variable  ${expected_moQuoteId__c}
+    Set Test Variable  ${expected_moQuoteId__c}
+
+    &{body}=  Create Dictionary
     ...    customerNumber__c              ${expected_customer}
     ...    pickupCustomerNumber__c        null
     ...    transactionNumber__c           ${expected_transaction_id}
@@ -74,7 +81,7 @@ Initialize Sale Data With Quote
     ...    storeNum__c                    ${expected_store}
     ...    associateId__c                 102
     ...    associateName__c               System Administrator
-    ...    transactionLines__c            [{"skuNumber" : "100112689","quantity" : 10,"eachPrice" : 0.85,"originalTransactionNumber" : "8888901591705673","originalTransactionTimestamp" : "","orderNumber" : "RB078901591706894","sample" : false},{"skuNumber" : "100584390","quantity" : 5,"eachPrice" : 5.0,"originalTransactionNumber" : "8888901591705673","originalTransactionTimestamp" : "","orderNumber" : "RB078901591706894","sample" : false}]           
+    ...    transactionLines__c            [{"skuNumber" : "100112689","quantity" : 10,"eachPrice" : 0.85,"originalTransactionNumber" : "8888901591705673","originalTransactionTimestamp" : "","orderNumber" : "RB078901591706894","sample" : false},{"skuNumber" : "100584390","quantity" : 5,"eachPrice" : 5.0,"originalTransactionNumber" : "8888901591705673","originalTransactionTimestamp" : "","orderNumber" : "RB078901591706894","sample" : false}]
     ...    sample__c                      ${expected_sampleflag1}
     ...    contractor_number__c           0101010802
     ...    moQuoteId__c                   ${expected_moQuoteId__c}
@@ -87,23 +94,23 @@ Update Total Sale Value To Zero On Opportunity Object
     Status Should Be    204      ${opportunity_response}
 
 Post The Sale Data Through API
-    
+
     log   ${body}
     ${response2}=   POST   https://flooranddecor--devint.my.salesforce.com/services/data/v41.0/sobjects/newsale__e  json=${body}   headers=${SF_Authorization_Header}  expected_status=201
-    log   ${response2} 
+    log   ${response2}
     ${actual_response_status}  Set variable   ${response2.json()['success']}
     Should be True   ${actual_response_status}
     Sleep  1m
-    
+
 Make A Get Request To Get The Sale Data In Salesforce And Verify The Response
      ${response3}   GET   https://flooranddecor--devint.my.salesforce.com/services/data/v52.0/query/  headers=${SF_Authorization_Header}   params=q=SELECT+Id,+Sale__r.Sample__c,+Sale__r.CSTAMT__c,+Sale__r.Contractor_Number__c,+Sale__r.CSCUST__c,+Sale__r.Project__c,Sale__r.CSSTOR__c,+Sale__r.POSTRANSACTION__c,+Total__c,+SKU__c,+Unit_Price__c,+Quantity__c+FROM+JDA_Line__c+WHERE+Sale__r.POSTRANSACTION__c+=+%27${expected_transaction_id}%27   expected_status=200
     log   ${response3}
     Status Should Be    200
     Set Suite Variable    ${response3}
-    
+
 Veirfy Sale Details From The Response Matches With Sale Data In Salesforce
     ${actual_transaction_id}  Set variable   ${response3.json()['records'][0]['Sale__r']['POSTRANSACTION__c']}
-    Run Keyword And Continue On Failure  Should Be Equal As Strings  ${actual_transaction_id}  ${expected_transaction_id} 
+    Run Keyword And Continue On Failure  Should Be Equal As Strings  ${actual_transaction_id}  ${expected_transaction_id}
     ${actual_written_amount}  Set variable   ${response3.json()['records'][0]['Sale__r']['CSTAMT__c']}
     Run Keyword And Continue On Failure  Should be equal As Numbers  ${expected_written_amount}  ${actual_written_amount}
     ${actual_store}  Set variable   ${response3.json()['records'][0]['Sale__r']['CSSTOR__c']}
@@ -130,7 +137,7 @@ Veirfy Sale Details From The Response Matches With Sale Data In Salesforce
     Run Keyword And Continue On Failure  Should be equal  ${expected_unitprice1}  ${actual_unitprice1}
     ${actual_unitprice2}  Set variable   ${response3.json()['records'][1]['Unit_Price__c']}
     Run Keyword And Continue On Failure  Should be equal  ${expected_unitprice2}  ${actual_unitprice2}
-    
+
 Make A Get Request To Get The Opportunity Data In Salesforce And Verify Stage Is Purchasing And Converted Is False
     [arguments]  ${param_opportunity}
     ${response5}   GET   https://flooranddecor--devint.my.salesforce.com/services/data/v50.0/query/  params=${param_opportunity}  headers=${SF_Authorization_Header}   expected_status=200
@@ -153,8 +160,20 @@ Make A Get Request To Get The Opportunity Data In Salesforce And Verify Stage Is
     ${actual_saleamount}  Set variable   ${response5.json()['records'][0]['TotalSales__c']}
     Run Keyword And Continue On Failure  Should be equal As Numbers  ${expected_written amount}  ${actual_saleamount}
 
-Make A Get Request To Validate Quote Status Is Tendered
-    ${response6}   GET   https://flooranddecor--devint.my.salesforce.com/services/apexrest/v1/quote/0Q029000000CUML?  headers=${SF_Authorization_Header}   expected_status=200
+Make A Get Request To Validate Quote Status Is Tendered for Homeowner
+    ${response6}   GET   https://flooranddecor--devint.my.salesforce.com/services/apexrest/v1/quote/0Q029000000KzLj?  headers=${SF_Authorization_Header}   expected_status=200
     log   ${response6}
     ${quote_status}  Set variable   ${response6.json()['quote']['Status__c']}
     Should be equal  Tendered  ${quote_status}
+
+Make A Get Request To Validate Quote Status Is Tendered for Pro
+    ${response6}   GET   https://flooranddecor--devint.my.salesforce.com/services/apexrest/v1/quote/0Q029000000KzOE?  headers=${SF_Authorization_Header}   expected_status=200
+    log   ${response6}
+    ${quote_status}  Set variable   ${response6.json()['quote']['Status__c']}
+    Should be equal  Tendered  ${quote_status}
+
+Make A Get Request To Validate Point Events for Pro
+    ${response7}   GET   https://flooranddecor--devint.my.salesforce.com/services/data/v53.0/query/  params=${params_pointevents}   headers=${SF_Authorization_Header}  expected_status=200
+    log   ${response7}
+    ${actual_eventpoints}  Set variable  ${response7.json()['records'][0]['Points__c']}
+    Should be equal  ${expected_event_points}  ${actual_eventpoints}
