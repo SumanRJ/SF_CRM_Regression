@@ -25,13 +25,14 @@ Make A Get Request To ES CRM API TO Get Contact Details By Email
     set suite variable  ${Customer_Response}
     
 Make A Get Request To The ES CRM API To Get The Customer Contact Details
-    [Documentation]  Sends A Get Request To The ES CRM Search CustomerNumber API And Verifies Response Returned Is Successfull.
+    [Documentation]  Sends A Get Request To The ES CRM Search CustomerNumber API And Returns The Response Object.
     [Arguments]     ${Customer_Number}
     
     ${Customer_Param} =  convert to string  customerNumber=${Customer_Number}
     ${Customer_Response} =  GET   http://fd-dcwebcon1-dev.floordecor.com:8090/es/search-customernumber  params=${Customer_Param}
     should be true  ${Customer_Response.status_code} == 200
     set suite variable  ${Customer_Response}
+    [Return]  ${Customer_Response}
     
 Verify The Customer Contact Details In CRM Matches With Values Created In Cto Connect
     [Documentation]  The Customer Details Created In Cto Connect Are Verified In CRM For The Customer Number Passed

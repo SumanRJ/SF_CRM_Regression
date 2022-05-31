@@ -23,10 +23,10 @@ Navigate To Design Services Schedule Appointment Page
     
 Enter The Customer Details In The Design Appointment Page
     Select The Store For Design Appointment
-    DesignServicesPage.Enter Customer FirstName
-    DesignServicesPage.Enter Customer LastName
-    DesignServicesPage.Enter Customer Email
-    DesignServicesPage.Enter Customer PhoneNumber
+    DesignServicesPage.Enter Customer FirstName   ${Cust_First_Name_Ecomm}
+    DesignServicesPage.Enter Customer LastName    ${Cust_Last_Name_Ecomm}
+    DesignServicesPage.Enter Customer Email  ${Cust_Email_Id_Ecomm}
+    DesignServicesPage.Enter Customer PhoneNumber  ${Cust_PhoneNumber_Ecomm}
     Run Keyword If  '${Cust_CustType_Ecomm}' == 'Homeowner'
                     ...  DesignServicesPage.Select Customer Type As Homeowner  
     
@@ -34,7 +34,7 @@ Enter The Customer Details In The Design Appointment Page
                     ...  DesignServicesPage.Select Customer Type As Pro  
     
     Run Keyword If  '${Cust_CustType_Ecomm}' == 'Pro'
-                    ...  DesignServicesPage.Select ProSubType And Enter The Company Name
+                    ...  DesignServicesPage.Select ProSubType And Enter The Company Name  ${Cust_Pro_SubType}  ${Cust_CompanyName}
     
     DesignServicesPage.Select Marketing Email OptIn Checkbox
     DesignServicesPage.Click Submit Button
@@ -56,3 +56,38 @@ Confirm And Submit The Design Appointment
     Click Next To Navigate To Project Details
     Click Next To Confirm The Details
     Click On Confirm And Submit To Confirm The Appointment
+
+Update Customer Data And Schedule Appointment In Ecomm Design Appointment
+    [Arguments]     ${Customer_Data_Dict}
+    Navigate To Design Services Schedule Appointment Page
+    Update The Customer Details In The Design Appointment Page  ${Customer_Data_Dict}
+    Select Design Appointment InStore And Select Time
+    Confirm And Submit The Design Appointment
+    Sleep    10s
+
+Update The Customer Details In The Design Appointment Page
+    [Arguments]  ${Customer_Data_Dict}
+    Select The Store For Design Appointment
+    DesignServicesPage.Enter Customer FirstName  ${Customer_Data_Dict['FirstName']}
+    DesignServicesPage.Enter Customer LastName  ${Customer_Data_Dict['LastName']}
+    DesignServicesPage.Enter Customer Email     ${Customer_Data_Dict['Email']}
+    DesignServicesPage.Enter Customer PhoneNumber   ${Customer_Data_Dict['PhoneNumber']}
+    Run Keyword If  '${Customer_Data_Dict['CustomerType']}' == 'Homeowner'
+                    ...  DesignServicesPage.Select Customer Type As Homeowner
+
+    Run Keyword If  '${Customer_Data_Dict['CustomerType']}' == 'Pro'
+                    ...  DesignServicesPage.Select Customer Type As Pro
+
+    Run Keyword If  '${Customer_Data_Dict['CustomerType']}' == 'Pro'
+                    ...  DesignServicesPage.Select ProSubType And Enter The Company Name  ${Customer_Data_Dict['ProSubType']}  ${Customer_Data_Dict['CompanyName']}
+
+    IF    '${Customer_Data_Dict['EmailOptIn']}' == 'True'
+         DesignServicesPage.Select Marketing Email OptIn Checkbox
+    END
+
+    IF    '${Customer_Data_Dict['EmailOptIn']}' == 'False'
+         DesignServicesPage.UnSelect Marketing Email OptIn Checkbox
+    END
+    #DesignServicesPage.Select Marketing Email OptIn Checkbox
+
+    DesignServicesPage.Click Submit Button

@@ -19,11 +19,12 @@ Close The MyProject App
 
 Login Into MyProject
     [Arguments]     ${Username}     ${Password}   ${Store}
-    Verify Login Page Is Displayed
+    Verify MyProject Login Page Is Displayed
     Enter MyProject UserName    ${Username}
     Enter MyProject Password    ${Password}
     Enter MyProject Store       ${Store}
-    Click Login Button
+    Sleep    3 seconds
+    Click MyProject Login Button
 
 
 Register A New Customer Through My Project As
@@ -51,5 +52,34 @@ Register A New Customer Through My Project As
          Select Customer Pro SubType   ${Cust_Pro_SubType_MyProject}
          Input Company Name     ${Cust_CompanyName_MyProject}
     END
+    Click Create Customer On The Add New Customer
+    Sleep    5 seconds
+
+Register A New Customer Through My Project
+    [Arguments]  ${Customer_Data_Dict}
+    Verify MyProject Welcome Screen
+    Click on the Search Customers, Quotes, Projects button
+    Click Create New Customer Button
+    Input First Name    ${Customer_Data_Dict['FirstName']}
+    Input Last Name    ${Customer_Data_Dict['LastName']}
+    Input Phone Number    ${Customer_Data_Dict['PhoneNumber']}
+    Input Email Address    ${Customer_Data_Dict['Email']}
+    IF    '${Customer_Data_Dict['EmailOptIn']}' == 'True'
+        Select Email Opt In
+    ELSE
+        UnSelect Email Opt In
+    END
+    IF    '${Customer_Data_Dict['CustomerType']}' == 'Homeowner'
+         Click Customer Type Drop Down
+         Click Custmer Type Homeowner
+         Input Company Name     ${Customer_Data_Dict['CompanyName']}
+    END
+    IF    '${Customer_Data_Dict['CustomerType']}' == 'Pro'
+         Click Customer Type Drop Down
+         Click Customer Type Pro
+         Select Customer Pro SubType   ${Customer_Data_Dict['ProSubType']}
+         Input Company Name     ${Customer_Data_Dict['CompanyName']}
+    END
+    Capture Page Screenshot     MyProject_Customer_Details.png
     Click Create Customer On The Add New Customer
     Sleep    5 seconds

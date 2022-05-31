@@ -26,6 +26,7 @@ ${SF_USERNAME}                                 suman.juvvadi@flooranddecor.com
 
 
 
+
 *** Test Cases ***
 Verify Customer Registration As Homeowner In Ecomm Through Design Scheduler
     [Documentation]  Register a new customer as homeowner In Ecomm Through Design Scheduler and verify the details in CRM and Salesforce Through API's

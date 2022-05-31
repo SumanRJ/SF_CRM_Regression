@@ -13,8 +13,9 @@ Resource        ../../PageObjects/EcommPageObjects/CatalogPage.robot
 Open The Staging Ecomm
 
     Open The Ecomm App On The Chrome Browser
+    #Add Sign In Details On The PopUp
     Click Accept Cookies On The Ecomm Site
-    Close The Catalog Popup
+    #Close The Catalog Popup
 
 
 Register A Customer As

@@ -45,3 +45,29 @@ Register A Customer On Cto Connect As
     Click Submit Button
     Verify Login Page Is Displayed
     #Close The Catalog Popup
+
+Register A Customer On Cto Connect
+    [Documentation]    Register A Customer As Either Homeowner/Pro In Cto C
+    [Arguments]  ${CustType}  ${Cust_Data_Dict}
+    Enter FirstName In CtoConnect  ${Cust_Data_Dict['FirstName']}
+    Enter LastName In CtoConnect    ${Cust_Data_Dict['LastName']}
+    Enter Email In CtoConnect   ${Cust_Data_Dict['EmailId']}
+    Run Keyword If  '${Cust_Data_Dict['CustomerType']}' == 'Homeowner'
+                    ...  Select Customer Type As Homeowner
+
+    Run Keyword If  '${Cust_Data_Dict['CustomerType']}' == 'Pro'
+                    ...  Select Customer Type As Pro
+
+    Run Keyword If  ${Cust_Data_Dict['EmailOptIn']} == False
+                    ...  ClickEmailOptIn
+
+    Run Keyword If  ${Cust_Data_Dict['EmailOptIn']} == True
+                    ...  Log    Marketing Email OptIn Is Already Selected
+
+    Click Next To Enter Customer Phone Details
+    Verify Contact Phone Details Page Is Displayed
+    Enter Phone In CtoConnect   ${Cust_Data_Dict['PhoneNumber']}
+    Enter Password In CtoConnect    ${Cust_Data_Dict['Password']}
+    Enter Confirm Password In CtoConnect    ${Cust_Data_Dict['Password']}
+    Click Submit Button
+    Verify Login Page Is Displayed

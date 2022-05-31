@@ -66,5 +66,26 @@ Click Submit Button
         ${Submit_Button}    Get WebElement    ${Create_Contact_Button}
         Execute Javascript    arguments[0].click();     ARGUMENTS    ${Submit_Button}
 
+Enter FirstName In CtoConnect
+    [Arguments]  ${Cust_FirstName}
+    Input Text    ${FirstName_Text}   ${Cust_FirstName}
 
-    
+Enter LastName In CtoConnect
+    [Arguments]  ${Cust_LastName}
+    Input Text    ${LastName_Text}    ${Cust_LastName}
+
+Enter Email In CtoConnect
+    [Arguments]  ${Cust_Email}
+    Input Text    ${Email_Text}    ${Cust_Email}
+
+Enter Phone In CtoConnect
+    [Arguments]  ${Cust_Phone}
+    Input Text    ${PhoneNumber_Text}    ${Cust_Phone}
+
+Enter Password In CtoConnect
+    [Arguments]  ${Cust_Password}
+    Input Password    ${Password_Text}    ${Cust_Password}
+
+Enter Confirm Password In CtoConnect
+    [Arguments]  ${Cust_Password}
+    Input Password    ${Password_ConfirmText}    ${Cust_Password}

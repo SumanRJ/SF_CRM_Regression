@@ -21,7 +21,7 @@ Open The Ecomm App On The Chrome Browser
 
 Click Accept Cookies On The Ecomm Site
 
-    ${Accept_Cookie_Count} =  get element count  ${Accept_Cookies_Button}
+    ${Accept_Cookie_Count} =  SeleniumLibrary.Get Element Count  ${Accept_Cookies_Button}
 
     #${Accept_Cookies} =  Get WebElement  ${Accept_Cookies_Button}
     Run Keyword If    ${Accept_Cookie_Count} == 1
@@ -30,7 +30,7 @@ Click Accept Cookies On The Ecomm Site
 
 Close The Catalog Popup
 
-    ${Catalog_Close_Count} =  get element count  ${Catalog_Close_Button}
+    ${Catalog_Close_Count} =  SeleniumLibrary.Get Element Count  ${Catalog_Close_Button}
     #${Catalog_Close} =  get webelement  ${Catalog_Close_Button}
     Run Keyword If  ${Catalog_Close_Count} == 1
                       ...   click element  ${Catalog_Close_Button}
@@ -83,3 +83,4 @@ Click On The Request Catalog Link
     #Click Link    ${Request_Catalog_Link}
     ${Catalog_Link}    Get WebElement    ${Request_Catalog_Link}
     Execute Javascript    arguments[0].click();     ARGUMENTS    ${Catalog_Link}
+

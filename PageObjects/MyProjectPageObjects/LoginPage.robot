@@ -12,7 +12,7 @@ ${MyProject_Login_Button}           //ion-button[@type='submit']
 
 *** Keywords ***
 
-Verify Login Page Is Displayed
+Verify MyProject Login Page Is Displayed
     Wait Until Page Contains Element  ${MyProject_UserName_Text}
 
 Enter MyProject UserName
@@ -28,8 +28,11 @@ Enter MyProject Store
     ${Select_Store_Input}    Get WebElement           ${MyProject_Store_Select}
     Execute Javascript    arguments[0].value = 104;     ARGUMENTS    ${Select_Store_Input}
 
-Click Login Button
+Click MyProject Login Button
     Click Element    ${MyProject_Login_Button}
+    #${Login_Btn}    Get WebElement           ${MyProject_Login_Button}
+    #Execute Javascript    arguments[0].click;     ARGUMENTS    ${Login_Btn}
+
     sleep  5 seconds
     Press Keys    None    ESC
     Wait Until Page Contains Element  //*[@id="main"]/div/ion-content/ion-grid/ion-row[4]/ion-col/ion-button  timeout=10 seconds

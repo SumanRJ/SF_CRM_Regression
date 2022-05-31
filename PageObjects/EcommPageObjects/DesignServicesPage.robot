@@ -6,6 +6,7 @@ Library          String
 *** Variables ***
 
 ${Design_Services_Header}               xpath://*[@id="main-nav-free-design-services"]
+${Design_Services_Link}                 css:a.b-services_list-btn
 ${Design_Appointment_Link}              link:Design Appointment
 ${Schedule_Appointment_Link}            xpath://*[@id="wrapper"]/div[1]/a/div/picture/img
 ${Store_Picker_Button}                  xpath://*[@id="dsStorePicker"]/button
@@ -25,8 +26,9 @@ ${Marketing_OptIn_CheckBox}             id:ds-optin-checkbox
     
 Click On Design Services Header In The Ecomm Home Page
     Click Element    ${Design_Services_Header}
-    #${Design_Services_H}    Get WebElement    ${Design_Services_Header}
-    #Execute Javascript    arguments[0].click();     ARGUMENTS    ${Design_Services_H}
+    #Click Link    href:https://staging-web-flooranddecor.demandware.net/s/floor-decor/contact-a-designer
+    #${Design_Services}    Get WebElement    ${Design_Services_Link}
+    #Execute Javascript    arguments[0].click();     ARGUMENTS    ${Design_Services}
 
 Click On Design Appointment
     Click Link    ${Design_Appointment_Link}
@@ -39,7 +41,7 @@ Click On Store Picker Button
 
 Enter The Zipcode Of the Store For Design Appointment
     Input Text    ${Zipcode_Text}    30152
-    
+
 Click The Search Button
     ${Search_Button}    Get WebElement    ${Search_Zipcode_Button}
     Execute Javascript    arguments[0].click();     ARGUMENTS    ${Search_Button}
@@ -49,20 +51,25 @@ Select The First Store From The Search Results
     Execute Javascript    arguments[0].click();     ARGUMENTS    ${Store_Link}
     
  Enter Customer FirstName
-    Input Text     ${FirstName_Text}    ${Cust_First_Name_Ecomm}
+    [Arguments]  ${FirstName}
+    Input Text     ${FirstName_Text}    ${FirstName}
     
  Enter Customer LastName
-    Input Text     ${LastName_Text}    ${Cust_Last_Name_Ecomm}    
+    [Arguments]  ${LastName}
+    Input Text     ${LastName_Text}    ${LastName}
 
  Enter Customer Email
-    Input Text     ${Email_Text}    ${Cust_Email_Id_Ecomm}    
+    [Arguments]  ${Email}
+    Input Text     ${Email_Text}    ${Email}
 
  Enter Customer PhoneNumber
-    Input Text     ${PhoneNumber_Text}    ${Cust_PhoneNumber_Ecomm}
+    [Arguments]  ${PhoneNumber}
+    Input Text     ${PhoneNumber_Text}    ${PhoneNumber}
     
 Select Customer Type As Homeowner
     ${Homeowner_RadioBtn}    Get WebElement    ${Ho_Radio_Btn}
     Execute Javascript    arguments[0].click();     ARGUMENTS    ${Homeowner_RadioBtn}
+    capture page screenshot  Ecomm_DesignServices_CustomerDetails1.png
 
 Select Customer Type As Pro
     #Scroll Element Into View    ${Marketing_OptIn_CheckBox}
@@ -71,12 +78,20 @@ Select Customer Type As Pro
     Execute Javascript    arguments[0].click();     ARGUMENTS    ${Pro_RadioBtn}
 
 Select ProSubType And Enter The Company Name
-    Select From List By Value    name:request.custProSubtype    ${Cust_Pro_SubType}
-    Input Text    name:request.custCompanyName    ${Cust_CompanyName}
-    
+    [Arguments]  ${ProSubType}  ${CompanyName}
+    Select From List By Value    name:request.custProSubtype    ${ProSubType}
+    Input Text    name:request.custCompanyName    ${CompanyName}
+    capture page screenshot  Ecomm_DesignServices_CustomerDetails1.png
+
 Select Marketing Email OptIn Checkbox
     Select Checkbox    ${Marketing_OptIn_CheckBox}
-    capture page screenshot  Ecomm_DesignServices_CustomerDetails.png
+    capture page screenshot  Ecomm_DesignServices_CustomerDetails2.png
+
+UnSelect Marketing Email OptIn Checkbox
+    ${EmailOptIn}    Get WebElement    ${Marketing_OptIn_CheckBox}
+    Execute Javascript    arguments[0].click();     ARGUMENTS    ${EmailOptIn}
+
+    capture page screenshot  Ecomm_DesignServices_CustomerDetails2.png
 
 
 Click Submit Button
@@ -96,12 +111,29 @@ Click On InStore
     #Click Button    id:in-store
     
 Select Available Date From Calendar
-    ${Calendar_Date_Button}    Get WebElement    id:dsCalCellBtn24
+
+    ${Bln_Available_Date_Not_Found} =  Convert To Boolean    True
+    ${Current_Day} =  Evaluate    '{dt.day}'.format(dt=datetime.datetime.now())    modules=datetime
+    ${Current_Day_Int} =  Convert To Integer    ${Current_Day}
+    ${Next_Day_Int} =  Evaluate  ${Current_Day_Int} + 1
+    WHILE  ${Bln_Available_Date_Not_Found}
+        ${Available_Date_ID} =  Evaluate  'id:dsCalCellBtn' + '${Next_Day_Int}'
+        ${Available_Date_Count} =  SeleniumLibrary.Get Element Count    ${Available_Date_ID}
+        IF    ${Available_Date_Count} == 1
+            ${Bln_Available_Date_Not_Found} =  Evaluate    1 == 2
+        END
+        ${Next_Day_Int} =  Evaluate    ${Next_Day_Int} + 1
+    END
+    ${Calendar_Date_Button}    Get WebElement    ${Available_Date_ID}
     Execute Javascript    arguments[0].click();     ARGUMENTS    ${Calendar_Date_Button}
 
 Select Available Time From Calendar
-    Wait Until Element Is Enabled    id:time-select    timeout=15 s   
+    #Wait Until Element Is Enabled    id:time-select    timeout=15 s
+    Sleep    3 seconds
     Select From List By Index    id:time-select    1
+    #${Select_Time}    Get WebElement         id:time-select
+    #Execute Javascript    arguments[0].selectedIndex = 1;     ARGUMENTS    ${Select_Time}
+
 
 Click Submit To Confirm The Time
      ${Confirm_Time_Button}    Get WebElement         id:ds-cal-submit-btn

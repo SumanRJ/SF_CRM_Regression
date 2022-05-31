@@ -125,3 +125,17 @@ Get The Assigned Store Number From The Response
     ${Customer_AssignedStore_CRM} =  set variable  ${Customer_Response.json()[0]['assignedStore']}
     set suite variable  ${Customer_AssignedStore_CRM}
     [Return]    ${Customer_AssignedStore_CRM}
+
+Verify Customer PhoneNumber From CRM Response Matches With The Value
+    [Documentation]    Verifies The Customer PhoneNumber Created In The OriginSystem Matches With The Value In The Argument
+    [Arguments]    ${Customer_PhoneNumber}
+    ${Customer_PhoneNumber_CRM} =  set variable  ${Customer_Response.json()[0]['phoneNumbers'][0]['phoneNumber']}
+    log  ${Customer_PhoneNumber_CRM}
+    Set Suite Variable    ${Customer_PhoneNumber_CRM}
+
+    ${PhoneNumber_LastFour_CRM} =	Get Substring	${Customer_PhoneNumber_CRM}	 -4
+    ${PhoneNumber_LastFour_Expected} =	Get Substring	${Customer_PhoneNumber}	 -4
+
+    run keyword and continue on failure  Should Be Equal As Strings  ${PhoneNumber_LastFour_CRM}  ${PhoneNumber_LastFour_Expected}
+
+
