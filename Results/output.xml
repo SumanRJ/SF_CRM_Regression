@@ -1,0 +1,325 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<robot generator="Robot 5.0 (Python 3.8.7 on win32)" generated="20220531 09:08:56.509" rpa="false" schemaversion="3">
+<suite id="s1" name="Make A New Appointment For An Existing Homeowner" source="C:\Users\km079067\PycharmProjects\sf-regression\TestCases\InternalDesignSchedulerTestCases\Make_A_New_Appointment_For_An_Existing_Homeowner.robot">
+<test id="s1-t1" name="Register an appointment for an exsting homeowner" line="21">
+<kw name="Open the Design Scheduler App" library="InternalDesignSchedulerFunctions" type="SETUP">
+<kw name="Open Browser" library="SeleniumLibrary">
+<arg>${Internal_Design_Scheduler_URL}</arg>
+<arg>${Browser}</arg>
+<arg>alias=My_Chrome</arg>
+<arg>options=add_argument("--disable-popup-blocking"); add_argument("--disable-notifications"); add_argument("--disable-infobars"); add_argument("--disable-geolocation"); add_argument("--ignore-certificate-errors"); add_experimental_option('excludeSwitches', ['enable-logging'])</arg>
+<doc>Opens a new browser instance to the optional ``url``.</doc>
+<msg timestamp="20220531 09:08:56.688" level="INFO">Opening browser 'Chrome' to base url 'http://fd-dcwappdev.floordecor.com:8080/design-scheduler/#'.</msg>
+<status status="PASS" starttime="20220531 09:08:56.688" endtime="20220531 09:09:00.098"/>
+</kw>
+<kw name="Maximize Browser Window" library="SeleniumLibrary">
+<doc>Maximizes current browser window.</doc>
+<status status="PASS" starttime="20220531 09:09:00.098" endtime="20220531 09:09:00.215"/>
+</kw>
+<status status="PASS" starttime="20220531 09:08:56.688" endtime="20220531 09:09:00.215"/>
+</kw>
+<kw name="Open the Design Scheduler App" library="InternalDesignSchedulerFunctions">
+<kw name="Open Browser" library="SeleniumLibrary">
+<arg>${Internal_Design_Scheduler_URL}</arg>
+<arg>${Browser}</arg>
+<arg>alias=My_Chrome</arg>
+<arg>options=add_argument("--disable-popup-blocking"); add_argument("--disable-notifications"); add_argument("--disable-infobars"); add_argument("--disable-geolocation"); add_argument("--ignore-certificate-errors"); add_experimental_option('excludeSwitches', ['enable-logging'])</arg>
+<doc>Opens a new browser instance to the optional ``url``.</doc>
+<msg timestamp="20220531 09:09:00.215" level="INFO">Using existing browser from index 1.</msg>
+<msg timestamp="20220531 09:09:00.215" level="INFO">Opening url 'http://fd-dcwappdev.floordecor.com:8080/design-scheduler/#'</msg>
+<status status="PASS" starttime="20220531 09:09:00.215" endtime="20220531 09:09:00.571"/>
+</kw>
+<kw name="Maximize Browser Window" library="SeleniumLibrary">
+<doc>Maximizes current browser window.</doc>
+<status status="PASS" starttime="20220531 09:09:00.571" endtime="20220531 09:09:00.760"/>
+</kw>
+<status status="PASS" starttime="20220531 09:09:00.215" endtime="20220531 09:09:00.760"/>
+</kw>
+<kw name="Login To Internal Design Scheduler" library="InternalDesignSchedulerFunctions">
+<arg>${Internal_Design_Scheduler_Username}</arg>
+<arg>${Internal_Design_Scheduler_Password}</arg>
+<kw name="Click on login link" library="LoginPage">
+<kw name="Click Button" library="SeleniumLibrary">
+<arg>${Loggin_Link}</arg>
+<doc>Clicks the button identified by ``locator``.</doc>
+<msg timestamp="20220531 09:09:00.764" level="INFO">Clicking button 'LoginBtn'.</msg>
+<status status="PASS" starttime="20220531 09:09:00.764" endtime="20220531 09:09:00.934"/>
+</kw>
+<kw name="Sleep" library="BuiltIn">
+<arg>5s</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<msg timestamp="20220531 09:09:05.941" level="INFO">Slept 5 seconds</msg>
+<status status="PASS" starttime="20220531 09:09:00.934" endtime="20220531 09:09:05.941"/>
+</kw>
+<status status="PASS" starttime="20220531 09:09:00.764" endtime="20220531 09:09:05.941"/>
+</kw>
+<kw name="Wait until the login form is displayed" library="LoginPage">
+<kw name="Wait Until Element Is Visible" library="SeleniumLibrary">
+<arg>${Login_Form}</arg>
+<arg>10s</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" starttime="20220531 09:09:05.941" endtime="20220531 09:09:05.963"/>
+</kw>
+<status status="PASS" starttime="20220531 09:09:05.941" endtime="20220531 09:09:05.963"/>
+</kw>
+<kw name="Enter the Login Username" library="LoginPage">
+<arg>${Username}</arg>
+<kw name="Input Text" library="SeleniumLibrary">
+<arg>${Email_Field_Text}</arg>
+<arg>${Username}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<msg timestamp="20220531 09:09:05.963" level="INFO">Typing text 'KM079067' into text field 'LoginUsernameInput'.</msg>
+<status status="PASS" starttime="20220531 09:09:05.963" endtime="20220531 09:09:06.063"/>
+</kw>
+<status status="PASS" starttime="20220531 09:09:05.963" endtime="20220531 09:09:06.063"/>
+</kw>
+<kw name="Enter the Login Password" library="LoginPage">
+<arg>${Password}</arg>
+<kw name="Input Password" library="SeleniumLibrary">
+<arg>${Pass_Field_Text}</arg>
+<arg>${Password}</arg>
+<doc>Types the given password into the text field identified by ``locator``.</doc>
+<msg timestamp="20220531 09:09:06.071" level="INFO">Typing password into text field 'LoginPasswordInput'.</msg>
+<msg timestamp="20220531 09:09:06.095" level="INFO">Temporally setting log level to: NONE</msg>
+<msg timestamp="20220531 09:09:06.188" level="INFO">Log level changed from NONE to INFO.</msg>
+<status status="PASS" starttime="20220531 09:09:06.071" endtime="20220531 09:09:06.188"/>
+</kw>
+<status status="PASS" starttime="20220531 09:09:06.063" endtime="20220531 09:09:06.188"/>
+</kw>
+<kw name="Click on the login button" library="LoginPage">
+<kw name="Click Button" library="SeleniumLibrary">
+<arg>${Loggin_Btn}</arg>
+<doc>Clicks the button identified by ``locator``.</doc>
+<msg timestamp="20220531 09:09:06.188" level="INFO">Clicking button 'LoginModalLoginBtn'.</msg>
+<status status="PASS" starttime="20220531 09:09:06.188" endtime="20220531 09:09:06.256"/>
+</kw>
+<status status="PASS" starttime="20220531 09:09:06.188" endtime="20220531 09:09:06.256"/>
+</kw>
+<kw name="Wait Until the login form is gone" library="LoginPage">
+<kw name="Wait Until Element Is Not Visible" library="SeleniumLibrary">
+<arg>${Login_Form}</arg>
+<doc>Waits until the element ``locator`` is not visible.</doc>
+<status status="PASS" starttime="20220531 09:09:06.256" endtime="20220531 09:09:09.984"/>
+</kw>
+<status status="PASS" starttime="20220531 09:09:06.256" endtime="20220531 09:09:09.984"/>
+</kw>
+<status status="PASS" starttime="20220531 09:09:00.764" endtime="20220531 09:09:09.984"/>
+</kw>
+<kw name="Register a new Customer as Homeowner" library="InternalDesignSchedulerFunctions">
+<arg>${First_Name}</arg>
+<arg>${Last_Name}</arg>
+<arg>${Phone_Number}</arg>
+<kw name="Choose a store from the dropdown" library="HomePage">
+<kw name="Select From List By Value" library="SeleniumLibrary">
+<arg>${Choose_A_Store}</arg>
+<arg>number:117</arg>
+<doc>Selects options from selection list ``locator`` by ``values``.</doc>
+<msg timestamp="20220531 09:09:09.988" level="INFO">Selecting options from selection list 'id:storeSelect' by value number:117.</msg>
+<status status="PASS" starttime="20220531 09:09:09.984" endtime="20220531 09:09:10.071"/>
+</kw>
+<status status="PASS" starttime="20220531 09:09:09.984" endtime="20220531 09:09:10.071"/>
+</kw>
+<kw name="Click on Schedule appointment button" library="HomePage">
+<kw name="Click Button" library="SeleniumLibrary">
+<arg>${Schedule_Appointment_Button}</arg>
+<doc>Clicks the button identified by ``locator``.</doc>
+<msg timestamp="20220531 09:09:10.072" level="INFO">Clicking button 'xpath://button[@class='btn btn-primary ng-scope']'.</msg>
+<status status="PASS" starttime="20220531 09:09:10.072" endtime="20220531 09:09:10.309"/>
+</kw>
+<kw name="Sleep" library="BuiltIn">
+<arg>2s</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<msg timestamp="20220531 09:09:12.323" level="INFO">Slept 2 seconds</msg>
+<status status="PASS" starttime="20220531 09:09:10.309" endtime="20220531 09:09:12.323"/>
+</kw>
+<status status="PASS" starttime="20220531 09:09:10.072" endtime="20220531 09:09:12.323"/>
+</kw>
+<kw name="Click on Shedule by date" library="HomePage">
+<kw name="Click Element" library="SeleniumLibrary">
+<arg>${Schedule_By_Date}</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<msg timestamp="20220531 09:09:12.325" level="INFO">Clicking element 'date-tab'.</msg>
+<status status="PASS" starttime="20220531 09:09:12.325" endtime="20220531 09:09:12.393"/>
+</kw>
+<kw name="Sleep" library="BuiltIn">
+<arg>2s</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<msg timestamp="20220531 09:09:14.409" level="INFO">Slept 2 seconds</msg>
+<status status="PASS" starttime="20220531 09:09:12.393" endtime="20220531 09:09:14.409"/>
+</kw>
+<kw name="Click Element" library="SeleniumLibrary">
+<arg>${Calander_Button}</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<msg timestamp="20220531 09:09:14.411" level="INFO">Clicking element '["xpath:(//button[@class='btn btn-default'])[1]"]'.</msg>
+<status status="PASS" starttime="20220531 09:09:14.409" endtime="20220531 09:09:14.534"/>
+</kw>
+<kw name="Sleep" library="BuiltIn">
+<arg>2s</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<msg timestamp="20220531 09:09:16.544" level="INFO">Slept 2 seconds</msg>
+<status status="PASS" starttime="20220531 09:09:14.534" endtime="20220531 09:09:16.544"/>
+</kw>
+<kw name="Click Button" library="SeleniumLibrary">
+<arg>${Data_For_Appointment_may31}</arg>
+<doc>Clicks the button identified by ``locator``.</doc>
+<msg timestamp="20220531 09:09:16.544" level="INFO">Clicking button 'xpath:(//td[@class='uib-day text-center ng-scope']//button)[37]'.</msg>
+<status status="PASS" starttime="20220531 09:09:16.544" endtime="20220531 09:09:16.627"/>
+</kw>
+<kw name="Sleep" library="BuiltIn">
+<arg>2s</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<msg timestamp="20220531 09:09:18.631" level="INFO">Slept 2 seconds</msg>
+<status status="PASS" starttime="20220531 09:09:16.627" endtime="20220531 09:09:18.631"/>
+</kw>
+<status status="PASS" starttime="20220531 09:09:12.325" endtime="20220531 09:09:18.631"/>
+</kw>
+<kw name="Select time slot and duration" library="HomePage">
+<kw name="Click Element" library="SeleniumLibrary">
+<arg>time-select</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<msg timestamp="20220531 09:09:18.631" level="INFO">Clicking element 'time-select'.</msg>
+<status status="PASS" starttime="20220531 09:09:18.631" endtime="20220531 09:09:18.697"/>
+</kw>
+<kw name="Select From List By Value" library="SeleniumLibrary">
+<arg>${Time_Slot}</arg>
+<arg>number:7.5</arg>
+<doc>Selects options from selection list ``locator`` by ``values``.</doc>
+<msg timestamp="20220531 09:09:18.697" level="INFO">Selecting options from selection list 'id:time-select' by value number:7.5.</msg>
+<status status="PASS" starttime="20220531 09:09:18.697" endtime="20220531 09:09:18.777"/>
+</kw>
+<kw name="Sleep" library="BuiltIn">
+<arg>2s</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<msg timestamp="20220531 09:09:20.788" level="INFO">Slept 2 seconds</msg>
+<status status="PASS" starttime="20220531 09:09:18.777" endtime="20220531 09:09:20.789"/>
+</kw>
+<kw name="Select From List By Value" library="SeleniumLibrary">
+<arg>${Appointment_Duration}</arg>
+<arg>number:30</arg>
+<doc>Selects options from selection list ``locator`` by ``values``.</doc>
+<msg timestamp="20220531 09:09:20.789" level="INFO">Selecting options from selection list 'duration-select' by value number:30.</msg>
+<status status="PASS" starttime="20220531 09:09:20.789" endtime="20220531 09:09:20.869"/>
+</kw>
+<status status="PASS" starttime="20220531 09:09:18.631" endtime="20220531 09:09:20.869"/>
+</kw>
+<kw name="Select a designer" library="HomePage">
+<kw name="Select From List By Label" library="SeleniumLibrary">
+<arg>${Designer}</arg>
+<arg>Celeste Ousley</arg>
+<doc>Selects options from selection list ``locator`` by ``labels``.</doc>
+<msg timestamp="20220531 09:09:20.869" level="INFO">Selecting options from selection list 'designer-select' by label Celeste Ousley.</msg>
+<status status="PASS" starttime="20220531 09:09:20.869" endtime="20220531 09:09:20.927"/>
+</kw>
+<kw name="Click Button" library="SeleniumLibrary">
+<arg>${Next_Button}</arg>
+<doc>Clicks the button identified by ``locator``.</doc>
+<msg timestamp="20220531 09:09:20.927" level="INFO">Clicking button 'next-step-app'.</msg>
+<status status="PASS" starttime="20220531 09:09:20.927" endtime="20220531 09:09:20.989"/>
+</kw>
+<status status="PASS" starttime="20220531 09:09:20.869" endtime="20220531 09:09:20.989"/>
+</kw>
+<kw name="Fill out the schedule form for an existing homeowner" library="HomePage">
+<arg>${First_Name}</arg>
+<arg>${Last_Name}</arg>
+<arg>${Phone_Number}</arg>
+<kw name="Input Text" library="SeleniumLibrary">
+<arg>${First_Name_Field}</arg>
+<arg>${First_Name}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<msg timestamp="20220531 09:09:20.989" level="INFO">Typing text 'test' into text field 'cust-first-name'.</msg>
+<status status="PASS" starttime="20220531 09:09:20.989" endtime="20220531 09:09:21.105"/>
+</kw>
+<kw name="Input Text" library="SeleniumLibrary">
+<arg>${Last_Name_Field}</arg>
+<arg>${Last_Name}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<msg timestamp="20220531 09:09:21.105" level="INFO">Typing text 'data2' into text field 'cust-last-name'.</msg>
+<status status="PASS" starttime="20220531 09:09:21.105" endtime="20220531 09:09:21.217"/>
+</kw>
+<kw name="Input Text" library="SeleniumLibrary">
+<arg>${Phone_Number_Field}</arg>
+<arg>${Phone_Number}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<msg timestamp="20220531 09:09:21.217" level="INFO">Typing text '123-123-1002' into text field 'phone-field'.</msg>
+<status status="PASS" starttime="20220531 09:09:21.217" endtime="20220531 09:09:21.361"/>
+</kw>
+<kw name="Select From List By Value" library="SeleniumLibrary">
+<arg>${Customer_Type}</arg>
+<arg>string:Homeowner</arg>
+<doc>Selects options from selection list ``locator`` by ``values``.</doc>
+<msg timestamp="20220531 09:09:21.361" level="INFO">Selecting options from selection list 'cust-type-select' by value string:Homeowner.</msg>
+<status status="PASS" starttime="20220531 09:09:21.361" endtime="20220531 09:09:21.429"/>
+</kw>
+<kw name="Sleep" library="BuiltIn">
+<arg>2</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<msg timestamp="20220531 09:09:23.441" level="INFO">Slept 2 seconds</msg>
+<status status="PASS" starttime="20220531 09:09:21.429" endtime="20220531 09:09:23.441"/>
+</kw>
+<kw name="Click Button" library="SeleniumLibrary">
+<arg>${Next_Button}</arg>
+<doc>Clicks the button identified by ``locator``.</doc>
+<msg timestamp="20220531 09:09:23.441" level="INFO">Clicking button 'next-step-app'.</msg>
+<status status="PASS" starttime="20220531 09:09:23.441" endtime="20220531 09:09:23.503"/>
+</kw>
+<kw name="Sleep" library="BuiltIn">
+<arg>2</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<msg timestamp="20220531 09:09:25.513" level="INFO">Slept 2 seconds</msg>
+<status status="PASS" starttime="20220531 09:09:23.503" endtime="20220531 09:09:25.513"/>
+</kw>
+<kw name="Click Button" library="SeleniumLibrary">
+<arg>${Next_Button}</arg>
+<doc>Clicks the button identified by ``locator``.</doc>
+<msg timestamp="20220531 09:09:25.513" level="INFO">Clicking button 'next-step-app'.</msg>
+<status status="PASS" starttime="20220531 09:09:25.513" endtime="20220531 09:09:25.590"/>
+</kw>
+<kw name="Sleep" library="BuiltIn">
+<arg>2</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<msg timestamp="20220531 09:09:27.593" level="INFO">Slept 2 seconds</msg>
+<status status="PASS" starttime="20220531 09:09:25.590" endtime="20220531 09:09:27.593"/>
+</kw>
+<kw name="Click Button" library="SeleniumLibrary">
+<arg>${Submit_Button}</arg>
+<doc>Clicks the button identified by ``locator``.</doc>
+<msg timestamp="20220531 09:09:27.593" level="INFO">Clicking button 'schedule-app-submit'.</msg>
+<status status="PASS" starttime="20220531 09:09:27.593" endtime="20220531 09:09:27.662"/>
+</kw>
+<kw name="Sleep" library="BuiltIn">
+<arg>2</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<msg timestamp="20220531 09:09:29.669" level="INFO">Slept 2 seconds</msg>
+<status status="PASS" starttime="20220531 09:09:27.662" endtime="20220531 09:09:29.670"/>
+</kw>
+<status status="PASS" starttime="20220531 09:09:20.989" endtime="20220531 09:09:29.670"/>
+</kw>
+<status status="PASS" starttime="20220531 09:09:09.984" endtime="20220531 09:09:29.670"/>
+</kw>
+<kw name="Close The Internal Design Scheduler APP" library="InternalDesignSchedulerFunctions" type="TEARDOWN">
+<kw name="Close All Browsers" library="SeleniumLibrary">
+<doc>Closes all open browsers and resets the browser cache.</doc>
+<status status="PASS" starttime="20220531 09:09:29.670" endtime="20220531 09:09:31.823"/>
+</kw>
+<status status="PASS" starttime="20220531 09:09:29.670" endtime="20220531 09:09:31.823"/>
+</kw>
+<tag>test_homeowner</tag>
+<status status="PASS" starttime="20220531 09:08:56.688" endtime="20220531 09:09:31.823"/>
+</test>
+<doc>Making an appointment for an existing homeowner in using the internal design scheduler</doc>
+<status status="PASS" starttime="20220531 09:08:56.509" endtime="20220531 09:09:31.835"/>
+</suite>
+<statistics>
+<total>
+<stat pass="1" fail="0" skip="0">All Tests</stat>
+</total>
+<tag>
+<stat pass="1" fail="0" skip="0">test_homeowner</stat>
+</tag>
+<suite>
+<stat pass="1" fail="0" skip="0" id="s1" name="Make A New Appointment For An Existing Homeowner">Make A New Appointment For An Existing Homeowner</stat>
+</suite>
+</statistics>
+<errors>
+</errors>
+</robot>

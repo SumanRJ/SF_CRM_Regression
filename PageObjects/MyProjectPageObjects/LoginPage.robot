@@ -7,8 +7,8 @@ Library          SeleniumLibrary
 *** Variables ***
 ${MyProject_UserName_Text}          xpath://input[@name='username']
 ${MyProject_Password_Text}          xpath://input[@name='password']
-${MyProject_Store_Select}           //ion-select[@id='login-store']
-${MyProject_Login_Button}           //ion-button[@type='submit']
+${MyProject_Store_Select}           login-store
+${MyProject_Login_Button}           xpath://ion-button[@type='submit']
 
 *** Keywords ***
 

@@ -1,0 +1,601 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<robot generator="Robot 5.0 (Python 3.8.7 on win32)" generated="20220503 12:01:11.853" rpa="false" schemaversion="3">
+<suite id="s1" name="Test Customer Creation From Cto Connect And Validate In CRM SF" source="C:\Users\km079067\PycharmProjects\sf-regression\TestCases\Test_Customer_Creation_From_Cto_Connect_And_Validate_In_CRM_SF.robot">
+<test id="s1-t1" name="Verify Customer Registration As Homeowner In Cto Connect" line="29">
+<kw name="Open Cto Connect App" library="CtoConnectLibrary" type="SETUP">
+<kw name="Set Selenium Implicit Wait" library="SeleniumLibrary">
+<var>${Implicit_Wait_Time}</var>
+<arg>20 seconds</arg>
+<doc>Sets the implicit wait value used by Selenium.</doc>
+<msg timestamp="20220503 12:01:12.113" level="INFO">${Implicit_Wait_Time} = 0 seconds</msg>
+<status status="PASS" starttime="20220503 12:01:12.113" endtime="20220503 12:01:12.113"/>
+</kw>
+<kw name="Set Suite Variable" library="BuiltIn">
+<arg>${Implicit_Wait_Time}</arg>
+<doc>Makes a variable available everywhere within the scope of the current suite.</doc>
+<msg timestamp="20220503 12:01:12.114" level="INFO">${Implicit_Wait_Time} = 0 seconds</msg>
+<status status="PASS" starttime="20220503 12:01:12.113" endtime="20220503 12:01:12.114"/>
+</kw>
+<kw name="Open The Ecomm App On The Chrome Browser" library="HomePage">
+<kw name="Open Browser" library="SeleniumLibrary">
+<arg>${ECOMM_URL}</arg>
+<arg>${BROWSER}</arg>
+<arg>alias=My_Chrome</arg>
+<arg>options=add_argument("--disable-popup-blocking"); add_argument("--disable-notifications"); add_argument("--disable-infobars"); add_argument("--disable-geolocation")</arg>
+<doc>Opens a new browser instance to the optional ``url``.</doc>
+<msg timestamp="20220503 12:01:12.114" level="INFO">Opening browser 'Chrome' to base url 'https://staging-web-flooranddecor.demandware.net/'.</msg>
+<status status="PASS" starttime="20220503 12:01:12.114" endtime="20220503 12:01:20.868"/>
+</kw>
+<kw name="Maximize Browser Window" library="SeleniumLibrary">
+<doc>Maximizes current browser window.</doc>
+<status status="PASS" starttime="20220503 12:01:20.869" endtime="20220503 12:01:21.009"/>
+</kw>
+<status status="PASS" starttime="20220503 12:01:12.114" endtime="20220503 12:01:21.009"/>
+</kw>
+<kw name="Click Accept Cookies On The Ecomm Site" library="HomePage">
+<kw name="Get Element Count" library="SeleniumLibrary">
+<var>${Accept_Cookie_Count}</var>
+<arg>${Accept_Cookies_Button}</arg>
+<doc>Returns the number of elements matching ``locator``.</doc>
+<msg timestamp="20220503 12:01:21.031" level="INFO">${Accept_Cookie_Count} = 1</msg>
+<status status="PASS" starttime="20220503 12:01:21.010" endtime="20220503 12:01:21.031"/>
+</kw>
+<kw name="Run Keyword If" library="BuiltIn">
+<arg>${Accept_Cookie_Count} == 1</arg>
+<arg>click element</arg>
+<arg>${Accept_Cookies_Button}</arg>
+<doc>Runs the given keyword with the given arguments, if ``condition`` is true.</doc>
+<kw name="Click Element" library="SeleniumLibrary">
+<arg>${Accept_Cookies_Button}</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<msg timestamp="20220503 12:01:21.032" level="INFO">Clicking element 'xpath://*[@id="onetrust-accept-btn-handler"]'.</msg>
+<status status="PASS" starttime="20220503 12:01:21.032" endtime="20220503 12:01:21.202"/>
+</kw>
+<status status="PASS" starttime="20220503 12:01:21.032" endtime="20220503 12:01:21.202"/>
+</kw>
+<status status="PASS" starttime="20220503 12:01:21.009" endtime="20220503 12:01:21.202"/>
+</kw>
+<kw name="Verify Cto Connect App Is Dispalyed" library="CtoConnectPage">
+<kw name="Wait Until Page Contains Element" library="SeleniumLibrary">
+<arg>${FirstName_Text}</arg>
+<arg>error=cto connect app not displayed</arg>
+<doc>Waits until the element ``locator`` appears on the current page.</doc>
+<status status="PASS" starttime="20220503 12:01:21.202" endtime="20220503 12:01:34.669"/>
+</kw>
+<status status="PASS" starttime="20220503 12:01:21.202" endtime="20220503 12:01:34.669"/>
+</kw>
+<status status="PASS" starttime="20220503 12:01:12.113" endtime="20220503 12:01:34.669"/>
+</kw>
+<kw name="Initialize Test Data Homeowner">
+<doc>Creates All The Test Data For Creating The Homeowner Customer</doc>
+<kw name="Evaluate" library="BuiltIn">
+<var>${Timestamp}</var>
+<arg>'{dt.month}{dt.day}{dt.year}{dt.hour}{dt.minute}{dt.second}'.format(dt=datetime.datetime.now())</arg>
+<arg>modules=datetime</arg>
+<doc>Evaluates the given expression in Python and returns the result.</doc>
+<msg timestamp="20220503 12:01:34.670" level="INFO">${Timestamp} = 53202212134</msg>
+<status status="PASS" starttime="20220503 12:01:34.670" endtime="20220503 12:01:34.670"/>
+</kw>
+<kw name="Log" library="BuiltIn">
+<arg>${Timestamp}</arg>
+<doc>Logs the given message with the given level.</doc>
+<msg timestamp="20220503 12:01:34.670" level="INFO">53202212134</msg>
+<status status="PASS" starttime="20220503 12:01:34.670" endtime="20220503 12:01:34.670"/>
+</kw>
+<kw name="Catenate" library="BuiltIn">
+<var>${Cust_First_Name_CtoConnect}</var>
+<arg>SEPARATOR=</arg>
+<arg>testCtoHOFN</arg>
+<doc>Catenates the given items together and returns the resulted string.</doc>
+<msg timestamp="20220503 12:01:34.670" level="INFO">${Cust_First_Name_CtoConnect} = testCtoHOFN</msg>
+<status status="PASS" starttime="20220503 12:01:34.670" endtime="20220503 12:01:34.670"/>
+</kw>
+<kw name="Catenate" library="BuiltIn">
+<var>${Cust_Last_Name_CtoConnect}</var>
+<arg>SEPARATOR=</arg>
+<arg>testCtoHOLN</arg>
+<doc>Catenates the given items together and returns the resulted string.</doc>
+<msg timestamp="20220503 12:01:34.671" level="INFO">${Cust_Last_Name_CtoConnect} = testCtoHOLN</msg>
+<status status="PASS" starttime="20220503 12:01:34.670" endtime="20220503 12:01:34.671"/>
+</kw>
+<kw name="Catenate" library="BuiltIn">
+<var>${Cust_Email_Id_CtoConnect}</var>
+<arg>SEPARATOR=@</arg>
+<arg>testctohots${Timestamp}</arg>
+<arg>test.com</arg>
+<doc>Catenates the given items together and returns the resulted string.</doc>
+<msg timestamp="20220503 12:01:34.671" level="INFO">${Cust_Email_Id_CtoConnect} = testctohots53202212134@test.com</msg>
+<status status="PASS" starttime="20220503 12:01:34.671" endtime="20220503 12:01:34.671"/>
+</kw>
+<kw name="Catenate" library="BuiltIn">
+<var>${Cust_CustType_CtoConnect}</var>
+<arg>SEPARATOR=</arg>
+<arg>Homeowner</arg>
+<doc>Catenates the given items together and returns the resulted string.</doc>
+<msg timestamp="20220503 12:01:34.671" level="INFO">${Cust_CustType_CtoConnect} = Homeowner</msg>
+<status status="PASS" starttime="20220503 12:01:34.671" endtime="20220503 12:01:34.671"/>
+</kw>
+<kw name="Convert To Boolean" library="BuiltIn">
+<var>${Cust_Is_Pro_CtoConnect}</var>
+<arg>False</arg>
+<doc>Converts the given item to Boolean true or false.</doc>
+<msg timestamp="20220503 12:01:34.671" level="INFO">${Cust_Is_Pro_CtoConnect} = False</msg>
+<status status="PASS" starttime="20220503 12:01:34.671" endtime="20220503 12:01:34.671"/>
+</kw>
+<kw name="Catenate" library="BuiltIn">
+<var>${Cust_Name_CtoConnect}</var>
+<arg>SEPARATOR=${SPACE}</arg>
+<arg>${Cust_First_Name_CtoConnect}</arg>
+<arg>${Cust_Last_Name_CtoConnect}</arg>
+<doc>Catenates the given items together and returns the resulted string.</doc>
+<msg timestamp="20220503 12:01:34.672" level="INFO">${Cust_Name_CtoConnect} = testCtoHOFN testCtoHOLN</msg>
+<status status="PASS" starttime="20220503 12:01:34.671" endtime="20220503 12:01:34.672"/>
+</kw>
+<kw name="Catenate" library="BuiltIn">
+<var>${Cust_CompanyName}</var>
+<arg>SEPARATOR=${SPACE}</arg>
+<arg>${Cust_Last_Name_CtoConnect}</arg>
+<arg>Household</arg>
+<doc>Catenates the given items together and returns the resulted string.</doc>
+<msg timestamp="20220503 12:01:34.672" level="INFO">${Cust_CompanyName} = testCtoHOLN Household</msg>
+<status status="PASS" starttime="20220503 12:01:34.672" endtime="20220503 12:01:34.672"/>
+</kw>
+<kw name="Catenate" library="BuiltIn">
+<var>${Cust_Password_CtoConnect}</var>
+<arg>SEPARATOR=</arg>
+<arg>TestAutomation123!</arg>
+<doc>Catenates the given items together and returns the resulted string.</doc>
+<msg timestamp="20220503 12:01:34.672" level="INFO">${Cust_Password_CtoConnect} = TestAutomation123!</msg>
+<status status="PASS" starttime="20220503 12:01:34.672" endtime="20220503 12:01:34.672"/>
+</kw>
+<kw name="Convert To Boolean" library="BuiltIn">
+<var>${Cust_Marketing_Opt_In_CtoConnect}</var>
+<arg>False</arg>
+<doc>Converts the given item to Boolean true or false.</doc>
+<msg timestamp="20220503 12:01:34.673" level="INFO">${Cust_Marketing_Opt_In_CtoConnect} = False</msg>
+<status status="PASS" starttime="20220503 12:01:34.672" endtime="20220503 12:01:34.673"/>
+</kw>
+<kw name="Generate Random String" library="String">
+<var>${Cust_PhoneNumber_CtoConnect}</var>
+<arg>length=10</arg>
+<arg>chars=[NUMBERS]</arg>
+<doc>Generates a string with a desired ``length`` from the given ``chars``.</doc>
+<msg timestamp="20220503 12:01:34.673" level="INFO">${Cust_PhoneNumber_CtoConnect} = 4192105511</msg>
+<status status="PASS" starttime="20220503 12:01:34.673" endtime="20220503 12:01:34.673"/>
+</kw>
+<kw name="Catenate" library="BuiltIn">
+<var>${Cust_OriginSystem_CtoConnect}</var>
+<arg>SEPARATOR=</arg>
+<arg>C to Connect</arg>
+<doc>Catenates the given items together and returns the resulted string.</doc>
+<msg timestamp="20220503 12:01:34.673" level="INFO">${Cust_OriginSystem_CtoConnect} = C to Connect</msg>
+<status status="PASS" starttime="20220503 12:01:34.673" endtime="20220503 12:01:34.673"/>
+</kw>
+<kw name="Set Suite Variable" library="BuiltIn">
+<arg>${Cust_First_Name_CtoConnect}</arg>
+<doc>Makes a variable available everywhere within the scope of the current suite.</doc>
+<msg timestamp="20220503 12:01:34.673" level="INFO">${Cust_First_Name_CtoConnect} = testCtoHOFN</msg>
+<status status="PASS" starttime="20220503 12:01:34.673" endtime="20220503 12:01:34.673"/>
+</kw>
+<kw name="Set Suite Variable" library="BuiltIn">
+<arg>${Cust_Last_Name_CtoConnect}</arg>
+<doc>Makes a variable available everywhere within the scope of the current suite.</doc>
+<msg timestamp="20220503 12:01:34.673" level="INFO">${Cust_Last_Name_CtoConnect} = testCtoHOLN</msg>
+<status status="PASS" starttime="20220503 12:01:34.673" endtime="20220503 12:01:34.674"/>
+</kw>
+<kw name="Set Suite Variable" library="BuiltIn">
+<arg>${Cust_Email_Id_CtoConnect}</arg>
+<doc>Makes a variable available everywhere within the scope of the current suite.</doc>
+<msg timestamp="20220503 12:01:34.674" level="INFO">${Cust_Email_Id_CtoConnect} = testctohots53202212134@test.com</msg>
+<status status="PASS" starttime="20220503 12:01:34.674" endtime="20220503 12:01:34.674"/>
+</kw>
+<kw name="Set Suite Variable" library="BuiltIn">
+<arg>${Cust_Password_CtoConnect}</arg>
+<doc>Makes a variable available everywhere within the scope of the current suite.</doc>
+<msg timestamp="20220503 12:01:34.674" level="INFO">${Cust_Password_CtoConnect} = TestAutomation123!</msg>
+<status status="PASS" starttime="20220503 12:01:34.674" endtime="20220503 12:01:34.674"/>
+</kw>
+<kw name="Set Suite Variable" library="BuiltIn">
+<arg>${Cust_Is_Pro_CtoConnect}</arg>
+<doc>Makes a variable available everywhere within the scope of the current suite.</doc>
+<msg timestamp="20220503 12:01:34.674" level="INFO">${Cust_Is_Pro_CtoConnect} = False</msg>
+<status status="PASS" starttime="20220503 12:01:34.674" endtime="20220503 12:01:34.674"/>
+</kw>
+<kw name="Set Suite Variable" library="BuiltIn">
+<arg>${Cust_CustType_CtoConnect}</arg>
+<doc>Makes a variable available everywhere within the scope of the current suite.</doc>
+<msg timestamp="20220503 12:01:34.674" level="INFO">${Cust_CustType_CtoConnect} = Homeowner</msg>
+<status status="PASS" starttime="20220503 12:01:34.674" endtime="20220503 12:01:34.674"/>
+</kw>
+<kw name="Set Suite Variable" library="BuiltIn">
+<arg>${Cust_Marketing_Opt_In_CtoConnect}</arg>
+<doc>Makes a variable available everywhere within the scope of the current suite.</doc>
+<msg timestamp="20220503 12:01:34.675" level="INFO">${Cust_Marketing_Opt_In_CtoConnect} = False</msg>
+<status status="PASS" starttime="20220503 12:01:34.675" endtime="20220503 12:01:34.675"/>
+</kw>
+<kw name="Set Suite Variable" library="BuiltIn">
+<arg>${Cust_Name_CtoConnect}</arg>
+<doc>Makes a variable available everywhere within the scope of the current suite.</doc>
+<msg timestamp="20220503 12:01:34.675" level="INFO">${Cust_Name_CtoConnect} = testCtoHOFN testCtoHOLN</msg>
+<status status="PASS" starttime="20220503 12:01:34.675" endtime="20220503 12:01:34.675"/>
+</kw>
+<kw name="Set Suite Variable" library="BuiltIn">
+<arg>${Cust_CompanyName}</arg>
+<doc>Makes a variable available everywhere within the scope of the current suite.</doc>
+<msg timestamp="20220503 12:01:34.675" level="INFO">${Cust_CompanyName} = testCtoHOLN Household</msg>
+<status status="PASS" starttime="20220503 12:01:34.675" endtime="20220503 12:01:34.675"/>
+</kw>
+<kw name="Set Suite Variable" library="BuiltIn">
+<arg>${Cust_PhoneNumber_CtoConnect}</arg>
+<doc>Makes a variable available everywhere within the scope of the current suite.</doc>
+<msg timestamp="20220503 12:01:34.675" level="INFO">${Cust_PhoneNumber_CtoConnect} = 4192105511</msg>
+<status status="PASS" starttime="20220503 12:01:34.675" endtime="20220503 12:01:34.675"/>
+</kw>
+<kw name="Set Suite Variable" library="BuiltIn">
+<arg>${Cust_OriginSystem_CtoConnect}</arg>
+<doc>Makes a variable available everywhere within the scope of the current suite.</doc>
+<msg timestamp="20220503 12:01:34.676" level="INFO">${Cust_OriginSystem_CtoConnect} = C to Connect</msg>
+<status status="PASS" starttime="20220503 12:01:34.675" endtime="20220503 12:01:34.676"/>
+</kw>
+<status status="PASS" starttime="20220503 12:01:34.669" endtime="20220503 12:01:34.676"/>
+</kw>
+<kw name="Register A Customer On Cto Connect As" library="CtoConnectLibrary">
+<arg>"Homeowner"</arg>
+<doc>Register A Customer As Either Homeowner/Pro In Cto C</doc>
+<kw name="Enter FirstName" library="CtoConnectPage">
+<kw name="Input Text" library="SeleniumLibrary">
+<arg>${FirstName_Text}</arg>
+<arg>${Cust_First_Name_CtoConnect}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<msg timestamp="20220503 12:01:34.677" level="INFO">Typing text 'testCtoHOFN' into text field 'id:signup_firstname'.</msg>
+<status status="PASS" starttime="20220503 12:01:34.676" endtime="20220503 12:01:34.753"/>
+</kw>
+<status status="PASS" starttime="20220503 12:01:34.676" endtime="20220503 12:01:34.753"/>
+</kw>
+<kw name="Enter LastName" library="CtoConnectPage">
+<kw name="Input Text" library="SeleniumLibrary">
+<arg>${LastName_Text}</arg>
+<arg>${Cust_Last_Name_CtoConnect}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<msg timestamp="20220503 12:01:34.753" level="INFO">Typing text 'testCtoHOLN' into text field 'id:signup_lastname'.</msg>
+<status status="PASS" starttime="20220503 12:01:34.753" endtime="20220503 12:01:34.825"/>
+</kw>
+<status status="PASS" starttime="20220503 12:01:34.753" endtime="20220503 12:01:34.825"/>
+</kw>
+<kw name="Enter Email" library="CtoConnectPage">
+<kw name="Input Text" library="SeleniumLibrary">
+<arg>${Email_Text}</arg>
+<arg>${Cust_Email_Id_CtoConnect}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<msg timestamp="20220503 12:01:34.826" level="INFO">Typing text 'testctohots53202212134@test.com' into text field 'id:signup_email'.</msg>
+<status status="PASS" starttime="20220503 12:01:34.826" endtime="20220503 12:01:34.905"/>
+</kw>
+<status status="PASS" starttime="20220503 12:01:34.826" endtime="20220503 12:01:34.905"/>
+</kw>
+<kw name="Run Keyword If" library="BuiltIn">
+<arg>'${Cust_CustType_CtoConnect}' == 'Homeowner'</arg>
+<arg>Select Customer Type As Homeowner</arg>
+<doc>Runs the given keyword with the given arguments, if ``condition`` is true.</doc>
+<kw name="Select Customer Type As Homeowner" library="CtoConnectPage">
+<kw name="Wait Until Element Is Enabled" library="SeleniumLibrary">
+<arg>${Homeowner_RadioButton}</arg>
+<arg>10 seconds</arg>
+<doc>Waits until the element ``locator`` is enabled.</doc>
+<status status="PASS" starttime="20220503 12:01:34.906" endtime="20220503 12:01:34.926"/>
+</kw>
+<kw name="Get WebElement" library="SeleniumLibrary">
+<var>${Ho_Radio_Button}</var>
+<arg>${Homeowner_RadioButton}</arg>
+<doc>Returns the first WebElement matching the given ``locator``.</doc>
+<msg timestamp="20220503 12:01:34.930" level="INFO">${Ho_Radio_Button} = &lt;selenium.webdriver.remote.webelement.WebElement (session="6bae0429c2f1f741607c97b985372860", element="37774e80-b966-40fa-9f3e-ce99dff018bd")&gt;</msg>
+<status status="PASS" starttime="20220503 12:01:34.926" endtime="20220503 12:01:34.930"/>
+</kw>
+<kw name="Execute Javascript" library="SeleniumLibrary">
+<arg>arguments[0].click();</arg>
+<arg>ARGUMENTS</arg>
+<arg>${Ho_Radio_Button}</arg>
+<doc>Executes the given JavaScript code with possible arguments.</doc>
+<msg timestamp="20220503 12:01:34.930" level="INFO">Executing JavaScript:
+arguments[0].click();
+By using argument:
+'&lt;selenium.webdriver.remote.webelement.WebElement (session="6bae0429c2f1f741607c97b985372860", element="37774e80-b966-40fa-9f3e-ce99dff018bd")&gt;'</msg>
+<status status="PASS" starttime="20220503 12:01:34.930" endtime="20220503 12:01:34.943"/>
+</kw>
+<status status="PASS" starttime="20220503 12:01:34.906" endtime="20220503 12:01:34.943"/>
+</kw>
+<status status="PASS" starttime="20220503 12:01:34.905" endtime="20220503 12:01:34.943"/>
+</kw>
+<kw name="Run Keyword If" library="BuiltIn">
+<arg>'${Cust_CustType_CtoConnect}' == 'Pro'</arg>
+<arg>Select Customer Type As Pro</arg>
+<doc>Runs the given keyword with the given arguments, if ``condition`` is true.</doc>
+<status status="PASS" starttime="20220503 12:01:34.944" endtime="20220503 12:01:34.944"/>
+</kw>
+<kw name="Run Keyword If" library="BuiltIn">
+<arg>${Cust_Marketing_Opt_In_CtoConnect} == False</arg>
+<arg>ClickEmailOptIn</arg>
+<doc>Runs the given keyword with the given arguments, if ``condition`` is true.</doc>
+<kw name="ClickEmailOptIn" library="CtoConnectPage">
+<kw name="Get WebElement" library="SeleniumLibrary">
+<var>${Email_OptIn}</var>
+<arg>${Email_OptIn_Checkbox}</arg>
+<doc>Returns the first WebElement matching the given ``locator``.</doc>
+<msg timestamp="20220503 12:01:34.954" level="INFO">${Email_OptIn} = &lt;selenium.webdriver.remote.webelement.WebElement (session="6bae0429c2f1f741607c97b985372860", element="106ad453-9567-4926-be2e-280493ef1c27")&gt;</msg>
+<status status="PASS" starttime="20220503 12:01:34.945" endtime="20220503 12:01:34.954"/>
+</kw>
+<kw name="Execute Javascript" library="SeleniumLibrary">
+<arg>arguments[0].click();</arg>
+<arg>ARGUMENTS</arg>
+<arg>${Email_OptIn}</arg>
+<doc>Executes the given JavaScript code with possible arguments.</doc>
+<msg timestamp="20220503 12:01:34.955" level="INFO">Executing JavaScript:
+arguments[0].click();
+By using argument:
+'&lt;selenium.webdriver.remote.webelement.WebElement (session="6bae0429c2f1f741607c97b985372860", element="106ad453-9567-4926-be2e-280493ef1c27")&gt;'</msg>
+<status status="PASS" starttime="20220503 12:01:34.954" endtime="20220503 12:01:34.972"/>
+</kw>
+<status status="PASS" starttime="20220503 12:01:34.944" endtime="20220503 12:01:34.972"/>
+</kw>
+<status status="PASS" starttime="20220503 12:01:34.944" endtime="20220503 12:01:34.972"/>
+</kw>
+<kw name="Run Keyword If" library="BuiltIn">
+<arg>${Cust_Marketing_Opt_In_CtoConnect} == True</arg>
+<arg>Log</arg>
+<arg>Marketing Email OptIn Is Already Selected</arg>
+<doc>Runs the given keyword with the given arguments, if ``condition`` is true.</doc>
+<status status="PASS" starttime="20220503 12:01:34.972" endtime="20220503 12:01:34.973"/>
+</kw>
+<kw name="Click Next To Enter Customer Phone Details" library="CtoConnectPage">
+<kw name="Get WebElement" library="SeleniumLibrary">
+<var>${Next}</var>
+<arg>${Next_Button}</arg>
+<doc>Returns the first WebElement matching the given ``locator``.</doc>
+<msg timestamp="20220503 12:01:34.984" level="INFO">${Next} = &lt;selenium.webdriver.remote.webelement.WebElement (session="6bae0429c2f1f741607c97b985372860", element="c6104205-1725-4395-b83b-6cfde550b2bd")&gt;</msg>
+<status status="PASS" starttime="20220503 12:01:34.973" endtime="20220503 12:01:34.984"/>
+</kw>
+<kw name="Execute Javascript" library="SeleniumLibrary">
+<arg>arguments[0].click();</arg>
+<arg>ARGUMENTS</arg>
+<arg>${Next}</arg>
+<doc>Executes the given JavaScript code with possible arguments.</doc>
+<msg timestamp="20220503 12:01:34.985" level="INFO">Executing JavaScript:
+arguments[0].click();
+By using argument:
+'&lt;selenium.webdriver.remote.webelement.WebElement (session="6bae0429c2f1f741607c97b985372860", element="c6104205-1725-4395-b83b-6cfde550b2bd")&gt;'</msg>
+<status status="PASS" starttime="20220503 12:01:34.984" endtime="20220503 12:01:35.002"/>
+</kw>
+<status status="PASS" starttime="20220503 12:01:34.973" endtime="20220503 12:01:35.002"/>
+</kw>
+<kw name="Verify Contact Phone Details Page Is Displayed" library="CtoConnectPage">
+<kw name="Wait Until Page Contains Element" library="SeleniumLibrary">
+<arg>${PhoneNumber_Text}</arg>
+<doc>Waits until the element ``locator`` appears on the current page.</doc>
+<status status="PASS" starttime="20220503 12:01:35.002" endtime="20220503 12:01:35.012"/>
+</kw>
+<status status="PASS" starttime="20220503 12:01:35.002" endtime="20220503 12:01:35.012"/>
+</kw>
+<kw name="Enter Phone" library="CtoConnectPage">
+<kw name="Input Text" library="SeleniumLibrary">
+<arg>${PhoneNumber_Text}</arg>
+<arg>${Cust_PhoneNumber_CtoConnect}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<msg timestamp="20220503 12:01:35.013" level="INFO">Typing text '4192105511' into text field 'id:create_phone'.</msg>
+<status status="PASS" starttime="20220503 12:01:35.012" endtime="20220503 12:01:37.210"/>
+</kw>
+<status status="PASS" starttime="20220503 12:01:35.012" endtime="20220503 12:01:37.210"/>
+</kw>
+<kw name="Enter Password" library="CtoConnectPage">
+<kw name="Input Password" library="SeleniumLibrary">
+<arg>${Password_Text}</arg>
+<arg>${Cust_Password_CtoConnect}</arg>
+<doc>Types the given password into the text field identified by ``locator``.</doc>
+<msg timestamp="20220503 12:01:37.210" level="INFO">Typing password into text field 'id:create_password'.</msg>
+<msg timestamp="20220503 12:01:37.240" level="INFO">Temporally setting log level to: NONE</msg>
+<msg timestamp="20220503 12:01:37.287" level="INFO">Log level changed from NONE to INFO.</msg>
+<status status="PASS" starttime="20220503 12:01:37.210" endtime="20220503 12:01:37.287"/>
+</kw>
+<status status="PASS" starttime="20220503 12:01:37.210" endtime="20220503 12:01:37.287"/>
+</kw>
+<kw name="Enter Confirm Password" library="CtoConnectPage">
+<kw name="Input Password" library="SeleniumLibrary">
+<arg>${Password_ConfirmText}</arg>
+<arg>${Cust_Password_CtoConnect}</arg>
+<doc>Types the given password into the text field identified by ``locator``.</doc>
+<msg timestamp="20220503 12:01:37.288" level="INFO">Typing password into text field 'id:create_confirmPassword'.</msg>
+<msg timestamp="20220503 12:01:37.310" level="INFO">Temporally setting log level to: NONE</msg>
+<msg timestamp="20220503 12:01:37.358" level="INFO">Log level changed from NONE to INFO.</msg>
+<status status="PASS" starttime="20220503 12:01:37.288" endtime="20220503 12:01:37.358"/>
+</kw>
+<status status="PASS" starttime="20220503 12:01:37.288" endtime="20220503 12:01:37.358"/>
+</kw>
+<kw name="Click Submit Button" library="CtoConnectPage">
+<kw name="Get WebElement" library="SeleniumLibrary">
+<var>${Submit_Button}</var>
+<arg>${Create_Contact_Button}</arg>
+<doc>Returns the first WebElement matching the given ``locator``.</doc>
+<msg timestamp="20220503 12:01:37.367" level="INFO">${Submit_Button} = &lt;selenium.webdriver.remote.webelement.WebElement (session="6bae0429c2f1f741607c97b985372860", element="409876df-22a8-464b-975b-f213aa41a650")&gt;</msg>
+<status status="PASS" starttime="20220503 12:01:37.359" endtime="20220503 12:01:37.367"/>
+</kw>
+<kw name="Execute Javascript" library="SeleniumLibrary">
+<arg>arguments[0].click();</arg>
+<arg>ARGUMENTS</arg>
+<arg>${Submit_Button}</arg>
+<doc>Executes the given JavaScript code with possible arguments.</doc>
+<msg timestamp="20220503 12:01:37.367" level="INFO">Executing JavaScript:
+arguments[0].click();
+By using argument:
+'&lt;selenium.webdriver.remote.webelement.WebElement (session="6bae0429c2f1f741607c97b985372860", element="409876df-22a8-464b-975b-f213aa41a650")&gt;'</msg>
+<status status="PASS" starttime="20220503 12:01:37.367" endtime="20220503 12:01:37.379"/>
+</kw>
+<status status="PASS" starttime="20220503 12:01:37.359" endtime="20220503 12:01:37.380"/>
+</kw>
+<kw name="Verify Login Page Is Displayed" library="LoginPage">
+<kw name="Wait Until Page Contains Element" library="SeleniumLibrary">
+<arg>${Login_Password_Text}</arg>
+<doc>Waits until the element ``locator`` appears on the current page.</doc>
+<status status="PASS" starttime="20220503 12:01:37.380" endtime="20220503 12:01:51.490"/>
+</kw>
+<status status="PASS" starttime="20220503 12:01:37.380" endtime="20220503 12:01:51.490"/>
+</kw>
+<status status="PASS" starttime="20220503 12:01:34.676" endtime="20220503 12:01:51.490"/>
+</kw>
+<kw name="Login Into Ecomm" library="EcommLibrary">
+<arg>${Cust_Email_Id_CtoConnect}</arg>
+<arg>${Cust_Password_CtoConnect}</arg>
+<doc>Logs Into The Ecomm Website For The Customer With Valid Email and Password</doc>
+<kw name="Click On My Account" library="RegisterCustomerPage">
+<kw name="Click Element" library="SeleniumLibrary">
+<arg>${MY_Account_Header}</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<msg timestamp="20220503 12:01:51.492" level="INFO">Clicking element 'class:b-header_account-control'.</msg>
+<status status="PASS" starttime="20220503 12:01:51.492" endtime="20220503 12:01:51.596"/>
+</kw>
+<status status="PASS" starttime="20220503 12:01:51.491" endtime="20220503 12:01:51.596"/>
+</kw>
+<kw name="Click On Login Link" library="LoginPage">
+<kw name="Click Link" library="SeleniumLibrary">
+<arg>${Login_Link}</arg>
+<doc>Clicks a link identified by ``locator``.</doc>
+<msg timestamp="20220503 12:01:51.598" level="INFO">Clicking link 'link:Login'.</msg>
+<status status="PASS" starttime="20220503 12:01:51.598" endtime="20220503 12:01:56.709"/>
+</kw>
+<status status="PASS" starttime="20220503 12:01:51.597" endtime="20220503 12:01:56.710"/>
+</kw>
+<kw name="Verify Login Page Is Displayed" library="LoginPage">
+<kw name="Wait Until Page Contains Element" library="SeleniumLibrary">
+<arg>${Login_Password_Text}</arg>
+<doc>Waits until the element ``locator`` appears on the current page.</doc>
+<status status="PASS" starttime="20220503 12:01:56.710" endtime="20220503 12:01:56.977"/>
+</kw>
+<status status="PASS" starttime="20220503 12:01:56.710" endtime="20220503 12:01:56.977"/>
+</kw>
+<kw name="Enter Customer Email" library="LoginPage">
+<arg>${Customer_Email}</arg>
+<kw name="Input Text" library="SeleniumLibrary">
+<arg>${Email_Field_Text}</arg>
+<arg>${Customer_Email}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<msg timestamp="20220503 12:01:56.979" level="INFO">Typing text 'testctohots53202212134@test.com' into text field 'xpath:/html/body/div[9]/div/div[2]/div/div[1]/div/div/form/fieldset/div[1]/input[1]'.</msg>
+<status status="PASS" starttime="20220503 12:01:56.979" endtime="20220503 12:01:57.234"/>
+</kw>
+<status status="PASS" starttime="20220503 12:01:56.978" endtime="20220503 12:01:57.235"/>
+</kw>
+<kw name="Enter Customer Password" library="LoginPage">
+<arg>${Customer_Password}</arg>
+<kw name="Input Password" library="SeleniumLibrary">
+<arg>${Login_Password_Text}</arg>
+<arg>${Customer_Password}</arg>
+<doc>Types the given password into the text field identified by ``locator``.</doc>
+<msg timestamp="20220503 12:01:57.236" level="INFO">Typing password into text field 'xpath://*[@id="dwfrm_login_password"]'.</msg>
+<msg timestamp="20220503 12:01:57.269" level="INFO">Temporally setting log level to: NONE</msg>
+<msg timestamp="20220503 12:01:57.349" level="INFO">Log level changed from NONE to INFO.</msg>
+<status status="PASS" starttime="20220503 12:01:57.235" endtime="20220503 12:01:57.349"/>
+</kw>
+<status status="PASS" starttime="20220503 12:01:57.235" endtime="20220503 12:01:57.349"/>
+</kw>
+<kw name="Click Login Button" library="LoginPage">
+<kw name="Get WebElement" library="SeleniumLibrary">
+<var>${Login}</var>
+<arg>${Login_Button}</arg>
+<doc>Returns the first WebElement matching the given ``locator``.</doc>
+<msg timestamp="20220503 12:01:57.357" level="INFO">${Login} = &lt;selenium.webdriver.remote.webelement.WebElement (session="6bae0429c2f1f741607c97b985372860", element="8229db26-8e21-48cb-b44b-b611632b2c74")&gt;</msg>
+<status status="PASS" starttime="20220503 12:01:57.349" endtime="20220503 12:01:57.357"/>
+</kw>
+<kw name="Execute Javascript" library="SeleniumLibrary">
+<arg>arguments[0].click();</arg>
+<arg>ARGUMENTS</arg>
+<arg>${Login}</arg>
+<doc>Executes the given JavaScript code with possible arguments.</doc>
+<msg timestamp="20220503 12:01:57.358" level="INFO">Executing JavaScript:
+arguments[0].click();
+By using argument:
+'&lt;selenium.webdriver.remote.webelement.WebElement (session="6bae0429c2f1f741607c97b985372860", element="8229db26-8e21-48cb-b44b-b611632b2c74")&gt;'</msg>
+<status status="PASS" starttime="20220503 12:01:57.357" endtime="20220503 12:01:57.481"/>
+</kw>
+<status status="PASS" starttime="20220503 12:01:57.349" endtime="20220503 12:01:57.482"/>
+</kw>
+<status status="PASS" starttime="20220503 12:01:51.491" endtime="20220503 12:01:57.482"/>
+</kw>
+<kw name="Get The Customer Number From Account Overview Page" library="EcommLibrary">
+<var>${Customer_Number_CtoConnect}</var>
+<doc>Returns The Customer Number From The Account Overview Page In Ecomm</doc>
+<kw name="Check If Customer Is On Account Overview Page" library="AccountOverviewPage">
+<kw name="Wait Until Page Contains" library="SeleniumLibrary">
+<arg>Personal Data</arg>
+<doc>Waits until ``text`` appears on the current page.</doc>
+<msg timestamp="20220503 12:02:17.835" level="INFO" html="true">&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td colspan="3"&gt;&lt;a href="selenium-screenshot-3.png"&gt;&lt;img src="selenium-screenshot-3.png" width="800px"&gt;&lt;/a&gt;</msg>
+<msg timestamp="20220503 12:02:17.836" level="FAIL">Text 'Personal Data' did not appear in 5 seconds.</msg>
+<status status="FAIL" starttime="20220503 12:01:57.483" endtime="20220503 12:02:17.841"/>
+</kw>
+<status status="FAIL" starttime="20220503 12:01:57.482" endtime="20220503 12:02:17.841"/>
+</kw>
+<kw name="Click On The Personal Data Link" library="AccountOverviewPage">
+<status status="NOT RUN" starttime="20220503 12:02:17.841" endtime="20220503 12:02:17.841"/>
+</kw>
+<kw name="Get The Customer Number" library="AccountOverviewPage">
+<var>${Customer_Number_Ecomm}</var>
+<status status="NOT RUN" starttime="20220503 12:02:17.841" endtime="20220503 12:02:17.841"/>
+</kw>
+<kw name="Set Suite Variable" library="BuiltIn">
+<arg>${Customer_Number_Ecomm}</arg>
+<doc>Makes a variable available everywhere within the scope of the current suite.</doc>
+<status status="NOT RUN" starttime="20220503 12:02:17.841" endtime="20220503 12:02:17.841"/>
+</kw>
+<status status="FAIL" starttime="20220503 12:01:57.482" endtime="20220503 12:02:17.842"/>
+</kw>
+<kw name="Get The Home Store Of The Customer" library="AccountOverviewPage">
+<doc>Returns The Assigned Home Store For The Customer</doc>
+<status status="NOT RUN" starttime="20220503 12:02:17.842" endtime="20220503 12:02:17.842"/>
+</kw>
+<kw name="Logout From Ecomm" library="EcommLibrary">
+<status status="NOT RUN" starttime="20220503 12:02:17.842" endtime="20220503 12:02:17.842"/>
+</kw>
+<kw name="Make A Get Request To The ES CRM API To Get The Customer Contact Details" library="CRMAPILibrary">
+<arg>${Customer_Number_CtoConnect}</arg>
+<doc>Sends A Get Request To The ES CRM Search CustomerNumber API And Verifies Response Returned Is Successfull.</doc>
+<status status="NOT RUN" starttime="20220503 12:02:17.842" endtime="20220503 12:02:17.842"/>
+</kw>
+<kw name="Verify The Customer Contact Details In CRM Matches With Values Created In Cto Connect" library="CRMAPILibrary">
+<arg>${Customer_Number_CtoConnect}</arg>
+<doc>The Customer Details Created In Cto Connect Are Verified In CRM For The Customer Number Passed</doc>
+<status status="NOT RUN" starttime="20220503 12:02:17.843" endtime="20220503 12:02:17.843"/>
+</kw>
+<kw name="Validate The Customer Contact Details Created In CtoConnect In Salesforce Through API's" library="SalesforceContactAPI">
+<arg>${Customer_Number_CtoConnect}</arg>
+<doc>The Customer Details Created For The Customer In The Ecomm Are Verified In SF For The Customer Number Passed</doc>
+<status status="NOT RUN" starttime="20220503 12:02:17.843" endtime="20220503 12:02:17.843"/>
+</kw>
+<kw name="Delete The Customer From Salesforce Through API" library="SalesforceDeleteCustomerAPI">
+<doc>Deletes The Customer Record From Salesforce By Customer Number</doc>
+<status status="NOT RUN" starttime="20220503 12:02:17.843" endtime="20220503 12:02:17.843"/>
+</kw>
+<kw name="Delete The Customer From CRM Through Through API" library="CRMAPILibrary">
+<arg>${Customer_Number_CtoConnect}</arg>
+<doc>Deletes The Customer Number From CRM</doc>
+<status status="NOT RUN" starttime="20220503 12:02:17.843" endtime="20220503 12:02:17.843"/>
+</kw>
+<kw name="Close All Browsers" library="SeleniumLibrary" type="TEARDOWN">
+<doc>Closes all open browsers and resets the browser cache.</doc>
+<status status="PASS" starttime="20220503 12:02:17.844" endtime="20220503 12:02:20.005"/>
+</kw>
+<doc>Register a new customer as homeowner and verify the details in CRM and Salesforce Through API's</doc>
+<tag>test_homeowner</tag>
+<status status="FAIL" starttime="20220503 12:01:12.112" endtime="20220503 12:02:20.006">Text 'Personal Data' did not appear in 5 seconds.</status>
+</test>
+<doc>Verify Customer Registered From Cto Connect Is Validated In Both CRM and Salesforce Through API's</doc>
+<status status="FAIL" starttime="20220503 12:01:11.855" endtime="20220503 12:02:20.020"/>
+</suite>
+<statistics>
+<total>
+<stat pass="0" fail="1" skip="0">All Tests</stat>
+</total>
+<tag>
+<stat pass="0" fail="1" skip="0">test_homeowner</stat>
+</tag>
+<suite>
+<stat pass="0" fail="1" skip="0" id="s1" name="Test Customer Creation From Cto Connect And Validate In CRM SF">Test Customer Creation From Cto Connect And Validate In CRM SF</stat>
+</suite>
+</statistics>
+<errors>
+</errors>
+</robot>
