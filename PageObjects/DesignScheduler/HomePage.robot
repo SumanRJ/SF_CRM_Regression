@@ -40,9 +40,9 @@ Click on Shedule by date
 
 Select time slot and duration
     Click Element    time-select
-    Select From List By Value    ${Time_Slot}               number:7.5
+    Select From List By Index    ${Time_Slot}               1
     Sleep    2s
-    Select From List By Value    ${Appointment_Duration}    number:30
+    Select From List By Index    ${Appointment_Duration}    1
 
 Select a designer
     Select From List By Label    ${Designer}        Celeste Ousley
