@@ -9,6 +9,7 @@ Test Setup      Open the Design Scheduler App
 Test Teardown   Close The Internal Design Scheduler APP
 
 *** Variables ***
+#Before running the test case make sure to enter the system cresentials to be able to login to design scheduler
 ${Internal_Design_Scheduler_URL}            http://fd-dcwappdev.floordecor.com:8080/design-scheduler/#
 ${BROWSER}                                  Chrome
 ${Internal_Design_Scheduler_Username}       #input system username
