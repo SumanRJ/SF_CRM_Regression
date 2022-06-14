@@ -114,6 +114,17 @@ Validate The Customer Contact Details Created In MyProject In Salesforce Through
     Verify Customer ProSubType From Response And Verify Value Matches With  ${Cust_Pro_SubType_MyProject_SF_Expected}
     Verify Customer PhoneNumber From Response Matches With  ${Cust_PhoneNumber_MyProject}
 
+
+Validate The Customer Data In SF After The Customer Is Updated In MyProject
+    [Arguments]     ${Customer_Number}  ${Cust_Data_Dict}
+    Get The Salesforce Authorization Token
+    Make A Get Request To The Salesforce Contact API To Validate The Customer Updated In Ecomm Design Appointment    ${Customer_Number}
+    Verify Customer Name From Response Matches With The Name From  ${Cust_Data_Dict['FirstName']} ${Cust_Data_Dict['LastName']}   ${Customer_Name_CRM}
+    Verify Customer Email From Response And Verify Value Matches With    ${Cust_Data_Dict['Email']}    ${Customer_Email_CRM}
+    Verify Customer PhoneNumber From Response Matches With  ${Cust_Data_Dict['PhoneNumber']}
+    Verify Customer Type From Response And Verify Value Matches With    ${Cust_Data_Dict['CustomerType']}    ${Customer_CustType_CRM}
+    Verify Customer Marketing Email Opt In Value From Response And Verify The Value Matches With  ${Customer_Number}    ${Cust_Data_Update_Dict['EmailOptIn']}    ${Customer_MarketOptIn_CRM}
+
 Get The Salesforce Authorization Token
     [Documentation]    Creates a SalesForce Authorization Token And Sets The SF_Authorization_Header As A Global Variable
     
@@ -196,3 +207,31 @@ Make A Get Request To The Salesforce Contact API To Validate The Customer Update
     Status Should Be    200    ${GET_SF_Contact_Response}
     set suite variable  ${GET_SF_Contact_Response}
     set global variable  ${SF_Query_URL}
+
+Send A Post Request For Third Party Pickup
+    [Arguments]     ${URL}  ${Headers}  ${Body}
+    ${Post_Response_TPP} =  POST    url=${URL}  headers=${Headers}  json=${Body}
+    Status Should Be  201     ${Post_Response_TPP}
+    Log  ${Post_Response_TPP.json()['Email']}
+    [Return]    ${Post_Response_TPP}
+
+Make A Get Request To The Salesforce Contact API For The TPP Customer And Verify The Response
+    [Documentation]    Sends A Get Request To The SalesForce Query URL By Passing A Contact Query For IME Customer And Verifies Response Is Successfull
+    [Arguments]    ${Customer_Number}
+    ${SF_Query_URL} =  set variable            https://flooranddecor--devint.my.salesforce.com/services/data/v50.0/query/
+    ${SF_Contact_Query} =  CATENATE  SEPARATOR=+  q=SELECT  Name,  Email,  Phone,  Customer_Type__c,  Origin_System__c  FROM  Contact  WHERE  CUSTOMERNUMBER__c='${Customer_Number}'
+    ${GET_SF_Contact_Response} =  Get  url=${SF_Query_URL}  params=${SF_Contact_Query}  headers=${SF_Authorization_Header}  expected_status=any
+    Status Should Be    200    ${GET_SF_Contact_Response}
+    set suite variable  ${GET_SF_Contact_Response}
+    set global variable  ${SF_Query_URL}
+
+Validate The Contact Created Through Third Party Pickup In SF
+    [Arguments]  ${Customer_Number}     ${Cust_Data_Dict}
+    Get The Salesforce Authorization Token
+    Make A Get Request To The Salesforce Contact API For The TPP Customer And Verify The Response    ${Customer_Number}
+    Verify Customer Name From Response Matches With The Name From  ${Cust_Data_Dict['firstName']} ${Cust_Data_Dict['lastName']}   ${Customer_Name_CRM}
+    Verify Customer Email From Response And Verify Value Matches With    ${Cust_Data_Dict['email']}    ${Customer_Email_CRM}
+    Verify Customer PhoneNumber From Response Matches With  ${Cust_Data_Dict['phoneNumber']}
+    Verify Customer Type From Response And Verify Value Is Homeowner    ${Cust_CustType}
+    Verify Customer Marketing Email Opt In Value From Response And Verify The Value Matches With  ${Customer_Number}    ${Cust_Marketing_Opt_In}    ${Customer_MarketOptIn_CRM}
+    Verify Customer Origin System From Response And Verify Value Matches With    ${Cust_Origin_System}   ${Customer_OriginSystem_CRM}

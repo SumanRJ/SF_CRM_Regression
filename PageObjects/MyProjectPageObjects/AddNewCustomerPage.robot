@@ -39,6 +39,10 @@ Click Custmer Type Homeowner
     Click Element    (//button[@class='action-sheet-button ion-activatable ion-focusable action-sheet- select-interface-option md sc-ion-action-sheet-md'])[1]
     Sleep    1
 
+Select Customer Type On Customer Edit Page
+    Click Element    (//button[@class='action-sheet-button ion-activatable ion-focusable action-sheet- select-interface-option md sc-ion-action-sheet-md'])[1]
+    Sleep    1
+
 Click Customer Type Pro
     Click Element    //button[@class='action-sheet-button ion-activatable ion-focusable action-sheet- select-interface-option md sc-ion-action-sheet-md'][2]
 
@@ -81,4 +85,14 @@ Input Company Name
 Click Create Customer On The Add New Customer
     
     Click Element    (//ion-button[contains(text(),'Create New Customer')])[1]
+    Sleep    3
+
+Get The Customer Type Value For The Customer
+    [Documentation]  Returns The Customer Type For The Customer
+    ${Customer_Type} =  Get Value    xpath://*[@id="add-customer-type-select"]
+    [Return]    ${Customer_Type}
+
+Click Save And Submit Button
+
+    Click Element    (//ion-button[contains(text(),'Save & Update')])[1]
     Sleep    3

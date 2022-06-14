@@ -18,7 +18,8 @@ Check If Customer Is On Account Overview Page
     wait until page contains  Personal Data
 
 Click On The Personal Data Link
-    click link  ${Personal_Data_Link}
+    click element  ${MY_Account_Header}
+    Click link  ${Personal_Data_Link}
 
 Get The Customer Number
     wait until element is visible  ${Customer_Profile_FirstName_Text}

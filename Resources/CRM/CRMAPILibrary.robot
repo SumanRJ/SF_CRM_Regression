@@ -164,6 +164,18 @@ Verify The Customer Contact Details In CRM Matches With Values Created In MyProj
     Get EcommID Of The Customer In CRM
     Get The Assigned Store Number From The Response
 
+Validate The Contact Created Through Third Party Pickup In CRM
+    [Documentation]     Verify The Contact Details Created Through Third Party Pickup Is Validated In CRM
+    [Arguments]     ${Customer_Data_Dict}
+    Verify FirstName LastName From The Response Matches With The Values    ${Customer_Data_Dict['firstName']}    ${Customer_Data_Dict['lastName']}
+    Verify Email From The Response Matches With The Value    ${Customer_Data_Dict['email']}
+    Verify Customer PhoneNumber From CRM Response Matches With The Value    ${Customer_Data_Dict['phoneNumber']}
+    Verify CustomerType From The Response Matches With The Value    ${Cust_CustType}
+    Verify Customer EmailMarketingOptIn Value From The Response Matches With The Value    ${Cust_Marketing_Opt_In}
+    Verify Customer OriginSystem Value From The Response Matches With The value    ${Cust_Origin_System}
+    Get The Customer Number Of The Customer From The Response
+
+
 Delete The Customer From CRM Through Through API
     [Documentation]    Deletes The Customer Number From CRM
     [Arguments]    ${Customer_Number}

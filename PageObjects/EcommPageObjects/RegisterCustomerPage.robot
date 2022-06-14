@@ -25,36 +25,47 @@ Click On Register
     click link  ${MY_Account_Register_Link}
 
 Enter Customer First Name
-    input text  ${Customer_FirstName_Text}  ${cust_first_name_ecomm}
+    [Arguments]  ${First_Name}
+    input text  ${Customer_FirstName_Text}  ${First_Name}
 
 Enter Customer Last Name
-    input text  ${Customer_LastName_Text}  ${cust_last_name_ecomm}
+    [Arguments]  ${Last_Name}
+    input text  ${Customer_LastName_Text}  ${Last_Name}
 
 Enter Customer Email
-    input text  ${Customer_Email_Text}  ${cust_email_id_ecomm}
+    [Arguments]  ${Email}
+    input text  ${Customer_Email_Text}  ${Email}
 
 Confirm Customer Email
-    input text  ${Customer_EmailConfirm_Text}  ${cust_email_id_ecomm}
+    [Arguments]  ${Email}
+    input text  ${Customer_EmailConfirm_Text}  ${Email}
 
 Enter Customer Password
-    input password  ${Customer_Login_Password_Text}  ${cust_password_ecomm}
+    [Arguments]  ${Password}
+    input password  ${Customer_Login_Password_Text}  ${Password}
 
 Confirm Customer Password
-    input password  ${Customer_Login_PasswordConfirm_Text}  ${cust_password_ecomm}
+    [Arguments]  ${Password}
+    input password  ${Customer_Login_PasswordConfirm_Text}  ${Password}
 
 Select Customer Type As
     [Arguments]  ${Cust_Type}
-    Run Keyword If  '${Cust_CustType_Ecomm}' == 'Homeowner'
+    Run Keyword If  '${Cust_Type}' == 'Homeowner'
                     ...  select radio button  ${Customer_Type_Radio}  H
 
-    Run Keyword If  '${Cust_CustType_Ecomm}' == 'Pro'
+    Run Keyword If  '${Cust_Type}' == 'Pro'
                     ...  select radio button  ${Customer_Type_Radio}  P
 
 
 Select Email Opt In For Customer
+    [Arguments]  ${EmailOptIn}
     Scroll Element Into View  ${Customer_Type_Radio}
-    select checkbox  ${Customer_EmailOptIn_CheckBox}
-    
+    Run Keyword If  '${EmailOptIn}' == 'True'
+                    ...  select checkbox  ${Customer_EmailOptIn_CheckBox}
+
+    Run Keyword If  '${EmailOptIn}' == 'False'
+                    ...  Unselect Checkbox    ${Customer_EmailOptIn_CheckBox}
+
 
 Click Submit To Register The Customer
     Wait Until Element Is Enabled  ${Customer_Submit_Button}  10 seconds

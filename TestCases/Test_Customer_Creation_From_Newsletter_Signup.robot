@@ -24,7 +24,7 @@ ${SF_USERNAME}                                 suman.juvvadi@flooranddecor.com
 
 
 *** Test Cases ***
-Verify Customer Registration As Homeowner In Ecomm Through Guest Checkout
+Verify Customer Registration As Homeowner In Ecomm Through Newsletter Signup
     [Documentation]  Register A New Customer As Homeowner In Ecomm Through Newsletter Signup And Verify The Details In CRM And Salesforce Through API's
     [Tags]    test_homeowner
 
@@ -37,7 +37,7 @@ Verify Customer Registration As Homeowner In Ecomm Through Guest Checkout
     Delete The Customer From Salesforce Through API    ${Customer_Number_CRM}
     Delete The Customer From CRM Through Through API   ${Customer_Number_CRM}
 
-Verify Customer Registration As Pro In Ecomm Through Guest Checkout
+Verify Customer Registration As Pro In Ecomm Through Newsletter Signup
     [Documentation]  Register A New Customer As Pro In Ecomm Through Newsletter Signup And Verify The Details In CRM And Salesforce Through API's
     [Tags]    test_pro
 

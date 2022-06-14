@@ -1,9 +1,12 @@
 *** Settings ***
 Documentation   All The Common Reusable Functions Related To The MyProject App Are Located Here
 Library    SeleniumLibrary
+Library    String
 Resource    ../../PageObjects/MyProjectPageObjects/LoginPage.robot
 Resource    ../../PageObjects/MyProjectPageObjects/DashboardPage.robot
 Resource    ../../PageObjects/MyProjectPageObjects/AddNewCustomerPage.robot
+Resource    ../../PageObjects/MyProjectPageObjects/CustomersSearchScreenPage.robot
+Resource    ../../PageObjects/MyProjectPageObjects/CustomerOverviewPage.robot
 
 *** Variables ***
 
@@ -11,7 +14,7 @@ Resource    ../../PageObjects/MyProjectPageObjects/AddNewCustomerPage.robot
 *** Keywords ***
 
 Open The MyProject App
-    OPEN BROWSER  ${My_Project_URL}  ${BROWSER}    alias=My_Chrome    options=add_argument("--disable-popup-blocking"); add_argument("--disable-notifications"); add_argument("--disable-infobars"); add_argument("--disable-geolocation"); add_argument("--ignore-certificate-errors"); add_experimental_option('excludeSwitches', ['enable-logging'])
+    OPEN BROWSER  ${My_Project_URL}  ${BROWSER}    options=add_argument("--disable-popup-blocking"); add_argument("--disable-notifications"); add_argument("--disable-infobars"); add_argument("--disable-geolocation"); add_argument("--ignore-certificate-errors"); add_experimental_option('excludeSwitches', ['enable-logging'])
     MAXIMIZE BROWSER WINDOW
 
 Close The MyProject App
@@ -83,3 +86,40 @@ Register A New Customer Through My Project
     Capture Page Screenshot     MyProject_Customer_Details.png
     Click Create Customer On The Add New Customer
     Sleep    5 seconds
+
+
+Update The Customer On MyProject
+    [Arguments]  ${Customer_Number}  ${Customer_Data_Dict}
+    Open The MyProject App
+    Login Into MyProject    ${MY_Project_Username}  ${MY_Project_Password}  ${MY_Project_Store}
+    Verify MyProject Welcome Screen
+    Click on the Search Customers, Quotes, Projects button
+    Input Customer into Search Bar  ${Customer_Number}
+    Click on Search Result
+    Click Edit Customer
+    Input First Name    ${Customer_Data_Dict['FirstName']}
+    Input Last Name    ${Customer_Data_Dict['LastName']}
+    Input Phone Number    ${Customer_Data_Dict['PhoneNumber']}
+    Input Email Address    ${Customer_Data_Dict['Email']}
+    IF    '${Customer_Data_Dict['EmailOptIn']}' == 'True'
+        Select Email Opt In
+    ELSE
+        UnSelect Email Opt In
+    END
+    ${Customer_Type} =  Get The Customer Type Value For The Customer
+    ${Customer_Type_Lower} =    Convert To Lower Case   ${Customer_Type}
+    ${Customer_Type_Data_Dict_Lower} =  Convert To Lower Case    ${Customer_Data_Dict['CustomerType']}
+    IF    '${Customer_Type_Lower}' == '${Customer_Type_Data_Dict_Lower}'
+        Log  The Customer Type Is Already Selected As ${Customer_Type_Data_Dict_Lower}
+    ELSE
+        Select Customer Type On Customer Edit Page
+    END
+    IF    '${Customer_Data_Dict['CustomerType']}' == 'Homeowner'
+         Input Company Name     ${Customer_Data_Dict['CompanyName']}
+    END
+    IF    '${Customer_Data_Dict['CustomerType']}' == 'Pro'
+         Select Customer Pro SubType   ${Customer_Data_Dict['ProSubType']}
+         Input Company Name     ${Customer_Data_Dict['CompanyName']}
+    END
+    Capture Page Screenshot     MyProject_Customer_Details.png
+    Click Save And Submit Button

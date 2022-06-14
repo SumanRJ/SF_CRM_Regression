@@ -23,20 +23,30 @@ Register A Customer As
 
     RegisterCustomerPage.Click On My Account
     Click On Register
-    RegisterCustomerPage.Enter Customer First Name
-    RegisterCustomerPage.Enter Customer Last Name
-    RegisterCustomerPage.Enter Customer Email
-    RegisterCustomerPage.Confirm Customer Email
-    RegisterCustomerPage.Enter Customer Password
-    RegisterCustomerPage.Confirm Customer Password
-    Run Keyword If  '${Cust_CustType_Ecomm}' == 'Homeowner'
-                    ...  RegisterCustomerPage.Select Customer Type As  "Homeowner"
-
-    Run Keyword If  '${Cust_CustType_Ecomm}' == 'Pro'
-                    ...  RegisterCustomerPage.Select Customer Type As  "Pro"
-    RegisterCustomerPage.Select Email Opt In For Customer
+    RegisterCustomerPage.Enter Customer First Name  ${cust_first_name_ecomm}
+    RegisterCustomerPage.Enter Customer Last Name   ${cust_last_name_ecomm}
+    RegisterCustomerPage.Enter Customer Email   ${cust_email_id_ecomm}
+    RegisterCustomerPage.Confirm Customer Email  ${cust_email_id_ecomm}
+    RegisterCustomerPage.Enter Customer Password    ${cust_password_ecomm}
+    RegisterCustomerPage.Confirm Customer Password  ${cust_password_ecomm}
+    RegisterCustomerPage.Select Customer Type As  ${Cust_CustType_Ecomm}
+    RegisterCustomerPage.Select Email Opt In For Customer  ${Cust_Marketing_Opt_In_Ecomm}
     RegisterCustomerPage.Click Submit To Register The Customer
     
+Register A Customer From Account Registration Page
+    [Arguments]  ${Cust_Create_Dict}
+
+    RegisterCustomerPage.Click On My Account
+    Click On Register
+    RegisterCustomerPage.Enter Customer First Name  ${Cust_Create_Dict['FirstName']}
+    RegisterCustomerPage.Enter Customer Last Name   ${Cust_Create_Dict['LastName']}
+    RegisterCustomerPage.Enter Customer Email   ${Cust_Create_Dict['Email']}
+    RegisterCustomerPage.Confirm Customer Email  ${Cust_Create_Dict['Email']}
+    RegisterCustomerPage.Enter Customer Password    ${Cust_Create_Dict['Password']}
+    RegisterCustomerPage.Confirm Customer Password  ${Cust_Create_Dict['Password']}
+    RegisterCustomerPage.Select Customer Type As  ${Cust_Create_Dict['CustomerType']}
+    RegisterCustomerPage.Select Email Opt In For Customer  ${Cust_Create_Dict['EmailOptIn']}
+    RegisterCustomerPage.Click Submit To Register The Customer
 
 
 Get The Customer Number From Account Overview Page
@@ -51,7 +61,7 @@ Logout From Ecomm
 
     AccountOverviewPage.Click On My Account
     Click On Logout
-    Verify Ecomm Login Page Is Displayed
+    #Verify Ecomm Login Page Is Displayed
     
 Login Into Ecomm
     [Documentation]  Logs Into The Ecomm Website For The Customer With Valid Email and Password
