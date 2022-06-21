@@ -16,7 +16,9 @@ Open Cto Connect App
     
     Open The Ecomm App On The Chrome Browser
     Click Accept Cookies On The Ecomm Site
-    Verify Cto Connect App Is Dispalyed
+    #Delete All Cookies
+    #CtoConnectPage.Verify Cto Connect App Is Dispalyed
+    Verify Cto Connect App Is Dispalyed`
     
     
 Register A Customer On Cto Connect As
@@ -46,12 +48,12 @@ Register A Customer On Cto Connect As
     Verify Login Page Is Displayed
     #Close The Catalog Popup
 
-Register A Customer On Cto Connect
+Register Or Update A Customer On Cto Connect
     [Documentation]    Register A Customer As Either Homeowner/Pro In Cto C
-    [Arguments]  ${CustType}  ${Cust_Data_Dict}
+    [Arguments]  ${Cust_Data_Dict}
     Enter FirstName In CtoConnect  ${Cust_Data_Dict['FirstName']}
     Enter LastName In CtoConnect    ${Cust_Data_Dict['LastName']}
-    Enter Email In CtoConnect   ${Cust_Data_Dict['EmailId']}
+    Enter Email In CtoConnect   ${Cust_Data_Dict['Email']}
     Run Keyword If  '${Cust_Data_Dict['CustomerType']}' == 'Homeowner'
                     ...  Select Customer Type As Homeowner
 
@@ -70,4 +72,4 @@ Register A Customer On Cto Connect
     Enter Password In CtoConnect    ${Cust_Data_Dict['Password']}
     Enter Confirm Password In CtoConnect    ${Cust_Data_Dict['Password']}
     Click Submit Button
-    Verify Login Page Is Displayed
+    #Verify Login Page Is Displayed

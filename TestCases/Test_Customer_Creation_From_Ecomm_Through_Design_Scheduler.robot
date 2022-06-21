@@ -13,17 +13,19 @@ Resource              ../Resources/Ecomm/DesignServicesLibrary.robot
 Resource              ../Resources/CRM/CRMAPILibrary.robot
 Resource              ../Resources/Salesforce/SalesforceContactAPI.robot
 Resource              ../Resources/Salesforce/SalesforceDeleteCustomerAPI.robot
+Resource              ../Resources/MyProject/MyProjectCommonFunctions.robot
 
 Suite Setup           Initialize Suite Variables
 Suite Teardown        Close All Browsers
 
 *** Variables ***
 
-${DEV_Salesforce_URL}                          https://flooranddecor--devint.my.salesforce.com/
 ${BROWSER}                                     Chrome
-${ECOMM_URL}                                   https://staging-web-flooranddecor.demandware.net/
-${SF_USERNAME}                                 suman.juvvadi@flooranddecor.com
-
+${ECOMM_URL}                                   https://storefront:***REMOVED_ECOMM_PASSWORD***@staging-web-flooranddecor.demandware.net/s/floor-decor/account
+${My_Project_URL}           https://myproject-qa.app-dev.floordecor.com/login
+${MY_Project_Username}      102
+${MY_Project_Password}      102
+${MY_Project_Store}         104
 
 
 
@@ -53,6 +55,20 @@ Verify Customer Registration As Pro In Ecomm Through Design Scheduler
     Validate The Customer Contact Details Created In Ecomm In Salesforce Through API's    ${Customer_Number_CRM}
     Delete The Customer From Salesforce Through API    ${Customer_Number_CRM}
     Delete The Customer From CRM Through Through API   ${Customer_Number_CRM}
+
+TC3: Verify Customer Contact Creation Through Contractor Section From Design Appointment
+    [Documentation]  Automate Contact creation through contractor section from design appointment.
+    [Tags]  TC3
+
+    Initialize Test Data  Contractor_Scenario
+    ${Customer_Number_HO} =    Create A New Customer On MyProject   ${Cust_Data_Create_Dict}
+    Open The Staging Ecomm
+    Add A Contractor For The Customer Through Ecomm Design Services And Schedule Appointment  ${Cust_Data_Create_Dict}  ${Contractor_Data_Dict}
+    #Validate The Customer Data In CRM After The Customer Is Updated In Ecomm Design Appointment-Scenario 6  ${Customer_Number_HO}  ${Cust_Data_Create_Dict}  ${Cust_Data_Update_Dict}
+    #Validate The Customer Data In SF After The Customer Is Updated In Ecomm Design Appointment-Scenario 6  ${Customer_Number_HO}  ${Cust_Data_Create_Dict}  ${Cust_Data_Update_Dict}
+    #Delete The Customer From CRM Through Through API    ${Customer_Number_HO}
+    #Delete The Customer From Salesforce Through API    ${Customer_Number_HO}
+
     
 *** Keywords ***
 
@@ -129,13 +145,61 @@ Initialize Test Data Pro
     Set Suite Variable  ${Cust_PhoneNumber_Ecomm}           
     Set Suite Variable  ${Cust_Pro_SubType_Pro_SF_Expected}
 
+Initialize Test Data
+    [Documentation]  Create Test Data For All Customer Update Scenarios In WebSite Design Appointment
+    [Arguments]     ${Scenario}
 
+    ${Timestamp} =  Evaluate    '{dt.month}{dt.day}{dt.year}{dt.hour}{dt.minute}{dt.second}'.format(dt=datetime.datetime.now())    modules=datetime
+    log  ${Timestamp}
+
+    IF  '${Scenario}' == 'Contractor_Scenario'
+        ${Cust_First_Name_MyProject} =  Catenate	SEPARATOR=	testFN
+        ${Cust_Last_Name_MyProject} =  Catenate	SEPARATOR=  testLN
+        ${Cust_Email_Id_MyProject} =  Catenate	    SEPARATOR=@  testfnts${Timestamp}  test.com
+        ${Cust_CustType_MyProject} =  Catenate	    SEPARATOR=  Homeowner
+        ${Cust_CompanyName_MyProject} =  Catenate	    SEPARATOR=${SPACE}  ${Cust_Last_Name_MyProject}  Household
+        ${Cust_Marketing_Opt_In_MyProject} =  convert to boolean  True
+        ${Cust_PhoneNumber_MyProject} =  Generate Random String    length=10  chars=[NUMBERS]
+        ${Cust_Name_MyProject} =  Catenate	    SEPARATOR=${SPACE}  ${Cust_First_Name_MyProject}  ${Cust_Last_Name_MyProject}
+
+        &{Cust_Data_Create_Dict} =  Create Dictionary
+                             ...    FirstName       ${Cust_First_Name_MyProject}
+                             ...    LastName        ${Cust_Last_Name_MyProject}
+                             ...    Email           ${Cust_Email_Id_MyProject}
+                             ...    CustomerType    ${Cust_CustType_MyProject}
+                             ...    CompanyName     ${Cust_CompanyName_MyProject}
+                             ...    EmailOptIn      ${Cust_Marketing_Opt_In_MyProject}
+                             ...    PhoneNumber     ${Cust_PhoneNumber_MyProject}
+                             ...    Name            ${Cust_Name_MyProject}
+
+        Set Test Variable    ${Cust_Data_Create_Dict}
+
+        ${Contractor_Email} =  Catenate	    SEPARATOR=@  testcontractorts${Timestamp}  test.com
+        ${Contractor_EmailOptIn} =  convert to boolean  False
+        ${Contractor_PhoneNumber} =  Generate Random String    length=10  chars=[NUMBERS]
+        ${Contractor_Name} =  Catenate	    SEPARATOR=   Johnson Flooring Installer ${Timestamp}
+        ${Contractor_CustomerType} =    Set Variable  Pro
+
+        &{Contractor_Data_Dict} =  Create Dictionary
+                             ...    Email           ${Contractor_Email}
+                             ...    CustomerType    ${Contractor_CustomerType}
+                             ...    EmailOptIn      ${Contractor_EmailOptIn}
+                             ...    PhoneNumber     ${Contractor_PhoneNumber}
+                             ...    Name            ${Contractor_Name}
+
+        Set Test Variable    ${Contractor_Data_Dict}
+    END
 
 Initialize Suite Variables
     
-    SET GLOBAL VARIABLE  ${DEV_Salesforce_URL}  https://flooranddecor--devint.my.salesforce.com/
-    SET GLOBAL VARIABLE  ${BROWSER}             Chrome
-    SET GLOBAL VARIABLE  ${ECOMM_URL}           https://staging-web-flooranddecor.demandware.net/
-    SET GLOBAL VARIABLE  ${SF_USERNAME}         suman.juvvadi@flooranddecor.com
     ${Implicit_Wait_Time} =  Set Selenium Implicit Wait	15 seconds
     set global variable  ${Implicit_Wait_Time}
+
+Create A New Customer On MyProject
+    [Documentation]  Register A New Customer As Homeowner/Pro Through MyProject
+    [Arguments]  ${Cust_Data_Dict}
+    Open The MyProject App
+    Login Into MyProject    ${MY_Project_Username}  ${MY_Project_Password}  ${MY_Project_Store}
+    Register A New Customer Through My Project   ${Cust_Data_Dict}
+    ${Customer_Number_MyProject} =  Get The Customer Number From MyProject
+    [Return]  ${Customer_Number_MyProject}

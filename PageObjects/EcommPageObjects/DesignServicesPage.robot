@@ -6,8 +6,8 @@ Library          String
 *** Variables ***
 
 ${Design_Services_Header}               xpath://*[@id="main-nav-free-design-services"]
-${Design_Services_Link}                 css:a.b-services_list-btn
-${Design_Appointment_Link}              link:Design Appointment
+#${Design_Services_Link}                 css:a.b-services_list-btn
+${Design_Appointment_Link}              link:Design Services
 ${Schedule_Appointment_Link}            xpath://*[@id="wrapper"]/div[1]/a/div/picture/img
 ${Store_Picker_Button}                  xpath://*[@id="dsStorePicker"]/button
 ${Zipcode_Text}                         //*[@id="dsStorePicker"]/div[2]/input
@@ -20,6 +20,9 @@ ${PhoneNumber_Text}                     name:request.custPhone
 ${Ho_Radio_Btn}                         //*[@id="homeowner"]
 ${P_Radio_Btn}                          //*[@id="pro"]
 ${Marketing_OptIn_CheckBox}             id:ds-optin-checkbox
+${Contractor_Name_TextField}            name:request.project.contractorName
+${Contractor_Email_TextField}           name:request.project.contractorEmail
+${Contractor_PhoneNumber_TextField}     name:request.project.contractorPhone
 
 
 *** Keywords ***
@@ -31,7 +34,9 @@ Click On Design Services Header In The Ecomm Home Page
     #Execute Javascript    arguments[0].click();     ARGUMENTS    ${Design_Services}
 
 Click On Design Appointment
-    Click Link    ${Design_Appointment_Link}
+    ${Design_Services}    Get WebElement    ${Design_Appointment_Link}
+    Execute Javascript    arguments[0].click();     ARGUMENTS    ${Design_Services}
+    #Click Link    ${Design_Appointment_Link}
     
 Go To The Schedule Design Appointment Page
     Click Element    ${Schedule_Appointment_Link}
@@ -40,7 +45,7 @@ Click On Store Picker Button
     Click Button    ${Store_Picker_Button}
 
 Enter The Zipcode Of the Store For Design Appointment
-    Input Text    ${Zipcode_Text}    30152
+    Input Text    ${Zipcode_Text}    75234
 
 Click The Search Button
     ${Search_Button}    Get WebElement    ${Search_Zipcode_Button}
@@ -156,3 +161,15 @@ Scroll To Element
     ${x}=        Get Horizontal Position  ${locator}
     ${y}=        Get Vertical Position    ${locator}
     Execute Javascript  window.scrollTo(${x}, ${y})
+
+Enter Contractor Name
+    [Arguments]  ${Name}
+    Input Text    ${Contractor_Name_TextField}    ${Name}
+
+Enter Contractor Email
+    [Arguments]  ${Email}
+    Input Text    ${Contractor_Email_TextField}    ${Email}
+
+Enter Contractor Phone Number
+    [Arguments]  ${PhoneNumber}
+    Input Text    ${Contractor_PhoneNumber_TextField}    ${PhoneNumber}

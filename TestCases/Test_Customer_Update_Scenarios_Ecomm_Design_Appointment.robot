@@ -374,6 +374,8 @@ Initialize Test Data
         Set Test Variable    ${Cust_Data_Update_Dict}
     END
 
+
+
 Create A New Customer On MyProject
     [Documentation]  Register A New Customer As Homeowner/Pro Through MyProject
     [Arguments]  ${Cust_Data_Dict}

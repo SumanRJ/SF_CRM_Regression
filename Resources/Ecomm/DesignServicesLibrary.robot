@@ -91,3 +91,19 @@ Update The Customer Details In The Design Appointment Page
     #DesignServicesPage.Select Marketing Email OptIn Checkbox
 
     DesignServicesPage.Click Submit Button
+
+Add A Contractor For The Customer Through Ecomm Design Services And Schedule Appointment
+    [Arguments]     ${Cust_Data_Create_Dict}  ${Contractor_Data_Dict}
+    Navigate To Design Services Schedule Appointment Page
+    Update The Customer Details In The Design Appointment Page  ${Cust_Data_Create_Dict}
+    Select Design Appointment InStore And Select Time
+    Click Next To Navigate To Project Details
+    Enter Contractor Details In The Project Details Page  ${Contractor_Data_Dict}
+    Click Next To Confirm The Details
+    Click On Confirm And Submit To Confirm The Appointment
+
+Enter Contractor Details In The Project Details Page
+    [Arguments]  ${Contractor_Data_Dict}
+    Enter Contractor Name  ${Contractor_Data_Dict['Name']}
+    Enter Contractor Email  ${Contractor_Data_Dict['Email']}
+    Enter Contractor Phone Number  ${Contractor_Data_Dict['PhoneNumber']}

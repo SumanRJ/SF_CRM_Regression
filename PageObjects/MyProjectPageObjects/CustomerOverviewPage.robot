@@ -3,14 +3,14 @@
 Library     SeleniumLibrary
 
 *** Variables ***
-${Customer_Number_Label}    //*[@id="main"]/div/ion-content/ion-grid/ion-row[2]/ion-col/div[2]/p[1]
+${Customer_Number_Label_CustomerOverview}    //*[@id="main"]/div/ion-content/ion-grid/ion-row[2]/ion-col/div[2]/p[1]
 
 *** Keywords ***
 
 Get The Customer Number From MyProject
     [Documentation]     Returns The Customer Number From The MyProject Customer Overview
     Sleep    3 seconds
-    ${Customer_Number} =  Get Text  ${Customer_Number_Label}
+    ${Customer_Number} =  Get Text  ${Customer_Number_Label_CustomerOverview}
     [Return]    ${Customer_Number}
 
 
