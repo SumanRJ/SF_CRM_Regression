@@ -68,7 +68,7 @@ Initialize Test Data Homeowner
 
     ${Cust_First_Name_CtoConnect} =  Catenate	SEPARATOR=	testCtoHOFN
     ${Cust_Last_Name_CtoConnect} =  Catenate	SEPARATOR=  testCtoHOLN
-    ${Cust_Email_Id_CtoConnect} =  Catenate	    SEPARATOR=@  testctohots${Timestamp}  test.com
+    ${Cust_Email_Id_CtoConnect} =  Catenate	    SEPARATOR=@  testctohots${Timestamp}  gmail.com
     ${Cust_CustType_CtoConnect} =  Catenate	    SEPARATOR=  Homeowner
     ${Cust_Is_Pro_CtoConnect} =  convert to boolean  False
     ${Cust_Name_CtoConnect} =  Catenate	    SEPARATOR=${SPACE}  ${Cust_First_Name_CtoConnect}  ${Cust_Last_Name_CtoConnect}

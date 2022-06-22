@@ -73,3 +73,17 @@ Validate The Customer Data In CRM After The Customer Is Updated In Ecomm Design 
     Verify Customer EmailMarketingOptIn Value From The Response Matches With The Value    ${Cust_Data_Update_Dict['EmailOptIn']}
     Verify Customer CompanyName From Response Matches With The Value    ${Cust_Data_Create_Dict['CompanyName']}
     Verify Customer ProSubType Value From The Response Matches With The Value   ${Cust_Data_Create_Dict['ProSubType']}
+
+Validate The Contractor Data In CRM After The Contractor Is Created Through Customer Ecomm Design Appointment
+    [Arguments]  ${Cust_Data_Dict}
+    Make A Get Request To ES CRM API TO Get Contact Details By Email    ${Cust_Data_Dict['Email']}
+    Verify Email From The Response Matches With The Value    ${Cust_Data_Dict['Email']}
+    Verify CustomerType From The Response Matches With The Value    ${Cust_Data_Dict['CustomerType']}
+    Verify Customer EmailMarketingOptIn Value From The Response Matches With The Value    ${Cust_Data_Dict['EmailOptIn']}
+    Verify Customer PhoneNumber From CRM Response Matches With The Value    ${Cust_Data_Dict['PhoneNumber']}
+    Verify Customer OriginSystem Value From The Response Matches With The value    ${Cust_Data_Dict['OriginSystem']}
+    #Verify Customer LastUpdatedSystem Value From The Response Matches With The value    Pro/Homeowner Linking - Design Appointment
+    Verify Customer PrimaryStore Value From The Response Matches With The value    104
+    Verify Customer CompanyName From Response Matches With The Value    ${Cust_Data_Dict['CompanyName']}
+    ${Contractor_Number} =  Get The Customer Number Of The Customer From The Response
+    Set Test Variable    ${Contractor_Number}

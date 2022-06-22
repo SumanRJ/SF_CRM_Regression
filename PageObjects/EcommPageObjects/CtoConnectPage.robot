@@ -53,12 +53,14 @@ Click Next To Enter Customer Phone Details
     Sleep    3 seconds
     #Click Button    ${Next_Button}
     ${Next}    Get WebElement    (//button[contains(text(),'Next')])[1]
+    Wait Until Element Is Enabled    ${Next}  timeout=20 seconds
     Execute Javascript    arguments[0].click();     ARGUMENTS    ${Next}
     #Delete All Cookies
     #Set Focus To Element  (//button[contains(text(),'Next')])[1]
     #Click Element    (//button[contains(text(),'Next')])[1]
-    #Sleep    3
+    #Sleep    30 seconds
     #Press Keys  (//button[contains(text(),'Next')])[1]  RETURN
+    #Wait Until Element Is Enabled    ${Next}  timeout=20 seconds
     
 Verify Contact Phone Details Page Is Displayed
         Wait Until Page Contains Element   ${PhoneNumber_Text}

@@ -57,6 +57,7 @@ Verify Customer EmailMarketingOptIn Value From The Response Matches With The Val
     set suite variable  ${Customer_MarketOptIn_CRM}
     RUN KEYWORD AND CONTINUE ON FAILURE  should be true  ${Customer_MarketOptIn_CRM} == ${Customer_EmailMarketOptIn}
 
+
 Verify Customer OriginSystem Value From The Response Matches With The value
     [Documentation]    Checks If The Customer OriginSystem Value Matches With The Customer OriginSystem Value In CRM
     [Arguments]    ${Customer_OriginSystem}

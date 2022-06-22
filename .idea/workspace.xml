@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="ChangeListManager">
+    <list default="true" id="c231db65-c9fa-428a-bd6a-9be333f434c6" name="Changes" comment="Removed Password">
+      <change beforePath="$PROJECT_DIR$/PageObjects/EcommPageObjects/CtoConnectPage.robot" beforeDir="false" afterPath="$PROJECT_DIR$/PageObjects/EcommPageObjects/CtoConnectPage.robot" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/PageObjects/EcommPageObjects/DesignServicesPage.robot" beforeDir="false" afterPath="$PROJECT_DIR$/PageObjects/EcommPageObjects/DesignServicesPage.robot" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/PageObjects/EcommPageObjects/HomePage.robot" beforeDir="false" afterPath="$PROJECT_DIR$/PageObjects/EcommPageObjects/HomePage.robot" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Resources/CRM/CRMAPIResponseValidate.robot" beforeDir="false" afterPath="$PROJECT_DIR$/Resources/CRM/CRMAPIResponseValidate.robot" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Resources/CRM/CRMDesignAppointmentValidations.robot" beforeDir="false" afterPath="$PROJECT_DIR$/Resources/CRM/CRMDesignAppointmentValidations.robot" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Resources/Ecomm/DesignServicesLibrary.robot" beforeDir="false" afterPath="$PROJECT_DIR$/Resources/Ecomm/DesignServicesLibrary.robot" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Resources/Salesforce/SalesforceContactAPI.robot" beforeDir="false" afterPath="$PROJECT_DIR$/Resources/Salesforce/SalesforceContactAPI.robot" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Resources/Salesforce/SalesforceDesignAppointmentValidations.robot" beforeDir="false" afterPath="$PROJECT_DIR$/Resources/Salesforce/SalesforceDesignAppointmentValidations.robot" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/TestCases/Test_Customer_Creation_From_Cto_Connect_And_Validate_In_CRM_SF.robot" beforeDir="false" afterPath="$PROJECT_DIR$/TestCases/Test_Customer_Creation_From_Cto_Connect_And_Validate_In_CRM_SF.robot" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/TestCases/Test_Customer_Creation_From_Ecomm_Through_Design_Scheduler.robot" beforeDir="false" afterPath="$PROJECT_DIR$/TestCases/Test_Customer_Creation_From_Ecomm_Through_Design_Scheduler.robot" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/TestCases/Test_Customer_Update_Scenarios_From_CtoConnect.robot" beforeDir="false" afterPath="$PROJECT_DIR$/TestCases/Test_Customer_Update_Scenarios_From_CtoConnect.robot" afterDir="false" />
+    </list>
+    <option name="SHOW_DIALOG" value="false" />
+    <option name="HIGHLIGHT_CONFLICTS" value="true" />
+    <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
+    <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="Git.Settings">
+    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
+  </component>
+  <component name="HighlightingSettingsPerFile">
+    <setting file="file://$PROJECT_DIR$/PageObjects/EcommPageObjects/HomePage.robot" root0="SKIP_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/Resources/CRM/CRMAPILibrary.robot" root0="SKIP_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/Resources/CRM/CRMAPIResponseValidate.robot" root0="SKIP_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/Resources/Ecomm/CtoConnectLibrary.robot" root0="SKIP_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/Resources/Ecomm/DesignServicesLibrary.robot" root0="SKIP_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/Resources/Ecomm/EcommLibrary.robot" root0="SKIP_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/Resources/MyProject/MyProjectCommonFunctions.robot" root0="SKIP_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/Resources/Salesforce/SalesforceContactAPI.robot" root0="SKIP_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/Resources/Salesforce/SalesforceContactAPIResponseValidations.robot" root0="SKIP_HIGHLIGHTING" />
+  </component>
+  <component name="MarkdownSettingsMigration">
+    <option name="stateVersion" value="1" />
+  </component>
+  <component name="ProblemsViewState">
+    <option name="selectedTabId" value="CurrentFile" />
+  </component>
+  <component name="ProjectId" id="28TgYhnFigVA62qM9ydHvr7cBNx" />
+  <component name="ProjectViewState">
+    <option name="hideEmptyMiddlePackages" value="true" />
+    <option name="showLibraryContents" value="true" />
+  </component>
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;ASKED_ADD_EXTERNAL_FILES&quot;: &quot;true&quot;,
+    &quot;ASKED_SHARE_PROJECT_CONFIGURATION_FILES&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.OpenProjectViewOnStart&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;last_opened_file_path&quot;: &quot;C:/Users/suman/Documents/sf-regression/TestCases/Test_Customer_Creation_From_Newsletter_Signup.robot&quot;,
+    &quot;run.code.analysis.last.selected.profile&quot;: &quot;aDefault&quot;,
+    &quot;settings.editor.selected.configurable&quot;: &quot;preferences.pluginManager&quot;
+  }
+}</component>
+  <component name="RunManager">
+    <configuration name="Unnamed" type="RobotFramework" factoryName="RobotFramework" nameIsGenerated="true">
+      <option name="target" value="C:\Users\suman\Documents\sf-regression\TestCases\Test_Customer_Creation_From_Newsletter_Signup.robot" />
+      <option name="args">
+        <list>
+          <option value="-d" />
+          <option value="Results" />
+        </list>
+      </option>
+      <option name="env" />
+      <option name="workingDir" />
+      <option name="makeSuite" value="false" />
+      <method v="2" />
+    </configuration>
+  </component>
+  <component name="SpellCheckerSettings" RuntimeDictionaries="0" Folders="0" CustomDictionaries="0" DefaultDictionary="application-level" UseSingleDictionary="true" transferred="true" />
+  <component name="TaskManager">
+    <task active="true" id="Default" summary="Default task">
+      <changelist id="c231db65-c9fa-428a-bd6a-9be333f434c6" name="Changes" comment="" />
+      <created>1651246039686</created>
+      <option name="number" value="Default" />
+      <option name="presentableId" value="Default" />
+      <updated>1651246039686</updated>
+    </task>
+    <task id="LOCAL-00001" summary="Removed Password">
+      <created>1651248098296</created>
+      <option name="number" value="00001" />
+      <option name="presentableId" value="LOCAL-00001" />
+      <option name="project" value="LOCAL" />
+      <updated>1651248098296</updated>
+    </task>
+    <option name="localTasksCounter" value="2" />
+    <servers />
+  </component>
+  <component name="Vcs.Log.Tabs.Properties">
+    <option name="TAB_STATES">
+      <map>
+        <entry key="MAIN">
+          <value>
+            <State>
+              <option name="CUSTOM_BOOLEAN_PROPERTIES">
+                <map>
+                  <entry key="Show.Git.Branches" value="true" />
+                </map>
+              </option>
+              <option name="FILTERS">
+                <map>
+                  <entry key="branch">
+                    <value>
+                      <list>
+                        <option value="master" />
+                      </list>
+                    </value>
+                  </entry>
+                </map>
+              </option>
+            </State>
+          </value>
+        </entry>
+      </map>
+    </option>
+  </component>
+  <component name="VcsManagerConfiguration">
+    <MESSAGE value="Removed Password" />
+    <option name="LAST_COMMIT_MESSAGE" value="Removed Password" />
+  </component>
+</project>

@@ -40,6 +40,9 @@ Click On Design Appointment
     
 Go To The Schedule Design Appointment Page
     Click Element    ${Schedule_Appointment_Link}
+    #Wait For Condition    condition
+    ${Appoint_Link}  Get WebElement    //*[@id="primary"]/section/div[2]/div/div[1]/a/picture/img
+    Execute Javascript    arguments[0].click();     ARGUMENTS    ${Appoint_Link}
     
 Click On Store Picker Button
     Click Button    ${Store_Picker_Button}
@@ -164,6 +167,7 @@ Scroll To Element
 
 Enter Contractor Name
     [Arguments]  ${Name}
+    Press Keys    None    ESC
     Input Text    ${Contractor_Name_TextField}    ${Name}
 
 Enter Contractor Email

@@ -14,6 +14,8 @@ Resource              ../Resources/CRM/CRMAPILibrary.robot
 Resource              ../Resources/Salesforce/SalesforceContactAPI.robot
 Resource              ../Resources/Salesforce/SalesforceDeleteCustomerAPI.robot
 Resource              ../Resources/MyProject/MyProjectCommonFunctions.robot
+Resource    ../Resources/CRM/CRMDesignAppointmentValidations.robot
+Resource    ../Resources/Salesforce/SalesforceDesignAppointmentValidations.robot
 
 Suite Setup           Initialize Suite Variables
 Suite Teardown        Close All Browsers
@@ -64,10 +66,12 @@ TC3: Verify Customer Contact Creation Through Contractor Section From Design App
     ${Customer_Number_HO} =    Create A New Customer On MyProject   ${Cust_Data_Create_Dict}
     Open The Staging Ecomm
     Add A Contractor For The Customer Through Ecomm Design Services And Schedule Appointment  ${Cust_Data_Create_Dict}  ${Contractor_Data_Dict}
-    #Validate The Customer Data In CRM After The Customer Is Updated In Ecomm Design Appointment-Scenario 6  ${Customer_Number_HO}  ${Cust_Data_Create_Dict}  ${Cust_Data_Update_Dict}
-    #Validate The Customer Data In SF After The Customer Is Updated In Ecomm Design Appointment-Scenario 6  ${Customer_Number_HO}  ${Cust_Data_Create_Dict}  ${Cust_Data_Update_Dict}
-    #Delete The Customer From CRM Through Through API    ${Customer_Number_HO}
-    #Delete The Customer From Salesforce Through API    ${Customer_Number_HO}
+    Validate The Contractor Data In CRM After The Contractor Is Created Through Customer Ecomm Design Appointment  ${Contractor_Data_Dict}
+    Validate The Contractor Data In SF After The Contractor Is Created Through Customer Ecomm Design Appointment  ${Contractor_Number}  ${Contractor_Data_Dict}
+    Delete The Customer From CRM Through Through API    ${Customer_Number_HO}
+    Delete The Customer From Salesforce Through API    ${Customer_Number_HO}
+    Delete The Customer From CRM Through Through API    ${Contractor_Number}
+    Delete The Customer From Salesforce Through API    ${Contractor_Number}
 
     
 *** Keywords ***
@@ -177,8 +181,13 @@ Initialize Test Data
         ${Contractor_Email} =  Catenate	    SEPARATOR=@  testcontractorts${Timestamp}  test.com
         ${Contractor_EmailOptIn} =  convert to boolean  False
         ${Contractor_PhoneNumber} =  Generate Random String    length=10  chars=[NUMBERS]
-        ${Contractor_Name} =  Catenate	    SEPARATOR=   Johnson Flooring Installer ${Timestamp}
+        ${Contractor_FirstName} =  Catenate	    SEPARATOR=   Johnson
+        ${Contractor_LastName} =  Catenate	    SEPARATOR=   Decors
+
+        ${Contractor_Name} =  Catenate	    SEPARATOR=${SPACE}  ${Contractor_FirstName}  ${Contractor_LastName}
         ${Contractor_CustomerType} =    Set Variable  Pro
+        ${Contractor_CompanyName} =  Catenate	SEPARATOR=${SPACE}   ${Contractor_LastName}   Household
+        ${Contractor_OriginSystem} =  Set Variable   Pro/Homeowner Linking - Design Appointment
 
         &{Contractor_Data_Dict} =  Create Dictionary
                              ...    Email           ${Contractor_Email}
@@ -186,7 +195,9 @@ Initialize Test Data
                              ...    EmailOptIn      ${Contractor_EmailOptIn}
                              ...    PhoneNumber     ${Contractor_PhoneNumber}
                              ...    Name            ${Contractor_Name}
-
+                             ...    CompanyName     ${Contractor_CompanyName}
+                             ...    OriginSystem    ${Contractor_OriginSystem}
+                             ...    PrimaryStore    104
         Set Test Variable    ${Contractor_Data_Dict}
     END
 

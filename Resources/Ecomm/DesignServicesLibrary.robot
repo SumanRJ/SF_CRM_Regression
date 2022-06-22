@@ -2,6 +2,7 @@
 Documentation    All The Keywords Related To The Ecomm Design Services Are Located Here
 
 Resource        ../../PageObjects/EcommPageObjects/DesignServicesPage.robot
+Resource    ../../PageObjects/EcommPageObjects/HomePage.robot
 
 
 *** Variables ***
@@ -101,9 +102,11 @@ Add A Contractor For The Customer Through Ecomm Design Services And Schedule App
     Enter Contractor Details In The Project Details Page  ${Contractor_Data_Dict}
     Click Next To Confirm The Details
     Click On Confirm And Submit To Confirm The Appointment
+    Sleep    30 seconds
 
 Enter Contractor Details In The Project Details Page
     [Arguments]  ${Contractor_Data_Dict}
+    Close The Catalog Popup
     Enter Contractor Name  ${Contractor_Data_Dict['Name']}
     Enter Contractor Email  ${Contractor_Data_Dict['Email']}
     Enter Contractor Phone Number  ${Contractor_Data_Dict['PhoneNumber']}
