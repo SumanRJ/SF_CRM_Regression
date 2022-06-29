@@ -57,6 +57,22 @@ Verify Customer Registration As Pro In Ecomm
     Delete The Customer From Salesforce Through API    ${Customer_Number_Ecomm}
     Delete The Customer From CRM Through Through API    ${Customer_Number_Ecomm}
 
+Verify Enrolling Pro In PPR On Ecomm
+    [Documentation]  Register A New Customer As Pro And Enroll In PPR And Validate The Contact Details In CRM and Salesforce Through API's
+    [Tags]    test_pro_ppr
+
+    Initialize Test Data  Pro_Enroll_PPR
+    Open The Staging Ecomm
+    Register A Pro Customer And Enroll In PPR From Account Registration Page  ${Cust_Data_Create_Dict}
+    Get The Customer Number From Account Overview Page
+    Logout From Ecomm
+    #Make A Get Request To The ES CRM API To Get The Customer Contact Details    ${Customer_Number_Ecomm}
+    #Verify The Customer Contact Details From CRM Matches With Values Created In Ecomm
+    #Validate The Customer Contact Details Created In Ecomm In Salesforce Through API's    ${Customer_Number_Ecomm}
+    #Delete The Customer From Salesforce Through API    ${Customer_Number_Ecomm}
+    #Delete The Customer From CRM Through Through API    ${Customer_Number_Ecomm}
+
+
 *** Keywords ***
 
 Initialize Test Data Homeowner
@@ -123,7 +139,49 @@ Initialize Test Data Pro
     Set Suite Variable  ${Cust_LastSystemUpdated_Ecomm}       
     Set Suite Variable  ${Cust_Pro_SubType_Pro_SF_Expected}    
     
-    
+Initialize Test Data
+    [Arguments]  ${Scenario}
+
+    ${Timestamp} =  Evaluate    '{dt.month}{dt.day}{dt.year}{dt.hour}{dt.minute}{dt.second}'.format(dt=datetime.datetime.now())    modules=datetime
+    log  ${Timestamp}
+
+    IF  '${Scenario}' == 'Pro_Enroll_PPR'
+        ${Cust_First_Name_Ecomm} =  Catenate	SEPARATOR=	testProFN
+        ${Cust_Last_Name_Ecomm} =  Catenate	SEPARATOR=  testProLN
+        ${Cust_Email_Id_Ecomm} =  Catenate	    SEPARATOR=@  testprots${timestamp}  test.com
+        ${Cust_CustType_Ecomm} =  Catenate	    SEPARATOR=  Pro
+        ${Cust_Name_Ecomm} =  Catenate	    SEPARATOR=${SPACE}  ${Cust_First_Name_Ecomm}  ${Cust_Last_Name_Ecomm}
+        ${Cust_Password_Ecomm} =  Catenate	    SEPARATOR=  TestAutomation123!
+        ${Cust_Marketing_Opt_In_Ecomm} =  convert to boolean  True
+        ${Cust_Pro_PPR_Opt_In_Ecomm} =  convert to boolean  True
+        ${Cust_CompanyName} =  Set Variable  Johnson Flooring Services
+        ${Cust_PhoneNumber_Ecomm} =  Generate Random String  length=10  chars=[NUMBERS]
+        ${Cust_HomeStore_Zipcode_Ecomm} =  Set Variable  75234
+        ${Cust_Address1_Ecomm} =    Set Variable  11900 Research Rd
+        ${Cust_City_Ecomm} =  Set Variable  Frisco
+        ${Cust_State_Ecomm} =  Set Variable  Texas
+        ${Cust_Zipcode_Ecomm} =  Set Variable  75033
+
+        &{Cust_Data_Create_Dict} =  Create Dictionary
+                             ...    FirstName       ${Cust_First_Name_Ecomm}
+                             ...    LastName        ${Cust_Last_Name_Ecomm}
+                             ...    Email           ${Cust_Email_Id_Ecomm}
+                             ...    CustomerType    ${Cust_CustType_Ecomm}
+                             ...    CompanyName     ${Cust_CompanyName}
+                             ...    EmailOptIn      ${Cust_Marketing_Opt_In_Ecomm}
+                             ...    PhoneNumber     ${Cust_PhoneNumber_Ecomm}
+                             ...    Name            ${Cust_Name_Ecomm}
+                             ...    ProPPROptIn     ${Cust_Pro_PPR_Opt_In_Ecomm}
+                             ...    Password        ${Cust_Password_Ecomm}
+                             ...    HomeStore       ${Cust_HomeStore_Zipcode_Ecomm}
+                             ...    Address1        ${Cust_Address1_Ecomm}
+                             ...    City            ${Cust_City_Ecomm}
+                             ...    State           ${Cust_State_Ecomm}
+                             ...    Zipcode         ${Cust_Zipcode_Ecomm}
+
+        Set Test Variable    ${Cust_Data_Create_Dict}
+    END
+
 
 Initialize Suite Variables
 

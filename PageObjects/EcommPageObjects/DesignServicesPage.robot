@@ -177,3 +177,5 @@ Enter Contractor Email
 Enter Contractor Phone Number
     [Arguments]  ${PhoneNumber}
     Input Text    ${Contractor_PhoneNumber_TextField}    ${PhoneNumber}
+    DesignServicesPage.Scroll To Element    ${Contractor_PhoneNumber_TextField}
+    Capture Page Screenshot  Contractor_Details.png
