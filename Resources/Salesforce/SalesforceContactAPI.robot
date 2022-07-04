@@ -226,10 +226,20 @@ Send A Post Request For Third Party Pickup
     [Return]    ${Post_Response_TPP}
 
 Make A Get Request To The Salesforce Contact API For The TPP Customer And Verify The Response
-    [Documentation]    Sends A Get Request To The SalesForce Query URL By Passing A Contact Query For IME Customer And Verifies Response Is Successfull
+    [Documentation]    Sends A Get Request To The SalesForce Query URL By Passing A Contact Query For TPP Customer And Verifies Response Is Successfull
     [Arguments]    ${Customer_Number}
     ${SF_Query_URL} =  set variable            https://flooranddecor--devint.my.salesforce.com/services/data/v50.0/query/
     ${SF_Contact_Query} =  CATENATE  SEPARATOR=+  q=SELECT  Name,  Email,  Phone,  Customer_Type__c,  Origin_System__c  FROM  Contact  WHERE  CUSTOMERNUMBER__c='${Customer_Number}'
+    ${GET_SF_Contact_Response} =  Get  url=${SF_Query_URL}  params=${SF_Contact_Query}  headers=${SF_Authorization_Header}  expected_status=any
+    Status Should Be    200    ${GET_SF_Contact_Response}
+    set suite variable  ${GET_SF_Contact_Response}
+    set global variable  ${SF_Query_URL}
+
+Make A Get Request To The Salesforce Contact API For The PPR Customer And Verify The Response
+    [Documentation]    Sends A Get Request To The SalesForce Query URL By Passing A Contact Query For PPR Customer And Verifies Response Is Successfull
+    [Arguments]    ${Customer_Number}
+    ${SF_Query_URL} =  set variable            https://flooranddecor--devint.my.salesforce.com/services/data/v50.0/query/
+    ${SF_Contact_Query} =  CATENATE  SEPARATOR=+  q=SELECT  Name,  Email,  Phone,  Customer_Type__c,  Origin_System__c,  Company_Name_Migration__c,  Last_System_Updated__c,  Primary_Store_Number__c  FROM  Contact  WHERE  CUSTOMERNUMBER__c='${Customer_Number}'
     ${GET_SF_Contact_Response} =  Get  url=${SF_Query_URL}  params=${SF_Contact_Query}  headers=${SF_Authorization_Header}  expected_status=any
     Status Should Be    200    ${GET_SF_Contact_Response}
     set suite variable  ${GET_SF_Contact_Response}
@@ -245,3 +255,17 @@ Validate The Contact Created Through Third Party Pickup In SF
     Verify Customer Type From Response And Verify Value Is Homeowner    ${Cust_CustType}
     Verify Customer Marketing Email Opt In Value From Response And Verify The Value Matches With  ${Customer_Number}    ${Cust_Marketing_Opt_In}    ${Customer_MarketOptIn_CRM}
     Verify Customer Origin System From Response And Verify Value Matches With    ${Cust_Origin_System}   ${Customer_OriginSystem_CRM}
+
+Validate The Customer Contact Details In SF For The Customer Created In Ecomm And Enrolled In PPR
+    [Arguments]  ${Customer_Number}  ${Cust_Data_Dict}
+    Get The Salesforce Authorization Token
+    Make A Get Request To The Salesforce Contact API For The PPR Customer And Verify The Response    ${Customer_Number}
+    Verify Customer Name From Response Matches With The Name From  ${Cust_Data_Dict['FirstName']} ${Cust_Data_Dict['LastName']}   ${Customer_Name_CRM}
+    Verify Customer Email From Response And Verify Value Matches With    ${Cust_Data_Dict['Email']}    ${Customer_Email_CRM}
+    Verify Customer PhoneNumber From Response Matches With  ${Cust_Data_Dict['PhoneNumber']}
+    Verify Customer Type From Response And Verify Value Matches With    ${Cust_Data_Dict['CustomerType']}    ${Customer_CustType_CRM}
+    Verify Customer Origin System From Response And Verify Value Matches With    ${Cust_Data_Dict['OriginSystem']}   ${Customer_OriginSystem_CRM}
+    Verify Customer Last System Updated From Response And Verify Value Matches With    ${Cust_Data_Dict['LastUpdatedSystem']}    ${Customer_lastUpdatedSystem_CRM}
+    Verify Customer Primary Store Number Value From Response And Verify The Value Matches With  ${Cust_Data_Dict['PrimaryStore']}  ${Customer_PrimaryStore_CRM}
+    Verify Customer Company Name From Response And Verify Value Matches With    ${Cust_Data_Dict['CompanyName']}    ${Customer_CompanyName_CRM}
+    Verify Customer Marketing Email Opt In And PPR Marketing Opt In Value From Response And Verify The Value Matches With  ${Customer_Number}  ${Cust_Data_Dict['EmailOptIn']}  ${Cust_Data_Dict['PPRMarketingOptIn']}

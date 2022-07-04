@@ -139,4 +139,8 @@ Verify Customer PhoneNumber From CRM Response Matches With The Value
 
     run keyword and continue on failure  Should Be Equal As Strings  ${PhoneNumber_LastFour_CRM}  ${PhoneNumber_LastFour_Expected}
 
-
+Verify Customer PPRMarketingOptIn Value From The Response Matches With The Value
+    [Arguments]  ${PPR_OptIn_Flag}
+    ${Customer_PPROptIn_CRM} =  set variable  ${Customer_Response.json()[0]['preferences']['pprEmailOptIn']}
+    set suite variable  ${Customer_PPROptIn_CRM}
+    RUN KEYWORD AND CONTINUE ON FAILURE  should be true  ${Customer_PPROptIn_CRM} == ${PPR_OptIn_Flag}

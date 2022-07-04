@@ -52,7 +52,7 @@ Register A Pro Customer And Enroll In PPR From Account Registration Page
     [Arguments]  ${Cust_Create_Dict}
 
     RegisterCustomerPage.Click On My Account
-    Click On Register
+    RegisterCustomerPage.Click On Register
     RegisterCustomerPage.Enter Customer First Name  ${Cust_Create_Dict['FirstName']}
     RegisterCustomerPage.Enter Customer Last Name   ${Cust_Create_Dict['LastName']}
     RegisterCustomerPage.Enter Customer Email   ${Cust_Create_Dict['Email']}
@@ -66,19 +66,14 @@ Register A Pro Customer And Enroll In PPR From Account Registration Page
     RegisterCustomerPage.Enter Customer Company Name  ${Cust_Create_Dict['CompanyName']}
     RegisterCustomerPage.Enter Customer Home Store  ${Cust_Create_Dict['HomeStore']}
     RegisterCustomerPage.Enter Customer Phone Number  ${Cust_Create_Dict['PhoneNumber']}
+    #Press Keys    None    ESC
     RegisterCustomerPage.Enter Customer Address1  ${Cust_Create_Dict['Address1']}
     RegisterCustomerPage.Enter Customer City  ${Cust_Create_Dict['City']}
     RegisterCustomerPage.Enter Customer State  ${Cust_Create_Dict['State']}
     RegisterCustomerPage.Enter Customer ZipCode  ${Cust_Create_Dict['Zipcode']}
     RegisterCustomerPage.Select PPR Terms And Conditions
     RegisterCustomerPage.Click Submit To Register The Pro Customer In PPR
-
-
-
-
-
-
-
+    RegisterCustomerPage.Click On Enroll New Account To Enroll The Pro PPR Customer
 
 
 Get The Customer Number From Account Overview Page

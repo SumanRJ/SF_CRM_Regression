@@ -64,13 +64,13 @@ Verify Enrolling Pro In PPR On Ecomm
     Initialize Test Data  Pro_Enroll_PPR
     Open The Staging Ecomm
     Register A Pro Customer And Enroll In PPR From Account Registration Page  ${Cust_Data_Create_Dict}
-    Get The Customer Number From Account Overview Page
+    ${Customer_Number} =    Get The Customer Number From Account Overview Page
     Logout From Ecomm
-    #Make A Get Request To The ES CRM API To Get The Customer Contact Details    ${Customer_Number_Ecomm}
-    #Verify The Customer Contact Details From CRM Matches With Values Created In Ecomm
-    #Validate The Customer Contact Details Created In Ecomm In Salesforce Through API's    ${Customer_Number_Ecomm}
-    #Delete The Customer From Salesforce Through API    ${Customer_Number_Ecomm}
-    #Delete The Customer From CRM Through Through API    ${Customer_Number_Ecomm}
+    Make A Get Request To The ES CRM API To Get The Customer Contact Details    ${Customer_Number}
+    Validate The Customer Contact Details In CRM For The Customer Created In Ecomm And Enrolled In PPR  ${Cust_Data_Create_Dict}
+    Validate The Customer Contact Details In SF For The Customer Created In Ecomm And Enrolled In PPR    ${Customer_Number}  ${Cust_Data_Create_Dict}
+    Delete The Customer From Salesforce Through API    ${Customer_Number}
+    Delete The Customer From CRM Through Through API    ${Customer_Number}
 
 
 *** Keywords ***
@@ -155,7 +155,7 @@ Initialize Test Data
         ${Cust_Marketing_Opt_In_Ecomm} =  convert to boolean  True
         ${Cust_Pro_PPR_Opt_In_Ecomm} =  convert to boolean  True
         ${Cust_CompanyName} =  Set Variable  Johnson Flooring Services
-        ${Cust_PhoneNumber_Ecomm} =  Generate Random String  length=10  chars=[NUMBERS]
+        ${Cust_PhoneNumber_Ecomm} =  Generate Random String  length=7  chars=[NUMBERS]
         ${Cust_HomeStore_Zipcode_Ecomm} =  Set Variable  75234
         ${Cust_Address1_Ecomm} =    Set Variable  11900 Research Rd
         ${Cust_City_Ecomm} =  Set Variable  Frisco
@@ -169,7 +169,7 @@ Initialize Test Data
                              ...    CustomerType    ${Cust_CustType_Ecomm}
                              ...    CompanyName     ${Cust_CompanyName}
                              ...    EmailOptIn      ${Cust_Marketing_Opt_In_Ecomm}
-                             ...    PhoneNumber     ${Cust_PhoneNumber_Ecomm}
+                             ...    PhoneNumber     972${Cust_PhoneNumber_Ecomm}
                              ...    Name            ${Cust_Name_Ecomm}
                              ...    ProPPROptIn     ${Cust_Pro_PPR_Opt_In_Ecomm}
                              ...    Password        ${Cust_Password_Ecomm}
@@ -178,6 +178,10 @@ Initialize Test Data
                              ...    City            ${Cust_City_Ecomm}
                              ...    State           ${Cust_State_Ecomm}
                              ...    Zipcode         ${Cust_Zipcode_Ecomm}
+                             ...    OriginSystem    PPR Account Creation
+                             ...    LastUpdatedSystem  PPR Account Creation
+                             ...    PPRMarketingOptIn  True
+                             ...    PrimaryStore    104
 
         Set Test Variable    ${Cust_Data_Create_Dict}
     END

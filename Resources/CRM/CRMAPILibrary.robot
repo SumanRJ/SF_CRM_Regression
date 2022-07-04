@@ -175,6 +175,18 @@ Validate The Contact Created Through Third Party Pickup In CRM
     Verify Customer OriginSystem Value From The Response Matches With The value    ${Cust_Origin_System}
     Get The Customer Number Of The Customer From The Response
 
+Validate The Customer Contact Details In CRM For The Customer Created In Ecomm And Enrolled In PPR
+    [Arguments]  ${Customer_Data_Dict}
+    Verify FirstName LastName From The Response Matches With The Values    ${Customer_Data_Dict['FirstName']}    ${Customer_Data_Dict['LastName']}
+    Verify Email From The Response Matches With The Value    ${Customer_Data_Dict['Email']}
+    Verify Customer PhoneNumber From CRM Response Matches With The Value    ${Customer_Data_Dict['PhoneNumber']}
+    Verify CustomerType From The Response Matches With The Value    ${Customer_Data_Dict['CustomerType']}
+    Verify Customer EmailMarketingOptIn Value From The Response Matches With The Value    ${Customer_Data_Dict['EmailOptIn']}
+    Verify Customer OriginSystem Value From The Response Matches With The value    ${Customer_Data_Dict['OriginSystem']}
+    Verify Customer CompanyName From Response Matches With The Value    ${Customer_Data_Dict['CompanyName']}
+    Verify Customer LastUpdatedSystem Value From The Response Matches With The value   ${Customer_Data_Dict['LastUpdatedSystem']}
+    Verify Customer PPRMarketingOptIn Value From The Response Matches With The Value    ${Customer_Data_Dict['PPRMarketingOptIn']}
+    Verify Customer PrimaryStore Value From The Response Matches With The value    ${Customer_Data_Dict['PrimaryStore']}
 
 Delete The Customer From CRM Through Through API
     [Documentation]    Deletes The Customer Number From CRM

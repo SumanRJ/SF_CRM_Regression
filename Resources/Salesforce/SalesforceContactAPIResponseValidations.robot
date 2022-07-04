@@ -144,3 +144,18 @@ Verify Customer Type From Response And Verify Value Is Homeowner
     ${Customer_Type_SF} =  set variable  ${GET_SF_Contact_Response.json()['records'][0]["Customer_Type__c"]}
     log  ${Customer_Type_SF}
     run keyword and continue on failure  Should Be Equal As Strings  ${Customer_Type_SF}  ${Customer_Type}  ignore_case=True
+
+
+Verify Customer Marketing Email Opt In And PPR Marketing Opt In Value From Response And Verify The Value Matches With
+    [Documentation]    Verifies The Customer EmailOptIn From SF Contact Details Matches With Customer OriginSystem and CRM
+    [Arguments]    ${Customer_Number}    ${Customer_EmailOptin_Origin}    ${Customer_PPRMarketingOptin_Origin}
+
+    ${SF_Contact_MarketingOptIn_Query} =  Catenate	  SEPARATOR=+	q=SELECT  General_Marketing_Opt_In__c,  PPR_Marketing_Opt_In__c  FROM  Communication_Preference__c  WHERE  Contact__r.CUSTOMERNUMBER__c='${Customer_Number}'
+    ${GET_SF_Contact_OptIn_Response} =  Get  url=${SF_Query_URL}  params=${SF_Contact_MarketingOptIn_Query}  headers=${SF_Authorization_Header}  expected_status=any
+    Status Should Be    200    ${GET_SF_Contact_OptIn_Response}
+    ${Customer_EmailMarketingOptIn_SF} =  set variable  ${GET_SF_Contact_OptIn_Response.json()['records'][0]["General_Marketing_Opt_In__c"]}
+    log  ${Customer_EmailMarketingOptIn_SF}
+    ${Customer_PPRMarketingOptIn_SF} =  set variable  ${GET_SF_Contact_OptIn_Response.json()['records'][0]["PPR_Marketing_Opt_In__c"]}
+    log  ${Customer_PPRMarketingOptIn_SF}
+    run keyword and continue on failure  SHOULD BE TRUE  ${Customer_EmailMarketingOptIn_SF} == ${Customer_EmailOptin_Origin}
+    run keyword and continue on failure  SHOULD BE TRUE  ${Customer_PPRMarketingOptIn_SF} == ${Customer_PPRMarketingOptin_Origin}

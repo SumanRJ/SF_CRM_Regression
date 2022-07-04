@@ -28,6 +28,7 @@ ${Customer_PPR_Submit_Button}            xpath://*[@id="PprEnrollForm"]/div/butt
 ${Ecomm_RegisterPage_Address1_Text}      id:dwfrm_profile_address_address1
 ${Ecomm_RegisterPage_City_Text}          id:dwfrm_profile_address_city
 ${Ecomm_RegisterPage_Zipcode_Text}       id:dwfrm_profile_address_zip
+${Ecomm_RegisterPage_Enroll_Button}      (//button[contains(text(),'ENROLL NEW ACCOUNT')])[1]
 
 *** Keywords ***
 
@@ -35,7 +36,10 @@ Click On My Account
     click element  ${MY_Account_Header}
 
 Click On Register
-    click link  ${MY_Account_Register_Link}
+    #click link  ${MY_Account_Register_Link}
+    ${Register_Link}    Get WebElement    ${MY_Account_Register_Link}
+    Execute Javascript    arguments[0].click();     ARGUMENTS    ${Register_Link}
+
 
 Enter Customer First Name
     [Arguments]  ${First_Name}
@@ -135,7 +139,7 @@ Click Submit To Register The Pro Customer In PPR
     Wait Until Element Is Enabled  ${Customer_PPR_Submit_Button}  10 seconds
     ${Submit_Button}    Get WebElement    ${Customer_PPR_Submit_Button}
     Execute Javascript    arguments[0].click();     ARGUMENTS    ${Submit_Button}
-    Sleep    30 seconds
+    Sleep    5 seconds
 
 Click On Home Store Picker Link
     ${HomeStore_Link}    Get WebElement    ${Customer_HomeStore_Link}
@@ -153,3 +157,10 @@ Click The HomeStore Search Button
 Select The First Home Store From The Search Results
     ${Store_Link}    Get WebElement    ${First_HomeStore_Link}
     Execute Javascript    arguments[0].click();     ARGUMENTS    ${Store_Link}
+
+Click On Enroll New Account To Enroll The Pro PPR Customer
+    Wait Until Element Is Enabled    ${Ecomm_RegisterPage_Enroll_Button}
+    #Click Element    ${Ecomm_RegisterPage_Enroll_Button}
+    ${PPR_Enroll}    Get WebElement    ${Ecomm_RegisterPage_Enroll_Button}
+    Execute Javascript    arguments[0].click();     ARGUMENTS    ${PPR_Enroll}
+
