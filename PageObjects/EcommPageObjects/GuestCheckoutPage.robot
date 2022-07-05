@@ -43,20 +43,27 @@ Checkout The Item And Continue As Guest
     Click Link    ${Checkout_Link}
     Click Button  ${Continue_As_Guest_Button}
 
+Checkout The Item
+    Click Link    ${Checkout_Link}
+
 Click Next To Enter Customer Billing Details
     Click Button    ${Billing_Details_Button}   
 
 Enter Customer FirstName
-    Input Text    ${FirstName_Text}    ${Cust_First_Name_Ecomm}
+    [Arguments]  ${Cust_First_Name}
+    Input Text    ${FirstName_Text}    ${Cust_First_Name}
     
-Enter Customer LastName 
-    Input Text    ${LastName_Text}    ${Cust_Last_Name_Ecomm}
+Enter Customer LastName
+    [Arguments]  ${Cust_Last_Name}
+    Input Text    ${LastName_Text}    ${Cust_Last_Name}
     
 Enter Customer Address1
-    Input Text    ${Customer_Address1_Text}    ${Cust_Address1_Ecomm}    
+    [Arguments]  ${Cust_Address1}
+    Input Text    ${Customer_Address1_Text}    ${Cust_Address1}
 
 Enter Customer City
-    Input Text    ${Customer_City_Text}    ${Cust_City_Ecomm}    
+    [Arguments]  ${Cust_City}
+    Input Text    ${Customer_City_Text}    ${Cust_City}
 
 Enter Customer State
     
@@ -68,13 +75,16 @@ Enter Customer State
     #ARGUMENTS    ${Select_State_List}
    
 Enter Customer Zipcode
-    Input Text    ${Customer_Zipcode_Text}    ${Cust_Zipcode_Ecomm}
+    [Arguments]  ${Cust_Zipcode}
+    Input Text    ${Customer_Zipcode_Text}    ${Cust_Zipcode}
     
 Enter Customer PhoneNumber
-    Input Text    ${Customer_PhoneNumber_Text}    ${Cust_PhoneNumber_Ecomm}
+    [Arguments]  ${Cust_PhoneNumber}
+    Input Text    ${Customer_PhoneNumber_Text}    ${Cust_PhoneNumber}
     
 Enter Customer Email
-    Input Text    ${CheckOut_Customer_Email_Text}    ${Cust_Email_Id_Ecomm}
+    [Arguments]  ${Cust_Email_Id}
+    Input Text    ${CheckOut_Customer_Email_Text}    ${Cust_Email_Id}
     
 Unsuscribe From Email OptIn 
     #Unselect Checkbox    ${Email_OptIn_Checkbox}
@@ -83,7 +93,10 @@ Unsuscribe From Email OptIn
     
     
 Suscribe To Email OptIn
-    Select Checkbox    ${Email_OptIn_Checkbox}
+    #Select Checkbox    ${Email_OptIn_Checkbox}
+    ${Email_OptIn}    Get WebElement    ${Email_OptIn_Checkbox}
+    Execute Javascript    arguments[0].checked = true;     ARGUMENTS    ${Email_OptIn}
+
     
 Select Customer Type As Homeowner
     ${Homeowner_RadioBtn}    Get WebElement    ${Ho_Radio_Btn}
@@ -100,7 +113,8 @@ Enter Credit Card Number
     Input Text    ${Credit_Number_Text}    ${Credit_Card_Number}
        
 Enter Name On The Card
-    Input Text    ${Credit_Owner_Text}    ${Cust_Name_Ecomm}   
+    [Arguments]  ${Cust_Name}
+    Input Text    ${Credit_Owner_Text}    ${Cust_Name}
 
 Enter Expiration Date For The Card
     ${Select_Month}    Get WebElement         ${Expiry_Month_ListValue}
