@@ -134,10 +134,15 @@ Verify Customer PhoneNumber From Response Matches With
     
     ${Customer_PhoneNumber_SF} =  set variable  ${GET_SF_Contact_Response.json()['records'][0]["Phone"]}
     log  ${Customer_PhoneNumber_SF}
-    ${PhoneNumber_LastFour_Ecomm} =	Get Substring	${Customer_PhoneNumber}	 -4	
-    ${PhoneNumber_LastFour_SF} =	Get Substring	${Customer_PhoneNumber_SF}	 -4	
+    IF    ${Customer_PhoneNumber_SF} == None
+        Log  The Customer Phone Number Is Blank
+        Run Keyword And Continue On Failure    Should Be True    ${Customer_PhoneNumber_SF} != None  msg=Customer PhoneNumber Is Blank
+    ELSE
+        ${PhoneNumber_LastFour_Ecomm} =	Get Substring	${Customer_PhoneNumber}	 -4
+        ${PhoneNumber_LastFour_SF} =	Get Substring	${Customer_PhoneNumber_SF}	 -4
+        run keyword and continue on failure  Should Be Equal As Strings  ${PhoneNumber_LastFour_SF}  ${PhoneNumber_LastFour_Ecomm}
 
-    run keyword and continue on failure  Should Be Equal As Strings  ${PhoneNumber_LastFour_SF}  ${PhoneNumber_LastFour_Ecomm}
+    END
 
 Verify Customer Type From Response And Verify Value Is Homeowner
     [Arguments]     ${Customer_Type}

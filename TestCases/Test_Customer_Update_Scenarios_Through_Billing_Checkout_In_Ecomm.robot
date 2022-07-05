@@ -172,7 +172,6 @@ Initialize Test Data
                              ...    LastName        ${Cust_Last_Name} Updated
                              ...    Email           update${Cust_Email_Id}
                              ...    CustomerType    ${Cust_CustType_Updated}
-                             ...    CompanyName     ${Cust_CompanyName}
                              ...    EmailOptIn      ${Cust_Marketing_Opt_In_Updated}
                              ...    PhoneNumber     ${Cust_PhoneNumber_Updated}
                              ...    Name            ${Cust_Name}
@@ -218,7 +217,6 @@ Initialize Test Data
                              ...    LastName        ${Cust_Last_Name} Updated
                              ...    Email           update${Cust_Email_Id}
                              ...    CustomerType    ${Cust_CustType_Updated}
-                             ...    CompanyName     ${Cust_CompanyName}
                              ...    EmailOptIn      ${Cust_Marketing_Opt_In_Updated}
                              ...    PhoneNumber     ${Cust_PhoneNumber}
                              ...    Name            ${Cust_Name}

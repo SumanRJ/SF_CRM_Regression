@@ -77,11 +77,17 @@ Select Customer Type As
 Select Email Opt In For Customer
     [Arguments]  ${EmailOptIn}
     Scroll Element Into View  ${Customer_Type_Radio}
-    Run Keyword If  '${EmailOptIn}' == 'True'
-                    ...  select checkbox  ${Customer_EmailOptIn_CheckBox}
+    IF  '${EmailOptIn}' == 'True'
+        #select checkbox  ${Customer_EmailOptIn_CheckBox}
+        ${Email_OptIn}    Get WebElement    ${Customer_EmailOptIn_CheckBox}
+        Execute Javascript    arguments[0].checked = true;     ARGUMENTS    ${Email_OptIn}
+    END
 
-    Run Keyword If  '${EmailOptIn}' == 'False'
-                    ...  Unselect Checkbox    ${Customer_EmailOptIn_CheckBox}
+    IF  '${EmailOptIn}' == 'False'
+        #Unselect Checkbox    ${Customer_EmailOptIn_CheckBox}
+        ${Email_Optout}    Get WebElement    ${Customer_EmailOptIn_CheckBox}
+        Execute Javascript    arguments[0].checked = false;     ARGUMENTS    ${Email_Optout}
+    END
 
 Select Pro PPR Opt In For Customer
     [Arguments]  ${ProPPROptIn}

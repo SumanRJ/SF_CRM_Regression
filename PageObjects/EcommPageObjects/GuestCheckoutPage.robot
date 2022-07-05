@@ -88,8 +88,12 @@ Enter Customer Email
     
 Unsuscribe From Email OptIn 
     #Unselect Checkbox    ${Email_OptIn_Checkbox}
-    ${Email_OptIn}    Get WebElement    ${Email_OptIn_Checkbox}
-    Execute Javascript    arguments[0].click();     ARGUMENTS    ${Email_OptIn}
+    #${Email_OptIn}    Get WebElement    ${Email_OptIn_Checkbox}
+    #Execute Javascript    arguments[0].click();     ARGUMENTS    ${Email_OptIn}
+    Sleep    30 seconds
+    ${Email_Optout}    Get WebElement    ${Email_OptIn_Checkbox}
+    Execute Javascript    arguments[0].checked = false;     ARGUMENTS    ${Email_Optout}
+
     
     
 Suscribe To Email OptIn
