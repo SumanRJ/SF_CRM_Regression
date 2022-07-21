@@ -137,14 +137,8 @@ Verify The Customer Contact Details In CRM Matches With Values Created In Ecomm 
     Verify Customer EmailMarketingOptIn Value From The Response Matches With The Value    ${Cust_Marketing_Opt_In_Ecomm}
     Verify Customer OriginSystem Value From The Response Matches With The value  ${Cust_OriginSystem_Ecomm}
     Verify Customer LastUpdatedSystem Value From The Response Matches With The value   ${Cust_LastSystemUpdated_Ecomm}
-
-    Run Keyword If  '${Cust_CustType_Ecomm}' == 'Homeowner'
-                    ...  Verify Customer ProSubType Value From The Response Matches With The Value    ${Cust_Pro_SubType_HO_CRM_Expected}
-
-    Run Keyword If  '${Cust_CustType_Ecomm}' == 'Pro'
-                    ...  Verify Customer ProSubType Value From The Response Matches With The Value    ${Cust_Pro_SubType_Pro_CRM_Expected}
-
-    Verify Customer CompanyName From Response Matches With The Value    ${Cust_CompanyName}
+    Verify Customer ProSubType Value From The Response Matches With The Value    ${Cust_Pro_SubType_CRM_Expected}
+    Verify Customer CompanyName From Response Matches With The Value    ${Cust_CompanyName_Expected}
     Get EcommID Of The Customer In CRM
     Get The Customer Number Of The Customer From The Response
     Get The Assigned Store Number From The Response
@@ -184,7 +178,7 @@ Validate The Customer Contact Details In CRM For The Customer Created In Ecomm A
     Verify Customer EmailMarketingOptIn Value From The Response Matches With The Value    ${Customer_Data_Dict['EmailOptIn']}
     Verify Customer OriginSystem Value From The Response Matches With The value    ${Customer_Data_Dict['OriginSystem']}
     Verify Customer CompanyName From Response Matches With The Value    ${Customer_Data_Dict['CompanyName']}
-    Verify Customer LastUpdatedSystem Value From The Response Matches With The value   ${Customer_Data_Dict['LastUpdatedSystem']}
+    Verify Customer LastUpdatedSystem Value From The Response Matches With The value   SF Outbound Service
     Verify Customer PPRMarketingOptIn Value From The Response Matches With The Value    ${Customer_Data_Dict['PPRMarketingOptIn']}
     Verify Customer PrimaryStore Value From The Response Matches With The value    ${Customer_Data_Dict['PrimaryStore']}
 

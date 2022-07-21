@@ -30,7 +30,7 @@ Enter Customer City
 
 Enter Customer State
     ${Select_State_List}    Get WebElement         ${Catalog_Customer_State_ListValue}
-    Execute Javascript    arguments[0].selectedIndex = 47;     ARGUMENTS    ${Select_State_List}
+    Execute Javascript    arguments[0].selectedIndex = 42;     ARGUMENTS    ${Select_State_List}
 
 Enter Customer Zipcode
     Input Text    ${Catalog_Customer_Zipcode_Text}    ${Cust_Zipcode_Ecomm}

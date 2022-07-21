@@ -52,6 +52,7 @@ Verify Customer Update For Pro Customer In MyProject
     Register A Customer From Account Registration Page  ${Cust_Data_Create_Dict}
     ${Customer_Number_Pro} =  Get The Customer Number From Account Overview Page
     Logout From Ecomm
+    Close Browser
     Update The Customer On MyProject  ${Customer_Number_Pro}  ${Cust_Data_Update_Dict}
     Validate The Customer Data In CRM After The Customer Is Updated In MyProject  ${Customer_Number_Pro}  ${Cust_Data_Update_Dict}
     Validate The Customer Data In SF After The Customer Is Updated In MyProject  ${Customer_Number_Pro}  ${Cust_Data_Update_Dict}

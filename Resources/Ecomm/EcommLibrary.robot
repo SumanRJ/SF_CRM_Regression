@@ -120,7 +120,7 @@ Register A Customer In Ecomm Through Newsletter Signup As
 
 Register A Customer In Ecomm Through Catalog Request As Homeowner
    [Documentation]  Register Customer As Homeowner Through Catalog Request
-   Open The Staging Ecomm
+   #Open The Staging Ecomm
    HomePage.Scroll To Newsletter Signup
    HomePage.Click On The Request Catalog Link
    CatalogPage.Enter Customer First Name

@@ -5,8 +5,8 @@ Library          String
 
 *** Variables ***
 
-${Design_Services_Header}               xpath://*[@id="main-nav-free-design-services"]
-#${Design_Services_Link}                 css:a.b-services_list-btn
+${Design_Services_Header}               xpath://*[@id="ext-gen44"]/body/div[1]/header/div[2]/div[2]/div/ul/li[4]/span
+#${Design_Services_Link}                 link:FREE DESIGN SERVICES
 ${Design_Appointment_Link}              link:Design Services
 ${Schedule_Appointment_Link}            xpath://*[@id="wrapper"]/div[1]/a/div/picture/img
 ${Store_Picker_Button}                  xpath://*[@id="dsStorePicker"]/button
@@ -28,10 +28,10 @@ ${Contractor_PhoneNumber_TextField}     name:request.project.contractorPhone
 *** Keywords ***
     
 Click On Design Services Header In The Ecomm Home Page
-    Click Element    ${Design_Services_Header}
+    #Click Element    ${Design_Services_Header}
     #Click Link    href:https://staging-web-flooranddecor.demandware.net/s/floor-decor/contact-a-designer
-    #${Design_Services}    Get WebElement    ${Design_Services_Link}
-    #Execute Javascript    arguments[0].click();     ARGUMENTS    ${Design_Services}
+    ${Design_Services_Nav_Header}    Get WebElement    ${Design_Services_Header}
+    Execute Javascript    arguments[0].click();     ARGUMENTS    ${Design_Services_Nav_Header}
 
 Click On Design Appointment
     ${Design_Services}    Get WebElement    ${Design_Appointment_Link}
