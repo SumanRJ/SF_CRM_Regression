@@ -1,0 +1,144 @@
+*** Settings ***
+
+Documentation    Verify Customer Registered by creating appointment From Internal Design Scheduler Is Validated In Both CRM and Salesforce Through API's
+Library               RequestsLibrary
+Library               Collections
+Library               SeleniumLibrary
+Library               BuiltIn
+Library               String
+Library               DateTime
+Resource              ../../Resources/Ecomm/EcommLibrary.robot
+Resource              ../../Resources/Ecomm/DesignServicesLibrary.robot
+
+Resource              ../../Resources/CRM/CRMAPILibrary_InternalDS.robot
+Resource              ../../Resources/Salesforce/SalesforceContactAPI_InternalDS.robot
+Resource              ../../Resources/Salesforce/SalesforceDeleteCustomerAPI.robot
+Resource              ../../Resources/MyProject/MyProjectCommonFunctions.robot
+Resource              ../../Resources/CRM/CRMDesignAppointmentValidations.robot
+Resource              ../../Resources/Salesforce/SalesforceDesignAppointmentValidations.robot
+
+Resource              ../../PageObjects/InternalDesignScheduler/HomePage.robot
+Resource              ../../PageObjects/InternalDesignScheduler/LoginPage.robot
+Resource              ../../Resources/DesignScheduler/InternalDesignSchedulerFunctions.robot
+
+Suite Setup           Initialize Suite Variables
+Suite Teardown        Close All Browsers
+
+*** Variables ***
+
+${BROWSER}                                     Chrome
+${Internal_Design_Scheduler_URL}               http://fd-dcwappdev.floordecor.com:8080/design-scheduler/#
+${Internal_Design_Scheduler_Username}          SR079155
+${Internal_Design_Scheduler_Password}          MyFloor&Decor@2022
+${MY_Project_Store}                            107
+
+
+*** Test Cases ***
+Verify Customer Registration As Homeowner By Creating an Appoinment Through Internal Designer Scheduler
+    [Documentation]  Register a new customer as homeowner Through Internal Designer Scheduler and verify the details in CRM and Salesforce Through API's
+    [Tags]    test_homeowner
+
+    Initialize Test Data Homeowner
+    Open the Design Scheduler App
+    Login To Internal Design Scheduler      ${Internal_Design_Scheduler_Username}       ${Internal_Design_Scheduler_Password}
+    Register a new Customer as Homeowner    ${Cust_First_Name_InternalDS}   ${Cust_Last_Name_InternalDS}    ${Cust_PhoneNumber_InternalDS}  ${Cust_Email_Id_InternalDS}
+    Make A Get Request To ES CRM API TO Get Contact Details By Email  ${Cust_Email_Id_InternalDS}
+    Verify The Customer Contact Details In CRM Matches With Values Created In Ecomm Through Design Services
+    Validate The Customer Contact Details Created In Ecomm In Salesforce Through API's    ${Customer_Number_CRM}
+    Delete The Customer From Salesforce Through API    ${Customer_Number_CRM}
+    Delete The Customer From CRM Through Through API   ${Customer_Number_CRM}
+
+Verify Customer Registration As Pro By Creating an Appoinment Through Internal Designer Scheduler
+    [Documentation]  Register a new customer as homeowner Through Internal Designer Scheduler and verify the details in CRM and Salesforce Through API's
+    [Tags]    test_pro
+
+    Initialize Test Data Pro
+    Open the Design Scheduler App
+    Login To Internal Design Scheduler      ${Internal_Design_Scheduler_Username}       ${Internal_Design_Scheduler_Password}
+    Register a new Customer as Pro    ${Cust_First_Name_InternalDS}   ${Cust_Last_Name_InternalDS}    ${Cust_PhoneNumber_InternalDS}  ${Cust_Email_Id_InternalDS}
+    Make A Get Request To ES CRM API TO Get Contact Details By Email  ${Cust_Email_Id_InternalDS}
+    Verify The Customer Contact Details In CRM Matches With Values Created In Ecomm Through Design Services
+    Validate The Customer Contact Details Created In Ecomm In Salesforce Through API's    ${Customer_Number_CRM}
+    Delete The Customer From Salesforce Through API    ${Customer_Number_CRM}
+    Delete The Customer From CRM Through Through API   ${Customer_Number_CRM}
+
+
+*** Keywords ***
+
+Initialize Test Data Homeowner
+
+    ${Timestamp} =  Evaluate    '{dt.month}{dt.day}{dt.year}{dt.hour}{dt.minute}{dt.second}'.format(dt=datetime.datetime.now())    modules=datetime
+    log  ${Timestamp}
+
+    ${Cust_First_Name_InternalDS} =  Catenate	SEPARATOR=	testHOFN
+    ${Cust_Last_Name_InternalDS} =  Catenate	SEPARATOR=  testHOLN
+    ${Cust_Email_Id_InternalDS} =  Catenate	    SEPARATOR=@  testhots${timestamp}  test.com
+    ${Cust_CustType_InternalDS} =  Catenate	    SEPARATOR=  Homeowner
+    ${Cust_Is_Pro_InternalDS} =  convert to boolean  False
+    ${Cust_Name_InternalDS} =  Catenate	    SEPARATOR=${SPACE}  ${Cust_First_Name_InternalDS}  ${Cust_Last_Name_InternalDS}
+    ${Cust_CompanyName} =  Catenate	    SEPARATOR=${SPACE}  ${Cust_Last_Name_InternalDS}  Household
+    ${Cust_Password_InternalDS} =  Catenate	    SEPARATOR=  TestAutomation123!
+    ${Cust_Marketing_Opt_In_InternalDS} =  convert to boolean  False
+    ${Cust_OriginSystem_InternalDS} =  Catenate	 SEPARATOR=   Internal - Design Scheduler
+    ${Cust_LastSystemUpdated_InternalDS} =  Catenate	 SEPARATOR=   Internal - Design Scheduler
+    ${Cust_PhoneNumber_InternalDS} =  Generate Random String    length=10  chars=[NUMBERS]
+    ${Cust_Pro_SubType_HO_CRM_Expected} =  Set Variable    ${EMPTY}
+    ${Cust_Pro_SubType_HO_SF_Expected} =  Set Variable    None
+
+    set suite variable  ${Cust_First_Name_InternalDS}
+    set suite variable  ${Cust_Last_Name_InternalDS}
+    set suite variable  ${Cust_Email_Id_InternalDS}
+    set suite variable  ${Cust_Password_InternalDS}
+    set suite variable  ${Cust_Is_Pro_InternalDS}
+    set suite variable  ${Cust_CustType_InternalDS}
+    set suite variable  ${Cust_Marketing_Opt_In_InternalDS}
+    set suite variable  ${Cust_Name_InternalDS}
+    set suite variable  ${Cust_CompanyName}
+    Set Suite Variable  ${Cust_OriginSystem_InternalDS}
+    Set Suite Variable  ${Cust_LastSystemUpdated_InternalDS}
+    Set Suite Variable  ${Cust_PhoneNumber_InternalDS}
+    Set Suite Variable  ${Cust_Pro_SubType_HO_CRM_Expected}
+    Set Suite Variable  ${Cust_Pro_SubType_HO_SF_Expected}
+
+
+Initialize Test Data Pro
+    ${Timestamp} =  Evaluate    '{dt.month}{dt.day}{dt.year}{dt.hour}{dt.minute}{dt.second}'.format(dt=datetime.datetime.now())    modules=datetime
+    log  ${Timestamp}
+
+    ${Cust_First_Name_InternalDS} =  Catenate	SEPARATOR=	testProFN
+    ${Cust_Last_Name_InternalDS} =  Catenate	SEPARATOR=  testProLN
+    ${Cust_Email_Id_InternalDS} =  Catenate	    SEPARATOR=@  testprots${timestamp}  test.com
+    ${Cust_CustType_InternalDS} =  Catenate	    SEPARATOR=  Pro
+    ${Cust_Is_Pro_InternalDS} =  convert to boolean  True
+    ${Cust_Name_InternalDS} =  Catenate	    SEPARATOR=${SPACE}  ${Cust_First_Name_InternalDS}  ${Cust_Last_Name_InternalDS}
+    ${Cust_Password_InternalDS} =  Catenate	    SEPARATOR=  TestAutomation123!
+    ${Cust_Marketing_Opt_In_InternalDS} =  convert to boolean  False
+    ${Cust_CompanyName} =  Catenate	    SEPARATOR=${SPACE}    Flooring Services Company
+    ${Cust_Pro_SubType} =  Set Variable    ${EMPTY}
+    ${Cust_PhoneNumber_InternalDS} =  Generate Random String    length=10  chars=[NUMBERS]
+
+    ${Cust_LastSystemUpdated_InternalDS} =  Catenate	 SEPARATOR=   Internal - Design Scheduler
+    ${Cust_OriginSystem_InternalDS} =  Catenate	 SEPARATOR=   Internal - Design Scheduler
+
+    ${Cust_Pro_SubType_Pro_SF_Expected} =  Set Variable     None
+
+
+    set suite variable  ${Cust_First_Name_InternalDS}
+    set suite variable  ${Cust_Last_Name_InternalDS}
+    set suite variable  ${Cust_Email_Id_InternalDS}
+    set suite variable  ${Cust_Password_InternalDS}
+    set suite variable  ${Cust_Is_Pro_InternalDS}
+    set suite variable  ${Cust_CustType_InternalDS}
+    set suite variable  ${Cust_Marketing_Opt_In_InternalDS}
+    set suite variable  ${Cust_Name_InternalDS}
+    set suite variable  ${Cust_CompanyName}
+    Set Suite Variable  ${Cust_OriginSystem_InternalDS}
+    Set Suite Variable  ${Cust_LastSystemUpdated_InternalDS}
+    Set Suite Variable  ${Cust_Pro_SubType}
+    Set Suite Variable  ${Cust_PhoneNumber_InternalDS}
+    Set Suite Variable  ${Cust_Pro_SubType_Pro_SF_Expected}
+
+Initialize Suite Variables
+
+    ${Implicit_Wait_Time} =  Set Selenium Implicit Wait	15 seconds
+    set global variable  ${Implicit_Wait_Time}

@@ -12,8 +12,8 @@ Test Teardown   Close The Internal Design Scheduler APP
 #Before running the test case make sure to enter the system cresentials to be able to login to design scheduler
 ${Internal_Design_Scheduler_URL}            http://fd-dcwappdev.floordecor.com:8080/design-scheduler/#
 ${BROWSER}                                  Chrome
-${Internal_Design_Scheduler_Username}       #input system username
-${Internal_Design_Scheduler_Password}       #input system password
+${Internal_Design_Scheduler_Username}       SR079155
+${Internal_Design_Scheduler_Password}       MyFloor&Decor@2022
 ${First_Name}                               test
 ${Last_Name}                                data2
 ${Phone_Number}                             123-123-1002

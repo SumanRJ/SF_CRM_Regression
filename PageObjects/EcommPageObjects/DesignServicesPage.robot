@@ -23,6 +23,8 @@ ${Marketing_OptIn_CheckBox}             id:ds-optin-checkbox
 ${Contractor_Name_TextField}            name:request.project.contractorName
 ${Contractor_Email_TextField}           name:request.project.contractorEmail
 ${Contractor_PhoneNumber_TextField}     name:request.project.contractorPhone
+${First_Day_Month}                      id:datepicker-3761
+
 
 
 *** Keywords ***
@@ -125,7 +127,7 @@ Select Available Date From Calendar
     ${Current_Day_Int} =  Convert To Integer    ${Current_Day}
     ${Next_Day_Int} =  Evaluate  ${Current_Day_Int} + 1
     WHILE  ${Bln_Available_Date_Not_Found}
-        ${Available_Date_ID} =  Evaluate  'id:dsCalCellBtn' + '${Next_Day_Int}'
+        ${Available_Date_ID} =  Evaluate  '${First_Day_Month}' + '${Next_Day_Int}'
         ${Available_Date_Count} =  SeleniumLibrary.Get Element Count    ${Available_Date_ID}
         IF    ${Available_Date_Count} == 1
             ${Bln_Available_Date_Not_Found} =  Evaluate    1 == 2
