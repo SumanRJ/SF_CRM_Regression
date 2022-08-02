@@ -11,13 +11,26 @@ Resource             ../Resources/MyProject/ProjectFulfillmentAPI.robot
 Test Setup  Initialize Test Setup
 
 *** Variables ***
-${Project_Create_API}             https://fdazapidev.azure-api.net/universal-project-service-qa/v1/create-project
-${Project_CreateRoom_API}         https://fdazapidev.azure-api.net/universal-project-service-qa/v1/create-project-room
-${Project_CreateArea_API}         https://fdazapidev.azure-api.net/universal-project-service-qa/v1/create-project-area
-${Project_CreateQuote_API}        https://fdazapidev.azure-api.net/universal-project-service-qa/v1/create-project-quote
-${Project_CreateFulfillment_API}  https://fdazapidev.azure-api.net/universal-project-service-qa/v1/create-quote-fulfillments
-${Project_CreateLineItems_API}    https://fdazapidev.azure-api.net/universal-project-service-qa/v1/create-quote-line-items
-${Quote_Query_URL}                https://fdazapidev.azure-api.net/graphql-universal-project-service-qa/v1/query
+
+${Project_Create_API}               https://fdazapidev.azure-api.net/universal-project-service-qa/v1/create-project
+${Project_CreateRoom_API}           https://fdazapidev.azure-api.net/universal-project-service-qa/v1/create-project-room
+${Project_CreateArea_API}           https://fdazapidev.azure-api.net/universal-project-service-qa/v1/create-project-area
+${Project_CreateQuote_API}          https://fdazapidev.azure-api.net/universal-project-service-qa/v1/create-project-quote
+${Project_CreateFulfillment_API}    https://fdazapidev.azure-api.net/universal-project-service-qa/v1/create-quote-fulfillments
+${Project_CreateLineItems_API}      https://fdazapidev.azure-api.net/universal-project-service-qa/v1/create-quote-line-items
+${Project_Query_URL}                https://fdazapidev.azure-api.net/graphql-universal-project-service-qa/v1/query
+${expected_projectname}             MyProject_Project_12
+${expected_customernumber}          910008174
+${Expected_status}                  PURCHASING
+${expected_initiatingcustomer}      TestFn TestLn
+${expected_store}                   104
+${expected_role}                    HOMEOWNER
+${expected_roomtype}                KITCHEN
+${expected_areatype}                FLOOR
+${expected_lengthFt}                ${15}
+${expected_widthFt}                 ${15}
+${expected_SKU1}                    100080639
+
 
 *** Test Cases ***
 
@@ -49,7 +62,12 @@ Verify MyProject Shipping Quote Creation
     #Get Quote line id From The Response of API
     Sleep  1m
     #Post query to get Quote details from SF
-    ${Quote_Validation_Response} =  Get The Quote Details From SF By Passing The Post Query  ${Quote_Query_URL}  ${Project_Id}  ${Authorization_Header_MyProject}
+    ${Project_Validation_Response} =  Get The Project Details From SF By Passing The Post Query  ${Project_Query_URL}  ${Project_Id}  ${Authorization_Header_MyProject}
+    Validate The Project Details In SF  ${Project_Validations_Dict}  ${Project_RoomId}  ${Project_Area_Id}
+    Get The Quote Fulfillments Details From SF By Passing The Post Query  ${Project_Query_URL}  ${Project_QuoteId}  ${Authorization_Header_MyProject}
+    Validate The Quote Fulfillment Details In SF  ${Post_Body_Fulfillment}  ${Project_Fulfillment_Id}
+
+
     #Validate MyprojectQuote response from SF with expected values
 
 
@@ -78,3 +96,17 @@ Initialize Test Setup
                            ...  zipCode	        75009
 
     Set Test Variable    ${Shipping_Address}
+
+    ${Project_Validations_Dict} =   Create Dictionary
+                                    ...  Expected_Project_Name     ${expected_projectname}
+                                    ...  Expected_Project_Status   ${Expected_status}
+                                    ...  Initiating_Customer       ${expected_initiatingcustomer}
+                                    ...  Expected_Store            ${expected_store}
+                                    ...  Customer_Role             ${expected_role}
+                                    ...  Expected_RoomType         ${expected_roomtype}
+                                    ...  Expected_AreaType         ${expected_areatype}
+                                    ...  Expected_AreaLength       ${expected_lengthFt}
+                                    ...  Expected_AreaWidth        ${expected_widthFt}
+                                    ...  Expected_SKU1             ${expected_SKU1}
+
+    Set Test Variable    ${Project_Validations_Dict}

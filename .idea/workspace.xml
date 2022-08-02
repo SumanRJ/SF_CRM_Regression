@@ -3,12 +3,10 @@
   <component name="ChangeListManager">
     <list default="true" id="c231db65-c9fa-428a-bd6a-9be333f434c6" name="Changes" comment="Removed Password">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Resources/MyProject/MyprojectQuoteAPI.robot" beforeDir="false" afterPath="$PROJECT_DIR$/Resources/MyProject/MyprojectQuoteAPI.robot" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Resources/MyProject/ProjectAPI.robot" beforeDir="false" afterPath="$PROJECT_DIR$/Resources/MyProject/ProjectAPI.robot" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Resources/MyProject/ProjectAreasAPI.robot" beforeDir="false" afterPath="$PROJECT_DIR$/Resources/MyProject/ProjectAreasAPI.robot" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Resources/MyProject/ProjectFulfillmentAPI.robot" beforeDir="false" afterPath="$PROJECT_DIR$/Resources/MyProject/ProjectFulfillmentAPI.robot" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Resources/MyProject/ProjectRoomsAPI.robot" beforeDir="false" afterPath="$PROJECT_DIR$/Resources/MyProject/ProjectRoomsAPI.robot" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Resources/MyProject/QuoteLineItemsAPI.robot" beforeDir="false" afterPath="$PROJECT_DIR$/Resources/MyProject/QuoteLineItemsAPI.robot" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/TestCases/Debugging_Scripts.robot" beforeDir="false" afterPath="$PROJECT_DIR$/TestCases/Debugging_Scripts.robot" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/TestCases/Test_MyProject_ShippingQuote_Creation_And_Validations_In_SF.robot" beforeDir="false" afterPath="$PROJECT_DIR$/TestCases/Test_MyProject_ShippingQuote_Creation_And_Validations_In_SF.robot" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
