@@ -8,33 +8,32 @@ Resource   ProjectAPI.robot
 
 *** Keywords ***
 
-Creating project room for a project through API
+Intialize Post Data For Project Room Creation
+    [Arguments]  ${Project_Id}  ${Created_By}
 
-    ${createdBy}=   Create Dictionary
-                    ...   name        Automation
-                    ...   id          102
-                    ...   type        ASSOCIATE
-                    ...   system      MY_PROJECT
-   ${body1}=  Create Dictionary
+    ${Post_Body_ProjectRoom}=  Create Dictionary
+                               ...    projectId          ${Project_Id}
+                               ...    active             true
+                               ...    type               KITCHEN
+                               ...    name               Kitchen Room01
+                               ...    createdBy          ${Created_By}
 
-                    ...    projectId          ${project_id}
-                    ...    active             true
-                    ...    type               KITCHEN
-                    ...    name               Kitchen Room01
-                    ...    lengthFt           15ft
-                    ...    widthFt            20ft
-                    ...    sqFt               200
-                    ...    createdBy        ${createdBy}
+    Set Test Variable    ${Post_Body_ProjectRoom}
+    [Return]  ${Post_Body_ProjectRoom}
 
-   log  ${body1}
-   ${headers}=  Create Dictionary  Ocp-Apim-Subscription-Key  ***REMOVED_SUBSCRIPTION_KEY***
-   log  ${headers}
-   ${Project_room_response}=  POST  https://fdazapidev.azure-api.net/universal-project-service-qa/v1/create-project-room  json=${body1}  headers=${headers}  expected_status=201
-   log  ${Project_room_response}
-   Set Test Variable   ${Project_room_response}
+Create Project Room For The Project
+    [Arguments]  ${ProjectRoom_URL}  ${Post_Body_ProjectRoom}  ${Headers}
 
-Get Project Room id From The Response of API
+    ${Project_Room_Response}=  POST  ${ProjectRoom_URL}  json=${Post_Body_ProjectRoom}  headers=${Headers}  expected_status=201
+    log  ${Project_Room_Response}
+    Set Test Variable   ${Project_Room_Response}
+    [Return]  ${Project_Room_Response}
 
-   ${project_roomid}   Set variable    ${Project_room_response.json()['data']['id']}
-   log    ${project_roomid}
-   Set Test Variable   ${project_roomid}
+Get Project Room Id From The Response
+    [Documentation]  Returns the Roomid From the response object
+    [Arguments]  ${Project_Room_Response}
+
+    ${Project_RoomId}   Set Variable    ${Project_Room_Response.json()['data']['id']}
+    log    ${Project_RoomId}
+    Set Test Variable   ${Project_RoomId}
+    [Return]  ${Project_RoomId}

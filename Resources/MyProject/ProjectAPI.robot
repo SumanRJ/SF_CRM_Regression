@@ -6,8 +6,8 @@ Resource   ProjectAreasAPI.robot
 
 #Declare test data for Project creation
 *** Variables ***
-${expected_projectname}=   automateproject4
-${expected_customernumber}=  910004769
+${expected_projectname}=   MyProject_Project_9
+${expected_customernumber}=  910008174
 ${expected_status}=  PURCHASING
 ${expected_initiatingcustomer}=  automate project
 ${expected_store}=  102
@@ -21,61 +21,77 @@ ${expected_SKU1}=  100080639
 
 *** Keywords ***
 
- Intialize Myproject data API
-    ${associate}=  Create Dictionary
-    ...  id         102
+Intialize Post Data For Project Creation
+    [Arguments]
 
-    ${initiatingCustomer}=   Create Dictionary
-    ...   customerNumber   ${expected_customernumber}
-    ...   name             TestMaster
-    ...   role             HOMEOWNER
+    ${Associate_Details}=    Create Dictionary
+                             ...  id         102
 
-     ${lastModifiedBy}=   Create Dictionary
-    ...   name        System Administrator
-    ...   id          102
-    ...   timestamp   102020-11-16T14:09:34.064
-    ...   type        SYSTEM
-    ...   system      MY_PROJECT
-    ${createdBy}=   Create Dictionary
-    ...   name        System Administrator
-    ...   id          102
-    ...   timestamp   102020-11-16T14:09:34.064
-    ...   type        SYSTEM
-    ...   system      MY_PROJECT
-    ${body}=    Create Dictionary
+    ${CreatedBy_User}=       Create Dictionary
+                             ...   name        System Administrator
+                             ...   id          102
+                             ...   type        ASSOCIATE
+                             ...   system      MY_PROJECT
 
-    ...    name                ${expected_projectname}
-    ...    jobName              test
-    ...    jobNumber            12345
-    ...    note                 project note
-    ...    associate             ${associate}
-    ...    initiatingCustomer   ${initiatingCustomer}
-    ...    lastModifiedBy       ${lastModifiedBy}
-    ...    createdBy            ${createdBy}
-    Set Test Variable    ${body}
+    ${Initiating_Customer}=  Create Dictionary
+                             ...   customerNumber   ${expected_customernumber}
+                             ...   name             TestFn TestLn
+                             ...   role             HOMEOWNER
 
-Project creation through API
-    Intialize Myproject data API
-    log  ${body}
-    ${headers}=  Create Dictionary  Ocp-Apim-Subscription-Key  ***REMOVED_SUBSCRIPTION_KEY***
-    log  ${headers}
-    ${Projectidresponse}=  POST  https://fdazapidev.azure-api.net/universal-project-service-qa/v1/create-project  json=${body}  headers=${headers}  expected_status=201
-    log  ${Projectidresponse}
-    Set Test Variable  ${Projectidresponse}
+    ${Last_Modified_By}=     Create Dictionary
+                             ...   name        System Administrator
+                             ...   id          102
+                             ...   timestamp   102020-11-16T14:09:34.064
+                             ...   type        ASSOCIATE
+                             ...   system      MY_PROJECT
 
-Get Project id From The Response of API
-    ${project_id}   Set variable   ${Projectidresponse.json()['data']['id']}
-    log    ${project_id}
-    Set Test Variable  ${project_id}
+
+    ${Post_Body_ProjectCreation}=    Create Dictionary
+                                     ...    name                ${expected_projectname}
+                                     ...    jobName              Auto_Project_Test
+                                     ...    jobNumber            8120221005
+                                     ...    note                 Project Creation Note
+                                     ...    associate            ${Associate_Details}
+                                     ...    initiatingCustomer   ${Initiating_Customer}
+                                     ...    createdBy            ${CreatedBy_User}
+
+
+    Set Test Variable    ${Post_Body_ProjectCreation}
+    [Return]    ${Post_Body_ProjectCreation}
+
+Create A Project Through API
+    [Documentation]  Creates A Project And Returns The Response Object If The Project Is Successfully Created
+    [Arguments]  ${URL}  ${Body}  ${Headers}
+    ${Project_Post_Response}=  POST  ${URL}  json=${Post_Body_ProjectCreation}  headers=${Headers}  expected_status=201
+    Log  ${Project_Post_Response}
+    Set Test Variable  ${Project_Post_Response}
+    [Return]  ${Project_Post_Response}
+
+Get Project Id From The Response
+    [Documentation]  Returns The ProjectId From The Response Object
+    [Arguments]  ${Project_Response}
+    ${Project_Id}   Set variable   ${Project_Response.json()['data']['id']}
+    log    ${Project_Id}
+    Set Test Variable  ${Project_Id}
+    [Return]  ${Project_Id}
 
 Post query to get Quote details from SF
      ${headers}=  Create Dictionary  Ocp-Apim-Subscription-Key  ***REMOVED_SUBSCRIPTION_KEY***
      log  ${headers}
 
-    ${body3}=   Create dictionary   query  {project(id: "${project_id}"){id, name, status, store, jobName, initiatingCustomer{name, role} rooms {id type areas {type lengthFt widthFt sqFt id}}}}
-    ${quotevalidation_response}=  POST  https://fdazapidev.azure-api.net/graphql-universal-project-service-qa/v1/query  json=${body3}  headers=${headers}  expected_status=200
-    log  ${quotevalidation_response}
+     ${body3}=   Create dictionary   query  {project(id: "${project_id}"){id, name, status, store, jobName, initiatingCustomer{name, role} rooms {id type areas {type lengthFt widthFt sqFt id}}}}
+     ${quotevalidation_response}=  POST  https://fdazapidev.azure-api.net/graphql-universal-project-service-qa/v1/query  json=${body3}  headers=${headers}  expected_status=200
+     log  ${quotevalidation_response}
      Set Test Variable  ${quotevalidation_response}
+
+Get The Quote Details From SF By Passing The Post Query
+    [Arguments]  ${Quote_Query_URL}  ${Project_Id}  ${Headers}
+
+    ${Quote_Query_Body} =  Create dictionary   query  {project(id: "${Project_Id}"){id, name, status, store, jobName, initiatingCustomer{name, role} rooms {id type areas {type lengthFt widthFt sqFt id}}}}
+    ${Quote_Validation_Response}=  POST  ${Quote_Query_URL}  json=${Quote_Query_Body}  headers=${Headers}  expected_status=200
+    Log  ${Quote_Validation_Response}
+    Set Test Variable  ${Quote_Validation_Response}
+    [Return]  ${Quote_Validation_Response}
 
 Validate MyprojectQuote response from SF with expected values
     Validate Quote status in SF is matching with expected quote status value

@@ -9,42 +9,44 @@ Resource   ProjectAreasAPI.robot
 
 *** Keywords ***
 
-Creating Quote for a project through API
+Intialize Post Data For Quote Creation
+    [Arguments]  ${Project_ID}  ${ProjectArea_ID}  ${Created_By}
 
-    ${createdBy}=   Create Dictionary
-                    ...   name        Automation
-                    ...   id          102
-                    ...   type        ASSOCIATE
-                    ...   system      MY_PROJECT
-    ${associate}=   Create Dictionary
+    ${Associate}=   Create Dictionary
                     ...  id         102
                     ...  name       quote one
-    ${body4}=  Create Dictionary
 
-                    ...    projectId          ${project_id}
-                    ...    active             true
-                    ...    associateId        102
-                    ...    store              104
-                    ...    name               My Quote
-                    ...    status             DRAFT
-                    ...    subTotalPrice      100
-                    ...    sqFt               200
-                    ...    associate         ${associate}
-                    ...    quote area        ${project_areaid}
-                    ...    createdBy         ${createdBy}
-                    ...    note              quote notes
+    ${Project_Quote_Post_Body}=  Create Dictionary
+                                 ...    projectId          ${Project_ID}
+                                 ...    active             true
+                                 ...    associateId        102
+                                 ...    store              104
+                                 ...    name               My Quote
+                                 ...    status             DRAFT
+                                 ...    subTotalPrice      100
+                                 ...    sqFt               200
+                                 ...    associate         ${Associate}
+                                 ...    quote area        ${ProjectArea_ID}
+                                 ...    createdBy         ${Created_By}
+                                 ...    note              quote notes
 
-    log  ${body4}
-    ${headers}=  Create Dictionary  Ocp-Apim-Subscription-Key  ***REMOVED_SUBSCRIPTION_KEY***
-    log  ${headers}
-    ${Quoteid_response}=  POST  https://fdazapidev.azure-api.net/universal-project-service-qa/v1/create-project-quote  json=${body4}  headers=${headers}  expected_status=201
-    log  ${Quoteid_response}
-    Set Test Variable   ${Quoteid_response}
+    log  ${Project_Quote_Post_Body}
+    Set Test Variable    ${Project_Quote_Post_Body}
+    [Return]  ${Project_Quote_Post_Body}
 
-Get Quote id From The Response of API
-    ${quote_id}   Set variable    ${Quoteid_response.json()['data']['id']}
-    log    ${quote_id}
-    Set Test Variable   ${quote_id}
+Create The Quote For The Project
+    [Arguments]  ${Project_Quote_URL}  ${Project_Quote_Body}  ${Headers}
+    ${Project_Quote_Response}=  POST  ${Project_Quote_URL}  json=${Project_Quote_Body}  headers=${Headers}  expected_status=201
+    log  ${Project_Quote_Response}
+    Set Test Variable   ${Project_Quote_Response}
+    [Return]  ${Project_Quote_Response}
+
+Get Quote Id From The Response
+    [Arguments]  ${Project_Quote_Response}
+    ${Quote_Id}   Set variable    ${Project_Quote_Response.json()['data']['id']}
+    log    ${Quote_Id}
+    Set Test Variable   ${Quote_Id}
+    [Return]  ${Quote_Id}
 
 
 

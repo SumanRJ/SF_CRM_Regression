@@ -1,0 +1,80 @@
+*** Settings ***
+Documentation  This Suite Validates Different Types Of MyProject Quotes And Quote Data In SF
+
+Resource             ../Resources/MyProject/ProjectAPI.robot
+Resource             ../Resources/MyProject/ProjectAreasAPI.robot
+Resource             ../Resources/MyProject/ProjectRoomsAPI.robot
+Resource             ../Resources/MyProject/MyprojectQuoteAPI.robot
+Resource             ../Resources/MyProject/QuoteLineItemsAPI.robot
+Resource             ../Resources/MyProject/ProjectFulfillmentAPI.robot
+
+Test Setup  Initialize Test Setup
+
+*** Variables ***
+${Project_Create_API}             https://fdazapidev.azure-api.net/universal-project-service-qa/v1/create-project
+${Project_CreateRoom_API}         https://fdazapidev.azure-api.net/universal-project-service-qa/v1/create-project-room
+${Project_CreateArea_API}         https://fdazapidev.azure-api.net/universal-project-service-qa/v1/create-project-area
+${Project_CreateQuote_API}        https://fdazapidev.azure-api.net/universal-project-service-qa/v1/create-project-quote
+${Project_CreateFulfillment_API}  https://fdazapidev.azure-api.net/universal-project-service-qa/v1/create-quote-fulfillments
+${Project_CreateLineItems_API}    https://fdazapidev.azure-api.net/universal-project-service-qa/v1/create-quote-line-items
+${Quote_Query_URL}                https://fdazapidev.azure-api.net/graphql-universal-project-service-qa/v1/query
+
+*** Test Cases ***
+
+Verify MyProject Shipping Quote Creation
+    [Documentation]  This Test Validates MyProject Shipping Quote Creation And The Quote Details In SF
+    [Tags]    Myproject_SB_Quote creation and validation
+
+    ${Post_Body_Project} =   Intialize Post Data For Project Creation
+    ${Project_Create_Response} =  Create A Project Through API  ${Project_Create_API}  ${Post_Body_Project}  ${Authorization_Header_MyProject}
+    ${Project_Id} =  Get Project Id From The Response  ${Project_Create_Response}
+    ${Post_Body_ProjectRoom} =   Intialize Post Data For Project Room Creation    ${Project_Id}    ${CreatedBy_User}
+    ${Project_Room_Response} =    Create Project Room For The Project  ${Project_CreateRoom_API}  ${Post_Body_ProjectRoom}  ${Authorization_Header_MyProject}
+    ${Project_RoomId} =  Get Project Room Id From The Response  ${Project_Room_Response}
+    ${Post_Body_ProjectArea} =  Intialize Post Data For Project Area Creation  ${Project_RoomId}    ${CreatedBy_User}
+    ${Project_Area_Response}=    Create Project Area For The Project  ${Project_CreateArea_API}  ${Post_Body_ProjectArea}  ${Authorization_Header_MyProject}
+    ${Project_Area_Id} =    Get Project Area Id From The Response  ${Project_Area_Response}
+    ${Project_Quote_Body} =  Intialize Post Data For Quote Creation  ${Project_Id}  ${Project_Area_Id}  ${CreatedBy_User}
+    ${Project_Quote_Response} =  Create The Quote For The Project  ${Project_CreateQuote_API}  ${Project_Quote_Body}  ${Authorization_Header_MyProject}
+    ${Project_QuoteId} =  Get Quote Id From The Response  ${Project_Quote_Response}
+    ${Post_Body_Fulfillment} =  Initialize Data For Shipping Fulfillment  ${Project_QuoteId}  ${Shipping_Address}  ${CreatedBy_User}
+    ${Project_Fulfillments_Response} =  Create Fulfillments Request For The Project  ${Project_CreateFulfillment_API}  ${Post_Body_Fulfillment}  ${Authorization_Header_MyProject}
+    #Fulfillment creation through API
+    ${Project_Fulfillment_Id} =  Get Fulfillment Id From The Response  ${Project_Fulfillments_Response}
+    ${Post_Body_Quote_LineItems} =  Initialize Post Data For Quote Line Items  ${Project_Area_Id}  ${Project_QuoteId}  ${Project_Fulfillment_Id}  ${CreatedBy_User}
+    #Creating Quote line items for a quote through API
+    ${Project_QuoteLineItems_Response} =  Create Quote Line Items Request For The Project  ${Project_CreateLineItems_API}  ${Post_Body_Quote_LineItems}  ${Authorization_Header_MyProject}
+    ${Project_Quote_LineItemsId} =  Get Quote LineItemsId From The Response  ${Project_QuoteLineItems_Response}
+
+    #Get Quote line id From The Response of API
+    Sleep  1m
+    #Post query to get Quote details from SF
+    ${Quote_Validation_Response} =  Get The Quote Details From SF By Passing The Post Query  ${Quote_Query_URL}  ${Project_Id}  ${Authorization_Header_MyProject}
+    #Validate MyprojectQuote response from SF with expected values
+
+
+*** Keywords ***
+
+Initialize Test Setup
+    ${Authorization_Header_MyProject}=  Create Dictionary  Ocp-Apim-Subscription-Key  ***REMOVED_SUBSCRIPTION_KEY***
+    Set Test Variable    ${Authorization_Header_MyProject}
+
+    ${CreatedBy_User}=       Create Dictionary
+                             ...   name        System Administrator
+                             ...   id          102
+                             ...   type        ASSOCIATE
+                             ...   system      MY_PROJECT
+    Set Test Variable    ${CreatedBy_User}
+
+    ${Shipping_Address} =  Create Dictionary
+                           ...  addressLine1	1319 Johnson Drive
+                           ...  addressLine2	""
+                           ...  city	        Celina
+                           ...  email	        testhofnts812022412@test.com
+                           ...  firstName	    testhofn
+                           ...  lastName	    testholn
+                           ...  phoneNumber	    9727893451
+                           ...  state	        TX
+                           ...  zipCode	        75009
+
+    Set Test Variable    ${Shipping_Address}
