@@ -10,7 +10,6 @@ Resource   ProjectAreasAPI.robot
 *** Keywords ***
 
 Intialize Post Data For Project Creation
-    [Arguments]
 
     ${Associate_Details}=    Create Dictionary
                              ...  id         102
@@ -36,6 +35,37 @@ Intialize Post Data For Project Creation
 
     ${Post_Body_ProjectCreation}=    Create Dictionary
                                      ...    name                 ${expected_projectname}
+                                     ...    jobName              Auto_Project_Test
+                                     ...    jobNumber            8120221005
+                                     ...    note                 Project Creation Note
+                                     ...    associate            ${Associate_Details}
+                                     ...    initiatingCustomer   ${Initiating_Customer}
+                                     ...    createdBy            ${CreatedBy_User}
+                                     ...    store                104
+
+    Set Test Variable    ${Post_Body_ProjectCreation}
+    [Return]    ${Post_Body_ProjectCreation}
+
+Intialize Post Data For Remote Buy Project Creation
+    [Arguments]  ${CreatedBy_User}
+    ${Associate_Details}=    Create Dictionary
+                             ...  id         102
+
+    ${Initiating_Customer}=  Create Dictionary
+                             ...   customerNumber   ${expected_customernumber}
+                             ...   name             TestFn TestLn
+                             ...   role             HOMEOWNER
+
+    ${Last_Modified_By}=     Create Dictionary
+                             ...   name        System Administrator
+                             ...   id          102
+                             ...   timestamp   102020-11-16T14:09:34.064
+                             ...   type        ASSOCIATE
+                             ...   system      MY_PROJECT
+
+
+    ${Post_Body_ProjectCreation}=    Create Dictionary
+                                     ...    name                 ${expected_rb_projectname}
                                      ...    jobName              Auto_Project_Test
                                      ...    jobNumber            8120221005
                                      ...    note                 Project Creation Note
