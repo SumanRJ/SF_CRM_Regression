@@ -75,6 +75,30 @@ Register A Pro Customer And Enroll In PPR From Account Registration Page
     RegisterCustomerPage.Click Submit To Register The Pro Customer In PPR
     RegisterCustomerPage.Click On Enroll New Account To Enroll The Pro PPR Customer
 
+Update The Customer On The Account Overview Page
+    [Arguments]  ${Cust_Data_Dict}
+    AccountOverviewPage.Enter Customer First Name    ${Cust_Data_Dict['FirstName']}
+    AccountOverviewPage.Enter Customer Last Name   ${Cust_Data_Dict['LastName']}
+    AccountOverviewPage.Enter Customer Phone Number  ${Cust_Data_Dict['PhoneNumber']}
+    AccountOverviewPage.Enter Customer Company Name  ${Cust_Data_Dict['CompanyName']}
+    AccountOverviewPage.Enter Customer Address1  ${Cust_Data_Dict['Address1']}
+    AccountOverviewPage.Enter Customer City  ${Cust_Data_Dict['City']}
+    AccountOverviewPage.Enter Customer State  ${Cust_Data_Dict['State']}
+    AccountOverviewPage.Enter Customer ZipCode  ${Cust_Data_Dict['Zipcode']}
+    AccountOverviewPage.Enter Customer Home Store  ${Cust_Data_Dict['HomeStore']}
+    AccountOverviewPage.Select Customer Type As  ${Cust_Data_Dict['CustomerType']}
+    AccountOverviewPage.Click Save Account Button
+    Check If Customer Is On Account Overview Page
+    Click On The Personal Data Link
+    AccountOverviewPage.Enter Customer Email   ${Cust_Data_Dict['Email']}
+    AccountOverviewPage.Enter Customer Password   ${Cust_Data_Dict['Password']}
+    AccountOverviewPage.Confirm Customer Password   ${Cust_Data_Dict['Password']}
+    AccountOverviewPage.Click Update Button
+    Check If Customer Is On Account Overview Page
+    Click On The Email Preferences Link
+    AccountOverviewPage.Select Email Opt In For Customer    ${Cust_Data_Dict['EmailOptIn']}
+    AccountOverviewPage.Click Save Account Button
+    Check If Customer Is On Account Overview Page
 
 Get The Customer Number From Account Overview Page
     [Documentation]    Returns The Customer Number From The Account Overview Page In Ecomm
@@ -83,6 +107,7 @@ Get The Customer Number From Account Overview Page
     ${Customer_Number_Ecomm} =  Get The Customer Number
     set suite variable  ${Customer_Number_Ecomm}
     [Return]    ${Customer_Number_Ecomm}
+
 
 Logout From Ecomm
 
