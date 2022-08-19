@@ -2,22 +2,19 @@
 
 Resource    ../PageObjects/MyProjectPageObjects/CustomerOverviewPage.robot
 Resource    ../Resources/MyProject/MyProjectCommonFunctions.robot
+Resource    ../Resources/Salesforce/SalesforceContactAPI.robot
+Resource    ../Resources/MyProject/ProjectAPI.robot
 
 *** Variables ***
-
+${Project_Query_URL}        https://fdazapidev.azure-api.net/graphql-universal-project-service-qa/v1/query
 
 *** Tasks ***
 Task 1
-    ${Bln_Available_Date_Not_Found} =  Convert To Boolean    True
-    ${Current_Day} =  Evaluate    '{dt.day}'.format(dt=datetime.datetime.now())    modules=datetime
-    ${Current_Day_Int} =  Convert To Integer    ${Current_Day}
-    ${Next_Day_Int} =  Evaluate  ${Current_Day_Int} + 1
-    WHILE  ${Bln_Available_Date_Not_Found}
-        ${Available_Date_Count} =  Evaluate  'id:dsCalCellBtn' + '${Next_Day_Int}'
-        IF    '${Available_Date_Count}' == 'id:dsCalCellBtn25'
-            ${Bln_Available_Date_Not_Found} =  Evaluate    1 == 2
-             
-        END
-        ${Next_Day_Int} =  Evaluate    ${Next_Day_Int} + 1
-    END
-    Log  ${Available_Date_Count}
+
+    ${Authorization_Header_MyProject}=  Create Dictionary  Ocp-Apim-Subscription-Key  ***REMOVED_SUBSCRIPTION_KEY***
+    Set Test Variable    ${Authorization_Header_MyProject}
+
+    ${Project_Id} =  Set Variable  62e96be623fca1675f38aa36
+    Get The Quote Fulfillments Details From SF By Passing The Post Query  ${Project_Query_URL}  ${Project_Id}  ${Authorization_Header_MyProject}
+
+    #${Project_Validation_Response} =  Get The Project Details From SF By Passing The Post Query  ${Project_Query_URL}  ${Project_Id}  ${Authorization_Header_MyProject}

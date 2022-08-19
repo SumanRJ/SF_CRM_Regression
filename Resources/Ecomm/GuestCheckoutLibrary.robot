@@ -18,7 +18,7 @@ Register A Customer In Ecomm Through Guest Checkout As
     Checkout The Item And Continue As Guest
     Click Next To Enter Customer Billing Details
     Enter The Customer Details And Select Customer Type As  ${Cust_CustType_Ecomm}
-    Enter The Customer Billing Details And Place The Order
+    Enter The Customer Billing Details And Place The Order  ${Cust_Name_Ecomm}
     Verify Order Is Placed Successfully
     Sleep    60s
 
@@ -27,11 +27,11 @@ Enter The Customer Details And Select Customer Type As
     [Documentation]   Enter The Customer Details In The Checkout Page
     [Arguments]    ${Customer_Type}
     
-    GuestCheckoutPage.Enter Customer FirstName
-    GuestCheckoutPage.Enter Customer LastName
+    GuestCheckoutPage.Enter Customer FirstName  ${Cust_First_Name_Ecomm}
+    GuestCheckoutPage.Enter Customer LastName  ${Cust_Last_Name_Ecomm}
     Enter Customer Address
-    GuestCheckoutPage.Enter Customer PhoneNumber
-    GuestCheckoutPage.Enter Customer Email
+    GuestCheckoutPage.Enter Customer PhoneNumber  ${Cust_PhoneNumber_Ecomm}
+    GuestCheckoutPage.Enter Customer Email  ${Cust_Email_Id_Ecomm}
     #GuestCheckoutPage.Suscribe To Email OptIn
     Run Keyword If  '${Cust_Marketing_Opt_In_Ecomm}' == 'False'
                     ...  GuestCheckoutPage.Unsuscribe From Email OptIn 
@@ -47,16 +47,50 @@ Enter The Customer Details And Select Customer Type As
     
 
 Enter Customer Address
-    GuestCheckoutPage.Enter Customer Address1
-    GuestCheckoutPage.Enter Customer City
+    GuestCheckoutPage.Enter Customer Address1  ${Cust_Address1_Ecomm}
+    GuestCheckoutPage.Enter Customer City  ${Cust_City_Ecomm}
     GuestCheckoutPage.Enter Customer State
-    GuestCheckoutPage.Enter Customer Zipcode
+    GuestCheckoutPage.Enter Customer Zipcode  ${Cust_Zipcode_Ecomm}
 
 Enter The Customer Billing Details And Place The Order
+    [Arguments]  ${Customer_Name}
     GuestCheckoutPage.Enter Credit Card Number
-    GuestCheckoutPage.Enter Name On The Card
+    GuestCheckoutPage.Enter Name On The Card  ${Customer_Name}
     GuestCheckoutPage.Enter Expiration Date For The Card
     GuestCheckoutPage.Enter Security Code For The Card
     GuestCheckoutPage.Click On Place Order
     
-    
+Update The Customer On Ecomm Through Billing Checkout Page
+    [Arguments]  ${Customer_Data_Dict}
+    Enter The SKU Number In The Search To Add The Item In the Cart   ${SKU_Number}
+    Click On The Sku Item
+    Add The Item To The Cart
+    Checkout The Item
+    Click Next To Enter Customer Billing Details
+    Add Or Update The Customer Details In The Billing Page  ${Customer_Data_Dict}
+    Enter The Customer Billing Details And Place The Order  ${Customer_Data_Dict['Name']}
+    Verify Order Is Placed Successfully
+    Sleep    30s
+
+Add Or Update The Customer Details In The Billing Page
+    [Arguments]  ${Customer_Data_Dict}
+    GuestCheckoutPage.Enter Customer FirstName  ${Customer_Data_Dict['FirstName']}
+    GuestCheckoutPage.Enter Customer LastName  ${Customer_Data_Dict['LastName']}
+    GuestCheckoutPage.Enter Customer Address1  ${Customer_Data_Dict['Address1']}
+    GuestCheckoutPage.Enter Customer City  ${Customer_Data_Dict['City']}
+    GuestCheckoutPage.Enter Customer State
+    GuestCheckoutPage.Enter Customer Zipcode  ${Customer_Data_Dict['Zipcode']}
+    GuestCheckoutPage.Enter Customer PhoneNumber  ${Customer_Data_Dict['PhoneNumber']}
+    GuestCheckoutPage.Enter Customer Email  ${Customer_Data_Dict['Email']}
+    #GuestCheckoutPage.Suscribe To Email OptIn
+    Run Keyword If  '${Customer_Data_Dict['EmailOptIn']}' == 'False'
+                    ...  GuestCheckoutPage.Unsuscribe From Email OptIn
+
+    Run Keyword If  '${Customer_Data_Dict['EmailOptIn']}' == 'True'
+                    ...  GuestCheckoutPage.Suscribe To Email OptIn
+
+    Run Keyword If  '${Customer_Data_Dict['CustomerType']}' == 'Homeowner'
+                    ...  GuestCheckoutPage.Select Customer Type As Homeowner
+
+    Run Keyword If  '${Customer_Data_Dict['CustomerType']}' == 'Pro'
+                    ...  GuestCheckoutPage.Select Customer Type As Pro

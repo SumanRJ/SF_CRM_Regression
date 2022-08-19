@@ -137,14 +137,8 @@ Verify The Customer Contact Details In CRM Matches With Values Created In Ecomm 
     Verify Customer EmailMarketingOptIn Value From The Response Matches With The Value    ${Cust_Marketing_Opt_In_Ecomm}
     Verify Customer OriginSystem Value From The Response Matches With The value  ${Cust_OriginSystem_Ecomm}
     Verify Customer LastUpdatedSystem Value From The Response Matches With The value   ${Cust_LastSystemUpdated_Ecomm}
-
-    Run Keyword If  '${Cust_CustType_Ecomm}' == 'Homeowner'
-                    ...  Verify Customer ProSubType Value From The Response Matches With The Value    ${Cust_Pro_SubType_HO_CRM_Expected}
-
-    Run Keyword If  '${Cust_CustType_Ecomm}' == 'Pro'
-                    ...  Verify Customer ProSubType Value From The Response Matches With The Value    ${Cust_Pro_SubType_Pro_CRM_Expected}
-
-    Verify Customer CompanyName From Response Matches With The Value    ${Cust_CompanyName}
+    Verify Customer ProSubType Value From The Response Matches With The Value    ${Cust_Pro_SubType_CRM_Expected}
+    Verify Customer CompanyName From Response Matches With The Value    ${Cust_CompanyName_Expected}
     Get EcommID Of The Customer In CRM
     Get The Customer Number Of The Customer From The Response
     Get The Assigned Store Number From The Response
@@ -175,6 +169,36 @@ Validate The Contact Created Through Third Party Pickup In CRM
     Verify Customer OriginSystem Value From The Response Matches With The value    ${Cust_Origin_System}
     Get The Customer Number Of The Customer From The Response
 
+Validate The Customer Contact Details In CRM For The Customer Created In Ecomm And Enrolled In PPR
+    [Arguments]  ${Customer_Data_Dict}
+    Verify FirstName LastName From The Response Matches With The Values    ${Customer_Data_Dict['FirstName']}    ${Customer_Data_Dict['LastName']}
+    Verify Email From The Response Matches With The Value    ${Customer_Data_Dict['Email']}
+    Verify Customer PhoneNumber From CRM Response Matches With The Value    ${Customer_Data_Dict['PhoneNumber']}
+    Verify CustomerType From The Response Matches With The Value    ${Customer_Data_Dict['CustomerType']}
+    Verify Customer EmailMarketingOptIn Value From The Response Matches With The Value    ${Customer_Data_Dict['EmailOptIn']}
+    Verify Customer OriginSystem Value From The Response Matches With The value    ${Customer_Data_Dict['OriginSystem']}
+    Verify Customer CompanyName From Response Matches With The Value    ${Customer_Data_Dict['CompanyName']}
+    Verify Customer LastUpdatedSystem Value From The Response Matches With The value   SF Outbound Service
+    Verify Customer PPRMarketingOptIn Value From The Response Matches With The Value    ${Customer_Data_Dict['PPRMarketingOptIn']}
+    Verify Customer PrimaryStore Value From The Response Matches With The value    ${Customer_Data_Dict['PrimaryStore']}
+
+Validate The Customer Data In CRM After The Customer Is Updated In Ecomm Billing Checkout Page
+    [Arguments]  ${Customer_Data_Dict}
+    Verify FirstName LastName From The Response Matches With The Values    ${Customer_Data_Dict['FirstName']}    ${Customer_Data_Dict['LastName']}
+    Verify Email From The Response Matches With The Value    ${Customer_Data_Dict['Email']}
+    Verify Customer PhoneNumber From CRM Response Matches With The Value    ${Customer_Data_Dict['PhoneNumber']}
+    Verify CustomerType From The Response Matches With The Value    ${Customer_Data_Dict['CustomerType']}
+    Verify Customer EmailMarketingOptIn Value From The Response Matches With The Value    ${Cust_Marketing_Opt_In_Updated}
+
+Validate The Customer Data In CRM After The Customer Is Updated In Ecomm Account Overview Page
+    [Arguments]  ${Customer_Data_Dict}
+    Verify FirstName LastName From The Response Matches With The Values    ${Customer_Data_Dict['FirstName']}    ${Customer_Data_Dict['LastName']}
+    Verify Email From The Response Matches With The Value    ${Customer_Data_Dict['Email']}
+    Verify Customer PhoneNumber From CRM Response Matches With The Value    ${Customer_Data_Dict['PhoneNumber']}
+    Verify CustomerType From The Response Matches With The Value    ${Customer_Data_Dict['CustomerType']}
+    Verify Customer EmailMarketingOptIn Value From The Response Matches With The Value    ${Customer_Data_Dict['EmailOptIn']}
+    Verify Customer CompanyName From Response Matches With The Value    ${Customer_Data_Dict['CompanyName']}
+    Verify Customer PrimaryStore Value From The Response Matches With The value    ${Customer_Data_Dict['HomeStore']}
 
 Delete The Customer From CRM Through Through API
     [Documentation]    Deletes The Customer Number From CRM

@@ -48,6 +48,57 @@ Register A Customer From Account Registration Page
     RegisterCustomerPage.Select Email Opt In For Customer  ${Cust_Create_Dict['EmailOptIn']}
     RegisterCustomerPage.Click Submit To Register The Customer
 
+Register A Pro Customer And Enroll In PPR From Account Registration Page
+    [Arguments]  ${Cust_Create_Dict}
+
+    RegisterCustomerPage.Click On My Account
+    RegisterCustomerPage.Click On Register
+    RegisterCustomerPage.Enter Customer First Name  ${Cust_Create_Dict['FirstName']}
+    RegisterCustomerPage.Enter Customer Last Name   ${Cust_Create_Dict['LastName']}
+    RegisterCustomerPage.Enter Customer Email   ${Cust_Create_Dict['Email']}
+    RegisterCustomerPage.Confirm Customer Email  ${Cust_Create_Dict['Email']}
+    RegisterCustomerPage.Enter Customer Password    ${Cust_Create_Dict['Password']}
+    RegisterCustomerPage.Confirm Customer Password  ${Cust_Create_Dict['Password']}
+    RegisterCustomerPage.Select Customer Type As  ${Cust_Create_Dict['CustomerType']}
+    RegisterCustomerPage.Select Email Opt In For Customer  ${Cust_Create_Dict['EmailOptIn']}
+    RegisterCustomerPage.Select Pro PPR Opt In For Customer  ${Cust_Create_Dict['ProPPROptIn']}
+    RegisterCustomerPage.Click Submit To Register The Customer
+    RegisterCustomerPage.Enter Customer Company Name  ${Cust_Create_Dict['CompanyName']}
+    RegisterCustomerPage.Enter Customer Home Store  ${Cust_Create_Dict['HomeStore']}
+    RegisterCustomerPage.Enter Customer Phone Number  ${Cust_Create_Dict['PhoneNumber']}
+    #Press Keys    None    ESC
+    RegisterCustomerPage.Enter Customer Address1  ${Cust_Create_Dict['Address1']}
+    RegisterCustomerPage.Enter Customer City  ${Cust_Create_Dict['City']}
+    RegisterCustomerPage.Enter Customer State  ${Cust_Create_Dict['State']}
+    RegisterCustomerPage.Enter Customer ZipCode  ${Cust_Create_Dict['Zipcode']}
+    RegisterCustomerPage.Select PPR Terms And Conditions
+    RegisterCustomerPage.Click Submit To Register The Pro Customer In PPR
+    RegisterCustomerPage.Click On Enroll New Account To Enroll The Pro PPR Customer
+
+Update The Customer On The Account Overview Page
+    [Arguments]  ${Cust_Data_Dict}
+    AccountOverviewPage.Enter Customer First Name    ${Cust_Data_Dict['FirstName']}
+    AccountOverviewPage.Enter Customer Last Name   ${Cust_Data_Dict['LastName']}
+    AccountOverviewPage.Enter Customer Phone Number  ${Cust_Data_Dict['PhoneNumber']}
+    AccountOverviewPage.Enter Customer Company Name  ${Cust_Data_Dict['CompanyName']}
+    AccountOverviewPage.Enter Customer Address1  ${Cust_Data_Dict['Address1']}
+    AccountOverviewPage.Enter Customer City  ${Cust_Data_Dict['City']}
+    AccountOverviewPage.Enter Customer State  ${Cust_Data_Dict['State']}
+    AccountOverviewPage.Enter Customer ZipCode  ${Cust_Data_Dict['Zipcode']}
+    AccountOverviewPage.Enter Customer Home Store  ${Cust_Data_Dict['HomeStore']}
+    AccountOverviewPage.Select Customer Type As  ${Cust_Data_Dict['CustomerType']}
+    AccountOverviewPage.Click Save Account Button
+    Check If Customer Is On Account Overview Page
+    Click On The Personal Data Link
+    AccountOverviewPage.Enter Customer Email   ${Cust_Data_Dict['Email']}
+    AccountOverviewPage.Enter Customer Password   ${Cust_Data_Dict['Password']}
+    AccountOverviewPage.Confirm Customer Password   ${Cust_Data_Dict['Password']}
+    AccountOverviewPage.Click Update Button
+    Check If Customer Is On Account Overview Page
+    Click On The Email Preferences Link
+    AccountOverviewPage.Select Email Opt In For Customer    ${Cust_Data_Dict['EmailOptIn']}
+    AccountOverviewPage.Click Save Account Button
+    Check If Customer Is On Account Overview Page
 
 Get The Customer Number From Account Overview Page
     [Documentation]    Returns The Customer Number From The Account Overview Page In Ecomm
@@ -56,6 +107,7 @@ Get The Customer Number From Account Overview Page
     ${Customer_Number_Ecomm} =  Get The Customer Number
     set suite variable  ${Customer_Number_Ecomm}
     [Return]    ${Customer_Number_Ecomm}
+
 
 Logout From Ecomm
 
@@ -93,7 +145,7 @@ Register A Customer In Ecomm Through Newsletter Signup As
 
 Register A Customer In Ecomm Through Catalog Request As Homeowner
    [Documentation]  Register Customer As Homeowner Through Catalog Request
-   Open The Staging Ecomm
+   #Open The Staging Ecomm
    HomePage.Scroll To Newsletter Signup
    HomePage.Click On The Request Catalog Link
    CatalogPage.Enter Customer First Name

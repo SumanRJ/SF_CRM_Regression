@@ -106,7 +106,7 @@ Add A Contractor For The Customer Through Ecomm Design Services And Schedule App
 
 Enter Contractor Details In The Project Details Page
     [Arguments]  ${Contractor_Data_Dict}
-    Close The Catalog Popup
+    #Close The Catalog Popup
     Enter Contractor Name  ${Contractor_Data_Dict['Name']}
     Enter Contractor Email  ${Contractor_Data_Dict['Email']}
     Enter Contractor Phone Number  ${Contractor_Data_Dict['PhoneNumber']}

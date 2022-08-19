@@ -8,33 +8,67 @@ Resource   ProjectAPI.robot
 
 *** Keywords ***
 
-Creating project room for a project through API
+Intialize Post Data For Project Room Creation
+    [Arguments]  ${Project_Id}  ${Created_By}  ${Room_Type}  ${Room_Name}
 
-    ${createdBy}=   Create Dictionary
-                    ...   name        Automation
-                    ...   id          102
-                    ...   type        ASSOCIATE
-                    ...   system      MY_PROJECT
-   ${body1}=  Create Dictionary
+    ${Post_Body_ProjectRoom}=  Create Dictionary
+                               ...    projectId          ${Project_Id}
+                               ...    active             true
+                               ...    type               ${Room_Type}
+                               ...    name               ${Room_Name}
+                               ...    createdBy          ${Created_By}
 
-                    ...    projectId          ${project_id}
-                    ...    active             true
-                    ...    type               KITCHEN
-                    ...    name               Kitchen Room01
-                    ...    lengthFt           15ft
-                    ...    widthFt            20ft
-                    ...    sqFt               200
-                    ...    createdBy        ${createdBy}
+    Set Test Variable    ${Post_Body_ProjectRoom}
+    [Return]  ${Post_Body_ProjectRoom}
 
-   log  ${body1}
-   ${headers}=  Create Dictionary  Ocp-Apim-Subscription-Key  ***REMOVED_SUBSCRIPTION_KEY***
-   log  ${headers}
-   ${Project_room_response}=  POST  https://fdazapidev.azure-api.net/universal-project-service-qa/v1/create-project-room  json=${body1}  headers=${headers}  expected_status=201
-   log  ${Project_room_response}
-   Set Test Variable   ${Project_room_response}
+Intialize Post Data For Project Rooms Creation
+    [Arguments]  ${Project_Id}  ${Created_By}
 
-Get Project Room id From The Response of API
+    ${Room_1}=  Create Dictionary
+                ...    projectId          ${Project_Id}
+                ...    active             true
+                ...    type               KITCHEN
+                ...    name               Kitchen1
+                ...    createdBy          ${Created_By}
 
-   ${project_roomid}   Set variable    ${Project_room_response.json()['data']['id']}
-   log    ${project_roomid}
-   Set Test Variable   ${project_roomid}
+    ${Room_2}=  Create Dictionary
+                ...    projectId          ${Project_Id}
+                ...    active             true
+                ...    type               LIVING_ROOM
+                ...    name               Living1
+                ...    createdBy          ${Created_By}
+
+    ${Rooms_List}=  Create List  ${Room_1}  ${Room_2}
+
+    ${Post_Body_ProjectRooms}=  Create Dictionary
+                               ...    projectId          ${Project_Id}
+                               ...    createdBy          ${Created_By}
+                               ...    rooms              ${Rooms_List}
+
+    Set Test Variable    ${Post_Body_ProjectRooms}
+    [Return]  ${Post_Body_ProjectRooms}
+
+Create Project Room For The Project
+    [Arguments]  ${ProjectRoom_URL}  ${Post_Body_ProjectRoom}  ${Headers}
+
+    ${Project_Room_Response}=  POST  ${ProjectRoom_URL}  json=${Post_Body_ProjectRoom}  headers=${Headers}  expected_status=201
+    log  ${Project_Room_Response}
+    Set Test Variable   ${Project_Room_Response}
+    [Return]  ${Project_Room_Response}
+
+Create Project Multi Rooms For The Project
+    [Arguments]  ${Project_MultiRoom_URL}  ${Post_Body_ProjectRooms}  ${Headers}
+
+    ${Project_Rooms_Response}=  POST  ${Project_MultiRoom_URL}  json=${Post_Body_ProjectRooms}  headers=${Headers}  expected_status=201
+    log  ${Project_Rooms_Response}
+    Set Test Variable   ${Project_Rooms_Response}
+    [Return]  ${Project_Rooms_Response}
+
+Get Project Room Id From The Response
+    [Documentation]  Returns the Roomid From the response object
+    [Arguments]  ${Project_Room_Response}
+
+    ${Project_RoomId}   Set Variable    ${Project_Room_Response.json()['data']['id']}
+    log    ${Project_RoomId}
+    Set Test Variable   ${Project_RoomId}
+    [Return]  ${Project_RoomId}

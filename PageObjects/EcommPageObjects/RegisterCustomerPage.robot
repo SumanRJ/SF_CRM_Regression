@@ -15,6 +15,20 @@ ${Customer_Login_PasswordConfirm_Text}  id:dwfrm_profile_login_passwordconfirm
 ${Customer_Type_Radio}                  dwfrm_profile_customer_fieldUserType
 ${Customer_EmailOptIn_CheckBox}         id:dwfrm_profile_customer_addtoemaillist
 ${Customer_Submit_Button}               xpath://*[@id="sendBtn"]
+${Customer_ProPPROptIn_CheckBox}        id:dwfrm_profile_customer_enrollPpr
+${Ecomm_RegisterPage_CompanyName_Text}  id:dwfrm_profile_customer_companyNameMandatory
+${Customer_HomeStore_Link}              xpath://*[@id="pprStorePicker"]/h3
+${Customer_HomeStore_Zipcode_Text}      xpath://*[@id="pprStorePicker"]/div[2]/input
+${Customer_HomeStore_Search_Button}     xpath://*[@id="pprStorePicker"]/div[2]/div[2]/button
+${First_HomeStore_Link}                 xpath://*[@id="pprStorePicker"]/div[2]/div[3]/div/div[2]/div[1]/h4
+${Ecomm_RegisterPage_PhoneNumber_Text}  id:dwfrm_profile_customer_phone
+${Ecomm_RegisterPage_State_Select}      id:dwfrm_profile_address_states_stateUS
+${Ecomm_RegisterPage_PPRTerms_Checkbox}  name:dwfrm_profile_customer_acceptPprTerms
+${Customer_PPR_Submit_Button}            xpath://*[@id="PprEnrollForm"]/div/button
+${Ecomm_RegisterPage_Address1_Text}      id:dwfrm_profile_address_address1
+${Ecomm_RegisterPage_City_Text}          id:dwfrm_profile_address_city
+${Ecomm_RegisterPage_Zipcode_Text}       id:dwfrm_profile_address_zip
+${Ecomm_RegisterPage_Enroll_Button}      (//button[contains(text(),'ENROLL NEW ACCOUNT')])[1]
 
 *** Keywords ***
 
@@ -22,7 +36,10 @@ Click On My Account
     click element  ${MY_Account_Header}
 
 Click On Register
-    click link  ${MY_Account_Register_Link}
+    #click link  ${MY_Account_Register_Link}
+    ${Register_Link}    Get WebElement    ${MY_Account_Register_Link}
+    Execute Javascript    arguments[0].click();     ARGUMENTS    ${Register_Link}
+
 
 Enter Customer First Name
     [Arguments]  ${First_Name}
@@ -60,14 +77,96 @@ Select Customer Type As
 Select Email Opt In For Customer
     [Arguments]  ${EmailOptIn}
     Scroll Element Into View  ${Customer_Type_Radio}
-    Run Keyword If  '${EmailOptIn}' == 'True'
-                    ...  select checkbox  ${Customer_EmailOptIn_CheckBox}
+    IF  '${EmailOptIn}' == 'True'
+        #select checkbox  ${Customer_EmailOptIn_CheckBox}
+        ${Email_OptIn}    Get WebElement    ${Customer_EmailOptIn_CheckBox}
+        Execute Javascript    arguments[0].checked = true;     ARGUMENTS    ${Email_OptIn}
+    END
 
-    Run Keyword If  '${EmailOptIn}' == 'False'
-                    ...  Unselect Checkbox    ${Customer_EmailOptIn_CheckBox}
+    IF  '${EmailOptIn}' == 'False'
+        #Unselect Checkbox    ${Customer_EmailOptIn_CheckBox}
+        ${Email_Optout}    Get WebElement    ${Customer_EmailOptIn_CheckBox}
+        Execute Javascript    arguments[0].checked = false;     ARGUMENTS    ${Email_Optout}
+    END
 
+Select Pro PPR Opt In For Customer
+    [Arguments]  ${ProPPROptIn}
+    Run Keyword If  '${ProPPROptIn}' == 'True'
+                    ...  select checkbox  ${Customer_ProPPROptIn_CheckBox}
+
+    Run Keyword If  '${ProPPROptIn}' == 'False'
+                    ...  Unselect Checkbox    ${Customer_ProPPROptIn_CheckBox}
+
+Enter Customer Company Name
+    [Arguments]     ${CompanyName}
+    Wait Until Element Is Enabled    ${Ecomm_RegisterPage_CompanyName_Text}
+    Input Text    ${Ecomm_RegisterPage_CompanyName_Text}    ${CompanyName}
+
+Enter Customer Home Store
+    [Arguments]   ${Zipcode}
+    Click On Home Store Picker Link
+    Enter The Customer HomeStore Zipcode  ${Zipcode}
+    Click The HomeStore Search Button
+    Select The First Home Store From The Search Results
+
+Enter Customer Phone Number
+    [Arguments]   ${PhoneNumber}
+    Input Text    ${Ecomm_RegisterPage_PhoneNumber_Text}    ${PhoneNumber}
+
+Enter Customer Address1
+    [Arguments]  ${Address1}
+    Input Text    ${Ecomm_RegisterPage_Address1_Text}    ${Address1}
+
+Enter Customer City
+    [Arguments]  ${City}
+    Input Text    ${Ecomm_RegisterPage_City_Text}    ${City}
+
+
+Enter Customer State
+    [Arguments]  ${State}
+    Select From List By Label    ${Ecomm_RegisterPage_State_Select}  ${State}
+
+Enter Customer ZipCode
+    [Arguments]  ${Zipcode}
+    Input Text    ${Ecomm_RegisterPage_Zipcode_Text}    ${Zipcode}
+
+
+Select PPR Terms And Conditions
+    #Select Checkbox    ${Ecomm_RegisterPage_PPRTerms_Checkbox}
+    ${PPRTerms_Checkbox}    Get WebElement    ${Ecomm_RegisterPage_PPRTerms_Checkbox}
+    Execute Javascript    arguments[0].click();     ARGUMENTS    ${PPRTerms_Checkbox}
 
 Click Submit To Register The Customer
     Wait Until Element Is Enabled  ${Customer_Submit_Button}  10 seconds
     ${Submit_Button}    Get WebElement    ${Customer_Submit_Button}
     Execute Javascript    arguments[0].click();     ARGUMENTS    ${Submit_Button}
+
+Click Submit To Register The Pro Customer In PPR
+    Wait Until Element Is Enabled  ${Customer_PPR_Submit_Button}  10 seconds
+    ${Submit_Button}    Get WebElement    ${Customer_PPR_Submit_Button}
+    Execute Javascript    arguments[0].click();     ARGUMENTS    ${Submit_Button}
+    Sleep    5 seconds
+
+Click On Home Store Picker Link
+    ${HomeStore_Link}    Get WebElement    ${Customer_HomeStore_Link}
+    Execute Javascript    arguments[0].click();     ARGUMENTS    ${HomeStore_Link}
+
+Enter The Customer HomeStore Zipcode
+    [Arguments]  ${Zipcode}
+    Input Text    ${Customer_HomeStore_Zipcode_Text}    ${Zipcode}
+
+
+Click The HomeStore Search Button
+    ${Search_Button}    Get WebElement    ${Customer_HomeStore_Search_Button}
+    Execute Javascript    arguments[0].click();     ARGUMENTS    ${Search_Button}
+
+Select The First Home Store From The Search Results
+    ${Store_Link}    Get WebElement    ${First_HomeStore_Link}
+    Execute Javascript    arguments[0].click();     ARGUMENTS    ${Store_Link}
+
+Click On Enroll New Account To Enroll The Pro PPR Customer
+    Wait Until Element Is Enabled    ${Ecomm_RegisterPage_Enroll_Button}
+    #Click Element    ${Ecomm_RegisterPage_Enroll_Button}
+    ${PPR_Enroll}    Get WebElement    ${Ecomm_RegisterPage_Enroll_Button}
+    Execute Javascript    arguments[0].click();     ARGUMENTS    ${PPR_Enroll}
+

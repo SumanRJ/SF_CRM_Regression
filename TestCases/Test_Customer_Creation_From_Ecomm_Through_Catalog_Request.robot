@@ -14,7 +14,7 @@ Suite Teardown        Close All Browsers
 
 ${BROWSER}                                     Chrome
 ${ECOMM_URL}                                   https://staging-web-flooranddecor.demandware.net/
-${IME_URL}                                      https://fdazapidev.azure-api.net/ime-customer-feed-service/v1.0.0/customer/update
+${IME_URL}                                     https://fdazapidev.azure-api.net/ime-customer-feed-service/v1.0.0/customer/update
 
 *** Test Cases ***
 
@@ -56,13 +56,13 @@ Initialize Test Data Homeowner
     ${Cust_CustType_Ecomm} =  Catenate	    SEPARATOR=  Homeowner
     ${Cust_Is_Pro_Ecomm} =  convert to boolean  False
     ${Cust_Name_Ecomm} =  Catenate	    SEPARATOR=${SPACE}  ${Cust_First_Name_Ecomm}  ${Cust_Last_Name_Ecomm}
-    ${Cust_CompanyName} =  Catenate	    SEPARATOR=${SPACE}  ${Cust_Last_Name_Ecomm}  Household
+    ${Cust_CompanyName_Expected} =  Catenate	    SEPARATOR=${SPACE}  ${Cust_Last_Name_Ecomm}  Household
     ${Cust_Marketing_Opt_In_Ecomm} =  convert to boolean  True
     ${Cust_OriginSystem_Ecomm} =  Catenate	 SEPARATOR=   Website - Catalog
     ${Cust_LastSystemUpdated_Ecomm} =  Catenate	 SEPARATOR=   Website - Catalog
     ${Cust_PhoneNumber_Ecomm} =  Generate Random String    length=10  chars=[NUMBERS]
-    ${Cust_Pro_SubType_HO_CRM_Expected} =  Set Variable    None
-    ${Cust_Pro_SubType_HO_SF_Expected} =  Set Variable    Unknown
+    ${Cust_Pro_SubType_CRM_Expected} =  Set Variable    None
+    ${Cust_Pro_SubType_SF_Expected} =  Set Variable    Unknown
     ${Cust_Address1_Ecomm} =  Generate Random String    length=10  chars=[NUMBERS][LETTERS]
     ${Cust_City_Ecomm} =  Set Variable    Dallas
     ${Cust_Zipcode_Ecomm} =  Set Variable    75234
@@ -75,12 +75,12 @@ Initialize Test Data Homeowner
     set suite variable  ${Cust_CustType_Ecomm}
     set suite variable  ${Cust_Marketing_Opt_In_Ecomm}
     set suite variable  ${Cust_Name_Ecomm}
-    set suite variable  ${Cust_CompanyName}
+    set suite variable  ${Cust_CompanyName_Expected}
     Set Suite Variable  ${Cust_OriginSystem_Ecomm}
     Set Suite Variable  ${Cust_LastSystemUpdated_Ecomm}
     Set Suite Variable  ${Cust_PhoneNumber_Ecomm}
-    Set Suite Variable  ${Cust_Pro_SubType_HO_CRM_Expected}
-    Set Suite Variable  ${Cust_Pro_SubType_HO_SF_Expected}
+    Set Suite Variable  ${Cust_Pro_SubType_CRM_Expected}
+    Set Suite Variable  ${Cust_Pro_SubType_SF_Expected}
 
     Set Suite Variable  ${Cust_Address1_Ecomm}
     Set Suite Variable  ${Cust_City_Ecomm}

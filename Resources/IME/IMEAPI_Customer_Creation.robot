@@ -83,12 +83,12 @@ Validate The Customer Contact Details Created Through IME API In Salesforce Thro
    [Arguments]    ${Customer_Number}
     Get The Salesforce Authorization Token
     Make A Get Request To The Salesforce Contact API For The IME Customer And Verify The Response     ${Customer_Number}
-    Verify Customer Name From Response Matches With The Name From  ${Cust_Name_IME}  ${Customer_Name_CRM}
-    Verify Customer Email From Response And Verify Value Matches With    ${Post_Body_IME_API['email']}    ${Customer_Email_CRM}
+    Verify Customer Name From Response Matches With The Name  ${Cust_Name_IME}
+    Verify Customer Email From Response And Verify Value Matches With    ${Post_Body_IME_API['email']}
     Verify Customer Type From Response And Verify Value Is Homeowner   ${Cust_CustType_IME}
-    Verify Customer Origin System From Response And Verify Value Matches With    ${Cust_OriginSystem_IME}    ${Customer_OriginSystem_CRM}
-    Verify Customer Marketing Email Opt In Value From Response And Verify The Value Matches With  ${Customer_Number}    ${Cust_Marketing_Opt_In_IME}    ${Customer_MarketOptIn_CRM}
-    Verify Customer Company Name From Response And Verify Value Matches With    ${Cust_CompanyName_IME}   ${Customer_CompanyName_CRM}
+    Verify Customer Origin System From Response And Verify Value Matches With    ${Cust_OriginSystem_IME}
+    Verify Customer Marketing Email Opt In Value From Response And Verify The Value Matches With  ${Customer_Number}    ${Cust_Marketing_Opt_In_IME}
+    Verify Customer Company Name From Response And Verify Value Matches With    ${Cust_CompanyName_IME}
     Verify Customer PhoneNumber From Response Matches With    ${Post_Body_IME_API['phone']}
 
 Verify The Customer Contact Details In CRM Matches With Values Updated Through IME API
@@ -107,10 +107,10 @@ Validate The Customer Contact Details Updated Through IME API In Salesforce Thro
    [Arguments]    ${Customer_Number}  ${Cust_Created_Data_Dict}
     Get The Salesforce Authorization Token
     Make A Get Request To The Salesforce Contact API For The IME Customer And Verify The Response     ${Customer_Number}
-    Verify Customer Name From Response Matches With The Name From  ${Cust_Created_Data_Dict['FirstName']} ${Cust_Created_Data_Dict['LastName']}   ${Customer_Name_CRM}
-    Verify Customer Email From Response And Verify Value Matches With    ${Cust_Created_Data_Dict['Email']}    ${Customer_Email_CRM}
+    Verify Customer Name From Response Matches With The Name  ${Cust_Created_Data_Dict['FirstName']} ${Cust_Created_Data_Dict['LastName']}
+    Verify Customer Email From Response And Verify Value Matches With    ${Cust_Created_Data_Dict['Email']}
     Verify Customer Type From Response And Verify Value Is Homeowner   ${Cust_Created_Data_Dict['CustomerType']}
-    Verify Customer Marketing Email Opt In Value From Response And Verify The Value Matches With  ${Customer_Number}    ${Cust_Created_Data_Dict['EmailOptIn']}    ${Customer_MarketOptIn_CRM}
-    Verify Customer Company Name From Response And Verify Value Matches With    ${Cust_Created_Data_Dict['CompanyName']}   ${Customer_CompanyName_CRM}
+    Verify Customer Marketing Email Opt In Value From Response And Verify The Value Matches With  ${Customer_Number}    ${Cust_Created_Data_Dict['EmailOptIn']}
+    Verify Customer Company Name From Response And Verify Value Matches With    ${Cust_Created_Data_Dict['CompanyName']}
     Verify Customer PhoneNumber From Response Matches With    ${Cust_Created_Data_Dict['PhoneNumber']}
 
