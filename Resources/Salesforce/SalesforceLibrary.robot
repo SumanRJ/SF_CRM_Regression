@@ -2,8 +2,10 @@
 Documentation    All The Keywords Related To The Salesforce is Located Here
 Resource        ../../PageObjects/SalesforcePageObjects/SalesforceContactDetailsPage.robot
 Resource        ../../PageObjects/SalesforcePageObjects/SalesforceLoginPage.robot
+Resource    SalesforceContactAPI.robot
 
 *** Variables ***
+${SF_Query_URL}             https://flooranddecor--devint.my.salesforce.com/services/data/v50.0/query/
 
 *** Keywords ***
 
@@ -45,4 +47,22 @@ Logout From Salesforce
     Click The Logout Link
     Verify Salesforce Login Page Is Displayed
 
+Validate Opportunity For The IME Contact In Salesforce Through API
+    [Arguments]  ${Customer_Number}
+    Get The Opportunity Details For The Contact  ${Customer_Number}
+    Verify Opportunity Stage Name For The Contact Matches With The Value  	Research/Gathering
 
+Get The Opportunity Details For The Contact
+    [Arguments]  ${Customer_Number}
+    ${SF_Authorization_Header} =  Get The Salesforce Authorization Token
+    ${SF_Opportunity_Contact_Query} =  CATENATE  SEPARATOR=+  q=SELECT  Id,  StageName  FROM  Opportunity  WHERE  Project_Customer__r.CUSTOMERNUMBER__c='${Customer_Number}'
+    ${GET_SF_Opportunity_Response} =  Get  url=${SF_Query_URL}  params=${SF_Opportunity_Contact_Query}  headers=${SF_Authorization_Header}  expected_status=any
+    Status Should Be    200    ${GET_SF_Opportunity_Response}
+    Set Test Variable    ${GET_SF_Opportunity_Response}
+
+Verify Opportunity Stage Name For The Contact Matches With The Value
+    [Arguments]  ${Expected_Stage_Name}
+    ${Contact_Opportunity_StageName_SF} =  set variable  ${GET_SF_Opportunity_Response.json()['records'][0]["StageName"]}
+    log  ${Contact_Opportunity_StageName_SF}
+    #run keyword and continue on failure  SHOULD BE TRUE  ${Contact_LeadSource_SF} == ${Lead_Flag}
+    Run Keyword And Continue On Failure  Should Be Equal As Strings  ${Contact_Opportunity_StageName_SF}  ${Expected_Stage_Name}  ignore_case=True
