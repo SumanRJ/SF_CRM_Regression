@@ -14,6 +14,27 @@ Verify Customer Name From Response Matches With The Name
     log  ${Customer_Name_SF}
     run keyword and continue on failure  SHOULD BE TRUE  '${Customer_Name_SF}' == '${Customer_Name_Origin}'
 
+Verify Customer Store Name From Response Matches With The Name
+    [Documentation]    Verifies The Customer Store Name From SF Contact Details Matches With Customer Store
+    [Arguments]    ${Cust_Store_Name_InternalDS}
+    ${Customer_StoreName_SF} =  set variable  ${GET_SF_Opportunity_Response.json()['records'][0]["Store_Name__r"]["Name"]}
+    log  ${Customer_StoreName_SF}
+    run keyword and continue on failure  SHOULD BE TRUE  '${Customer_StoreName_SF}' == '${Cust_Store_Name_InternalDS}'
+
+Verify Has Design Appointment From Response Matches With The Value
+    [Documentation]    Verifies Has Design Appointment From SF Opportunity Details Matches With the expected value
+    [Arguments]    ${Cust_Has_DesignAppointment_InternalDS}
+    ${Customer_HasDesignAppointment_SF} =  set variable  ${GET_SF_Opportunity_Response.json()['records'][0]["Has_Design_Apppointment__c"]}
+    log  ${Customer_HasDesignAppointment_SF}
+    run keyword and continue on failure  SHOULD BE TRUE  ${Customer_HasDesignAppointment_SF} == ${Cust_Has_DesignAppointment_InternalDS}
+
+Verify Appointment Type From Response Matches With The Value
+    [Documentation]    Verifies Has Design Appointment From SF Opportunity Details Matches With the expected value
+    [Arguments]    ${Cust_AppointmentType_InHome_InternalDS}
+    ${Customer_DesignAppointmentType_SF} =  set variable  ${GET_SF_DesignAppointment_Response.json()['records'][0]["Appointment_Type__c"]}
+    log  ${Customer_DesignAppointmentType_SF}
+    run keyword and continue on failure  SHOULD BE TRUE  '${Customer_DesignAppointmentType_SF}' == '${Cust_AppointmentType_InHome_InternalDS}'
+
 Verify Customer Email From Response And Verify Value Matches With
     [Documentation]    Verifies The Customer Email From SF Contact Details Matches With Customer Origin System And CRM
     [Arguments]    ${Customer_Email_Origin}

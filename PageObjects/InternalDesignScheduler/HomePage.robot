@@ -4,16 +4,16 @@ Library             SeleniumLibrary
 Library             String
 
 *** Variables ***
-${Schedule_Avaialbilty}                 css:div[id='Schedule Availability']
+${Schedule_Availabilty}                 css:div[id='Schedule Availability']
 ${Schedule_Appointment}                 css:div[id='Schedule Appointment']
 ${Choose_A_Store}                       id:storeSelect
 ${Schedule_Appointment_Button}          xpath://button[@class='btn btn-primary ng-scope']
 ${Schedule_By_Date}                     date-tab
-@{Calendar_Button}                      xpath:(//button[@class='btn btn-default'])[1]
-${Data_For_Appointment_may31}           xpath:(//td[@class='uib-day text-center ng-scope']//button)[39]
+${Calendar_Button}                      xpath:(//button[@class='btn btn-default'])[1]
+${Date_For_Appointment}                 xpath:(//td[@class='uib-day text-center ng-scope']//button)[26]
 ${Time_Slot}                            id:time-select
 ${Appointment_Duration}                 duration-select
-${Designer}                             designer-select
+${Select_Designer}                      designer-select
 ${Next_Button}                          next-step-app
 ${First_Name_Field}                     cust-first-name
 ${Last_Name_Field}                      cust-last-name
@@ -21,6 +21,12 @@ ${Phone_Number_Field}                   phone-field
 ${Customer_Type}                        cust-type-select
 ${Submit_Button}                        schedule-app-submit
 ${Email_Field}                          email-field
+${Appointment_Type}                     type-select
+${Address_Line1_Field}                  addressLine1
+${City_Field}                           city
+${State_Field}                          state
+${Zipcode_Field}                        zip
+
 
 *** Keywords ***
 
@@ -31,25 +37,31 @@ Click on Schedule appointment button
     Click Button    ${Schedule_Appointment_Button}
     Sleep    2s
 
-Click on Shedule by date
+Click on Schedule By Date Internal DS
     Click Element    ${Schedule_By_Date}
     Sleep    2s
-    Click Element    ${Calendar_Button}
-    Sleep    2s
-    Click Button    ${Data_For_Appointment_may31}
-    Sleep    2s
+
+Select Appointment Type as In-Store
+    Select From List By Label    ${Appointment_Type}    In-Store
+
+Select Appointment Type as In-Home
+    Select From List By Label    ${Appointment_Type}    In-Home
 
 Select time slot and duration
+    Click Element    ${Calendar_Button}
+    Sleep    2s
+    Click Button    ${Date_For_Appointment}
+    Sleep    2s
     Click Element    time-select
     Select From List By Index    ${Time_Slot}               1
     Sleep    2s
     Select From List By Index    ${Appointment_Duration}    1
 
 Select a designer
-    Select From List By Label    ${Designer}        Celeste Ousley
+    Select From List By Label    ${Select_Designer}        Celeste Ousley
     Click Button    ${Next_Button}
 
-Fill out the schedule form for an existing homeowner
+Fill out the schedule form for a new homeowner
     [Arguments]     ${First_Name}               ${Last_Name}        ${Phone_Number}         ${Email_Id}
     Input Text      ${First_Name_Field}         ${First_Name}
     Input Text      ${Last_Name_Field}          ${Last_Name}
@@ -64,7 +76,7 @@ Fill out the schedule form for an existing homeowner
     Click Button    ${Submit_Button}
     Sleep    2
 
-Fill out the schedule form for an existing pro
+Fill out the schedule form for a new pro
     [Arguments]     ${First_Name}               ${Last_Name}        ${Phone_Number}         ${Email_Id}
     Input Text      ${First_Name_Field}         ${First_Name}
     Input Text      ${Last_Name_Field}          ${Last_Name}
@@ -79,3 +91,24 @@ Fill out the schedule form for an existing pro
     Click Button    ${Submit_Button}
     Sleep    2
 
+Fill out the schedule form for a new homeowner In Home appointment
+    [Arguments]     ${First_Name}               ${Last_Name}        ${Phone_Number}         ${Email_Id}     ${Address_Line1}    ${City}     ${ZipCode}
+    Input Text      ${First_Name_Field}         ${First_Name}
+    Input Text      ${Last_Name_Field}          ${Last_Name}
+    Input Text      ${Phone_Number_Field}       ${Phone_Number}
+    Input Text      ${Email_Field}              ${Email_Id}
+    Select From List By Value    ${Customer_Type}           string:Homeowner
+    Sleep    2
+    Click Button    ${Next_Button}
+    Sleep    2
+    Input Text    ${Address_Line1_Field}    ${Address_Line1}
+    Input Text    ${City_Field}    ${City}
+    Select From List By Value   ${State_Field}        CO
+    Input Text    ${Zipcode_Field}    ${ZipCode}
+    Sleep    2
+    Click Button    ${Next_Button}
+    Sleep    2
+    Click Button    ${Next_Button}
+    Sleep    2
+    Click Button    ${Submit_Button}
+    Sleep    2

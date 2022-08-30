@@ -1,9 +1,9 @@
 *** Settings ***
-Documentation       All the common funtions for the internla design scheduler app are located here
+Documentation       All the common funtions for the internal design scheduler app are located here
 Library             SeleniumLibrary
 Resource            ../../PageObjects/InternalDesignScheduler/HomePage.robot
 Resource            ../../PageObjects/InternalDesignScheduler/LoginPage.robot
-Resource            ../../Resources/Ecomm/DesignServicesLibrary.robot
+#Resource            ../../Resources/Ecomm/DesignServicesLibrary.robot
 
 
 *** Variables ***
@@ -30,16 +30,40 @@ Register a new Customer as Homeowner
     [Arguments]     ${First_Name}       ${Last_Name}        ${Phone_Number}     ${Email_Id}
     Choose a store from the dropdown
     Click on Schedule appointment button
-    Click on Shedule by date
+    Click on Schedule By Date Internal DS
     Select time slot and duration
     Select a designer
-    Fill out the schedule form for an existing homeowner      ${First_Name}        ${Last_Name}       ${Phone_Number}       ${Email_Id}
+    Fill out the schedule form for a new homeowner      ${First_Name}        ${Last_Name}       ${Phone_Number}       ${Email_Id}
 
 Register a new Customer as Pro
     [Arguments]     ${First_Name}       ${Last_Name}        ${Phone_Number}     ${Email_Id}
     Choose a store from the dropdown
     Click on Schedule appointment button
-    Click on Shedule by date
+    Click on Schedule By Date Internal DS
     Select time slot and duration
     Select a designer
-    Fill out the schedule form for an existing pro      ${First_Name}        ${Last_Name}       ${Phone_Number}         ${Email_Id}
+    Fill out the schedule form for a new pro      ${First_Name}        ${Last_Name}       ${Phone_Number}         ${Email_Id}
+
+Register a new Customer as Homeowner with In-Store appointment
+    [Arguments]     ${First_Name}       ${Last_Name}        ${Phone_Number}     ${Email_Id}
+    Choose a store from the dropdown
+    Click on Schedule appointment button
+    Click on Schedule By Date Internal DS
+    Sleep    10s
+    Select Appointment Type as In-Store
+    Sleep    5s
+    Select time slot and duration
+    Select a designer
+    Fill out the schedule form for a new homeowner      ${First_Name}        ${Last_Name}       ${Phone_Number}       ${Email_Id}
+
+Register a new Customer as Homeowner with In-Home appointment
+    [Arguments]     ${First_Name}       ${Last_Name}        ${Phone_Number}     ${Email_Id}     ${Address_Line1}     ${City}      ${ZipCode}
+    Choose a store from the dropdown
+    Click on Schedule appointment button
+    Click on Schedule By Date Internal DS
+    Sleep    10s
+    Select Appointment Type as In-Home
+    Sleep    5s
+    Select time slot and duration
+    Select a designer
+    Fill out the schedule form for a new homeowner In Home appointment     ${First_Name}        ${Last_Name}       ${Phone_Number}       ${Email_Id}    ${Address_Line1}    ${City}     ${ZipCode}

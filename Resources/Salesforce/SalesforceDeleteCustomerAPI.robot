@@ -1,5 +1,6 @@
 *** Settings ***
 Resource    SalesforceContactAPI.robot
+Resource    SalesforceContactAPI_InternalDS.robot
 
 *** Variables ***
 ${SF_QueryAPI_URL}            https://flooranddecor--devint.my.salesforce.com/services/data/v50.0/query/
@@ -7,7 +8,7 @@ ${SF_QueryAPI_URL}            https://flooranddecor--devint.my.salesforce.com/se
 
 *** Keywords ***
 
-Delete The Customer From Salesforce Through API
+Delete The Customer From Salesforce Through API Internal DS
     [Documentation]  Deletes The Customer Record From Salesforce By Customer Number
     [Arguments]    ${Customer_Number}
     Get The Salesforce Authorization Token
@@ -22,7 +23,7 @@ Delete The Customer Preference Record For The Contact
     Status Should Be    200    ${GET_SF_PrefernceID_Response}
     ${Customer_PreferenceId_SF} =  set variable  ${GET_SF_PrefernceID_Response.json()['records'][0]["Id"]}
     log  ${Customer_PreferenceId_SF}
-    ${Delete_CustomerPreference_URL} =  Set Variable   https://flooranddecor--devint.my.salesforce.com/services/data/v54.0/sobjects/Communication_Preference__c/${Customer_PreferenceId_SF}
+    ${Delete_CustomerPreference_URL} =  Set Variable   https://flooranddecor--devint.sandbox.my.salesforce.com/services/data/v54.0/sobjects/Communication_Preference__c/${Customer_PreferenceId_SF}
     ${Delete_CustomerPreference_Response} =  DELETE    url=${Delete_CustomerPreference_URL}    headers=${SF_Authorization_Header}   expected_status=any
     Status Should Be    204    ${Delete_CustomerPreference_Response}
 

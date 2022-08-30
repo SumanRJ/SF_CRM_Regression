@@ -30,38 +30,74 @@ ${BROWSER}                                     Chrome
 ${Internal_Design_Scheduler_URL}               http://fd-dcwappdev.floordecor.com:8080/design-scheduler/#
 ${Internal_Design_Scheduler_Username}          SR079155
 ${Internal_Design_Scheduler_Password}          MyFloor&Decor@2022
-${MY_Project_Store}                            107
+${MY_Project_Store}                            117
 
 
 *** Test Cases ***
-Verify Customer Registration As Homeowner By Creating an Appoinment Through Internal Designer Scheduler
+Verify Customer Registration As Homeowner By Creating a Virtual Appoinment Through Internal Designer Scheduler
     [Documentation]  Register a new customer as homeowner Through Internal Designer Scheduler and verify the details in CRM and Salesforce Through API's
-    [Tags]    test_homeowner
+    [Tags]    New_HO_Virtual
 
     Initialize Test Data Homeowner
     Open the Design Scheduler App
     Login To Internal Design Scheduler      ${Internal_Design_Scheduler_Username}       ${Internal_Design_Scheduler_Password}
     Register a new Customer as Homeowner    ${Cust_First_Name_InternalDS}   ${Cust_Last_Name_InternalDS}    ${Cust_PhoneNumber_InternalDS}  ${Cust_Email_Id_InternalDS}
-    Make A Get Request To ES CRM API TO Get Contact Details By Email  ${Cust_Email_Id_InternalDS}
-    Verify The Customer Contact Details In CRM Matches With Values Created In Ecomm Through Design Services
-    Validate The Customer Contact Details Created In Ecomm In Salesforce Through API's    ${Customer_Number_CRM}
-    Delete The Customer From Salesforce Through API    ${Customer_Number_CRM}
-    Delete The Customer From CRM Through Through API   ${Customer_Number_CRM}
+    Sleep    30 s
+    Make A Get Request To ES CRM API TO Get Contact Details By Email for Internal DS  ${Cust_Email_Id_InternalDS}
+    Verify The Customer Contact Details In CRM Matches With Values Created Through Internal Design Services
+    Validate The Customer Contact Details Created Through Internal Designer Schedular In Salesforce Through API's for Internal DS   ${Customer_Number_CRM}
+    Delete The Customer From Salesforce Through API Internal DS   ${Customer_Number_CRM}
+    Delete The Customer From CRM Through Through API Internal DS  ${Customer_Number_CRM}
 
-Verify Customer Registration As Pro By Creating an Appoinment Through Internal Designer Scheduler
+Verify Customer Registration As Pro By Creating a Virtual Appoinment Through Internal Designer Scheduler
     [Documentation]  Register a new customer as homeowner Through Internal Designer Scheduler and verify the details in CRM and Salesforce Through API's
-    [Tags]    test_pro
+    [Tags]    New_Pro_Virtual
 
     Initialize Test Data Pro
     Open the Design Scheduler App
     Login To Internal Design Scheduler      ${Internal_Design_Scheduler_Username}       ${Internal_Design_Scheduler_Password}
     Register a new Customer as Pro    ${Cust_First_Name_InternalDS}   ${Cust_Last_Name_InternalDS}    ${Cust_PhoneNumber_InternalDS}  ${Cust_Email_Id_InternalDS}
-    Make A Get Request To ES CRM API TO Get Contact Details By Email  ${Cust_Email_Id_InternalDS}
-    Verify The Customer Contact Details In CRM Matches With Values Created In Ecomm Through Design Services
-    Validate The Customer Contact Details Created In Ecomm In Salesforce Through API's    ${Customer_Number_CRM}
-    Delete The Customer From Salesforce Through API    ${Customer_Number_CRM}
-    Delete The Customer From CRM Through Through API   ${Customer_Number_CRM}
+    Sleep    30 s
+    Make A Get Request To ES CRM API TO Get Contact Details By Email for Internal DS  ${Cust_Email_Id_InternalDS}
+    Verify The Customer Contact Details In CRM Matches With Values Created Through Internal Design Services
+    Validate The Customer Contact Details Created Through Internal Designer Schedular In Salesforce Through API's for Internal DS   ${Customer_Number_CRM}
+    Delete The Customer From Salesforce Through API Internal DS  ${Customer_Number_CRM}
+    Delete The Customer From CRM Through Through API Internal DS  ${Customer_Number_CRM}
 
+Verify Customer Registration As Homeowner By Creating an In-Store Appoinment Through Internal Designer Scheduler
+    [Documentation]  Register a new customer as homeowner Through Internal Designer Scheduler by creating In-Store appointment and verify the details in CRM and Salesforce Through API's
+    [Tags]    HO_In_Store
+
+    Initialize Test Data Homeowner
+    Open the Design Scheduler App
+    Login To Internal Design Scheduler      ${Internal_Design_Scheduler_Username}       ${Internal_Design_Scheduler_Password}
+    Register a new Customer as Homeowner with In-Store appointment    ${Cust_First_Name_InternalDS}   ${Cust_Last_Name_InternalDS}    ${Cust_PhoneNumber_InternalDS}  ${Cust_Email_Id_InternalDS}
+    Sleep    30 s
+    Make A Get Request To ES CRM API TO Get Contact Details By Email for Internal DS  ${Cust_Email_Id_InternalDS}
+    Verify The Customer Contact Details In CRM Matches With Values Created Through Internal Design Services
+    Validate The Customer Contact Details Created Through Internal Designer Schedular In Salesforce Through API's for Internal DS   ${Customer_Number_CRM}
+    Validate Opportunity Details Created Through Internal Designer Schedular In Salesforce Through API's for Internal DS    ${Customer_Number_CRM}
+    Validate Design Appointment Details Created Through Internal Designer Schedular In Salesforce Through API for Internal DS    ${Customer_Number_CRM}
+    Delete The Customer From Salesforce Through API Internal DS   ${Customer_Number_CRM}
+    Delete The Customer From CRM Through Through API Internal DS  ${Customer_Number_CRM}
+
+Verify Customer Registration As Homeowner By Creating an In-Home Appoinment Through Internal Designer Scheduler
+    [Documentation]  Register a new customer as homeowner Through Internal Designer Scheduler by creating In-Home appointment and verify the details in CRM and Salesforce Through API's
+    [Tags]    HO_In_Home
+
+    Initialize Test Data Homeowner
+    Open the Design Scheduler App
+    Login To Internal Design Scheduler      ${Internal_Design_Scheduler_Username}       ${Internal_Design_Scheduler_Password}
+    Register a new Customer as Homeowner with In-Home appointment    ${Cust_First_Name_InternalDS}   ${Cust_Last_Name_InternalDS}    ${Cust_PhoneNumber_InternalDS}  ${Cust_Email_Id_InternalDS}    ${Cust_Address_Line1}   ${Cust_City}    ${Cust_ZipCode}
+    Sleep    30 s
+    Make A Get Request To ES CRM API TO Get Contact Details By Email for Internal DS  ${Cust_Email_Id_InternalDS}
+    Verify The Customer Contact Details In CRM Matches With Values Created Through Internal Design Services
+    Sleep    30 s
+    Validate The Customer Contact Details Created Through Internal Designer Schedular In Salesforce Through API's for Internal DS   ${Customer_Number_CRM}
+    Validate Opportunity Details Created Through Internal Designer Schedular In Salesforce Through API's for Internal DS    ${Customer_Number_CRM}
+    Validate Design Appointment Details Created Through Internal Designer Schedular In Salesforce Through API for Internal DS    ${Customer_Number_CRM}
+    Delete The Customer From Salesforce Through API Internal DS   ${Customer_Number_CRM}
+    Delete The Customer From CRM Through Through API Internal DS  ${Customer_Number_CRM}
 
 *** Keywords ***
 
@@ -80,10 +116,19 @@ Initialize Test Data Homeowner
     ${Cust_Password_InternalDS} =  Catenate	    SEPARATOR=  TestAutomation123!
     ${Cust_Marketing_Opt_In_InternalDS} =  convert to boolean  False
     ${Cust_OriginSystem_InternalDS} =  Catenate	 SEPARATOR=   Internal - Design Scheduler
-    ${Cust_LastSystemUpdated_InternalDS} =  Catenate	 SEPARATOR=   Internal - Design Scheduler
+    ${Cust_LastSystemUpdated_InternalDS} =  Catenate	 SEPARATOR=   SF Outbound Service
     ${Cust_PhoneNumber_InternalDS} =  Generate Random String    length=10  chars=[NUMBERS]
-    ${Cust_Pro_SubType_HO_CRM_Expected} =  Set Variable    ${EMPTY}
+    ${Cust_Pro_SubType_HO_CRM_Expected} =  Set Variable    Unknown
     ${Cust_Pro_SubType_HO_SF_Expected} =  Set Variable    None
+    ${Cust_Address_Line1} =  Catenate	SEPARATOR=	123 Main St
+    ${Cust_City} =  Catenate	SEPARATOR=  Arvada
+    ${Cust_ZipCode} =  Catenate	SEPARATOR=  30502
+    ${Cust_Stage Name_InternalDS} =  Catenate	SEPARATOR=  Shipping
+    ${Cust_Store_Name_InternalDS} =  Catenate	SEPARATOR=  117 - Arvada
+    ${Cust_Has_DesignAppointment_InternalDS} =  Set Variable    True
+    ${Cust_Pro_SubType} =  Set Variable    Unknown
+    ${Cust_AppointmentType_InHome_InternalDS} =  Set Variable   h
+
 
     set suite variable  ${Cust_First_Name_InternalDS}
     set suite variable  ${Cust_Last_Name_InternalDS}
@@ -99,6 +144,14 @@ Initialize Test Data Homeowner
     Set Suite Variable  ${Cust_PhoneNumber_InternalDS}
     Set Suite Variable  ${Cust_Pro_SubType_HO_CRM_Expected}
     Set Suite Variable  ${Cust_Pro_SubType_HO_SF_Expected}
+    Set Suite Variable  ${Cust_Address_Line1}
+    Set Suite Variable  ${Cust_City}
+    Set Suite Variable  ${Cust_ZipCode}
+    Set Suite Variable  ${Cust_Stage Name_InternalDS}
+    Set Suite Variable  ${Cust_Store_Name_InternalDS}
+    Set Suite Variable  ${Cust_Has_DesignAppointment_InternalDS}
+    Set Suite Variable  ${Cust_AppointmentType_InHome_InternalDS}
+    Set Suite Variable  ${Cust_Pro_SubType}
 
 
 Initialize Test Data Pro
@@ -114,10 +167,10 @@ Initialize Test Data Pro
     ${Cust_Password_InternalDS} =  Catenate	    SEPARATOR=  TestAutomation123!
     ${Cust_Marketing_Opt_In_InternalDS} =  convert to boolean  False
     ${Cust_CompanyName} =  Catenate	    SEPARATOR=${SPACE}    Flooring Services Company
-    ${Cust_Pro_SubType} =  Set Variable    ${EMPTY}
+    ${Cust_Pro_SubType} =  Set Variable    Unknown
     ${Cust_PhoneNumber_InternalDS} =  Generate Random String    length=10  chars=[NUMBERS]
 
-    ${Cust_LastSystemUpdated_InternalDS} =  Catenate	 SEPARATOR=   Internal - Design Scheduler
+    ${Cust_LastSystemUpdated_InternalDS} =  Catenate	 SEPARATOR=   SF Outbound Service
     ${Cust_OriginSystem_InternalDS} =  Catenate	 SEPARATOR=   Internal - Design Scheduler
 
     ${Cust_Pro_SubType_Pro_SF_Expected} =  Set Variable     None

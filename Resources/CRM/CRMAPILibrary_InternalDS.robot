@@ -7,14 +7,7 @@ Resource         CRMAPIResponseValidate.robot
 *** Variables ***
 
 *** Keywords ***
-Make A Get Request To The ES CRM API To Get The Customer Contact Details Created In Ecomm
-
-    ${Customer_Param} =  convert to string  customerNumber=${Customer_Number_Ecomm}
-    ${Customer_Response} =  GET   http://fd-dcwebcon1-dev.floordecor.com:8090/es/search-customernumber  params=${Customer_Param}
-    should be true  ${Customer_Response.status_code} == 200
-    set suite variable  ${Customer_Response}
-    
-Make A Get Request To ES CRM API TO Get Contact Details By Email
+Make A Get Request To ES CRM API TO Get Contact Details By Email for Internal DS
     [Documentation]  Sends A Get Request To The ES CRM Search Email API And Verifies Response Returned Is Successfull.
     [Arguments]     ${Customer_Email}
 
@@ -24,46 +17,8 @@ Make A Get Request To ES CRM API TO Get Contact Details By Email
     should be true  ${Customer_Response.status_code} == 200
     set suite variable  ${Customer_Response}
     
-Make A Get Request To The ES CRM API To Get The Customer Contact Details
-    [Documentation]  Sends A Get Request To The ES CRM Search CustomerNumber API And Returns The Response Object.
-    [Arguments]     ${Customer_Number}
-    
-    ${Customer_Param} =  convert to string  customerNumber=${Customer_Number}
-    ${Customer_Response} =  GET   http://fd-dcwebcon1-dev.floordecor.com:8090/es/search-customernumber  params=${Customer_Param}
-    should be true  ${Customer_Response.status_code} == 200
-    set suite variable  ${Customer_Response}
-    [Return]  ${Customer_Response}
-    
-Verify The Customer Contact Details In CRM Matches With Values Created In Cto Connect
-    [Documentation]  The Customer Details Created In Cto Connect Are Verified In CRM For The Customer Number Passed
-    [Arguments]    ${Customer_Number}  
-    Verify CustomerNumber Value From The Response Matches With The Value  ${Customer_Number}
-    Verify FirstName LastName From The Response Matches With The Values  ${Cust_First_Name_CtoConnect}  ${Cust_Last_Name_CtoConnect}
-    Verify Email From The Response Matches With The Value    ${Cust_Email_Id_CtoConnect}
-    Verify CustomerType From The Response Matches With The Value    ${Cust_CustType_CtoConnect}
-    Verify IsPro Value From The Response Matches With The Value    ${Cust_Is_Pro_CtoConnect}
-    Verify Customer EmailMarketingOptIn Value From The Response Matches With The Value    ${Cust_Marketing_Opt_In_CtoConnect}
-    Verify Customer OriginSystem Value From The Response Matches With The value   ${Cust_OriginSystem_CtoConnect}
-    Verify Customer ProSubType Value From The Response Is Null
-    Verify Customer PrimaryStore Value From The Response Matches With The value    ${Customer_PrimaryStore_Ecomm}
-    
-Verify The Customer Contact Details From CRM Matches With Values Created In Ecomm
-    [Documentation]  The Customer Details Created In ECOMM Are Verified In CRM For The Customer Number Passed
-   
-    Verify CustomerNumber Value From The Response Matches With The Value    ${Customer_Number_Ecomm}
-    Verify FirstName LastName From The Response Matches With The Values    ${Cust_First_Name_InternalDS}    ${Cust_Last_Name_InternalDS}
-    Verify Email From The Response Matches With The Value    ${Cust_Email_Id_InternalDS}
-    Verify CustomerType From The Response Matches With The Value    ${Cust_CustType_InternalDS}
-    Verify IsPro Value From The Response Matches With The Value    ${Cust_Is_Pro_InternalDS}
-    Verify Customer EmailMarketingOptIn Value From The Response Matches With The Value    ${Cust_Marketing_Opt_In_InternalDS}
-    Verify Customer OriginSystem Value From The Response Matches With The value  ${Cust_OriginSystem_InternalDS}
-    Verify Customer LastUpdatedSystem Value From The Response Matches With The value   ${Cust_OriginSystem_InternalDS}
-    Verify Customer ProSubType Value From The Response Is Null
-    Verify Customer CompanyName From Response Matches With The Value    ${Cust_CompanyName}
-    Get EcommID Of The Customer In CRM
-    
-Verify The Customer Contact Details In CRM Matches With Values Created In Ecomm Through Design Services
-    [Documentation]  The Customer Details Created In ECOMM Through Design ServicesAre Verified In CRM For The Customer Email Passed
+Verify The Customer Contact Details In CRM Matches With Values Created Through Internal Design Services
+    [Documentation]  The Customer Details Created Through Internal Design ServicesAre Verified In CRM For The Customer Email Passed
     
     Verify FirstName LastName From The Response Matches With The Values    ${Cust_First_Name_InternalDS}    ${Cust_Last_Name_InternalDS}
     Verify Email From The Response Matches With The Value    ${Cust_Email_Id_InternalDS}
@@ -79,104 +34,10 @@ Verify The Customer Contact Details In CRM Matches With Values Created In Ecomm 
     Run Keyword If  '${Cust_CustType_InternalDS}' == 'Pro'
                     ...  Verify Customer ProSubType Value From The Response Matches With The Value    ${Cust_Pro_SubType}
     
-#    Verify Customer CompanyName From Response Matches With The Value    ${Cust_CompanyName}
-    Get EcommID Of The Customer In CRM
+#    Get EcommID Of The Customer In CRM
     Get The Customer Number Of The Customer From The Response
 
-Verify The Customer Contact Details In CRM Matches With Values Created In Ecomm Through Guest Checkout
-    [Documentation]  The Customer Details Created In ECOMM Through Guest Chekout Are Verified In CRM For The Customer Email Passed
-    
-    Verify FirstName LastName From The Response Matches With The Values    ${Cust_First_Name_InternalDS}    ${Cust_Last_Name_InternalDS}
-    Verify Email From The Response Matches With The Value    ${Cust_Email_Id_InternalDS}
-    Verify CustomerType From The Response Matches With The Value    ${Cust_CustType_InternalDS}
-    Verify IsPro Value From The Response Matches With The Value    ${Cust_Is_Pro_InternalDS}
-    Verify Customer EmailMarketingOptIn Value From The Response Matches With The Value    ${Cust_Marketing_Opt_In_InternalDS}
-    Verify Customer OriginSystem Value From The Response Matches With The value  ${Cust_OriginSystem_InternalDS}
-    Verify Customer LastUpdatedSystem Value From The Response Matches With The value   ${Cust_LastSystemUpdated_InternalDS}
-    
-    Run Keyword If  '${Cust_CustType_InternalDS}' == 'Homeowner'
-                    ...  Verify Customer ProSubType Value From The Response Matches With The Value    ${Cust_Pro_SubType_HO_CRM_Expected}  
-    
-    Run Keyword If  '${Cust_CustType_InternalDS}' == 'Pro'
-                    ...  Verify Customer ProSubType Value From The Response Matches With The Value    ${Cust_Pro_SubType_Pro_CRM_Expected}
-    
-    Verify Customer CompanyName From Response Matches With The Value    ${Cust_CompanyName}
-    Get EcommID Of The Customer In CRM
-    Get The Customer Number Of The Customer From The Response
-    Get The Assigned Store Number From The Response
-    
-Verify The Customer Contact Details In CRM Matches With Values Created In Ecomm Through Newsletter Signup
-    [Documentation]  The Customer Details Created In ECOMM Through Newsletter Signup Are Verified In CRM For The Customer Email Passed
-
-    Verify FirstName LastName From The Response Matches With The Values    ${Cust_First_Name_InternalDS}    ${Cust_Last_Name_InternalDS}
-    Verify Email From The Response Matches With The Value    ${Cust_Email_Id_InternalDS}
-    Verify CustomerType From The Response Matches With The Value    ${Cust_CustType_InternalDS}
-    Verify IsPro Value From The Response Matches With The Value    ${Cust_Is_Pro_InternalDS}
-    Verify Customer EmailMarketingOptIn Value From The Response Matches With The Value    ${Cust_Marketing_Opt_In_InternalDS}
-    Verify Customer OriginSystem Value From The Response Matches With The value  ${Cust_OriginSystem_InternalDS}
-    Verify Customer LastUpdatedSystem Value From The Response Matches With The value   ${Cust_LastSystemUpdated_InternalDS}
-    
-    Run Keyword If  '${Cust_CustType_InternalDS}' == 'Homeowner'
-                    ...  Verify Customer ProSubType Value From The Response Matches With The Value    ${Cust_Pro_SubType_HO_CRM_Expected}  
-    
-    Run Keyword If  '${Cust_CustType_InternalDS}' == 'Pro'
-                    ...  Verify Customer ProSubType Value From The Response Matches With The Value    ${Cust_Pro_SubType_Pro_CRM_Expected}
-    
-    Verify Customer CompanyName From Response Matches With The Value    ${Cust_CompanyName}
-    Get EcommID Of The Customer In CRM
-    Get The Customer Number Of The Customer From The Response
-    Get The Assigned Store Number From The Response
-
-Verify The Customer Contact Details In CRM Matches With Values Created In Ecomm Through Catalog Request
-    [Documentation]  The Customer Details Created In ECOMM Through Catalog Request Are Verified In CRM For The Customer Email Passed
-
-    Verify FirstName LastName From The Response Matches With The Values    ${Cust_First_Name_InternalDS}    ${Cust_Last_Name_InternalDS}
-    Verify Email From The Response Matches With The Value    ${Cust_Email_Id_InternalDS}
-    Verify CustomerType From The Response Matches With The Value    ${Cust_CustType_InternalDS}
-    Verify IsPro Value From The Response Matches With The Value    ${Cust_Is_Pro_InternalDS}
-    Verify Customer EmailMarketingOptIn Value From The Response Matches With The Value    ${Cust_Marketing_Opt_In_InternalDS}
-    Verify Customer OriginSystem Value From The Response Matches With The value  ${Cust_OriginSystem_InternalDS}
-    Verify Customer LastUpdatedSystem Value From The Response Matches With The value   ${Cust_LastSystemUpdated_InternalDS}
-
-    Run Keyword If  '${Cust_CustType_InternalDS}' == 'Homeowner'
-                    ...  Verify Customer ProSubType Value From The Response Matches With The Value    ${Cust_Pro_SubType_HO_CRM_Expected}
-
-    Run Keyword If  '${Cust_CustType_InternalDS}' == 'Pro'
-                    ...  Verify Customer ProSubType Value From The Response Matches With The Value    ${Cust_Pro_SubType_Pro_CRM_Expected}
-
-    Verify Customer CompanyName From Response Matches With The Value    ${Cust_CompanyName}
-    Get EcommID Of The Customer In CRM
-    Get The Customer Number Of The Customer From The Response
-    Get The Assigned Store Number From The Response
-
-Verify The Customer Contact Details In CRM Matches With Values Created In MyProject Through Customer Creation
-    [Documentation]  The Customer Details Created In MyProject Are Verified In ES CRM For The Customer
-
-    Verify FirstName LastName From The Response Matches With The Values    ${Cust_First_Name_MyProject}    ${Cust_Last_Name_MyProject}
-    Verify Email From The Response Matches With The Value    ${Cust_Email_Id_MyProject}
-    Verify CustomerType From The Response Matches With The Value    ${Cust_CustType_MyProject}
-    Verify IsPro Value From The Response Matches With The Value    ${Cust_Is_Pro_MyProject}
-    Verify Customer EmailMarketingOptIn Value From The Response Matches With The Value    ${Cust_Marketing_Opt_In_MyProject}
-    Verify Customer OriginSystem Value From The Response Matches With The value  ${Cust_OriginSystem_Expected}
-    Verify Customer LastUpdatedSystem Value From The Response Matches With The value   ${Cust_LastSystemUpdated_Expected}
-    Verify Customer ProSubType Value From The Response Matches With The Value    ${Cust_Pro_SubType_MyProject_CRM_Expected}
-    Verify Customer CompanyName From Response Matches With The Value    ${Cust_CompanyName_MyProject}
-    Get EcommID Of The Customer In CRM
-    Get The Assigned Store Number From The Response
-
-Validate The Contact Created Through Third Party Pickup In CRM
-    [Documentation]     Verify The Contact Details Created Through Third Party Pickup Is Validated In CRM
-    [Arguments]     ${Customer_Data_Dict}
-    Verify FirstName LastName From The Response Matches With The Values    ${Customer_Data_Dict['firstName']}    ${Customer_Data_Dict['lastName']}
-    Verify Email From The Response Matches With The Value    ${Customer_Data_Dict['email']}
-    Verify Customer PhoneNumber From CRM Response Matches With The Value    ${Customer_Data_Dict['phoneNumber']}
-    Verify CustomerType From The Response Matches With The Value    ${Cust_CustType}
-    Verify Customer EmailMarketingOptIn Value From The Response Matches With The Value    ${Cust_Marketing_Opt_In}
-    Verify Customer OriginSystem Value From The Response Matches With The value    ${Cust_Origin_System}
-    Get The Customer Number Of The Customer From The Response
-
-
-Delete The Customer From CRM Through Through API
+Delete The Customer From CRM Through Through API Internal DS
     [Documentation]    Deletes The Customer Number From CRM
     [Arguments]    ${Customer_Number}
     
