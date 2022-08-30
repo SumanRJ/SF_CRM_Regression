@@ -4,6 +4,7 @@
     <list default="true" id="c231db65-c9fa-428a-bd6a-9be333f434c6" name="Changes" comment="Removed Password">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/PageObjects/EcommPageObjects/HomePage.robot" beforeDir="false" afterPath="$PROJECT_DIR$/PageObjects/EcommPageObjects/HomePage.robot" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Resources/Salesforce/SalesforceContactAPI.robot" beforeDir="false" afterPath="$PROJECT_DIR$/Resources/Salesforce/SalesforceContactAPI.robot" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Resources/Salesforce/SalesforceLibrary.robot" beforeDir="false" afterPath="$PROJECT_DIR$/Resources/Salesforce/SalesforceLibrary.robot" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/TestCases/Debugging_Scripts.robot" beforeDir="false" afterPath="$PROJECT_DIR$/TestCases/Debugging_Scripts.robot" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/TestCases/Test_Customer_Creation_From_Ecomm_Through_Catalog_Request.robot" beforeDir="false" afterPath="$PROJECT_DIR$/TestCases/Test_Customer_Creation_From_Ecomm_Through_Catalog_Request.robot" afterDir="false" />
