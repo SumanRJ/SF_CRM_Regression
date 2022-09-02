@@ -19,9 +19,9 @@ Suite Teardown        Cleanup Resources
 
 ${DEV_Salesforce_URL}                          https://flooranddecor--devint.my.salesforce.com/
 ${BROWSER}                                     Chrome
-${ECOMM_URL}                                   https://staging-web-flooranddecor.demandware.net/
+#${ECOMM_URL}                                   https://staging-web-flooranddecor.demandware.net/
 ${SF_USERNAME}                                 suman.juvvadi@flooranddecor.com
-#${ECOMM_URL}                                  https://storefront:***REMOVED_ECOMM_PASSWORD***@staging-web-flooranddecor.demandware.net/s/floor-decor/account
+${ECOMM_URL}                                  https://storefront:***REMOVED_ECOMM_PASSWORD***@staging-web-flooranddecor.demandware.net/s/floor-decor/account
 
 
 

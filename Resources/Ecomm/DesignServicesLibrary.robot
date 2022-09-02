@@ -53,6 +53,13 @@ Select Design Appointment InStore And Select Time
     Select Available Time From Calendar
     Click Submit To Confirm The Time
 
+Select Design Appointment By Designer And InStore And Select Time
+    Click On Schedule By Designer
+    Click On InStore
+    Select The Designer For Design Appointment
+    Select The Date And Time For Design Appointment
+
+
 Confirm And Submit The Design Appointment
     Click Next To Navigate To Project Details
     Click Next To Confirm The Details
@@ -61,12 +68,20 @@ Confirm And Submit The Design Appointment
 Update Customer Data And Schedule Appointment In Ecomm Design Appointment
     [Arguments]     ${Customer_Data_Dict}
     Navigate To Design Services Schedule Appointment Page
-    Update The Customer Details In The Design Appointment Page  ${Customer_Data_Dict}
+    Add Or Update The Customer Details In The Design Appointment Page  ${Customer_Data_Dict}
     Select Design Appointment InStore And Select Time
     Confirm And Submit The Design Appointment
     Sleep    10s
 
-Update The Customer Details In The Design Appointment Page
+Add Customer Data And Schedule Appointment In Ecomm Design Appointment
+    [Arguments]     ${Customer_Data_Dict}
+    Navigate To Design Services Schedule Appointment Page
+    Add Or Update The Customer Details In The Design Appointment Page  ${Customer_Data_Dict}
+    Select Design Appointment By Designer And InStore And Select Time
+    Confirm And Submit The Design Appointment
+    Sleep    45s
+
+Add Or Update The Customer Details In The Design Appointment Page
     [Arguments]  ${Customer_Data_Dict}
     Select The Store For Design Appointment
     DesignServicesPage.Enter Customer FirstName  ${Customer_Data_Dict['FirstName']}
@@ -96,7 +111,7 @@ Update The Customer Details In The Design Appointment Page
 Add A Contractor For The Customer Through Ecomm Design Services And Schedule Appointment
     [Arguments]     ${Cust_Data_Create_Dict}  ${Contractor_Data_Dict}
     Navigate To Design Services Schedule Appointment Page
-    Update The Customer Details In The Design Appointment Page  ${Cust_Data_Create_Dict}
+    Add Or Update The Customer Details In The Design Appointment Page  ${Cust_Data_Create_Dict}
     Select Design Appointment InStore And Select Time
     Click Next To Navigate To Project Details
     Enter Contractor Details In The Project Details Page  ${Contractor_Data_Dict}

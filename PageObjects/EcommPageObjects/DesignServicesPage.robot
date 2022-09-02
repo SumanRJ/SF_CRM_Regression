@@ -5,8 +5,8 @@ Library          String
 
 *** Variables ***
 
-${Design_Services_Header}               xpath://*[@id="ext-gen44"]/body/div[1]/header/div[2]/div[2]/div/ul/li[4]/span
-#${Design_Services_Link}                 link:FREE DESIGN SERVICES
+${Design_Services_Header}               xpath://*[@id="ext-gen44"]/body/header/div[2]/div[2]/div/ul/li[4]/span
+${Design_Services_Link}                 link:FREE DESIGN SERVICES
 ${Design_Appointment_Link}              link:Design Services
 ${Schedule_Appointment_Link}            xpath://*[@id="wrapper"]/div[1]/a/div/picture/img
 ${Store_Picker_Button}                  xpath://*[@id="dsStorePicker"]/button
@@ -23,6 +23,7 @@ ${Marketing_OptIn_CheckBox}             id:ds-optin-checkbox
 ${Contractor_Name_TextField}            name:request.project.contractorName
 ${Contractor_Email_TextField}           name:request.project.contractorEmail
 ${Contractor_PhoneNumber_TextField}     name:request.project.contractorPhone
+${Next_Month_Button}                    xpath=//button[@id='btnNext']
 
 
 *** Keywords ***
@@ -31,6 +32,7 @@ Click On Design Services Header In The Ecomm Home Page
     #Click Element    ${Design_Services_Header}
     #Click Link    href:https://staging-web-flooranddecor.demandware.net/s/floor-decor/contact-a-designer
     ${Design_Services_Nav_Header}    Get WebElement    ${Design_Services_Header}
+    #${Design_Services_Nav_Header}    Get WebElement    ${Design_Services_Link}
     Execute Javascript    arguments[0].click();     ARGUMENTS    ${Design_Services_Nav_Header}
 
 Click On Design Appointment
@@ -111,6 +113,9 @@ Click On Schedule By Date
     Execute Javascript    arguments[0].click();     ARGUMENTS    ${Schedule_By_Date_Button}
     
     #Click Button    id:by-date-tab
+Click On Schedule By Designer
+    ${Schedule_By_Designer_Button}    Get WebElement         //*[@id="by-designer-tab"]
+    Execute Javascript    arguments[0].click();     ARGUMENTS    ${Schedule_By_Designer_Button}
 
 Click On InStore
     ${Schedule_By_Store_Button}    Get WebElement         id:in-store
@@ -123,7 +128,16 @@ Select Available Date From Calendar
     ${Bln_Available_Date_Not_Found} =  Convert To Boolean    True
     ${Current_Day} =  Evaluate    '{dt.day}'.format(dt=datetime.datetime.now())    modules=datetime
     ${Current_Day_Int} =  Convert To Integer    ${Current_Day}
-    ${Next_Day_Int} =  Evaluate  ${Current_Day_Int} + 1
+    IF    ${Current_Day_Int} == 31
+        Wait Until Element Is Enabled    ${Next_Month_Button}
+        #Click Element    ${Next_Month_Button}
+        ${Next_Month}    Get WebElement    ${Next_Month_Button}
+        Execute Javascript    arguments[0].click();     ARGUMENTS    ${Next_Month}
+        ${Next_Day_Int} =  Convert To Integer    1
+    ELSE
+        ${Next_Day_Int} =  Evaluate  ${Current_Day_Int} + 1
+    END
+
     WHILE  ${Bln_Available_Date_Not_Found}
         ${Available_Date_ID} =  Evaluate  'id:dsCalCellBtn' + '${Next_Day_Int}'
         ${Available_Date_Count} =  SeleniumLibrary.Get Element Count    ${Available_Date_ID}
@@ -144,7 +158,7 @@ Select Available Time From Calendar
 
 
 Click Submit To Confirm The Time
-     ${Confirm_Time_Button}    Get WebElement         id:ds-cal-submit-btn
+    ${Confirm_Time_Button}    Get WebElement         id:ds-cal-submit-btn
     Execute Javascript    arguments[0].click();     ARGUMENTS    ${Confirm_Time_Button}
     
 Click Next To Navigate To Project Details
@@ -179,3 +193,24 @@ Enter Contractor Phone Number
     Input Text    ${Contractor_PhoneNumber_TextField}    ${PhoneNumber}
     DesignServicesPage.Scroll To Element    ${Contractor_PhoneNumber_TextField}
     Capture Page Screenshot  Contractor_Details.png
+
+Select The Designer For Design Appointment
+    #${Select_Designer_List}    Get WebElement         //*[@id="designer-select"]
+    #Execute Javascript    arguments[0].value = 'Susan Smith';     ARGUMENTS    ${Select_Designer_List}
+    Sleep    3 s
+    DesignServicesPage.Scroll To Element    xpath=//select[@id='designer-select']
+    Select From List By Label     xpath=//select[@id='designer-select']  Susan Smith
+
+Select The Date And Time For Design Appointment
+    ${CalendarImage}    Get WebElement      //*[@id="calendarImage"]
+    Execute Javascript    arguments[0].click();     ARGUMENTS    ${CalendarImage}
+
+    ${next_month_link}    Get WebElement      //*[@id="ui-datepicker-div"]/div/a[2]
+    Execute Javascript    arguments[0].click();     ARGUMENTS    ${next_month_link}
+
+
+    ${select_first_Date}    Get WebElement      //*[@id="ui-datepicker-div"]/table/tbody/tr[1]/td[5]/a
+    Execute Javascript    arguments[0].click();     ARGUMENTS    ${select_first_Date}
+
+    Sleep    3 seconds
+    Select From List By Index    id:select-time    1

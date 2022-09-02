@@ -3,6 +3,7 @@ Documentation    Verify Opportunity Validations For A IME Contact
 
 Resource               ../Resources/IME/IMEAPI_Customer_Creation.robot
 Resource               ../Resources/Salesforce/SalesforceLibrary.robot
+Resource               ../Resources/Salesforce/SalesforceOpportunityAPI.robot
 
 *** Variables ***
 
