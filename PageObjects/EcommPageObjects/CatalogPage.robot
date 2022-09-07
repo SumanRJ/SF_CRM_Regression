@@ -17,28 +17,37 @@ ${Invalid_Address_Button}                            //*[@id="address-confirm-co
 
 *** Keywords ***
 Enter Customer First Name
+    [Arguments]  ${Cust_First_Name_Ecomm}
     Input Text    ${Catalog_Customer_FirstName_Text}    ${Cust_First_Name_Ecomm}
 
 Enter Customer Last Name
+    [Arguments]  ${Cust_Last_Name_Ecomm}
     Input Text    ${Catalog_Customer_LastName_Text}    ${Cust_Last_Name_Ecomm}
 
 Enter Customer Address 1
+    [Arguments]  ${Cust_Address1_Ecomm}
     Input Text    ${Catalog_Customer_Address1_Text}    ${Cust_Address1_Ecomm}
 
 Enter Customer City
+    [Arguments]  ${Cust_City_Ecomm}
     Input Text    ${Catalog_Customer_City_Text}    ${Cust_City_Ecomm}
 
 Enter Customer State
-    ${Select_State_List}    Get WebElement         ${Catalog_Customer_State_ListValue}
-    Execute Javascript    arguments[0].selectedIndex = 42;     ARGUMENTS    ${Select_State_List}
+    [Arguments]  ${Cust_State_Ecomm}
+    #${Select_State_List}    Get WebElement         ${Catalog_Customer_State_ListValue}
+    #Execute Javascript    arguments[0].selectedLabel = '${Cust_State_Ecomm}';     ARGUMENTS    ${Select_State_List}
+    Select From List By Label    ${Catalog_Customer_State_ListValue}  ${Cust_State_Ecomm}
 
 Enter Customer Zipcode
+    [Arguments]  ${Cust_Zipcode_Ecomm}
     Input Text    ${Catalog_Customer_Zipcode_Text}    ${Cust_Zipcode_Ecomm}
 
 Enter Customer Email
+    [Arguments]  ${Cust_Email_Id_Ecomm}
     Input Text    ${Catalog_Customer_Email_Text}    ${Cust_Email_Id_Ecomm}
 
 Enter Customer PhoneNumber
+    [Arguments]  ${Cust_PhoneNumber_Ecomm}
     Input Text    ${Catalog_Customer_PhoneNumber_Text}    ${Cust_PhoneNumber_Ecomm}
 
 Click Email OptIn For The Customer

@@ -13,9 +13,9 @@ Suite Teardown        Close All Browsers
 *** Variables ***
 
 ${BROWSER}                                     Chrome
-${ECOMM_URL}                                   https://staging-web-flooranddecor.demandware.net/
+#${ECOMM_URL}                                   https://staging-web-flooranddecor.demandware.net/
 ${IME_URL}                                     https://fdazapidev.azure-api.net/ime-customer-feed-service/v1.0.0/customer/update
-
+${ECOMM_URL}                                   https://storefront:***REMOVED_ECOMM_PASSWORD***@staging-web-flooranddecor.demandware.net/s/floor-decor/account
 *** Test Cases ***
 
 Verify Customer Registration As Homeowner In Ecomm Through Catalog Request
@@ -24,7 +24,7 @@ Verify Customer Registration As Homeowner In Ecomm Through Catalog Request
 
     Initialize Test Data Homeowner
     Open The Staging Ecomm
-    Register A Customer In Ecomm Through Catalog Request As Homeowner
+    Register A Customer In Ecomm Through Catalog Request As Homeowner  ${Cust_Data_Create_Dict}
     Make A Get Request To ES CRM API TO Get Contact Details By Email  ${Cust_Email_Id_Ecomm}
     Verify The Customer Contact Details In CRM Matches With Values Created In Ecomm Through Catalog Request
     Validate The Customer Contact Details Created Through Catalog Request In Ecomm In Salesforce Through API's    ${Customer_Number_CRM}
@@ -86,6 +86,23 @@ Initialize Test Data Homeowner
     Set Suite Variable  ${Cust_City_Ecomm}
     Set Suite Variable  ${Cust_Zipcode_Ecomm}
     Set Suite Variable  ${Cust_State_Ecomm}
+
+    &{Cust_Data_Create_Dict} =  Create Dictionary
+                             ...    FirstName       ${Cust_First_Name_Ecomm}
+                             ...    LastName        ${Cust_Last_Name_Ecomm}
+                             ...    Email           ${Cust_Email_Id_Ecomm}
+                             ...    CustomerType    ${Cust_CustType_Ecomm}
+                             ...    CompanyName     ${Cust_CompanyName_Expected}
+                             ...    EmailOptIn      ${Cust_Marketing_Opt_In_Ecomm}
+                             ...    PhoneNumber     ${Cust_PhoneNumber_Ecomm}
+                             ...    Name            ${Cust_Name_Ecomm}
+                             ...    Address1        ${Cust_Address1_Ecomm}
+                             ...    City            ${Cust_City_Ecomm}
+                             ...    State           ${Cust_State_Ecomm}
+                             ...    Zipcode         ${Cust_Zipcode_Ecomm}
+
+
+    Set Test Variable    ${Cust_Data_Create_Dict}
 
 Initialize Suite Variables
 

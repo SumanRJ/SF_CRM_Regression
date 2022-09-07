@@ -21,10 +21,24 @@ Validate Opportunity For The Customer With Design Appointment In Salesforce Thro
     Verify Store Name On The Opportunity Matches With The Value  104 - Dallas
     Get The Opportunity Name For The Design Appointment Contact From The Opportunity API Response
 
+Validate Opportunity For The Customer Created From Catalog Request In Salesforce Through API
+    [Arguments]  ${Customer_Number}
+    Get The Opportunity Details For The Catalog Request Contact  ${Customer_Number}
+    Verify Opportunity Stage Name For The Contact Matches With The Value  	Research/Gathering
+    Verify Customer Number For The Contact On The Opportunity Matches With The Value  ${Customer_Number}
+
 Get The Opportunity Details For The IME Contact
     [Arguments]  ${Customer_Number}
     ${SF_Authorization_Header} =  Get The Salesforce Authorization Token
     ${SF_Opportunity_Contact_Query} =  CATENATE  SEPARATOR=+  q=SELECT  Id,  StageName  FROM  Opportunity  WHERE  Project_Customer__r.CUSTOMERNUMBER__c='${Customer_Number}'
+    ${GET_SF_Opportunity_Response} =  Get  url=${SF_Query_URL}  params=${SF_Opportunity_Contact_Query}  headers=${SF_Authorization_Header}  expected_status=any
+    Status Should Be    200    ${GET_SF_Opportunity_Response}
+    Set Test Variable    ${GET_SF_Opportunity_Response}
+
+Get The Opportunity Details For The Catalog Request Contact
+    [Arguments]  ${Customer_Number}
+    ${SF_Authorization_Header} =  Get The Salesforce Authorization Token
+    ${SF_Opportunity_Contact_Query} =  CATENATE  SEPARATOR=+  q=SELECT  Id,  StageName,  Project_Customer__r.CUSTOMERNUMBER__c  FROM  Opportunity  WHERE  Project_Customer__r.CUSTOMERNUMBER__c='${Customer_Number}'
     ${GET_SF_Opportunity_Response} =  Get  url=${SF_Query_URL}  params=${SF_Opportunity_Contact_Query}  headers=${SF_Authorization_Header}  expected_status=any
     Status Should Be    200    ${GET_SF_Opportunity_Response}
     Set Test Variable    ${GET_SF_Opportunity_Response}
@@ -62,3 +76,9 @@ Get The Opportunity Name For The Design Appointment Contact From The Opportunity
     log  ${Contact_Opportunity_Name_SF}
     Set Test Variable     ${Contact_Opportunity_Name_SF}
     [Return]  ${Contact_Opportunity_Name_SF}
+
+Verify Customer Number For The Contact On The Opportunity Matches With The Value
+    [Arguments]  ${Expected_Customer_Number}
+    ${Contact_Opportunity_CustomerNumber_SF} =  set variable  ${GET_SF_Opportunity_Response.json()['records'][0]["Project_Customer__r"]["CUSTOMERNUMBER__c"]}
+    log  ${Contact_Opportunity_CustomerNumber_SF}
+    Run Keyword And Continue On Failure  Should Be Equal As Strings  ${Contact_Opportunity_CustomerNumber_SF}  ${Expected_Customer_Number}  ignore_case=True
