@@ -3,6 +3,8 @@ Documentation       All the common funtions for the internal design scheduler ap
 Library             SeleniumLibrary
 Resource            ../../PageObjects/InternalDesignScheduler/HomePage.robot
 Resource            ../../PageObjects/InternalDesignScheduler/LoginPage.robot
+Resource            ../../PageObjects/EcommPageObjects/DesignServicesPage.robot
+Resource            ../Ecomm/DesignServicesLibrary.robot
 #Resource            ../../Resources/Ecomm/DesignServicesLibrary.robot
 
 
@@ -67,3 +69,21 @@ Register a new Customer as Homeowner with In-Home appointment
     Select time slot and duration
     Select a designer
     Fill out the schedule form for a new homeowner In Home appointment     ${First_Name}        ${Last_Name}       ${Phone_Number}       ${Email_Id}    ${Address_Line1}    ${City}     ${ZipCode}
+
+ Register a new Customer as Homeowner with Schedule By Designer
+    [Arguments]     ${First_Name}       ${Last_Name}        ${Phone_Number}     ${Email_Id}
+    Choose a store from the dropdown
+    Click on Schedule appointment button
+    Click on Schedule By Designer Internal DS
+    Select a designer
+    Select time slot and duration
+    Fill out the schedule form for a new homeowner      ${First_Name}        ${Last_Name}       ${Phone_Number}       ${Email_Id}
+
+Register a new Customer as Pro with Schedule By Designer
+    [Arguments]     ${First_Name}       ${Last_Name}        ${Phone_Number}     ${Email_Id}
+    Choose a store from the dropdown
+    Click on Schedule appointment button
+    Click on Schedule By Designer Internal DS
+    Select a designer
+    Select time slot and duration
+    Fill out the schedule form for a new pro      ${First_Name}        ${Last_Name}       ${Phone_Number}         ${Email_Id}

@@ -26,8 +26,7 @@ Verify The Customer Contact Details In CRM Matches With Values Created Through I
     Verify IsPro Value From The Response Matches With The Value    ${Cust_Is_Pro_InternalDS}
     Verify Customer EmailMarketingOptIn Value From The Response Matches With The Value    ${Cust_Marketing_Opt_In_InternalDS}
     Verify Customer OriginSystem Value From The Response Matches With The value  ${Cust_OriginSystem_InternalDS}
-    Verify Customer LastUpdatedSystem Value From The Response Matches With The value   ${Cust_LastSystemUpdated_InternalDS}
-    
+
     Run Keyword If  '${Cust_CustType_InternalDS}' == 'Homeowner'
                     ...  Verify Customer ProSubType Value From The Response Matches With The Value    ${Cust_Pro_SubType_HO_CRM_Expected}  
     

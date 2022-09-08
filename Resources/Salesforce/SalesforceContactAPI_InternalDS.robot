@@ -22,8 +22,7 @@ Validate The Customer Contact Details Created Through Internal Designer Schedula
     Verify Customer IsPro From Response And Verify Value Matches With  ${Cust_Is_Pro_InternalDS}
     Verify Customer Origin System From Response And Verify Value Matches With    ${Cust_OriginSystem_InternalDS}
     Verify Customer Marketing Email Opt In Value From Response And Verify The Value Matches With  ${Customer_Number}    ${Cust_Marketing_Opt_In_InternalDS}
-    Verify Customer Last System Updated From Response And Verify Value Matches With    ${Cust_LastSystemUpdated_InternalDS}
-    
+
     Run Keyword If  '${Cust_CustType_InternalDS}' == 'Homeowner'
                     ...      Verify Customer ProSubType From Response And Verify Value Matches With  ${Cust_Pro_SubType_HO_SF_Expected}
     

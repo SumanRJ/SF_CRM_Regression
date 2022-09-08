@@ -27,9 +27,9 @@ Suite Teardown        Close All Browsers
 *** Variables ***
 
 ${BROWSER}                                     Chrome
-${Internal_Design_Scheduler_URL}               http://fd-dcwappdev.floordecor.com:8080/design-scheduler/#
-${Internal_Design_Scheduler_Username}
-${Internal_Design_Scheduler_Password}          
+${Internal_Design_Scheduler_URL}               http://fd-dcwappdev.floordecor.com:8080/design-scheduler/
+${Internal_Design_Scheduler_Username}          SR079155
+${Internal_Design_Scheduler_Password}          MyFloor&Decor@2022
 ${MY_Project_Store}                            117
 
 
@@ -96,6 +96,38 @@ Verify Customer Registration As Homeowner By Creating an In-Home Appoinment Thro
     Validate The Customer Contact Details Created Through Internal Designer Schedular In Salesforce Through API's for Internal DS   ${Customer_Number_CRM}
     Validate Opportunity Details Created Through Internal Designer Schedular In Salesforce Through API's for Internal DS    ${Customer_Number_CRM}
     Validate Design Appointment Details Created Through Internal Designer Schedular In Salesforce Through API for Internal DS    ${Customer_Number_CRM}
+    Delete The Customer From Salesforce Through API Internal DS   ${Customer_Number_CRM}
+    Delete The Customer From CRM Through Through API Internal DS  ${Customer_Number_CRM}
+
+Verify Customer Registration As Homeowner By Creating a Virtual Appoinment Through Internal Designer Scheduler with Schedule By Designer
+    [Documentation]  Register a new customer as homeowner Through Internal Designer Scheduler and verify the details in CRM and Salesforce Through API's
+    [Tags]    New_HO_Virtual_ByDesigner
+
+    Initialize Test Data Homeowner
+    Open the Design Scheduler App
+    Login To Internal Design Scheduler      ${Internal_Design_Scheduler_Username}       ${Internal_Design_Scheduler_Password}
+    Register a new Customer as Homeowner with Schedule By Designer    ${Cust_First_Name_InternalDS}   ${Cust_Last_Name_InternalDS}    ${Cust_PhoneNumber_InternalDS}  ${Cust_Email_Id_InternalDS}
+    Sleep    30 s
+    Make A Get Request To ES CRM API TO Get Contact Details By Email for Internal DS  ${Cust_Email_Id_InternalDS}
+    Verify The Customer Contact Details In CRM Matches With Values Created Through Internal Design Services
+    Validate The Customer Contact Details Created Through Internal Designer Schedular In Salesforce Through API's for Internal DS   ${Customer_Number_CRM}
+    Validate Opportunity Details Created Through Internal Designer Schedular In Salesforce Through API's for Internal DS    ${Customer_Number_CRM}
+    Delete The Customer From Salesforce Through API Internal DS   ${Customer_Number_CRM}
+    Delete The Customer From CRM Through Through API Internal DS  ${Customer_Number_CRM}
+
+Verify Customer Registration As Pro By Creating a Virtual Appoinment Through Internal Designer Scheduler with Schedule By Designer
+    [Documentation]  Register a new customer as Pro Through Internal Designer Scheduler and verify the details in CRM and Salesforce Through API's
+    [Tags]    New_Pro_Virtual_ByDesigner
+
+    Initialize Test Data Pro
+    Open the Design Scheduler App
+    Login To Internal Design Scheduler      ${Internal_Design_Scheduler_Username}       ${Internal_Design_Scheduler_Password}
+    Register a new Customer as Pro with Schedule By Designer    ${Cust_First_Name_InternalDS}   ${Cust_Last_Name_InternalDS}    ${Cust_PhoneNumber_InternalDS}  ${Cust_Email_Id_InternalDS}
+    Sleep    30 s
+    Make A Get Request To ES CRM API TO Get Contact Details By Email for Internal DS  ${Cust_Email_Id_InternalDS}
+    Verify The Customer Contact Details In CRM Matches With Values Created Through Internal Design Services
+    Validate The Customer Contact Details Created Through Internal Designer Schedular In Salesforce Through API's for Internal DS   ${Customer_Number_CRM}
+    Validate Opportunity Details Created Through Internal Designer Schedular In Salesforce Through API's for Internal DS    ${Customer_Number_CRM}
     Delete The Customer From Salesforce Through API Internal DS   ${Customer_Number_CRM}
     Delete The Customer From CRM Through Through API Internal DS  ${Customer_Number_CRM}
 

@@ -9,18 +9,19 @@ ${Schedule_Appointment}                 css:div[id='Schedule Appointment']
 ${Choose_A_Store}                       id:storeSelect
 ${Schedule_Appointment_Button}          xpath://button[@class='btn btn-primary ng-scope']
 ${Schedule_By_Date}                     date-tab
-${Calendar_Button}                      xpath:(//button[@class='btn btn-default'])[1]
-${Date_For_Appointment}                 xpath:(//td[@class='uib-day text-center ng-scope']//button)[26]
-${Time_Slot}                            id:time-select
-${Appointment_Duration}                 duration-select
-${Select_Designer}                      designer-select
+${Schedule_By_Designer}                 design-tab
+${Calendar_Button}                      xpath:(//button[@class='btn btn-default'])[2]
+${Date_For_Appointment}                 xpath:(//*[@class='btn btn-default btn-sm'])[12]
+${Time_Slot}                            id:time-select2
+${Appointment_Duration}                 duration-select2
+${Select_Designer}                      designer-select2
 ${Next_Button}                          next-step-app
-${First_Name_Field}                     cust-first-name
-${Last_Name_Field}                      cust-last-name
-${Phone_Number_Field}                   phone-field
-${Customer_Type}                        cust-type-select
+${First_Name_Field}                     cust-first-name2
+${Last_Name_Field}                      cust-last-name2
+${Phone_Number_Field}                   phone-field2
+${Customer_Type}                        cust-type-select2
 ${Submit_Button}                        schedule-app-submit
-${Email_Field}                          email-field
+${Email_Field}                          email-field2
 ${Appointment_Type}                     type-select
 ${Address_Line1_Field}                  addressLine1
 ${City_Field}                           city
@@ -41,6 +42,10 @@ Click on Schedule By Date Internal DS
     Click Element    ${Schedule_By_Date}
     Sleep    2s
 
+Click on Schedule By Designer Internal DS
+    Click Element    ${Schedule_By_Designer}
+    Sleep    2s
+
 Select Appointment Type as In-Store
     Select From List By Label    ${Appointment_Type}    In-Store
 
@@ -49,13 +54,14 @@ Select Appointment Type as In-Home
 
 Select time slot and duration
     Click Element    ${Calendar_Button}
-    Sleep    2s
+    Sleep    5s
     Click Button    ${Date_For_Appointment}
-    Sleep    2s
-    Click Element    time-select
+    Sleep    5s
+    Click Element    time-select2
     Select From List By Index    ${Time_Slot}               1
     Sleep    2s
     Select From List By Index    ${Appointment_Duration}    1
+    Click Button    ${Next_Button}
 
 Select a designer
     Select From List By Label    ${Select_Designer}        Celeste Ousley
