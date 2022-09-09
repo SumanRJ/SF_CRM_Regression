@@ -11,7 +11,7 @@ ${Schedule_Appointment_Button}          xpath://button[@class='btn btn-primary n
 ${Schedule_By_Date}                     date-tab
 ${Schedule_By_Designer}                 design-tab
 ${Calendar_Button}                      xpath:(//button[@class='btn btn-default'])[2]
-${Date_For_Appointment}                 xpath:(//*[@class='btn btn-default btn-sm'])[12]
+${Date_For_Appointment}                 xpath:(//*[@class='btn btn-default btn-sm'])[14]
 ${Time_Slot}                            id:time-select2
 ${Appointment_Duration}                 duration-select2
 ${Select_Designer}                      designer-select2

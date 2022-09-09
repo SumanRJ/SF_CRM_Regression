@@ -30,20 +30,20 @@ Validate The Customer Contact Details Created Through Internal Designer Schedula
                     ...      Verify Customer ProSubType From Response And Verify Value Matches With  ${Cust_Pro_SubType_Pro_SF_Expected}
     
 
-Validate Opportunity Details Created Through Internal Designer Schedular In Salesforce Through API's for Internal DS
-    [Documentation]    The Opportunity Details Created For The Customer In The Internal Designer Schedular Are Verified In SF For The Customer Number Passed
-    [Arguments]    ${Customer_Number}
-    Get The Salesforce Authorization Token Internal DS
-    Make A Get Request To The Salesforce Opportunity API For The Internal Designer Schedular Customer And Verify The Response   ${Customer_Number}
-    Verify Customer Store Name From Response Matches With The Name  ${Cust_Store_Name_InternalDS}
-    Verify Has Design Appointment From Response Matches With The Value  ${Cust_Has_DesignAppointment_InternalDS}
+#Validate Opportunity Details Created Through Internal Designer Schedular In Salesforce Through API's for Internal DS
+#    [Documentation]    The Opportunity Details Created For The Customer In The Internal Designer Schedular Are Verified In SF For The Customer Number Passed
+#    [Arguments]    ${Customer_Number}
+#    Get The Salesforce Authorization Token Internal DS
+#    Make A Get Request To The Salesforce Opportunity API For The Internal Designer Schedular Customer And Verify The Response   ${Customer_Number}
+#    Verify Customer Store Name From Response Matches With The Name  ${Cust_Store_Name_InternalDS}
+#    Verify Has Design Appointment From Response Matches With The Value  ${Cust_Has_DesignAppointment_InternalDS}
 
 Validate Design Appointment Details Created Through Internal Designer Schedular In Salesforce Through API for Internal DS
     [Documentation]    The Design Appointment Details Created For The Customer In The Internal Designer Schedular Are Verified In SF For The Customer Number Passed
-    [Arguments]    ${Customer_Number}
+    [Arguments]    ${Customer_Number}   ${Design_AppointmentType_InternalDS}
     Get The Salesforce Authorization Token Internal DS
     Make A Get Request To The Salesforce Design Appointment API For The Internal Designer Schedular Customer And Verify The Response   ${Customer_Number}
-    Verify Appointment Type From Response Matches With The Value  ${Cust_AppointmentType_InHome_InternalDS}
+    Verify Appointment Type From Response Matches With The Value  ${Design_AppointmentType_InternalDS}
 
 Get The Salesforce Authorization Token Internal DS
     [Documentation]    Creates a SalesForce Authorization Token And Sets The SF_Authorization_Header As A Global Variable

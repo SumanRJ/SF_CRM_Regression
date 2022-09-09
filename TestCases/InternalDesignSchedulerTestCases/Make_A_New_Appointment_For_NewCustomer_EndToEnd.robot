@@ -13,6 +13,7 @@ Resource              ../../Resources/Ecomm/DesignServicesLibrary.robot
 Resource              ../../Resources/CRM/CRMAPILibrary_InternalDS.robot
 Resource              ../../Resources/Salesforce/SalesforceContactAPI_InternalDS.robot
 Resource              ../../Resources/Salesforce/SalesforceDeleteCustomerAPI.robot
+Resource              ../../Resources/Salesforce/SalesforceOpportunityAPI.robot
 Resource              ../../Resources/MyProject/MyProjectCommonFunctions.robot
 Resource              ../../Resources/CRM/CRMDesignAppointmentValidations.robot
 Resource              ../../Resources/Salesforce/SalesforceDesignAppointmentValidations.robot
@@ -46,6 +47,8 @@ Verify Customer Registration As Homeowner By Creating a Virtual Appoinment Throu
     Make A Get Request To ES CRM API TO Get Contact Details By Email for Internal DS  ${Cust_Email_Id_InternalDS}
     Verify The Customer Contact Details In CRM Matches With Values Created Through Internal Design Services
     Validate The Customer Contact Details Created Through Internal Designer Schedular In Salesforce Through API's for Internal DS   ${Customer_Number_CRM}
+    Validate Opportunity Details Created Through Internal Designer Schedular In Salesforce Through API's for Internal DS    ${Customer_Number_CRM}
+    Validate Design Appointment Details Created Through Internal Designer Schedular In Salesforce Through API for Internal DS    ${Customer_Number_CRM}  v
     Delete The Customer From Salesforce Through API Internal DS   ${Customer_Number_CRM}
     Delete The Customer From CRM Through Through API Internal DS  ${Customer_Number_CRM}
 
@@ -61,6 +64,8 @@ Verify Customer Registration As Pro By Creating a Virtual Appoinment Through Int
     Make A Get Request To ES CRM API TO Get Contact Details By Email for Internal DS  ${Cust_Email_Id_InternalDS}
     Verify The Customer Contact Details In CRM Matches With Values Created Through Internal Design Services
     Validate The Customer Contact Details Created Through Internal Designer Schedular In Salesforce Through API's for Internal DS   ${Customer_Number_CRM}
+    Validate Opportunity Details Created Through Internal Designer Schedular In Salesforce Through API's for Internal DS    ${Customer_Number_CRM}
+    Validate Design Appointment Details Created Through Internal Designer Schedular In Salesforce Through API for Internal DS    ${Customer_Number_CRM}  v
     Delete The Customer From Salesforce Through API Internal DS  ${Customer_Number_CRM}
     Delete The Customer From CRM Through Through API Internal DS  ${Customer_Number_CRM}
 
@@ -77,7 +82,7 @@ Verify Customer Registration As Homeowner By Creating an In-Store Appoinment Thr
     Verify The Customer Contact Details In CRM Matches With Values Created Through Internal Design Services
     Validate The Customer Contact Details Created Through Internal Designer Schedular In Salesforce Through API's for Internal DS   ${Customer_Number_CRM}
     Validate Opportunity Details Created Through Internal Designer Schedular In Salesforce Through API's for Internal DS    ${Customer_Number_CRM}
-    Validate Design Appointment Details Created Through Internal Designer Schedular In Salesforce Through API for Internal DS    ${Customer_Number_CRM}
+    Validate Design Appointment Details Created Through Internal Designer Schedular In Salesforce Through API for Internal DS    ${Customer_Number_CRM}  s
     Delete The Customer From Salesforce Through API Internal DS   ${Customer_Number_CRM}
     Delete The Customer From CRM Through Through API Internal DS  ${Customer_Number_CRM}
 
@@ -95,7 +100,7 @@ Verify Customer Registration As Homeowner By Creating an In-Home Appoinment Thro
     Sleep    30 s
     Validate The Customer Contact Details Created Through Internal Designer Schedular In Salesforce Through API's for Internal DS   ${Customer_Number_CRM}
     Validate Opportunity Details Created Through Internal Designer Schedular In Salesforce Through API's for Internal DS    ${Customer_Number_CRM}
-    Validate Design Appointment Details Created Through Internal Designer Schedular In Salesforce Through API for Internal DS    ${Customer_Number_CRM}
+    Validate Design Appointment Details Created Through Internal Designer Schedular In Salesforce Through API for Internal DS    ${Customer_Number_CRM}  h
     Delete The Customer From Salesforce Through API Internal DS   ${Customer_Number_CRM}
     Delete The Customer From CRM Through Through API Internal DS  ${Customer_Number_CRM}
 
@@ -112,6 +117,7 @@ Verify Customer Registration As Homeowner By Creating a Virtual Appoinment Throu
     Verify The Customer Contact Details In CRM Matches With Values Created Through Internal Design Services
     Validate The Customer Contact Details Created Through Internal Designer Schedular In Salesforce Through API's for Internal DS   ${Customer_Number_CRM}
     Validate Opportunity Details Created Through Internal Designer Schedular In Salesforce Through API's for Internal DS    ${Customer_Number_CRM}
+    Validate Design Appointment Details Created Through Internal Designer Schedular In Salesforce Through API for Internal DS    ${Customer_Number_CRM}  v
     Delete The Customer From Salesforce Through API Internal DS   ${Customer_Number_CRM}
     Delete The Customer From CRM Through Through API Internal DS  ${Customer_Number_CRM}
 
@@ -128,6 +134,7 @@ Verify Customer Registration As Pro By Creating a Virtual Appoinment Through Int
     Verify The Customer Contact Details In CRM Matches With Values Created Through Internal Design Services
     Validate The Customer Contact Details Created Through Internal Designer Schedular In Salesforce Through API's for Internal DS   ${Customer_Number_CRM}
     Validate Opportunity Details Created Through Internal Designer Schedular In Salesforce Through API's for Internal DS    ${Customer_Number_CRM}
+    Validate Design Appointment Details Created Through Internal Designer Schedular In Salesforce Through API for Internal DS    ${Customer_Number_CRM}  v
     Delete The Customer From Salesforce Through API Internal DS   ${Customer_Number_CRM}
     Delete The Customer From CRM Through Through API Internal DS  ${Customer_Number_CRM}
 
@@ -150,7 +157,7 @@ Initialize Test Data Homeowner
     ${Cust_OriginSystem_InternalDS} =  Catenate	 SEPARATOR=   Internal - Design Scheduler
     ${Cust_LastSystemUpdated_InternalDS} =  Catenate	 SEPARATOR=   SF Outbound Service
     ${Cust_PhoneNumber_InternalDS} =  Generate Random String    length=10  chars=[NUMBERS]
-    ${Cust_Pro_SubType_HO_CRM_Expected} =  Set Variable    Unknown
+    ${Cust_Pro_SubType_HO_CRM_Expected} =  Set Variable
     ${Cust_Pro_SubType_HO_SF_Expected} =  Set Variable    None
     ${Cust_Address_Line1} =  Catenate	SEPARATOR=	123 Main St
     ${Cust_City} =  Catenate	SEPARATOR=  Arvada
@@ -199,7 +206,7 @@ Initialize Test Data Pro
     ${Cust_Password_InternalDS} =  Catenate	    SEPARATOR=  TestAutomation123!
     ${Cust_Marketing_Opt_In_InternalDS} =  convert to boolean  False
     ${Cust_CompanyName} =  Catenate	    SEPARATOR=${SPACE}    Flooring Services Company
-    ${Cust_Pro_SubType} =  Set Variable    Unknown
+    ${Cust_Pro_SubType} =  Set Variable
     ${Cust_PhoneNumber_InternalDS} =  Generate Random String    length=10  chars=[NUMBERS]
 
     ${Cust_LastSystemUpdated_InternalDS} =  Catenate	 SEPARATOR=   SF Outbound Service

@@ -21,6 +21,14 @@ Validate Opportunity For The Customer With Design Appointment In Salesforce Thro
     Verify Store Name On The Opportunity Matches With The Value  104 - Dallas
     Get The Opportunity Name For The Design Appointment Contact From The Opportunity API Response
 
+Validate Opportunity Details Created Through Internal Designer Schedular In Salesforce Through API's for Internal DS
+    [Documentation]    The Opportunity Details Created For The Customer In The Internal Designer Schedular Are Verified In SF For The Customer Number Passed
+    [Arguments]    ${Customer_Number}
+    Get The Opportunity Details For The Design Appointment Contact   ${Customer_Number}
+    Verify Has Design Appointment Flag On The Opportunity Matches With The Value  True
+    Verify Store Name On The Opportunity Matches With The Value  117 - Arvada
+    Get The Opportunity Name For The Design Appointment Contact From The Opportunity API Response
+
 Get The Opportunity Details For The IME Contact
     [Arguments]  ${Customer_Number}
     ${SF_Authorization_Header} =  Get The Salesforce Authorization Token
