@@ -32,6 +32,18 @@ TC1: Verify Opportunity And Design Appointment For A Customer With A Design Appo
     Validate Opportunity For The Customer With Design Appointment In Salesforce Through API  ${Customer_Number_HO}
     Validate The Design Appointment Details In Salesforce Through API  ${Customer_Number_HO}
 
+TC2: Verify Opportunity A For A Customer Created From A Catalog Request
+    [Documentation]  From website when a catalog request is created,
+                     ...  Validate data on Opportunity is created when no opportunity exists and validate the stage, contact id
+    [Tags]  Opportunity_Catalog
+    Initialize Test Data  Customer_Data_HO
+    Open The Staging Ecomm
+    Register A Customer In Ecomm Through Catalog Request As Homeowner  ${Cust_Data_Create_Dict}
+    Make A Get Request To ES CRM API TO Get Contact Details By Email    ${Cust_Data_Create_Dict['Email']}
+    ${Customer_Number_HO} =  Get The Customer Number Of The Customer From The Response
+    Validate Opportunity For The Customer Created From Catalog Request In Salesforce Through API  ${Customer_Number_HO}
+
+
 *** Keywords ***
 
 Initialize Test Data
@@ -63,6 +75,11 @@ Initialize Test Data
                              ...    PhoneNumber     ${Cust_PhoneNumber}
                              ...    Name            ${Cust_Name}
                              ...    StoreName       104 - Dallas
+                             ...    Address1        11900 Research Rd
+                             ...    City            Dallas
+                             ...    State           Texas
+                             ...    Zipcode         75234
+
 
         Set Test Variable    ${Cust_Data_Create_Dict}
     END

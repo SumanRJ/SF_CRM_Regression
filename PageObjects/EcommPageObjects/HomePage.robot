@@ -45,7 +45,7 @@ Click On The Sku Item
     Click Element    css=.b-result_products-item_link
     
 Scroll To Newsletter Signup
-    Scroll To Element    ${Newsletter_FirstName_Text}
+    HomePage.Scroll To Element    ${Newsletter_FirstName_Text}
     
 Enter FirstName In The Newsletter Signup
     Input Text    ${Newsletter_FirstName_Text}    ${Cust_First_Name_Ecomm}    

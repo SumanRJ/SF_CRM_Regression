@@ -145,17 +145,19 @@ Register A Customer In Ecomm Through Newsletter Signup As
 
 Register A Customer In Ecomm Through Catalog Request As Homeowner
    [Documentation]  Register Customer As Homeowner Through Catalog Request
+   [Arguments]  ${Customer_Data_Dict}
    #Open The Staging Ecomm
+
    HomePage.Scroll To Newsletter Signup
    HomePage.Click On The Request Catalog Link
-   CatalogPage.Enter Customer First Name
-   CatalogPage.Enter Customer Last Name
-   CatalogPage.Enter Customer Address 1
-   CatalogPage.Enter Customer City
-   CatalogPage.Enter Customer State
-   CatalogPage.Enter Customer Zipcode
-   CatalogPage.Enter Customer Email
-   CatalogPage.Enter Customer PhoneNumber
+   CatalogPage.Enter Customer First Name  ${Customer_Data_Dict['FirstName']}
+   CatalogPage.Enter Customer Last Name   ${Customer_Data_Dict['LastName']}
+   CatalogPage.Enter Customer Address 1   ${Customer_Data_Dict['Address1']}
+   CatalogPage.Enter Customer City        ${Customer_Data_Dict['City']}
+   CatalogPage.Enter Customer State       ${Customer_Data_Dict['State']}
+   CatalogPage.Enter Customer Zipcode     ${Customer_Data_Dict['Zipcode']}
+   CatalogPage.Enter Customer Email       ${Customer_Data_Dict['Email']}
+   CatalogPage.Enter Customer PhoneNumber  ${Customer_Data_Dict['PhoneNumber']}
    CatalogPage.Click Email OptIn For The Customer
    CatalogPage.Click Request Catalog Button
    CatalogPage.Verify Registration Successfull
