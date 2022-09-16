@@ -11,7 +11,7 @@ ${Schedule_Appointment_Button}          xpath://button[@class='btn btn-primary n
 ${Schedule_By_Date}                     date-tab
 ${Schedule_By_Designer}                 design-tab
 ${Calendar_Button}                      xpath:(//button[@class='btn btn-default'])[2]
-${Date_For_Appointment}                 xpath:(//*[@class='btn btn-default btn-sm'])[14]
+${Date_For_Appointment}                 xpath:(//*[@class='btn btn-default btn-sm'])[22]
 ${Time_Slot}                            id:time-select2
 ${Appointment_Duration}                 duration-select2
 ${Select_Designer}                      designer-select2
@@ -22,7 +22,7 @@ ${Phone_Number_Field}                   phone-field2
 ${Customer_Type}                        cust-type-select2
 ${Submit_Button}                        schedule-app-submit
 ${Email_Field}                          email-field2
-${Appointment_Type}                     type-select
+${Appointment_Type}                     type-select2
 ${Address_Line1_Field}                  addressLine1
 ${City_Field}                           city
 ${State_Field}                          state

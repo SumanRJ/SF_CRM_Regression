@@ -8,7 +8,7 @@ ${SF_QueryAPI_URL}            https://flooranddecor--devint.sandbox.my.salesforc
 
 *** Keywords ***
 
-Delete The Customer From Salesforce Through API Internal DS
+Delete The Customer From Salesforce Through API
     [Documentation]  Deletes The Customer Record From Salesforce By Customer Number
     [Arguments]    ${Customer_Number}
     Get The Salesforce Authorization Token
