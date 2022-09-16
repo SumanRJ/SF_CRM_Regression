@@ -82,3 +82,13 @@ Verify Customer Number For The Contact On The Opportunity Matches With The Value
     ${Contact_Opportunity_CustomerNumber_SF} =  set variable  ${GET_SF_Opportunity_Response.json()['records'][0]["Project_Customer__r"]["CUSTOMERNUMBER__c"]}
     log  ${Contact_Opportunity_CustomerNumber_SF}
     Run Keyword And Continue On Failure  Should Be Equal As Strings  ${Contact_Opportunity_CustomerNumber_SF}  ${Expected_Customer_Number}  ignore_case=True
+
+
+Validate Opportunity Details Created Through Internal Designer Schedular In Salesforce Through API's for Internal DS
+    [Documentation]    The Opportunity Details Created For The Customer In The Internal Designer Schedular Are Verified In SF For The Customer Number Passed
+    [Arguments]    ${Customer_Number}
+    Get The Opportunity Details For The Design Appointment Contact   ${Customer_Number}
+    Verify Has Design Appointment Flag On The Opportunity Matches With The Value  True
+    Verify Store Name On The Opportunity Matches With The Value  117 - Arvada
+    Get The Opportunity Name For The Design Appointment Contact From The Opportunity API Response
+
