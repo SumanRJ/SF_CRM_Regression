@@ -1,6 +1,5 @@
 *** Settings ***
 Resource    SalesforceContactAPI.robot
-Resource    SalesforceContactAPI_InternalDS.robot
 
 *** Variables ***
 ${SF_QueryAPI_URL}            https://flooranddecor--devint.sandbox.my.salesforce.com/services/data/v50.0/query/
