@@ -21,89 +21,91 @@ Close The Internal Design Scheduler APP
 
 Login To Internal Design Scheduler
     [Arguments]     ${Username}     ${Password}
-    Click on Internal Designer Schedular login link
-    Wait until the login form is displayed
-    Enter the Login Username     ${Username}
-    Enter the Login Password     ${Password}
-    Click on the login button
-    Wait Until the login form is gone
+    Click On Internal Designer Schedular Login Link
+    Wait Until The Login Form Is Displayed
+    Enter The Login Username     ${Username}
+    Enter The Login Password     ${Password}
+    Click On The Login Button
+    Wait Until The Login Form Is Gone
 
 Register a new Customer as Homeowner
     [Arguments]     ${First_Name}       ${Last_Name}        ${Phone_Number}     ${Email_Id}
-    Choose a store from the dropdown
-    Click on Schedule appointment button
-    Click on Schedule By Date Internal DS
-    Select time slot and duration
-    Select a designer
-    Fill out the schedule form for a new homeowner      ${First_Name}        ${Last_Name}       ${Phone_Number}       ${Email_Id}
+    Choose A Store From The Dropdown
+    Click On Schedule Appointment Button
+    Click On Schedule By Date Internal DS
+    Select Time Slot And Duration
+    Select A Designer
+    Fill Out The Schedule Form For A New Homeowner      ${First_Name}        ${Last_Name}       ${Phone_Number}       ${Email_Id}
 
 Register a new Customer as Pro
     [Arguments]     ${First_Name}       ${Last_Name}        ${Phone_Number}     ${Email_Id}
-    Choose a store from the dropdown
-    Click on Schedule appointment button
-    Click on Schedule By Date Internal DS
-    Select time slot and duration
-    Select a designer
-    Fill out the schedule form for a new pro      ${First_Name}        ${Last_Name}       ${Phone_Number}         ${Email_Id}
+    Choose A Store From The Dropdown
+    Click On Schedule Appointment Button
+    Click On Schedule By Date Internal DS
+    Select Time Slot And Duration
+    Select A Designer
+    Fill Out The Schedule Form For A New Pro      ${First_Name}        ${Last_Name}       ${Phone_Number}         ${Email_Id}
 
 Register a new Customer as Homeowner with In-Store appointment
     [Arguments]     ${First_Name}       ${Last_Name}        ${Phone_Number}     ${Email_Id}
-    Choose a store from the dropdown
-    Click on Schedule appointment button
-    Click on Schedule By Date Internal DS
+    Choose A Store From The Dropdown
+    Click On Schedule Appointment Button
+    Click On Schedule By Date Internal DS
     Sleep    10s
     Select Appointment Type as In-Store
     Sleep    5s
-    Select time slot and duration
-    Select a designer
-    Fill out the schedule form for a new homeowner      ${First_Name}        ${Last_Name}       ${Phone_Number}       ${Email_Id}
+    Select Time Slot And Duration
+    Select A Designer
+    Fill Out The Schedule Form For A New Homeowner      ${First_Name}        ${Last_Name}       ${Phone_Number}       ${Email_Id}
 
 Register a new Customer as Homeowner with In-Home appointment
     [Arguments]     ${First_Name}       ${Last_Name}        ${Phone_Number}     ${Email_Id}     ${Address_Line1}     ${City}      ${ZipCode}
-    Choose a store from the dropdown
-    Click on Schedule appointment button
-    Click on Schedule By Date Internal DS
+    Choose A Store From The Dropdown
+    Click On Schedule Appointment Button
+    Click On Schedule By Date Internal DS
     Sleep    10s
     Select Appointment Type as In-Home
     Sleep    5s
-    Select time slot and duration
-    Select a designer
-    Fill out the schedule form for a new homeowner In Home appointment     ${First_Name}        ${Last_Name}       ${Phone_Number}       ${Email_Id}    ${Address_Line1}    ${City}     ${ZipCode}
+    Select Time Slot And Duration
+    Select A Designer
+    Fill Out The Schedule Form For A New Homeowner In Home appointment     ${First_Name}        ${Last_Name}       ${Phone_Number}       ${Email_Id}    ${Address_Line1}    ${City}     ${ZipCode}
 
- Register a new Customer as Homeowner with Schedule By Designer
-    [Arguments]     ${First_Name}       ${Last_Name}        ${Phone_Number}     ${Email_Id}
-    Choose a store from the dropdown
-    Click on Schedule appointment button
+Register a new Customer as Homeowner with Schedule By Designer
+    [Arguments]     ${First_Name}       ${Last_Name}        ${Phone_Number}     ${Email_Id}     ${Appointment_Type}
+    Choose A Store From The Dropdown
+    Click On Schedule Appointment Button
     Click on Schedule By Designer Internal DS
-    Select a designer
-    Select time slot and duration
-    Fill out the schedule form for a new homeowner      ${First_Name}        ${Last_Name}       ${Phone_Number}       ${Email_Id}
+    Select Appointment Type as      ${Appointment_Type}
+    Select A Designer
+    Select Time Slot And Duration
+    Fill Out The Schedule Form For A New Homeowner      ${First_Name}        ${Last_Name}       ${Phone_Number}         ${Email_Id}
+
+Register A New Customer As Homeowner InHome Appointment With Schedule By Designer
+    [Arguments]     ${First_Name}       ${Last_Name}        ${Phone_Number}     ${Email_Id}    ${Address_Line1}    ${City}     ${ZipCode}     ${Appointment_Type}
+    Choose A Store From The Dropdown
+    Click On Schedule Appointment Button
+    Click on Schedule By Designer Internal DS
+    Select Appointment Type as      ${Appointment_Type}
+    Select A Designer
+    Select Time Slot And Duration
+    Fill Out The Schedule Form For A New Homeowner In Home Appointment     ${First_Name}        ${Last_Name}       ${Phone_Number}       ${Email_Id}    ${Address_Line1}    ${City}     ${ZipCode}
+
+Register A New Customer As Pro InHome Appointment With Schedule By Designer
+    [Arguments]     ${First_Name}       ${Last_Name}        ${Phone_Number}     ${Email_Id}    ${Address_Line1}    ${City}     ${ZipCode}     ${Appointment_Type}
+    Choose A Store From The Dropdown
+    Click On Schedule Appointment Button
+    Click on Schedule By Designer Internal DS
+    Select Appointment Type as      ${Appointment_Type}
+    Select A Designer
+    Select Time Slot And Duration
+    Fill Out The Schedule Form For A New Pro In Home Appointment     ${First_Name}        ${Last_Name}       ${Phone_Number}       ${Email_Id}    ${Address_Line1}    ${City}     ${ZipCode}
 
 Register a new Customer as Pro with Schedule By Designer
-     [Arguments]     ${First_Name}       ${Last_Name}        ${Phone_Number}     ${Email_Id}
-    Choose a store from the dropdown
-    Click on Schedule appointment button
+    [Arguments]     ${First_Name}       ${Last_Name}        ${Phone_Number}     ${Email_Id}     ${Appointment_Type}
+    Choose A Store From The Dropdown
+    Click On Schedule Appointment Button
     Click on Schedule By Designer Internal DS
-    Select a designer
-    Select time slot and duration
-    Fill out the schedule form for a new pro      ${First_Name}        ${Last_Name}       ${Phone_Number}         ${Email_Id}
-
-Register a new Customer as Homeowner with In-Store appointment with Schedule By Designer
-    [Arguments]     ${First_Name}       ${Last_Name}        ${Phone_Number}     ${Email_Id}
-    Choose a store from the dropdown
-    Click on Schedule appointment button
-    Click on Schedule By Designer Internal DS
-    Select Appointment Type as In-Store
-    Select a designer
-    Select time slot and duration
-    Fill out the schedule form for a new homeowner      ${First_Name}        ${Last_Name}       ${Phone_Number}         ${Email_Id}
-
-Register a new Customer as Pro with In-Store appointment with Schedule By Designer
-    [Arguments]     ${First_Name}       ${Last_Name}        ${Phone_Number}     ${Email_Id}
-    Choose a store from the dropdown
-    Click on Schedule appointment button
-    Click on Schedule By Designer Internal DS
-    Select Appointment Type as In-Store
-    Select a designer
-    Select time slot and duration
-    Fill out the schedule form for a new pro      ${First_Name}        ${Last_Name}       ${Phone_Number}         ${Email_Id}
+    Select Appointment Type as      ${Appointment_Type}
+    Select A Designer
+    Select Time Slot And Duration
+    Fill Out The Schedule Form For A New Pro      ${First_Name}        ${Last_Name}       ${Phone_Number}         ${Email_Id}
