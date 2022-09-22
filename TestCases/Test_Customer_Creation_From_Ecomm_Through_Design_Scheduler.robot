@@ -14,8 +14,8 @@ Resource              ../Resources/CRM/CRMAPILibrary.robot
 Resource              ../Resources/Salesforce/SalesforceContactAPI.robot
 Resource              ../Resources/Salesforce/SalesforceDeleteCustomerAPI.robot
 Resource              ../Resources/MyProject/MyProjectCommonFunctions.robot
-Resource    ../Resources/CRM/CRMDesignAppointmentValidations.robot
-Resource    ../Resources/Salesforce/SalesforceDesignAppointmentValidations.robot
+Resource              ../Resources/CRM/CRMDesignAppointmentValidations.robot
+Resource              ../Resources/Salesforce/SalesforceDesignAppointmentValidations.robot
 
 Suite Setup           Initialize Suite Variables
 Suite Teardown        Close All Browsers
@@ -23,7 +23,8 @@ Suite Teardown        Close All Browsers
 *** Variables ***
 
 ${BROWSER}                                     Chrome
-${ECOMM_URL}                                   https://staging-web-flooranddecor.demandware.net/
+#${ECOMM_URL}                                   https://staging-web-flooranddecor.demandware.net/
+${ECOMM_URL}                                   https://storefront:***REMOVED_ECOMM_PASSWORD***@staging-web-flooranddecor.demandware.net/s/floor-decor/account
 ${My_Project_URL}                              https://myproject-qa.app-dev.floordecor.com/login
 ${MY_Project_Username}                         102
 ${MY_Project_Password}                         102
@@ -70,8 +71,8 @@ TC3: Verify Customer Contact Creation Through Contractor Section From Design App
     Validate The Contractor Data In SF After The Contractor Is Created Through Customer Ecomm Design Appointment  ${Contractor_Number}  ${Contractor_Data_Dict}
     Delete The Customer From CRM Through Through API    ${Customer_Number_HO}
     Delete The Customer From Salesforce Through API    ${Customer_Number_HO}
-    #Delete The Customer From CRM Through Through API    ${Contractor_Number}
-    #Delete The Customer From Salesforce Through API    ${Contractor_Number}
+    Delete The Customer From CRM Through Through API    ${Contractor_Number}
+    Delete The Customer From Salesforce Through API    ${Contractor_Number}
 
     
 *** Keywords ***
@@ -197,7 +198,7 @@ Initialize Test Data
                              ...    Name            ${Contractor_Name}
                              ...    CompanyName     ${Contractor_CompanyName}
                              ...    OriginSystem    ${Contractor_OriginSystem}
-                             ...    PrimaryStore    104
+                             ...    PrimaryStore    106
                              ...    LeadFlag        True
                              ...    LeadSource      Pro/Homeowner Linking
                              ...    LeadStage       Gathered

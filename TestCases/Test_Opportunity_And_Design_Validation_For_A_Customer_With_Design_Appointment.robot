@@ -74,7 +74,7 @@ Initialize Test Data
                              ...    EmailOptIn      ${Cust_Marketing_Opt_In}
                              ...    PhoneNumber     ${Cust_PhoneNumber}
                              ...    Name            ${Cust_Name}
-                             ...    StoreName       104 - Dallas
+                             ...    StoreName       106 - Kennesaw
                              ...    Address1        11900 Research Rd
                              ...    City            Dallas
                              ...    State           Texas

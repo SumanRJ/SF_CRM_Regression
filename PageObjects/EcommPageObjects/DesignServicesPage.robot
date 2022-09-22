@@ -5,7 +5,7 @@ Library          String
 
 *** Variables ***
 
-${Design_Services_Header}               xpath://*[@id="ext-gen44"]/body/header/div[2]/div[2]/div/ul/li[4]/span
+${Design_Services_Header}               xpath://*[@id="ext-gen44"]/body/div[1]/header/div[2]/div[2]/div/ul/li[4]/span
 ${Design_Services_Link}                 link:FREE DESIGN SERVICES
 ${Design_Appointment_Link}              link:Design Services
 ${Schedule_Appointment_Link}            xpath://*[@id="wrapper"]/div[1]/a/div/picture/img
@@ -50,7 +50,7 @@ Click On Store Picker Button
     Click Button    ${Store_Picker_Button}
 
 Enter The Zipcode Of the Store For Design Appointment
-    Input Text    ${Zipcode_Text}    75234
+    Input Text    ${Zipcode_Text}    30152
 
 Click The Search Button
     ${Search_Button}    Get WebElement    ${Search_Zipcode_Button}
@@ -128,15 +128,7 @@ Select Available Date From Calendar
     ${Bln_Available_Date_Not_Found} =  Convert To Boolean    True
     ${Current_Day} =  Evaluate    '{dt.day}'.format(dt=datetime.datetime.now())    modules=datetime
     ${Current_Day_Int} =  Convert To Integer    ${Current_Day}
-    IF    ${Current_Day_Int} == 31
-        Wait Until Element Is Enabled    ${Next_Month_Button}
-        #Click Element    ${Next_Month_Button}
-        ${Next_Month}    Get WebElement    ${Next_Month_Button}
-        Execute Javascript    arguments[0].click();     ARGUMENTS    ${Next_Month}
-        ${Next_Day_Int} =  Convert To Integer    1
-    ELSE
-        ${Next_Day_Int} =  Evaluate  ${Current_Day_Int} + 1
-    END
+    ${Next_Day_Int} =  Evaluate  ${Current_Day_Int} + 1
 
     WHILE  ${Bln_Available_Date_Not_Found}
         ${Available_Date_ID} =  Evaluate  'id:dsCalCellBtn' + '${Next_Day_Int}'
