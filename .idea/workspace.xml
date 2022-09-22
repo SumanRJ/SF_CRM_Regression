@@ -1,7 +1,22 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project version="4">
   <component name="ChangeListManager">
+<<<<<<< HEAD
     <list default="true" id="c231db65-c9fa-428a-bd6a-9be333f434c6" name="Changes" comment="Removed Password" />
+=======
+    <list default="true" id="c231db65-c9fa-428a-bd6a-9be333f434c6" name="Changes" comment="Removed Password">
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/PageObjects/EcommPageObjects/DesignServicesPage.robot" beforeDir="false" afterPath="$PROJECT_DIR$/PageObjects/EcommPageObjects/DesignServicesPage.robot" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/PageObjects/EcommPageObjects/HomePage.robot" beforeDir="false" afterPath="$PROJECT_DIR$/PageObjects/EcommPageObjects/HomePage.robot" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Resources/Ecomm/DesignServicesLibrary.robot" beforeDir="false" afterPath="$PROJECT_DIR$/Resources/Ecomm/DesignServicesLibrary.robot" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Resources/Salesforce/SalesforceDeleteCustomerAPI.robot" beforeDir="false" afterPath="$PROJECT_DIR$/Resources/Salesforce/SalesforceDeleteCustomerAPI.robot" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Resources/Salesforce/SalesforceDesignAppointmentValidations.robot" beforeDir="false" afterPath="$PROJECT_DIR$/Resources/Salesforce/SalesforceDesignAppointmentValidations.robot" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Resources/Salesforce/SalesforceLibrary.robot" beforeDir="false" afterPath="$PROJECT_DIR$/Resources/Salesforce/SalesforceLibrary.robot" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/TestCases/Debugging_Scripts.robot" beforeDir="false" afterPath="$PROJECT_DIR$/TestCases/Debugging_Scripts.robot" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/TestCases/Test_Customer_Creation_From_Ecomm_With_SF_Validations_Through_API.robot" beforeDir="false" afterPath="$PROJECT_DIR$/TestCases/Test_Customer_Creation_From_Ecomm_With_SF_Validations_Through_API.robot" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/TestCases/Test_IME_Contact_Opportunity_Validations.robot" beforeDir="false" afterPath="$PROJECT_DIR$/TestCases/Test_IME_Contact_Opportunity_Validations.robot" afterDir="false" />
+    </list>
+>>>>>>> c740fd32f2c297d946cc9bc085d99954a3a2346e
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
