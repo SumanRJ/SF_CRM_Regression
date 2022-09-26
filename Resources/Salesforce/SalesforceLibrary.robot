@@ -2,8 +2,10 @@
 Documentation    All The Keywords Related To The Salesforce is Located Here
 Resource        ../../PageObjects/SalesforcePageObjects/SalesforceContactDetailsPage.robot
 Resource        ../../PageObjects/SalesforcePageObjects/SalesforceLoginPage.robot
+Resource    SalesforceContactAPI.robot
 
 *** Variables ***
+${SF_Query_URL}             https://flooranddecor--devint.sandbox.my.salesforce.com/services/data/v50.0/query/
 
 *** Keywords ***
 
@@ -44,5 +46,3 @@ Logout From Salesforce
     Click On The User Profile
     Click The Logout Link
     Verify Salesforce Login Page Is Displayed
-
-

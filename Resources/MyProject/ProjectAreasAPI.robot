@@ -8,39 +8,40 @@ Resource   ProjectRoomsAPI.robot
 
 *** Keywords ***
 
-Creating project Area for a project through API
+Intialize Post Data For Project Area Creation
+    [Arguments]  ${Room_Id}  ${Created_By}
 
-   ${createdBy}=   Create Dictionary
-            ...   name        Automation
-            ...   id          102
-            ...   type        ASSOCIATE
-            ...   system      MY_PROJECT
+    ${active_flag}=  Convert To Boolean    True
+    ${lengthFt}=     Convert To Integer    15
+    ${widthFt}=      Convert To Integer    15
+    ${sqFt}=         Convert To Integer    100
 
-   ${active_flag}=  Convert To Boolean    True
-   ${lengthFt}=  Convert To Integer    15
-   ${widthFt}=  Convert To Integer    15
-   ${sqFt}=  Convert To Integer    100
-   ${projectarea_body}=  Create Dictionary
+    ${ProjectArea_Body}=  Create Dictionary
+                         ...    roomId          ${Room_Id}
+                         ...    active          ${active_flag}
+                         ...    type            FLOOR
+                         ...    name            Floor Room01
+                         ...    lengthFt        ${lengthFt}
+                         ...    widthFt         ${widthFt}
+                         ...    sqFt            ${sqFt}
+                         ...    createdBy       ${Created_By}
 
-            ...    roomId          ${project_roomid}
-            ...    active           ${active_flag}
-            ...    type               FLOOR
-            ...    name               Floor Room01
-            ...    lengthFt           ${lengthFt}
-            ...    widthFt            ${widthFt}
-            ...    sqFt               ${sqFt}
-            ...    createdBy        ${createdBy}
+    log  ${ProjectArea_Body}
+    Set Test Variable   ${ProjectArea_Body}
+    [Return]  ${ProjectArea_Body}
 
-   log  ${projectarea_body}
-   Set Test Variable   ${projectarea_body}
-   ${headers}=  Create Dictionary  Ocp-Apim-Subscription-Key  ***REMOVED_SUBSCRIPTION_KEY***
-   log  ${headers}
-   ${Project_arearesponse}=  POST  https://fdazapidev.azure-api.net/universal-project-service-qa/v1/create-project-area  json=${projectarea_body}  headers=${headers}  expected_status=201
-   log  ${Project_arearesponse}
-   Set Test Variable  ${Project_arearesponse}
+Create Project Area For The Project
+    [Arguments]  ${ProjectArea_URL}  ${ProjectArea_Body}  ${Headers}
 
-Get Project Area id From The Response of API
+    ${ProjectArea_Response}=  POST  ${ProjectArea_URL}  json=${ProjectArea_Body}  headers=${Headers}  expected_status=201
+    log  ${ProjectArea_Response}
+    Set Test Variable  ${ProjectArea_Response}
+    [Return]  ${ProjectArea_Response}
 
-    ${project_areaid}   Set variable    ${Project_arearesponse.json()['data']['id']}
-    log    ${project_areaid}
-    Set Test Variable   ${project_areaid}
+Get Project Area Id From The Response
+    [Arguments]  ${ProjectArea_Response}
+
+    ${Project_AreaId}   Set variable    ${ProjectArea_Response.json()['data']['id']}
+    log    ${Project_AreaId}
+    Set Test Variable   ${Project_AreaId}
+    [Return]  ${Project_AreaId}

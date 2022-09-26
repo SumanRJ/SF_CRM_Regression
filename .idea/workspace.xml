@@ -3,11 +3,15 @@
   <component name="ChangeListManager">
     <list default="true" id="c231db65-c9fa-428a-bd6a-9be333f434c6" name="Changes" comment="Removed Password">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/PageObjects/EcommPageObjects/GuestCheckoutPage.robot" beforeDir="false" afterPath="$PROJECT_DIR$/PageObjects/EcommPageObjects/GuestCheckoutPage.robot" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/PageObjects/EcommPageObjects/RegisterCustomerPage.robot" beforeDir="false" afterPath="$PROJECT_DIR$/PageObjects/EcommPageObjects/RegisterCustomerPage.robot" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Resources/Ecomm/GuestCheckoutLibrary.robot" beforeDir="false" afterPath="$PROJECT_DIR$/Resources/Ecomm/GuestCheckoutLibrary.robot" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Resources/Salesforce/SalesforceContactAPIResponseValidations.robot" beforeDir="false" afterPath="$PROJECT_DIR$/Resources/Salesforce/SalesforceContactAPIResponseValidations.robot" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/TestCases/Test_Customer_Update_Scenarios_Through_Billing_Checkout_In_Ecomm.robot" beforeDir="false" afterPath="$PROJECT_DIR$/TestCases/Test_Customer_Update_Scenarios_Through_Billing_Checkout_In_Ecomm.robot" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/PageObjects/EcommPageObjects/DesignServicesPage.robot" beforeDir="false" afterPath="$PROJECT_DIR$/PageObjects/EcommPageObjects/DesignServicesPage.robot" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/PageObjects/EcommPageObjects/HomePage.robot" beforeDir="false" afterPath="$PROJECT_DIR$/PageObjects/EcommPageObjects/HomePage.robot" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Resources/Ecomm/DesignServicesLibrary.robot" beforeDir="false" afterPath="$PROJECT_DIR$/Resources/Ecomm/DesignServicesLibrary.robot" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Resources/Salesforce/SalesforceDeleteCustomerAPI.robot" beforeDir="false" afterPath="$PROJECT_DIR$/Resources/Salesforce/SalesforceDeleteCustomerAPI.robot" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Resources/Salesforce/SalesforceDesignAppointmentValidations.robot" beforeDir="false" afterPath="$PROJECT_DIR$/Resources/Salesforce/SalesforceDesignAppointmentValidations.robot" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Resources/Salesforce/SalesforceLibrary.robot" beforeDir="false" afterPath="$PROJECT_DIR$/Resources/Salesforce/SalesforceLibrary.robot" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/TestCases/Debugging_Scripts.robot" beforeDir="false" afterPath="$PROJECT_DIR$/TestCases/Debugging_Scripts.robot" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/TestCases/Test_Customer_Creation_From_Ecomm_With_SF_Validations_Through_API.robot" beforeDir="false" afterPath="$PROJECT_DIR$/TestCases/Test_Customer_Creation_From_Ecomm_With_SF_Validations_Through_API.robot" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/TestCases/Test_IME_Contact_Opportunity_Validations.robot" beforeDir="false" afterPath="$PROJECT_DIR$/TestCases/Test_IME_Contact_Opportunity_Validations.robot" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -100,7 +104,7 @@
                   <entry key="branch">
                     <value>
                       <list>
-                        <option value="Ecomm_US3654_Automate_Update_Scenarios_From_Billing_checkout" />
+                        <option value="origin/master" />
                       </list>
                     </value>
                   </entry>

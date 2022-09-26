@@ -5,9 +5,9 @@ Documentation         Automate  Customer details update Scenarios from Billing c
 Resource              ../Resources/Ecomm/EcommLibrary.robot
 Resource              ../Resources/Salesforce/SalesforceContactAPI.robot
 Resource              ../Resources/Salesforce/SalesforceDeleteCustomerAPI.robot
-Resource    ../Resources/MyProject/MyProjectCommonFunctions.robot
-Resource    ../Resources/CRM/CRMMyProjectValidations.robot
-Resource    ../Resources/Ecomm/GuestCheckoutLibrary.robot
+Resource              ../Resources/MyProject/MyProjectCommonFunctions.robot
+Resource              ../Resources/CRM/CRMMyProjectValidations.robot
+Resource              ../Resources/Ecomm/GuestCheckoutLibrary.robot
 
 Suite Setup           Initialize Suite Variables
 Suite Teardown        Cleanup Resources

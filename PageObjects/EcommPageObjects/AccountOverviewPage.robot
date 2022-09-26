@@ -11,7 +11,22 @@ ${Customer_Number_Label}                xpath://*[@id="RegistrationForm"]/div[1]
 ${MY_Account_Header}                    class:b-header_account-control
 ${Customer_Logout_Link}                 link:Log Out
 ${Customer_Store_List}                  id:homeStore
-
+${Customer_FirstName_Text}              id:dwfrm_profile_customer_firstname
+${Customer_LastName_Text}               id:dwfrm_profile_customer_lastname
+${Customer_PhoneNumber_Text}            id:dwfrm_profile_customer_phone
+${Ecomm_AccountPage_Address1_Text}      id:dwfrm_profile_address_address1
+${Ecomm_AccountPage_City_Text}          id:dwfrm_profile_address_city
+${Ecomm_AccountPage_State_Select}       id:dwfrm_profile_address_states_stateUS
+${Ecomm_AccountPage_Zipcode_Text}       id:dwfrm_profile_address_zip
+${Ecomm_AccountPage_CompanyName_Text}   id:dwfrm_profile_customer_companyName
+${Customer_Email_Text}                  id:dwfrm_profile_customer_email
+${Customer_Login_Password_Text}         id:dwfrm_profile_login_password
+${Customer_Login_PasswordConfirm_Text}  id:dwfrm_profile_login_passwordconfirm
+${Customer_Type_Radio}                  dwfrm_profile_customer_fieldUserType
+${Account_Overview_Save_Button}         name:dwfrm_profile_confirm
+${Account_Overview_Update_Button}       name:dwfrm_profile_updatePassword
+${Email_Preferences_Link}               link:Email Preferences
+${Customer_AccountOverview_EmailOptIn_CheckBox}         id:optIn
 *** Keywords ***
 
 Check If Customer Is On Account Overview Page
@@ -20,6 +35,10 @@ Check If Customer Is On Account Overview Page
 Click On The Personal Data Link
     click element  ${MY_Account_Header}
     Click link  ${Personal_Data_Link}
+
+Click On The Email Preferences Link
+    click element  ${MY_Account_Header}
+    Click link  ${Email_Preferences_Link}
 
 Get The Customer Number
     wait until element is visible  ${Customer_Profile_FirstName_Text}
@@ -44,3 +63,86 @@ Get The Home Store Of The Customer
     ${Customer_PrimaryStore_Ecomm} =    Get Selected List Value  ${Customer_Store_List}
     Set Suite Variable    ${Customer_PrimaryStore_Ecomm}    
     [Return]    ${Customer_PrimaryStore_Ecomm}
+
+Enter Customer First Name
+    [Arguments]  ${First_Name}
+    input text  ${Customer_FirstName_Text}  ${First_Name}
+
+Enter Customer Last Name
+    [Arguments]  ${Last_Name}
+    input text  ${Customer_LastName_Text}  ${Last_Name}
+
+Enter Customer Email
+    [Arguments]  ${Email}
+    input text  ${Customer_Email_Text}  ${Email}
+
+
+Enter Customer Password
+    [Arguments]  ${Password}
+    input password  ${Customer_Login_Password_Text}  ${Password}
+
+Confirm Customer Password
+    [Arguments]  ${Password}
+    input password  ${Customer_Login_PasswordConfirm_Text}  ${Password}
+
+Enter Customer Company Name
+    [Arguments]     ${CompanyName}
+    Wait Until Element Is Enabled    ${Ecomm_AccountPage_CompanyName_Text}
+    Input Text    ${Ecomm_AccountPage_CompanyName_Text}    ${CompanyName}
+
+Enter Customer Phone Number
+    [Arguments]   ${PhoneNumber}
+    Input Text    ${Customer_PhoneNumber_Text}    ${PhoneNumber}
+
+Enter Customer Address1
+    [Arguments]  ${Address1}
+    Input Text    ${Ecomm_AccountPage_Address1_Text}    ${Address1}
+
+Enter Customer City
+    [Arguments]  ${City}
+    Input Text    ${Ecomm_AccountPage_City_Text}    ${City}
+
+
+Enter Customer State
+    [Arguments]  ${State}
+    Select From List By Label    ${Ecomm_AccountPage_State_Select}  ${State}
+
+Enter Customer ZipCode
+    [Arguments]  ${Zipcode}
+    Input Text    ${Ecomm_AccountPage_Zipcode_Text}    ${Zipcode}
+
+Select Customer Type As
+    [Arguments]  ${Cust_Type}
+    Run Keyword If  '${Cust_Type}' == 'Homeowner'
+                    ...  select radio button  ${Customer_Type_Radio}  H
+
+    Run Keyword If  '${Cust_Type}' == 'Pro'
+                    ...  select radio button  ${Customer_Type_Radio}  P
+
+
+Enter Customer Home Store
+    [Arguments]  ${Homestore}
+    ${Select_Store_List}    Get WebElement         ${Customer_Store_List}
+    Execute Javascript    arguments[0].selectedValue = ${Homestore};     ARGUMENTS    ${Select_Store_List}
+
+Click Save Account Button
+    ${Save_Button}    Get WebElement    ${Account_Overview_Save_Button}
+    Execute Javascript    arguments[0].click();     ARGUMENTS    ${Save_Button}
+
+Click Update Button
+    ${Update_Button}    Get WebElement    ${Account_Overview_Update_Button}
+    Execute Javascript    arguments[0].click();     ARGUMENTS    ${Update_Button}
+
+Select Email Opt In For Customer
+    [Arguments]  ${EmailOptIn}
+    IF  '${EmailOptIn}' == 'True'
+        #select checkbox  ${Customer_EmailOptIn_CheckBox}
+        ${Email_OptIn}    Get WebElement    ${Customer_AccountOverview_EmailOptIn_CheckBox}
+        Execute Javascript    arguments[0].checked = true;     ARGUMENTS    ${Email_OptIn}
+    END
+
+    IF  '${EmailOptIn}' == 'False'
+        #Unselect Checkbox    ${Customer_EmailOptIn_CheckBox}
+        ${Email_Optout}    Get WebElement    ${Customer_AccountOverview_EmailOptIn_CheckBox}
+        Execute Javascript    arguments[0].checked = false;     ARGUMENTS    ${Email_Optout}
+    END

@@ -71,7 +71,7 @@ Enter Customer State
     #Wait Until Element Is Visible    ${Customer_State_ListValue}   timeout=20 seconds 
     #Select From List By Label    ${Customer_State_ListValue}    ${Cust_State_Ecomm} 
     ${Select_State_List}    Get WebElement         ${Customer_State_ListValue}
-    Execute Javascript    arguments[0].selectedIndex = 47;     ARGUMENTS    ${Select_State_List}
+    Execute Javascript    arguments[0].selectedIndex = 42;     ARGUMENTS    ${Select_State_List}
     #ARGUMENTS    ${Select_State_List}
    
 Enter Customer Zipcode

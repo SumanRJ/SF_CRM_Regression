@@ -1,0 +1,99 @@
+*** Settings ***
+Documentation    All The Keywords Related To The Saleforce Contact API Are In Here
+Library               RequestsLibrary
+Library               BuiltIn
+Resource              SalesforceContactAPIResponseValidations.robot
+
+
+*** Variables ***
+
+
+
+*** Keywords ***
+
+Validate The Customer Contact Details Created Through Internal Designer Schedular In Salesforce Through API's for Internal DS
+    [Documentation]    The Customer Details Created For The Customer In The Internal Designer Schedular Are Verified In SF For The Customer Number Passed
+    [Arguments]    ${Customer_Number}
+    Get The Salesforce Authorization Token Internal DS
+    Make A Get Request To The Salesforce Contact API For The Internal Designer Schedular Customer And Verify The Response     ${Customer_Number}
+    Verify Customer Name From Response Matches With The Name  ${Cust_Name_InternalDS}
+    Verify Customer Email From Response And Verify Value Matches With    ${Cust_Email_Id_InternalDS}
+    Verify Customer Type From Response And Verify Value Matches With    ${Cust_CustType_InternalDS}
+    Verify Customer IsPro From Response And Verify Value Matches With  ${Cust_Is_Pro_InternalDS}
+    Verify Customer Origin System From Response And Verify Value Matches With    ${Cust_OriginSystem_InternalDS}
+    Verify Customer Marketing Email Opt In Value From Response And Verify The Value Matches With  ${Customer_Number}    ${Cust_Marketing_Opt_In_InternalDS}
+
+    Run Keyword If  '${Cust_CustType_InternalDS}' == 'Homeowner'
+                    ...      Verify Customer ProSubType From Response And Verify Value Matches With  ${Cust_Pro_SubType_HO_SF_Expected}
+    
+    Run Keyword If  '${Cust_CustType_InternalDS}' == 'Pro'
+                    ...      Verify Customer ProSubType From Response And Verify Value Matches With  ${Cust_Pro_SubType_Pro_SF_Expected}
+    
+
+#Validate Opportunity Details Created Through Internal Designer Schedular In Salesforce Through API's for Internal DS
+#    [Documentation]    The Opportunity Details Created For The Customer In The Internal Designer Schedular Are Verified In SF For The Customer Number Passed
+#    [Arguments]    ${Customer_Number}
+#    Get The Salesforce Authorization Token Internal DS
+#    Make A Get Request To The Salesforce Opportunity API For The Internal Designer Schedular Customer And Verify The Response   ${Customer_Number}
+#    Verify Customer Store Name From Response Matches With The Name  ${Cust_Store_Name_InternalDS}
+#    Verify Has Design Appointment From Response Matches With The Value  ${Cust_Has_DesignAppointment_InternalDS}
+
+Validate Design Appointment Details Created Through Internal Designer Schedular In Salesforce Through API for Internal DS
+    [Documentation]    The Design Appointment Details Created For The Customer In The Internal Designer Schedular Are Verified In SF For The Customer Number Passed
+    [Arguments]    ${Customer_Number}   ${Design_AppointmentType_InternalDS}
+    Get The Salesforce Authorization Token Internal DS
+    Make A Get Request To The Salesforce Design Appointment API For The Internal Designer Schedular Customer And Verify The Response   ${Customer_Number}
+    Verify Appointment Type From Response Matches With The Value  ${Design_AppointmentType_InternalDS}
+
+Get The Salesforce Authorization Token Internal DS
+    [Documentation]    Creates a SalesForce Authorization Token And Sets The SF_Authorization_Header As A Global Variable
+
+    ${Query_Params_Auth} =                     CATENATE  SEPARATOR=&
+                                        ...    grant_type=password
+                                        ...    username=***REMOVED_SERVICE_ACCOUNT***
+                                        ...    password=***REMOVED_SF_AUTH_PASSWORD***
+                                        ...    client_id=***REMOVED_SF_CLIENT_ID***
+                                        ...    client_secret=***REMOVED_SF_CLIENT_SECRET***
+
+    ${Auth_Token_URL} =  set variable          https://flooranddecor--devint.my.salesforce.com/services/oauth2/token
+
+    ${Post_Response} =  Post  ${Auth_Token_URL}  params=${Query_Params_Auth}  expected_status=any
+    Status Should Be    200    ${Post_Response}
+    ${SF_Access_Token} =  set variable  ${Post_Response.json()['access_token']}
+    ${SF_Access_Token_Type} =  set variable  ${Post_Response.json()['token_type']}
+    set global variable  ${SF_Access_Token}
+    set global variable  ${SF_Access_Token_Type}
+    ${SF_Authorization_Header} =  Create Dictionary    Authorization=${SF_Access_Token_Type} ${SF_Access_Token}
+    set global variable  ${SF_Authorization_Header}
+    [Return]    ${SF_Authorization_Header}
+
+
+Make A Get Request To The Salesforce Contact API For The Internal Designer Schedular Customer And Verify The Response
+    [Documentation]    Sends A Get Request To The SalesForce Query URL By Passing A Contact Query And Verifies Response Is Successfull
+    [Arguments]    ${Customer_Number}
+    ${SF_Query_URL} =  set variable            https://flooranddecor--devint.sandbox.my.salesforce.com/services/data/v50.0/query/
+    ${SF_Contact_Query} =  CATENATE  SEPARATOR=+  q=SELECT  Name,  Email,  Customer_Type__c,  Company_Name_Migration__c,  PRO__c,  Last_System_Updated__c,  Origin_System__c,  Type_of_Pro__c  FROM  Contact  WHERE  CUSTOMERNUMBER__c='${Customer_Number}'
+    ${GET_SF_Contact_Response} =  Get  url=${SF_Query_URL}  params=${SF_Contact_Query}  headers=${SF_Authorization_Header}  expected_status=any
+    Status Should Be    200    ${GET_SF_Contact_Response}
+    set suite variable  ${GET_SF_Contact_Response}
+    set global variable  ${SF_Query_URL}
+
+ Make A Get Request To The Salesforce Opportunity API For The Internal Designer Schedular Customer And Verify The Response
+    [Documentation]    Sends A Get Request To The SalesForce Query URL By Passing An Opportunity in the Query And Verifies Response Is Successfull
+    [Arguments]    ${Customer_Number}
+    ${SF_Query_URL} =  set variable            https://flooranddecor--devint.sandbox.my.salesforce.com/services/data/v50.0/query/
+    ${SF_Opportunity_Query} =  CATENATE  SEPARATOR=+  q=SELECT  Name,  StageName,  Project_Customer__r.Name,  Store_Name__r.Name,  Has_Design_Apppointment__c  FROM  Opportunity  WHERE  Project_Customer__r.CUSTOMERNUMBER__c='${Customer_Number}'
+    ${GET_SF_Opportunity_Response} =  Get  url=${SF_Query_URL}  params=${SF_Opportunity_Query}  headers=${SF_Authorization_Header}  expected_status=any
+    Status Should Be    200    ${GET_SF_Opportunity_Response}
+    set suite variable  ${GET_SF_Opportunity_Response}
+    set global variable  ${SF_Query_URL}
+
+ Make A Get Request To The Salesforce Design Appointment API For The Internal Designer Schedular Customer And Verify The Response
+    [Documentation]    Sends A Get Request To The SalesForce Query URL By Passing Customer Number in the Query And Verifies Response Is Successfull
+    [Arguments]    ${Customer_Number}
+    ${SF_Query_URL} =  set variable            https://flooranddecor--devint.sandbox.my.salesforce.com/services/data/v50.0/query/
+    ${SF_DesignAppointment_Query} =  CATENATE  SEPARATOR=+  q=SELECT  Name,  Appointment_Type__c FROM  Design_Appointment__c  WHERE  Customer__r.CUSTOMERNUMBER__c='${Customer_Number}'
+    ${GET_SF_DesignAppointment_Response} =  Get  url=${SF_Query_URL}  params=${SF_DesignAppointment_Query}  headers=${SF_Authorization_Header}  expected_status=any
+    Status Should Be    200    ${GET_SF_DesignAppointment_Response}
+    set suite variable  ${GET_SF_DesignAppointment_Response}
+    set global variable  ${SF_Query_URL}
