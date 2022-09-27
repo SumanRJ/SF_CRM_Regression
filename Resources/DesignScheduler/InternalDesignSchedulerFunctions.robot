@@ -28,7 +28,7 @@ Login To Internal Design Scheduler
     Click On The Login Button
     Wait Until The Login Form Is Gone
 
-Register a new Customer as Homeowner
+Register A New Customer As Homeowner
     [Arguments]     ${First_Name}       ${Last_Name}        ${Phone_Number}     ${Email_Id}
     Choose A Store From The Dropdown
     Click On Schedule Appointment Button
@@ -37,7 +37,7 @@ Register a new Customer as Homeowner
     Schedule By Date - Select A Designer
     Schedule By Date - Fill Out The Schedule Form For A New Homeowner      ${First_Name}        ${Last_Name}       ${Phone_Number}       ${Email_Id}
 
-Register a new Customer as Pro
+Register A New Customer As Pro
     [Arguments]     ${First_Name}       ${Last_Name}        ${Phone_Number}     ${Email_Id}
     Choose A Store From The Dropdown
     Click On Schedule Appointment Button
@@ -46,7 +46,7 @@ Register a new Customer as Pro
     Schedule By Date - Select A Designer
     Schedule By Date - Fill Out The Schedule Form For A New Pro      ${First_Name}        ${Last_Name}       ${Phone_Number}         ${Email_Id}
 
-Register a new Customer as Homeowner with In-Store appointment
+Register A New Customer As Homeowner With In-Store appointment
     [Arguments]     ${First_Name}       ${Last_Name}        ${Phone_Number}     ${Email_Id}     ${Appointment_Type}
     Choose A Store From The Dropdown
     Click On Schedule Appointment Button
@@ -58,7 +58,7 @@ Register a new Customer as Homeowner with In-Store appointment
     Schedule By Date - Select A Designer
     Schedule By Date - Fill Out The Schedule Form For A New Homeowner     ${First_Name}        ${Last_Name}       ${Phone_Number}       ${Email_Id}
 
-Register a new Customer as Homeowner with In-Home appointment
+Register A New Customer As Homeowner With In-Home Appointment
     [Arguments]     ${First_Name}       ${Last_Name}        ${Phone_Number}     ${Email_Id}     ${Address_Line1}     ${City}      ${ZipCode}        ${Appointment_Type}
     Choose A Store From The Dropdown
     Click On Schedule Appointment Button
@@ -70,7 +70,7 @@ Register a new Customer as Homeowner with In-Home appointment
     Schedule By Date - Select A Designer
     Schedule By Date - Fill Out The Schedule Form For A New Homeowner In Home Appointment     ${First_Name}        ${Last_Name}       ${Phone_Number}       ${Email_Id}    ${Address_Line1}    ${City}     ${ZipCode}
 
-Register a new Customer as Homeowner with Schedule By Designer
+Register A New Customer As Homeowner With Schedule By Designer
     [Arguments]     ${First_Name}       ${Last_Name}        ${Phone_Number}     ${Email_Id}     ${Appointment_Type}
     Choose A Store From The Dropdown
     Click On Schedule Appointment Button
@@ -101,7 +101,7 @@ Register A New Customer As Pro InHome Appointment With Schedule By Designer
     Schedule By Designer - Select Time Slot And Duration
     Schedule By Designer - Fill Out The Schedule Form For A New Pro In Home Appointment     ${First_Name}        ${Last_Name}       ${Phone_Number}       ${Email_Id}    ${Address_Line1}    ${City}     ${ZipCode}
 
-Register a new Customer as Pro with Schedule By Designer
+Register A New Customer As Pro With Schedule By Designer
     [Arguments]     ${First_Name}       ${Last_Name}        ${Phone_Number}     ${Email_Id}     ${Appointment_Type}
     Choose A Store From The Dropdown
     Click On Schedule Appointment Button

@@ -29,8 +29,8 @@ Suite Teardown        Close All Browsers
 
 ${BROWSER}                                     Chrome
 ${Internal_Design_Scheduler_URL}               http://fd-dcwappdev.floordecor.com:8080/design-scheduler/
-${Internal_Design_Scheduler_Username}          #inputUserName
-${Internal_Design_Scheduler_Password}          #inputPassword
+${Internal_Design_Scheduler_Username}          #inputusername
+${Internal_Design_Scheduler_Password}          #inputpassword
 ${MY_Project_Store}                            117
 
 
@@ -42,7 +42,7 @@ Verify Customer Registration As Homeowner By Creating a Virtual Appoinment Throu
     Initialize Test Data Homeowner
     Open the Design Scheduler App
     Login To Internal Design Scheduler      ${Internal_Design_Scheduler_Username}       ${Internal_Design_Scheduler_Password}
-    Register a new Customer as Homeowner    ${Cust_First_Name_InternalDS}   ${Cust_Last_Name_InternalDS}    ${Cust_PhoneNumber_InternalDS}  ${Cust_Email_Id_InternalDS}
+    Register A New Customer As Homeowner    ${Cust_First_Name_InternalDS}   ${Cust_Last_Name_InternalDS}    ${Cust_PhoneNumber_InternalDS}  ${Cust_Email_Id_InternalDS}
     Sleep    30 s
     Make A Get Request To ES CRM API TO Get Contact Details By Email for Internal DS  ${Cust_Email_Id_InternalDS}
     Verify The Customer Contact Details In CRM Matches With Values Created Through Internal Design Services
@@ -59,7 +59,7 @@ Verify Customer Registration As Pro By Creating a Virtual Appoinment Through Int
     Initialize Test Data Pro
     Open the Design Scheduler App
     Login To Internal Design Scheduler      ${Internal_Design_Scheduler_Username}       ${Internal_Design_Scheduler_Password}
-    Register a new Customer as Pro    ${Cust_First_Name_InternalDS}   ${Cust_Last_Name_InternalDS}    ${Cust_PhoneNumber_InternalDS}  ${Cust_Email_Id_InternalDS}
+    Register A New Customer As Pro    ${Cust_First_Name_InternalDS}   ${Cust_Last_Name_InternalDS}    ${Cust_PhoneNumber_InternalDS}  ${Cust_Email_Id_InternalDS}
     Sleep    30 s
     Make A Get Request To ES CRM API TO Get Contact Details By Email for Internal DS  ${Cust_Email_Id_InternalDS}
     Verify The Customer Contact Details In CRM Matches With Values Created Through Internal Design Services
@@ -76,7 +76,7 @@ Verify Customer Registration As Homeowner By Creating an In-Store Appoinment Thr
     Initialize Test Data Homeowner
     Open the Design Scheduler App
     Login To Internal Design Scheduler      ${Internal_Design_Scheduler_Username}       ${Internal_Design_Scheduler_Password}
-    Register a new Customer as Homeowner with In-Store appointment    ${Cust_First_Name_InternalDS}   ${Cust_Last_Name_InternalDS}    ${Cust_PhoneNumber_InternalDS}  ${Cust_Email_Id_InternalDS}       In-Store
+    Register A New Customer As Homeowner With In-Store appointment    ${Cust_First_Name_InternalDS}   ${Cust_Last_Name_InternalDS}    ${Cust_PhoneNumber_InternalDS}  ${Cust_Email_Id_InternalDS}       In-Store
     Sleep    30 s
     Make A Get Request To ES CRM API TO Get Contact Details By Email for Internal DS  ${Cust_Email_Id_InternalDS}
     Verify The Customer Contact Details In CRM Matches With Values Created Through Internal Design Services
@@ -93,7 +93,7 @@ Verify Customer Registration As Homeowner By Creating an In-Home Appoinment Thro
     Initialize Test Data Homeowner
     Open the Design Scheduler App
     Login To Internal Design Scheduler      ${Internal_Design_Scheduler_Username}       ${Internal_Design_Scheduler_Password}
-    Register a new Customer as Homeowner with In-Home appointment    ${Cust_First_Name_InternalDS}   ${Cust_Last_Name_InternalDS}    ${Cust_PhoneNumber_InternalDS}  ${Cust_Email_Id_InternalDS}    ${Cust_Address_Line1}   ${Cust_City}    ${Cust_ZipCode}
+    Register A New Customer As Homeowner with In-Home Appointment    ${Cust_First_Name_InternalDS}      ${Cust_Last_Name_InternalDS}    ${Cust_PhoneNumber_InternalDS}      ${Cust_Email_Id_InternalDS}     ${Cust_Address_Line1}       ${Cust_City}        ${Cust_ZipCode}
     Sleep    30 s
     Make A Get Request To ES CRM API TO Get Contact Details By Email for Internal DS  ${Cust_Email_Id_InternalDS}
     Verify The Customer Contact Details In CRM Matches With Values Created Through Internal Design Services
@@ -111,7 +111,7 @@ Verify Customer Registration As Homeowner By Creating a Virtual Appoinment Throu
     Initialize Test Data Homeowner
     Open the Design Scheduler App
     Login To Internal Design Scheduler      ${Internal_Design_Scheduler_Username}       ${Internal_Design_Scheduler_Password}
-    Register a new Customer as Homeowner with Schedule By Designer    ${Cust_First_Name_InternalDS}   ${Cust_Last_Name_InternalDS}    ${Cust_PhoneNumber_InternalDS}  ${Cust_Email_Id_InternalDS}       Virtual     Schedule_By_Designer
+    Register A New Customer As Homeowner With Schedule By Designer    ${Cust_First_Name_InternalDS}   ${Cust_Last_Name_InternalDS}    ${Cust_PhoneNumber_InternalDS}  ${Cust_Email_Id_InternalDS}       Virtual
     Sleep    30 s
     Make A Get Request To ES CRM API TO Get Contact Details By Email for Internal DS  ${Cust_Email_Id_InternalDS}
     Verify The Customer Contact Details In CRM Matches With Values Created Through Internal Design Services
@@ -128,7 +128,7 @@ Verify Customer Registration As Pro By Creating a Virtual Appoinment Through Int
     Initialize Test Data Pro
     Open the Design Scheduler App
     Login To Internal Design Scheduler      ${Internal_Design_Scheduler_Username}       ${Internal_Design_Scheduler_Password}
-    Register a new Customer as Pro with Schedule By Designer    ${Cust_First_Name_InternalDS}   ${Cust_Last_Name_InternalDS}    ${Cust_PhoneNumber_InternalDS}  ${Cust_Email_Id_InternalDS}     Virtual
+    Register A New Customer As Pro With Schedule By Designer    ${Cust_First_Name_InternalDS}   ${Cust_Last_Name_InternalDS}    ${Cust_PhoneNumber_InternalDS}  ${Cust_Email_Id_InternalDS}     Virtual
     Sleep    30 s
     Make A Get Request To ES CRM API TO Get Contact Details By Email for Internal DS  ${Cust_Email_Id_InternalDS}
     Verify The Customer Contact Details In CRM Matches With Values Created Through Internal Design Services
@@ -145,7 +145,7 @@ Verify Customer Registration As Homeowner By Creating an Instore Appoinment Thro
     Initialize Test Data Homeowner
     Open the Design Scheduler App
     Login To Internal Design Scheduler      ${Internal_Design_Scheduler_Username}       ${Internal_Design_Scheduler_Password}
-    Register a new Customer as Homeowner with Schedule By Designer    ${Cust_First_Name_InternalDS}       ${Cust_Last_Name_InternalDS}        ${Cust_PhoneNumber_InternalDS}        ${Cust_Email_Id_InternalDS}       In-Store
+    Register A New Customer As Homeowner With Schedule By Designer    ${Cust_First_Name_InternalDS}       ${Cust_Last_Name_InternalDS}        ${Cust_PhoneNumber_InternalDS}        ${Cust_Email_Id_InternalDS}       In-Store
     Sleep    30 s
     Make A Get Request To ES CRM API TO Get Contact Details By Email for Internal DS  ${Cust_Email_Id_InternalDS}
     Verify The Customer Contact Details In CRM Matches With Values Created Through Internal Design Services
@@ -162,7 +162,7 @@ Verify Customer Registration As Pro By Creating an Instore Appoinment Through In
     Initialize Test Data Pro
     Open the Design Scheduler App
     Login To Internal Design Scheduler      ${Internal_Design_Scheduler_Username}       ${Internal_Design_Scheduler_Password}
-    Register a new Customer as Pro with Schedule By Designer    ${Cust_First_Name_InternalDS}   ${Cust_Last_Name_InternalDS}    ${Cust_PhoneNumber_InternalDS}  ${Cust_Email_Id_InternalDS}     In-Store
+    Register A New Customer As Pro With Schedule By Designer    ${Cust_First_Name_InternalDS}   ${Cust_Last_Name_InternalDS}    ${Cust_PhoneNumber_InternalDS}  ${Cust_Email_Id_InternalDS}     In-Store
     Sleep    30 s
     Make A Get Request To ES CRM API TO Get Contact Details By Email for Internal DS  ${Cust_Email_Id_InternalDS}
     Verify The Customer Contact Details In CRM Matches With Values Created Through Internal Design Services

@@ -13,7 +13,7 @@ ${Schedule_By_Designer}                 design-tab
 ${Calendar_Button_ByDate}               xpath:(//button[@class='btn btn-default'])[1]
 ${Calendar_Button_ByDesigner}           xpath:(//button[@class='btn btn-default'])[2]
 ${Date_For_Appointment_ByDate}          xpath:(//*[@class='btn btn-default btn-sm'])[28]
-${Date_For_Appointment_ByDesigner}      xpath:(//*[@class='btn btn-default btn-sm'])[29]
+${Date_For_Appointment_ByDesigner}      xpath:(//*[@class='btn btn-default btn-sm'])[30]
 ${Time_Slot_ByDate}                     xpath://*[@id='time-select']
 ${Time_Slot_ByDesigner}                 xpath://*[@id='time-select2']
 ${Appointment_Duration_ByDate}          xpath://*[@id='duration-select']
