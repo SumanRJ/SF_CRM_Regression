@@ -187,7 +187,7 @@ Initialize Test Data
 
         ${Contractor_Name} =  Catenate	    SEPARATOR=${SPACE}  ${Contractor_FirstName}  ${Contractor_LastName}
         ${Contractor_CustomerType} =    Set Variable  Pro
-        ${Contractor_CompanyName} =  Catenate	SEPARATOR=${SPACE}   ${Contractor_LastName}   Household
+        ${Contractor_CompanyName} =  Catenate	SEPARATOR=${SPACE}   ${Contractor_LastName}   no assigned company
         ${Contractor_OriginSystem} =  Set Variable   Pro/Homeowner Linking - Design Appointment
 
         &{Contractor_Data_Dict} =  Create Dictionary
