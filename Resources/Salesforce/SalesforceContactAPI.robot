@@ -118,6 +118,10 @@ Validate The Customer Data In SF After The Customer Is Updated In MyProject
     Verify Customer PhoneNumber From Response Matches With  ${Cust_Data_Dict['PhoneNumber']}
     Verify Customer Type From Response And Verify Value Matches With    ${Cust_Data_Dict['CustomerType']}
     Verify Customer Marketing Email Opt In Value From Response And Verify The Value Matches With  ${Customer_Number}    ${Cust_Data_Update_Dict['EmailOptIn']}
+    Verify Customer Company Name From Response And Verify Value Matches With    ${Cust_Data_Dict['CompanyName']}
+    IF    '${Cust_Data_Dict['CustomerType']}' == 'Pro'
+         Verify Customer ProSubType From Response And Verify Value Matches With  ${Cust_Data_Dict['ProSubType']}
+    END
 
 Get The Salesforce Authorization Token
     [Documentation]    Creates a SalesForce Authorization Token And Sets The SF_Authorization_Header As A Global Variable

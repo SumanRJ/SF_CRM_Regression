@@ -128,7 +128,7 @@ Login Into Ecomm
 Register A Customer In Ecomm Through Newsletter Signup As
     [Documentation]  Register Customer Through Newsletter Signup
     [Arguments]    ${Customer_Type}
-    Open The Staging Ecomm
+    #Open The Staging Ecomm
     HomePage.Scroll To Newsletter Signup
     HomePage.Enter FirstName In The Newsletter Signup
     HomePage.Enter LastName In The Newsletter Signup

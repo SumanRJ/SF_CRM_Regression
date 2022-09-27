@@ -10,6 +10,7 @@ Resource   ProjectAreasAPI.robot
 *** Keywords ***
 
 Intialize Post Data For Project Creation
+    [Arguments]  ${expected_customernumber}
 
     ${Associate_Details}=    Create Dictionary
                              ...  id         102
