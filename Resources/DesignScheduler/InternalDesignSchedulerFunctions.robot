@@ -46,7 +46,7 @@ Register A New Customer As Pro
     Schedule By Date - Select A Designer
     Schedule By Date - Fill Out The Schedule Form For A New Pro      ${First_Name}        ${Last_Name}       ${Phone_Number}         ${Email_Id}
 
-Register A New Customer As Homeowner With In-Store appointment
+Register A New Customer As Homeowner With In-Store Appointment
     [Arguments]     ${First_Name}       ${Last_Name}        ${Phone_Number}     ${Email_Id}     ${Appointment_Type}
     Choose A Store From The Dropdown
     Click On Schedule Appointment Button
@@ -110,3 +110,17 @@ Register A New Customer As Pro With Schedule By Designer
     Schedule By Designer - Select A Designer
     Schedule By Designer - Select Time Slot And Duration
     Schedule By Designer - Fill Out The Schedule Form For A New Pro      ${First_Name}        ${Last_Name}       ${Phone_Number}         ${Email_Id}
+
+Search for In-Store Appointment for Homeowner
+    [Arguments]     ${Cust_Email_Id_InternalDS}
+    Click on Search field
+    Enter Homepage Customer Email  ${Cust_Email_Id_InternalDS}
+    Submit Search Button
+    Sleep    10s
+
+Cancel In-Store Appointment for Homeowner
+    Click Details Button
+    Sleep    10s
+    Click Cancel Button
+    Sleep    10s
+    Click Confirm Button

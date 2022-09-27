@@ -1,18 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project version="4">
   <component name="ChangeListManager">
-    <list default="true" id="c231db65-c9fa-428a-bd6a-9be333f434c6" name="Changes" comment="Removed Password">
-      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/PageObjects/EcommPageObjects/DesignServicesPage.robot" beforeDir="false" afterPath="$PROJECT_DIR$/PageObjects/EcommPageObjects/DesignServicesPage.robot" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/PageObjects/EcommPageObjects/HomePage.robot" beforeDir="false" afterPath="$PROJECT_DIR$/PageObjects/EcommPageObjects/HomePage.robot" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Resources/Ecomm/DesignServicesLibrary.robot" beforeDir="false" afterPath="$PROJECT_DIR$/Resources/Ecomm/DesignServicesLibrary.robot" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Resources/Salesforce/SalesforceDeleteCustomerAPI.robot" beforeDir="false" afterPath="$PROJECT_DIR$/Resources/Salesforce/SalesforceDeleteCustomerAPI.robot" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Resources/Salesforce/SalesforceDesignAppointmentValidations.robot" beforeDir="false" afterPath="$PROJECT_DIR$/Resources/Salesforce/SalesforceDesignAppointmentValidations.robot" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Resources/Salesforce/SalesforceLibrary.robot" beforeDir="false" afterPath="$PROJECT_DIR$/Resources/Salesforce/SalesforceLibrary.robot" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/TestCases/Debugging_Scripts.robot" beforeDir="false" afterPath="$PROJECT_DIR$/TestCases/Debugging_Scripts.robot" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/TestCases/Test_Customer_Creation_From_Ecomm_With_SF_Validations_Through_API.robot" beforeDir="false" afterPath="$PROJECT_DIR$/TestCases/Test_Customer_Creation_From_Ecomm_With_SF_Validations_Through_API.robot" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/TestCases/Test_IME_Contact_Opportunity_Validations.robot" beforeDir="false" afterPath="$PROJECT_DIR$/TestCases/Test_IME_Contact_Opportunity_Validations.robot" afterDir="false" />
-    </list>
+    <list default="true" id="c231db65-c9fa-428a-bd6a-9be333f434c6" name="Changes" comment="Removed Password" />
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -43,17 +32,22 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent">{
-  &quot;keyToString&quot;: {
-    &quot;ASKED_ADD_EXTERNAL_FILES&quot;: &quot;true&quot;,
-    &quot;ASKED_SHARE_PROJECT_CONFIGURATION_FILES&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.OpenProjectViewOnStart&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
-    &quot;last_opened_file_path&quot;: &quot;C:/Users/suman/Documents/sf-regression/TestCases/Test_Customer_Creation_From_Newsletter_Signup.robot&quot;,
-    &quot;run.code.analysis.last.selected.profile&quot;: &quot;aDefault&quot;,
-    &quot;settings.editor.selected.configurable&quot;: &quot;preferences.pluginManager&quot;
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "ASKED_ADD_EXTERNAL_FILES": "true",
+    "ASKED_SHARE_PROJECT_CONFIGURATION_FILES": "true",
+    "RunOnceActivity.OpenProjectViewOnStart": "true",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "last_opened_file_path": "C:/QA/InternalDS",
+    "run.code.analysis.last.selected.profile": "aDefault",
+    "settings.editor.selected.configurable": "preferences.pluginManager"
   }
-}</component>
+}]]></component>
+  <component name="RecentsManager">
+    <key name="CopyFile.RECENT_KEYS">
+      <recent name="C:\QA\Shawn-InternalDS\TestCases\InternalDesignSchedulerTestCases" />
+    </key>
+  </component>
   <component name="RunManager">
     <configuration name="Unnamed" type="RobotFramework" factoryName="RobotFramework" nameIsGenerated="true">
       <option name="target" value="C:\Users\suman\Documents\sf-regression\TestCases\Test_Customer_Creation_From_Newsletter_Signup.robot" />

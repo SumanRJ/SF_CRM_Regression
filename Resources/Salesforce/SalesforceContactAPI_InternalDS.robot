@@ -97,3 +97,20 @@ Make A Get Request To The Salesforce Contact API For The Internal Designer Sched
     Status Should Be    200    ${GET_SF_DesignAppointment_Response}
     set suite variable  ${GET_SF_DesignAppointment_Response}
     set global variable  ${SF_Query_URL}
+
+ Validate Cancellation of Design Appointment Created Through Internal Designer Schedular In Salesforce Through API for Internal DS
+    [Documentation]    The Design Appointment Details Created For The Customer In The Internal Designer Schedular Are Verified In SF For The Customer Number Passed
+    [Arguments]    ${Customer_Number}   ${Design_AppointmentType_InternalDS}
+    Get The Salesforce Authorization Token Internal DS
+    Make A Get Request To The Salesforce Design Appointment API For The Internal Designer Schedular Customer And Verify The Cancellation Response  ${Customer_Number}
+    Verify Appointment Type From Response Matches With The Value  ${Design_AppointmentType_InternalDS}
+
+ Make A Get Request To The Salesforce Design Appointment API For The Internal Designer Schedular Customer And Verify The Cancellation Response
+    [Documentation]    Sends A Get Request To The SalesForce Query URL By Passing Customer Number in the Query And Verifies Response Is Successfull
+    [Arguments]    ${Customer_Number}
+    ${SF_Query_URL} =  set variable            https://flooranddecor--devint.sandbox.my.salesforce.com/services/data/v50.0/query/
+    ${SF_DesignAppointment_Query} =  CATENATE  SEPARATOR=+  q=SELECT  Name,  Cancelled__c, Appointment_Type__c FROM  Design_Appointment__c  WHERE  Customer__r.CUSTOMERNUMBER__c='${Customer_Number}'
+    ${GET_SF_DesignAppointment_Response} =  Get  url=${SF_Query_URL}  params=${SF_DesignAppointment_Query}  headers=${SF_Authorization_Header}  expected_status=any
+    Status Should Be    200    ${GET_SF_DesignAppointment_Response}
+    set suite variable  ${GET_SF_DesignAppointment_Response}
+    set global variable  ${SF_Query_URL}
