@@ -17,10 +17,8 @@ Suite Teardown        Close All Browsers
 
 *** Variables ***
 
-${DEV_Salesforce_URL}                          https://flooranddecor--devint.my.salesforce.com/
 ${BROWSER}                                     Chrome
-${ECOMM_URL}                                   https://staging-web-flooranddecor.demandware.net/
-${SF_USERNAME}                                 suman.juvvadi@flooranddecor.com
+${ECOMM_URL}                                  https://storefront:***REMOVED_ECOMM_PASSWORD***@staging-web-flooranddecor.demandware.net/s/floor-decor/account
 
 
 *** Test Cases ***
@@ -97,7 +95,7 @@ Initialize Test Data Pro
     ${Cust_Is_Pro_Ecomm} =  convert to boolean  True
     ${Cust_Name_Ecomm} =  Catenate	    SEPARATOR=${SPACE}  ${Cust_First_Name_Ecomm}  ${Cust_Last_Name_Ecomm}
     ${Cust_Marketing_Opt_In_Ecomm} =  convert to boolean  True
-    ${Cust_CompanyName} =  Catenate	    SEPARATOR=${SPACE}  ${Cust_Last_Name_Ecomm}  Household
+    ${Cust_CompanyName} =  Catenate	    SEPARATOR=${SPACE}  ${Cust_Last_Name_Ecomm}  no assigned company
     ${Cust_PhoneNumber_Ecomm} =  Generate Random String    length=10  chars=[NUMBERS]
     ${Cust_LastSystemUpdated_Ecomm} =  Catenate	 SEPARATOR=   Website - Newsletter
     ${Cust_OriginSystem_Ecomm} =  Catenate	 SEPARATOR=   Website - Newsletter

@@ -8,7 +8,7 @@ Resource             ../Resources/MyProject/MyprojectQuoteAPI.robot
 Resource             ../Resources/MyProject/QuoteLineItemsAPI.robot
 Resource             ../Resources/MyProject/ProjectFulfillmentAPI.robot
 
-Test Setup  Initialize Test Setup
+Test Setup           Initialize Test Setup
 
 *** Variables ***
 
@@ -33,8 +33,8 @@ ${expected_SKU1}                    100080639
 
 ${expected_rb_projectname}          MyProject_RB_Project_13
 ${Project_MultiRooms_API}           https://fdazapidev.azure-api.net/universal-project-service/v1/create-project-multi-rooms
-
-
+${ECOMM_URL}                        https://storefront:***REMOVED_ECOMM_PASSWORD***@staging-web-flooranddecor.demandware.net/s/floor-decor/account
+${BROWSER}                          Chrome
 
 *** Test Cases ***
 
@@ -42,7 +42,7 @@ Verify MyProject Shipping Quote Creation
     [Documentation]  This Test Validates MyProject Shipping Quote Creation And The Quote Fulfillment Details In SF
     [Tags]    MyProject_Shipping_Quote
 
-    ${Post_Body_Project} =   Intialize Post Data For Project Creation
+    ${Post_Body_Project} =   Intialize Post Data For Project Creation  ${expected_customernumber}
     ${Project_Create_Response} =  Create A Project Through API  ${Project_Create_API}  ${Post_Body_Project}  ${Authorization_Header_MyProject}
     ${Project_Id} =  Get Project Id From The Response  ${Project_Create_Response}
     ${Post_Body_ProjectRoom} =   Intialize Post Data For Project Room Creation    ${Project_Id}    ${CreatedBy_User}  KITCHEN  Kitchen Room01
@@ -105,11 +105,6 @@ Verify MyProject Remote Buy Quote Creation
     Validate The Project Details In SF  ${Project_RB_Validations_Dict}  ${Project_RoomId}  ${Project_Area_Id}
     Get The Quote Fulfillments Details From SF By Passing The Post Query  ${Project_Query_URL}  ${Project_QuoteId}  ${Authorization_Header_MyProject}
     Validate The RB Quote Fulfillment Details In SF  ${Post_Body_Fulfillment}  ${Project_Fulfillment_Id}  ${Post_Body_Quote_LineItems['lineItems']}
-
-
-
-
-
 
 *** Keywords ***
 
