@@ -12,23 +12,23 @@ ${InternalDS_Login_Btn}               LoginModalLoginBtn
 
 *** Keywords ***
 
-Click on Internal Designer Schedular login link
+Click On Internal Designer Schedular Login Link
     Click Button        ${InternalDS_Login_Link}
     Sleep    5s
 
-Wait until the login form is displayed
+Wait Until The Login Form Is Displayed
     Wait Until Element Is Visible    ${InternalDS_Login_Form}      10s
 
-Enter the Login Username
+Enter The Login Username
     [Arguments]     ${Username}
     Input Text    ${InternalDS_Username_Field_Text}    ${Username}
 
-Enter the Login Password
+Enter The Login Password
     [Arguments]     ${Password}
     Input Password    ${InternalDS_Password_Field_Text}    ${Password}
 
-Click on the login button
+Click On The Login Button
     Click Button    ${InternalDS_Login_Btn}
 
-Wait Until the login form is gone
+Wait Until The Login Form Is Gone
     Wait Until Element Is Not Visible    ${InternalDS_Login_Form}
