@@ -3,7 +3,7 @@ Library               RequestsLibrary
 Resource               ../Resources/IME/IMEAPI_Quote_Creation.robot
 
 *** Variables ***
-
+${expected_customerid}=   910004648
 
 *** Test Cases ***
 
@@ -18,5 +18,5 @@ IME Quote creation with Generic and Specific SKUs for a Homeowner
 
     [Documentation]  IME Quote creation with Generic and Specific SKUs for a Homeowner
     [Tags]  GenericspecificSKU
-    Create IME Quote with generic and specific SKU's using API
+    Create IME Quote with generic and specific SKU's using API   ${expected_customerid}
     Validate Quote response from SF with expected values
