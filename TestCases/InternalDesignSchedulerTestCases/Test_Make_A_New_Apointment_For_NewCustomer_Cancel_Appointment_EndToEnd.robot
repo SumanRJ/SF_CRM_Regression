@@ -35,14 +35,14 @@ ${Internal_Design_Scheduler_Password}          #InputPassword
 ${MY_Project_Store}                            117
 
 *** Test Cases ***
-Verify Cancellation of a new In-Store Appointment Through Internal Designer Scheduler and Salesforce API
+Verify Cancellation of A New In-Store Appointment Through Internal Designer Scheduler and Salesforce API
     [Documentation]  Cancel a new In-Store appointment and verify the cancellation in Design Scheduler and Salesforce Through API's
     [Tags]    HO_In_Store - Cancel Appointment
 
     Initialize Test Data Homeowner
     Open the Design Scheduler App
     Login To Internal Design Scheduler      ${Internal_Design_Scheduler_Username}       ${Internal_Design_Scheduler_Password}
-    Register a new Customer as Homeowner with In-Store appointment  ${Cust_First_Name_InternalDS}   ${Cust_Last_Name_InternalDS}    ${Cust_PhoneNumber_InternalDS}  ${Cust_Email_Id_InternalDS}    In-Store
+    Register A New Customer As Homeowner With In-Store Appointment  ${Cust_First_Name_InternalDS}   ${Cust_Last_Name_InternalDS}    ${Cust_PhoneNumber_InternalDS}  ${Cust_Email_Id_InternalDS}    In-Store
     Sleep    30 s
     Search for In-Store Appointment for Homeowner  ${Cust_Email_Id_InternalDS}
     Cancel In-Store Appointment for Homeowner
