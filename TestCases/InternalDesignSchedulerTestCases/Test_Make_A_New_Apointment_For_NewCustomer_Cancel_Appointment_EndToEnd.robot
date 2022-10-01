@@ -35,7 +35,7 @@ ${Internal_Design_Scheduler_Password}          #InputPassword
 ${MY_Project_Store}                            117
 
 *** Test Cases ***
-Verify Cancellation of A New In-Store Appointment Through Internal Designer Scheduler and Salesforce API
+Verify Cancellation Of A New In-Store Appointment Through Internal Designer Scheduler And Salesforce API
     [Documentation]  Cancel a new In-Store appointment and verify the cancellation in Design Scheduler and Salesforce Through API's
     [Tags]    HO_In_Store - Cancel Appointment
 
