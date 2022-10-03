@@ -59,12 +59,12 @@ Create IME Quote with generic and specific SKU's using API
     ...  products   ${products}
 
     log  ${IME_Quote_Json_body.items()}
-    @{body2}  Create List   ${IME_Quote_Json_body}
+    @{IME_Quote_Json}  Create List   ${IME_Quote_Json_body}
     log  ${IME_Quote_Json_body}
     ${headers}=  Create Dictionary  Ocp-Apim-Subscription-Key  ***REMOVED_SUBSCRIPTION_KEY***
     log  ${headers}
 
-    ${IME_Quote_response}=  POST  https://fdazapidev.azure-api.net/ime-quote-proxy-service/v1.0.0/ime/create-quote  json=@{body2}  headers=${headers}  expected_status=200
+    ${IME_Quote_response}=  POST  https://fdazapidev.azure-api.net/ime-quote-proxy-service/v1.0.0/ime/create-quote  json=@{IME_Quote_Json}  headers=${headers}  expected_status=200
     log  ${IME_Quote_response}
     Set Test Variable    ${IME_Quote_response}
     [Return]  IME${expected_QuoteId}
@@ -94,11 +94,11 @@ Create IME Quote with generic SKU's using API
     ...  products   ${products}
 
     log  ${IME_Quote_Json_body.items()}
-    ${body2}  Create List   ${IME_Quote_Json_body}
+    ${IME_Quote_Json}  Create List   ${IME_Quote_Json_body}
 
     ${headers}=  Create Dictionary  Ocp-Apim-Subscription-Key  ***REMOVED_SUBSCRIPTION_KEY***
     log  ${headers}
-    ${IME_Quote_response}=  POST  https://fdazapidev.azure-api.net/ime-quote-proxy-service/v1.0.0/ime/create-quote  json=${body2}  headers=${headers}  expected_status=200
+    ${IME_Quote_response}=  POST  https://fdazapidev.azure-api.net/ime-quote-proxy-service/v1.0.0/ime/create-quote  json=${IME_Quote_Json}  headers=${headers}  expected_status=200
     log  ${IME_Quote_response}
     Set Test Variable    ${IME_Quote_response}
 
