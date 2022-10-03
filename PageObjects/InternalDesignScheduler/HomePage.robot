@@ -14,6 +14,7 @@ ${Calendar_Button_ByDate}               xpath:(//button[@class='btn btn-default'
 ${Calendar_Button_ByDesigner}           xpath:(//button[@class='btn btn-default'])[2]
 ${Date_For_Appointment_ByDate}          xpath:(//*[@class='btn btn-default btn-sm'])[28]
 ${Date_For_Appointment_ByDesigner}      xpath:(//*[@class='btn btn-default btn-sm'])[30]
+${Date_For_Appointment}                 xpath:(//*[@class='btn btn-sm btn-info uib-datepicker-current ng-binding'])[1]
 ${Time_Slot_ByDate}                     xpath://*[@id='time-select']
 ${Time_Slot_ByDesigner}                 xpath://*[@id='time-select2']
 ${Appointment_Duration_ByDate}          xpath://*[@id='duration-select']
@@ -25,7 +26,7 @@ ${First_Name_Field_ByDate}              xpath://*[@id='cust-first-name']
 ${First_Name_Field_ByDesigner}          xpath://*[@id='cust-first-name2']
 ${Last_Name_Field_ByDate}               xpath://*[@id='cust-last-name']
 ${Last_Name_Field_ByDesigner}           xpath://*[@id='cust-last-name2']
-${Phone_Number_Field_ByDate}            xpath://*[@id='phone-field2']
+${Phone_Number_Field_ByDate}            xpath://*[@id='phone-field']
 ${Phone_Number_Field_ByDesigner}        xpath://*[@id='phone-field2']
 ${Customer_Type_ByDate}                 xpath://*[@id='cust-type-select']
 ${Customer_Type_ByDesigner}             xpath://*[@id='cust-type-select2']
@@ -42,6 +43,10 @@ ${State_Field_ByDate}                   xpath:(//*[@name='state'])[1]
 ${State_Field_ByDesigner}               xpath:(//*[@name='state'])[2]
 ${Zipcode_Field_ByDate}                 xpath:(//*[@name='zip'])[1]
 ${Zipcode_Field_ByDesigner}             xpath:(//*[@name='zip'])[2]
+${Search_Field}                         xpath://input[@id='searchBoxInputText']
+${Details_Button}                       xpath://button[contains(text(),'Details')]
+${Cancel_Button}                        xpath://button[@id='cancel-app']
+${Confirm_Button}                       xpath://button[@id="confirm-remove-app"]
 
 
 *** Keywords ***
@@ -236,4 +241,29 @@ Schedule By Designer - Fill Out The Schedule Form For A New Pro In Home Appointm
     Click Button    ${Next_Button}
     Sleep    2
     Click Button    ${Submit_Button}
+    Sleep    2
+
+Click on Search field
+    Click Element    ${Search_Field}
+    Sleep    2s
+
+Enter Homepage Customer Email
+    [Arguments]  ${Cust_Email_Id_InternalDS}
+    Input Text  ${Search_Field}     ${Cust_Email_Id_InternalDS}
+    Sleep    2s
+
+Submit Search Button
+    Press Keys  ${Search_Field}  RETURN
+    Sleep    2s
+
+Click Details Button
+    Click Button    ${Details_Button}
+    Sleep    2
+
+Click Cancel Button
+    Click Button    ${Cancel_Button}
+    Sleep    2
+
+Click Confirm Button
+    Click Button    ${Confirm_Button}
     Sleep    2
