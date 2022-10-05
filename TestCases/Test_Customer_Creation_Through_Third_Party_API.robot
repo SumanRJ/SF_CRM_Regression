@@ -8,7 +8,7 @@ Resource    ../Resources/Salesforce/SalesforceDeleteCustomerAPI.robot
 
 
 *** Variables ***
-${TPP_URL}          https://flooranddecor--devint.my.salesforce.com/services/apexrest/v1/thirdPartyPickup
+${TPP_URL}          https://flooranddecor--devint.sandbox.my.salesforce.com/services/apexrest/v1/thirdPartyPickup
 
 *** Test Cases ***
 

@@ -13,7 +13,7 @@ Delete The Customer From Salesforce Through API
     Get The Salesforce Authorization Token
     Delete The Customer Preference Record For The Contact    ${Customer_Number}
     Delete Customer Record From Salesforce    ${Customer_Number}
-    
+
 Delete The Customer Preference Record For The Contact
     [Documentation]  Deletes The Customer Preference Record From Salesforce
     [Arguments]    ${Customer_Number}

@@ -83,7 +83,7 @@ Validate The Contractor Data In CRM After The Contractor Is Created Through Cust
     Verify Customer PhoneNumber From CRM Response Matches With The Value    ${Cust_Data_Dict['PhoneNumber']}
     Verify Customer OriginSystem Value From The Response Matches With The value    ${Cust_Data_Dict['OriginSystem']}
     #Verify Customer LastUpdatedSystem Value From The Response Matches With The value    Pro/Homeowner Linking - Design Appointment
-    Verify Customer PrimaryStore Value From The Response Matches With The value    104
+    Verify Customer PrimaryStore Value From The Response Matches With The value    ${Cust_Data_Dict['PrimaryStore']}
     Verify Customer CompanyName From Response Matches With The Value    ${Cust_Data_Dict['CompanyName']}
     ${Contractor_Number} =  Get The Customer Number Of The Customer From The Response
     Set Test Variable    ${Contractor_Number}

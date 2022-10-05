@@ -27,6 +27,26 @@ Validate Opportunity For The Customer Created From Catalog Request In Salesforce
     Verify Opportunity Stage Name For The Contact Matches With The Value  	Research/Gathering
     Verify Customer Number For The Contact On The Opportunity Matches With The Value  ${Customer_Number}
 
+Validate Opportunity For The Customer With MyProject Quote In Salesforce Through API
+    [Arguments]  ${Customer_Number}   ${MyProject_QuoteId}
+    Get The Opportunity Details For The MyProject Quote Contact  ${Customer_Number}
+    Verify Opportunity Stage Name For The Contact Matches With The Value  Purchasing
+    Verify Store Name On The Opportunity Matches With The Value  104 - Dallas
+    Get The Opportunity Name For The Design Appointment Contact From The Opportunity API Response
+    Verify Customer Number For The Contact On The Opportunity Matches With The Value  ${Customer_Number}
+    ${Quote_Opportunity_Name} =  Get The Opportunity Name For The MyProject Quote Contact From The Opportunity API Response
+    Verify Quote Is Attached To The Opportunity  ${MyProject_QuoteId}  ${Quote_Opportunity_Name}
+
+Validate Opportunity For The Customer With Sample Sale In Salesforce Through API
+    [Arguments]  ${Customer_Number}
+    Get The Opportunity Details For The Customer With Sample Sale  ${Customer_Number}
+    Verify Opportunity Stage Name For The Contact Matches With The Value  Shopping
+    Verify Store Name On The Opportunity Matches With The Value  104 - Dallas
+    Verify Customer Number For The Contact On The Opportunity Matches With The Value  ${Customer_Number}
+    Verify Related Event On The Opportunity Matches With The Value  Sample Sale
+    ${Opportunity_Name} =  Get The Opportunity Name For The MyProject Quote Contact From The Opportunity API Response
+    Verify Sale Is Attached To The Opportunity  ${Opportunity_Name}  ${Customer_Number}
+
 Get The Opportunity Details For The IME Contact
     [Arguments]  ${Customer_Number}
     ${SF_Authorization_Header} =  Get The Salesforce Authorization Token
@@ -51,6 +71,21 @@ Get The Opportunity Details For The Design Appointment Contact
     Status Should Be    200    ${GET_SF_Opportunity_Response}
     Set Test Variable    ${GET_SF_Opportunity_Response}
 
+Get The Opportunity Details For The MyProject Quote Contact
+    [Arguments]  ${Customer_Number}
+    ${SF_Authorization_Header} =  Get The Salesforce Authorization Token
+    ${SF_Opportunity_Contact_Query} =  CATENATE  SEPARATOR=+  q=SELECT  Name,  Id,  StageName,  Project_Customer__r.CUSTOMERNUMBER__c,  Store_Name__r.Name  FROM  Opportunity  WHERE  Project_Customer__r.CUSTOMERNUMBER__c='${Customer_Number}'
+    ${GET_SF_Opportunity_Response} =  Get  url=${SF_Query_URL}  params=${SF_Opportunity_Contact_Query}  headers=${SF_Authorization_Header}  expected_status=any
+    Status Should Be    200    ${GET_SF_Opportunity_Response}
+    Set Test Variable    ${GET_SF_Opportunity_Response}
+
+Get The Opportunity Details For The Customer With Sample Sale
+    [Arguments]  ${Customer_Number}
+    ${SF_Authorization_Header} =  Get The Salesforce Authorization Token
+    ${SF_Opportunity_Contact_Query} =  CATENATE  SEPARATOR=+  q=SELECT  Name,  Id,  StageName,  Project_Customer__r.CUSTOMERNUMBER__c,  Store_Name__r.Name,  Related_Events__c  FROM  Opportunity  WHERE  Project_Customer__r.CUSTOMERNUMBER__c='${Customer_Number}'
+    ${GET_SF_Opportunity_Response} =  Get  url=${SF_Query_URL}  params=${SF_Opportunity_Contact_Query}  headers=${SF_Authorization_Header}  expected_status=any
+    Status Should Be    200    ${GET_SF_Opportunity_Response}
+    Set Test Variable    ${GET_SF_Opportunity_Response}
 
 Verify Opportunity Stage Name For The Contact Matches With The Value
     [Arguments]  ${Expected_Stage_Name}
@@ -71,7 +106,30 @@ Verify Store Name On The Opportunity Matches With The Value
     log  ${Contact_Opportunity_StoreName_SF}
     Run Keyword And Continue On Failure  Should Be Equal As Strings  ${Contact_Opportunity_StoreName_SF}  ${Expected_Store_Name}  ignore_case=True
 
+Verify Quote Is Attached To The Opportunity
+    [Arguments]  ${Quote_Id}  ${Quote_Opportunity_Name}
+    ${SF_Authorization_Header} =  Get The Salesforce Authorization Token
+    ${SF_Opportunity_Quote_Query} =  CATENATE  SEPARATOR=+  q=SELECT  Opportunity.Name,  Contact.CUSTOMERNUMBER__c  FROM  Quote  WHERE  Quote_Id__c='${Quote_Id}'
+    ${GET_SF_Opportunity_Quote_Response} =  Get  url=${SF_Query_URL}  params=${SF_Opportunity_Quote_Query}  headers=${SF_Authorization_Header}  expected_status=any
+    Status Should Be    200    ${GET_SF_Opportunity_Quote_Response}
+    Set Test Variable    ${GET_SF_Opportunity_Quote_Response}
+    Verify Opportunity Name For The Quote Matches With The Value  ${Quote_Opportunity_Name}
+
+Verify Sale Is Attached To The Opportunity
+    [Arguments]  ${Opportunity_Name}  ${Customer_Number}
+    ${SF_Authorization_Header} =  Get The Salesforce Authorization Token
+    ${SF_Sale_Query} =  CATENATE  SEPARATOR=+  q=SELECT  Project__r.Name  FROM  JDA_Sale__c  WHERE  CSCUST__c='${Customer_Number}'
+    ${GET_SF_Sale_Response} =  Get  url=${SF_Query_URL}  params=${SF_Sale_Query}  headers=${SF_Authorization_Header}  expected_status=any
+    ${Opportunity_Name_From_Sale} =  set variable  ${GET_SF_Sale_Response.json()['records'][0]["Project__r"]["Name"]}
+    Run Keyword And Continue On Failure    Should Be Equal As Strings    ${Opportunity_Name_From_Sale}    ${Opportunity_Name}  ignore_case=True
+
 Get The Opportunity Name For The Design Appointment Contact From The Opportunity API Response
+    ${Contact_Opportunity_Name_SF} =  set variable  ${GET_SF_Opportunity_Response.json()['records'][0]["Name"]}
+    log  ${Contact_Opportunity_Name_SF}
+    Set Test Variable     ${Contact_Opportunity_Name_SF}
+    [Return]  ${Contact_Opportunity_Name_SF}
+
+Get The Opportunity Name For The MyProject Quote Contact From The Opportunity API Response
     ${Contact_Opportunity_Name_SF} =  set variable  ${GET_SF_Opportunity_Response.json()['records'][0]["Name"]}
     log  ${Contact_Opportunity_Name_SF}
     Set Test Variable     ${Contact_Opportunity_Name_SF}
@@ -82,6 +140,18 @@ Verify Customer Number For The Contact On The Opportunity Matches With The Value
     ${Contact_Opportunity_CustomerNumber_SF} =  set variable  ${GET_SF_Opportunity_Response.json()['records'][0]["Project_Customer__r"]["CUSTOMERNUMBER__c"]}
     log  ${Contact_Opportunity_CustomerNumber_SF}
     Run Keyword And Continue On Failure  Should Be Equal As Strings  ${Contact_Opportunity_CustomerNumber_SF}  ${Expected_Customer_Number}  ignore_case=True
+
+Verify Opportunity Name For The Quote Matches With The Value
+    [Arguments]  ${Expected_Opportunity_Name}
+    ${Contact_Opportunity_Name_SF} =  set variable  ${GET_SF_Opportunity_Quote_Response.json()['records'][0]["Opportunity"]["Name"]}
+    log  ${Contact_Opportunity_Name_SF}
+    Run Keyword And Continue On Failure  Should Be Equal As Strings  ${Contact_Opportunity_Name_SF}  ${Expected_Opportunity_Name}  ignore_case=True
+
+Verify Related Event On The Opportunity Matches With The Value
+    [Arguments]  ${Expected_Related_Event}
+    ${Contact_Opportunity_RelatedEvent_SF} =  set variable  ${GET_SF_Opportunity_Response.json()['records'][0]["Related_Events__c"]}
+    log  ${Contact_Opportunity_RelatedEvent_SF}
+    Run Keyword And Continue On Failure  Should Be Equal As Strings  ${Contact_Opportunity_RelatedEvent_SF}  ${Expected_Related_Event}  ignore_case=True
 
 
 Validate Opportunity Details Created Through Internal Designer Schedular In Salesforce Through API's for Internal DS

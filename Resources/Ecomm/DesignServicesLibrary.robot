@@ -71,13 +71,14 @@ Update Customer Data And Schedule Appointment In Ecomm Design Appointment
     Add Or Update The Customer Details In The Design Appointment Page  ${Customer_Data_Dict}
     Select Design Appointment InStore And Select Time
     Confirm And Submit The Design Appointment
-    Sleep    10s
+    Sleep    30s
 
 Add Customer Data And Schedule Appointment In Ecomm Design Appointment
     [Arguments]     ${Customer_Data_Dict}
     Navigate To Design Services Schedule Appointment Page
     Add Or Update The Customer Details In The Design Appointment Page  ${Customer_Data_Dict}
-    Select Design Appointment By Designer And InStore And Select Time
+    #Select Design Appointment By Designer And InStore And Select Time
+    Select Design Appointment InStore And Select Time
     Confirm And Submit The Design Appointment
     Sleep    45s
 
