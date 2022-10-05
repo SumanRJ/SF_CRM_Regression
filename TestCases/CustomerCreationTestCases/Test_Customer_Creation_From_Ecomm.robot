@@ -7,9 +7,9 @@ Library               SeleniumLibrary
 Library               BuiltIn
 Library               String
 Library               DateTime
-Resource              ../Resources/Ecomm/EcommLibrary.robot
-Resource              ../Resources/CRM/CRMAPILibrary.robot
-Resource              ../Resources/Salesforce/SalesforceLibrary.robot
+Resource              ../../Resources/Ecomm/EcommLibrary.robot
+Resource              ../../Resources/CRM/CRMAPILibrary.robot
+Resource              ../../Resources/Salesforce/SalesforceLibrary.robot
 
 Suite Setup           Initialize Suite Variables
 Suite Teardown        Cleanup Resources

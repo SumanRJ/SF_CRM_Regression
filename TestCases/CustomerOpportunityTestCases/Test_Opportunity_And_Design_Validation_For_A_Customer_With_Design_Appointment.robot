@@ -1,21 +1,21 @@
 *** Settings ***
 Documentation    Verify All Customer Opportunity And Design Validation Scenarios Through Website Design Appointment
 
-Resource             ../Resources/MyProject/ProjectAPI.robot
-Resource             ../Resources/MyProject/ProjectAreasAPI.robot
-Resource             ../Resources/MyProject/ProjectRoomsAPI.robot
-Resource             ../Resources/MyProject/MyprojectQuoteAPI.robot
-Resource             ../Resources/MyProject/QuoteLineItemsAPI.robot
-Resource             ../Resources/MyProject/ProjectFulfillmentAPI.robot
+Resource             ../../Resources/MyProject/ProjectAPI.robot
+Resource             ../../Resources/MyProject/ProjectAreasAPI.robot
+Resource             ../../Resources/MyProject/ProjectRoomsAPI.robot
+Resource             ../../Resources/MyProject/MyprojectQuoteAPI.robot
+Resource             ../../Resources/MyProject/QuoteLineItemsAPI.robot
+Resource             ../../Resources/MyProject/ProjectFulfillmentAPI.robot
 
-Resource              ../Resources/CRM/CRMAPILibrary.robot
-Resource              ../Resources/Salesforce/SalesforceContactAPI.robot
-Resource              ../Resources/Salesforce/SalesforceDeleteCustomerAPI.robot
-Resource              ../Resources/Ecomm/EcommLibrary.robot
-Resource              ../Resources/Ecomm/DesignServicesLibrary.robot
-Resource              ../Resources/CRM/CRMDesignAppointmentValidations.robot
-Resource              ../Resources/Salesforce/SalesforceDesignAppointmentValidations.robot
-Resource              ../Resources/Salesforce/SalesforceOpportunityAPI.robot
+Resource              ../../Resources/CRM/CRMAPILibrary.robot
+Resource              ../../Resources/Salesforce/SalesforceContactAPI.robot
+Resource              ../../Resources/Salesforce/SalesforceDeleteCustomerAPI.robot
+Resource              ../../Resources/Ecomm/EcommLibrary.robot
+Resource              ../../Resources/Ecomm/DesignServicesLibrary.robot
+Resource              ../../Resources/CRM/CRMDesignAppointmentValidations.robot
+Resource              ../../Resources/Salesforce/SalesforceDesignAppointmentValidations.robot
+Resource              ../../Resources/Salesforce/SalesforceOpportunityAPI.robot
 
 Suite Setup     Intialize Setup
 Suite Teardown  Close All Browsers
@@ -94,8 +94,8 @@ TC3 : Verify Opportunity Validation On MyProject Quote
     ${Project_QuoteId} =  Get Quote Id From The Response  ${Project_Quote_Response}
     Sleep    45 s
     Validate Opportunity For The Customer With MyProject Quote In Salesforce Through API  ${Customer_Number_HO}  ${Project_QuoteId}
-    Delete The Customer From CRM Through Through API  ${Customer_Number_HO}
-    Delete The Customer From Salesforce Through API  ${Customer_Number_HO}
+    #Delete The Customer From CRM Through Through API  ${Customer_Number_HO}
+    #Delete The Customer From Salesforce Through API  ${Customer_Number_HO}
 
 TC4: Verify Opportunity For A Contact With A Sample Sale
     [Documentation]  Create a Sample sale through API  and validate project opportunity generated with stage as shopping.

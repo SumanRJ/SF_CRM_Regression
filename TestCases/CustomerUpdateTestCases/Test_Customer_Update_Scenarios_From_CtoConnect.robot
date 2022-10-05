@@ -1,13 +1,13 @@
 *** Settings ***
 Documentation    Verify All Customer Update Scenarios Through Website CtoConnect
 
-Resource              ../Resources/CRM/CRMAPILibrary.robot
-Resource              ../Resources/Salesforce/SalesforceContactAPI.robot
-Resource              ../Resources/Salesforce/SalesforceDeleteCustomerAPI.robot
-Resource              ../Resources/MyProject/MyProjectCommonFunctions.robot
-Resource              ../PageObjects/MyProjectPageObjects/CustomerOverviewPage.robot
-Resource              ../Resources/Ecomm/EcommLibrary.robot
-Resource    ../Resources/Ecomm/CtoConnectLibrary.robot
+Resource              ../../Resources/CRM/CRMAPILibrary.robot
+Resource              ../../Resources/Salesforce/SalesforceContactAPI.robot
+Resource              ../../Resources/Salesforce/SalesforceDeleteCustomerAPI.robot
+Resource              ../../Resources/MyProject/MyProjectCommonFunctions.robot
+Resource              ../../PageObjects/MyProjectPageObjects/CustomerOverviewPage.robot
+Resource              ../../Resources/Ecomm/EcommLibrary.robot
+Resource              ../../Resources/Ecomm/CtoConnectLibrary.robot
 
 Suite Setup     Intialize Setup
 #Suite Teardown  Close All Browsers

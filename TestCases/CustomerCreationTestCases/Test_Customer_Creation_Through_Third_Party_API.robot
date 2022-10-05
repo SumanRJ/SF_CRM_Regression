@@ -2,9 +2,9 @@
 
 Documentation    Verify Customer Created Through Third Party Pickup Is Validated In CRM And SF
 
-Resource    ../Resources/Salesforce/SalesforceContactAPI.robot
-Resource    ../Resources/CRM/CRMAPILibrary.robot
-Resource    ../Resources/Salesforce/SalesforceDeleteCustomerAPI.robot
+Resource    ../../Resources/Salesforce/SalesforceContactAPI.robot
+Resource    ../../Resources/CRM/CRMAPILibrary.robot
+Resource    ../../Resources/Salesforce/SalesforceDeleteCustomerAPI.robot
 
 
 *** Variables ***
