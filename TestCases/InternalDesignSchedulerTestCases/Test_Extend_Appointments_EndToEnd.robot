@@ -30,8 +30,8 @@ Suite Teardown        Close All Browsers
 
 ${BROWSER}                                     Chrome
 ${Internal_Design_Scheduler_URL}               http://fd-dcwappdev.floordecor.com:8080/design-scheduler/
-${Internal_Design_Scheduler_Username}          #inputUsername
-${Internal_Design_Scheduler_Password}          #inputPassword
+${Internal_Design_Scheduler_Username}          SR079155
+${Internal_Design_Scheduler_Password}          MyFloor&Decor@2022
 ${MY_Project_Store}                            117
 
 
@@ -50,11 +50,11 @@ Verify Extend And Reschedule Virtual Appoinment Through Internal Designer Schedu
     Validate The Customer Contact Details Created Through Internal Designer Schedular In Salesforce Through API's for Internal DS   ${Customer_Number_CRM}
     Validate Opportunity Details Created Through Internal Designer Schedular In Salesforce Through API's for Internal DS    ${Customer_Number_CRM}
     Validate Design Appointment Details Created Through Internal Designer Schedular In Salesforce Through API for Internal DS    ${Customer_Number_CRM}  v
-    Sleep    30 s
-    Search For An Appointment  ${Cust_Email_Id_InternalDS}
-    Extend Appointment      In-Store
-    Validate Opportunity Details Created Through Internal Designer Schedular In Salesforce Through API's for Internal DS    ${Customer_Number_CRM}
-    Validate Design Appointment Details Created Through Internal Designer Schedular In Salesforce Through API for Internal DS    ${Customer_Number_CRM}  s
+#    Sleep    30 s
+#    Search For An Appointment  ${Cust_Email_Id_InternalDS}
+#    Extend Appointment      In-Store
+#    Validate Opportunity Details Created Through Internal Designer Schedular In Salesforce Through API's for Internal DS    ${Customer_Number_CRM}
+#    Validate Design Appointment Details Created Through Internal Designer Schedular In Salesforce Through API for Internal DS    ${Customer_Number_CRM}  s
 
 Verify Extend And Reschedule Virtual Appoinment Through Internal Designer Scheduler For Pro
     [Documentation]  Extend and Reschedule Virtual approinment to In Store for a Pro Through Internal Designer Scheduler and verify the details in CRM and Salesforce Through API's
