@@ -6,6 +6,7 @@ Resource              ../../Resources/Ecomm/EcommLibrary.robot
 Resource              ../../Resources/CRM/CRMAPILibrary.robot
 Resource              ../../Resources/Salesforce/SalesforceContactAPI.robot
 Resource              ../../Resources/Salesforce/SalesforceDeleteCustomerAPI.robot
+Library               Collections
 
 Suite Setup           Initialize Suite Variables
 Suite Teardown        Cleanup Resources
@@ -89,17 +90,33 @@ Verify Customer Updates For Pro Contact With Email Opt Out
     Delete The Customer From Salesforce Through API    ${Customer_Number_Pro}
     Delete The Customer From CRM Through Through API  ${Customer_Number_Pro}
 
+Verify Customer Updates For Homeowner Contact To Pro With Email Opt In
+    [Documentation]  Existing customer is available in CRM/SF with customer type as Homeowner and email opted in.
+                     ...  Now create on ecomm update first name, last name, email id, contact number, email optin flag to false and validate updates in CRM/SF
+    [Tags]    test_homeownertopro
+
+    Initialize Test Data  Homeowner_To_Pro
+    Open The Staging Ecomm
+    Register A Customer From Account Registration Page  ${Cust_Data_Create_Dict}
+    ${Customer_Number} =  Get The Customer Number From Account Overview Page
+    Update Personal Details For The Customer On The Account Overview Page  ${Cust_Data_Update_Dict}
+    Logout From Ecomm
+    Make A Get Request To The ES CRM API To Get The Customer Contact Details    ${Customer_Number}
+    Validate The Customer Data In CRM After The Customer Is Updated In Ecomm Account Overview Page  ${Cust_Data_Update_Dict}
+    Validate The Customer Data In SF After The Customer Is Updated In Ecomm Account Overview Page  ${Customer_Number}  ${Cust_Data_Update_Dict}
+    Delete The Customer From Salesforce Through API    ${Customer_Number}
+    Delete The Customer From CRM Through Through API  ${Customer_Number}
 
 *** Keywords ***
 
 Initialize Test Data
     [Documentation]  Create Test Data For All Customer Update Scenarios In WebSite Design Appointment
-    [Arguments]     ${Customer_Type}
+    [Arguments]     ${Scenario}
 
     ${Timestamp} =  Evaluate    '{dt.month}{dt.day}{dt.year}{dt.hour}{dt.minute}{dt.second}'.format(dt=datetime.datetime.now())    modules=datetime
     log  ${Timestamp}
 
-    IF  '${Customer_Type}' == 'Homeowner_OptIn'
+    IF  '${Scenario}' == 'Homeowner_OptIn'
         ${Cust_First_Name} =  Catenate	SEPARATOR=	testFN
         ${Cust_Last_Name} =  Catenate	SEPARATOR=  testLN
         ${Cust_Email_Id} =  Catenate	    SEPARATOR=@  testfnts${Timestamp}  test.com
@@ -145,7 +162,7 @@ Initialize Test Data
         Set Test Variable    ${Cust_Data_Update_Dict}
     END
 
-    IF  '${Customer_Type}' == 'Homeowner_OptOut'
+    IF  '${Scenario}' == 'Homeowner_OptOut'
         ${Cust_First_Name} =  Catenate	SEPARATOR=	testFN
         ${Cust_Last_Name} =  Catenate	SEPARATOR=  testLN
         ${Cust_Email_Id} =  Catenate	    SEPARATOR=@  testfnts${Timestamp}  test.com
@@ -191,7 +208,7 @@ Initialize Test Data
         Set Test Variable    ${Cust_Data_Update_Dict}
     END
 
-    IF  '${Customer_Type}' == 'Pro_OptIn'
+    IF  '${Scenario}' == 'Pro_OptIn'
         ${Cust_First_Name} =  Catenate	SEPARATOR=	testFN
         ${Cust_Last_Name} =  Catenate	SEPARATOR=  testLN
         ${Cust_Email_Id} =  Catenate	    SEPARATOR=@  testfnts${Timestamp}  test.com
@@ -237,7 +254,7 @@ Initialize Test Data
         Set Test Variable    ${Cust_Data_Update_Dict}
     END
 
-    IF  '${Customer_Type}' == 'Pro_OptOut'
+    IF  '${Scenario}' == 'Pro_OptOut'
         ${Cust_First_Name} =  Catenate	SEPARATOR=	testFN
         ${Cust_Last_Name} =  Catenate	SEPARATOR=  testLN
         ${Cust_Email_Id} =  Catenate	    SEPARATOR=@  testfnts${Timestamp}  test.com
@@ -279,6 +296,50 @@ Initialize Test Data
                              ...    Zipcode         ${Cust_Zipcode}
                              ...    Password        ${Cust_Password}
                              ...    CompanyName     ${Cust_CompanyName_Updated}
+
+        Set Test Variable    ${Cust_Data_Update_Dict}
+    END
+
+    IF  '${Scenario}' == 'Homeowner_To_Pro'
+        ${Cust_First_Name} =  Catenate	SEPARATOR=	testFN
+        ${Cust_Last_Name} =  Catenate	SEPARATOR=  testLN
+        ${Cust_Email_Id} =  Catenate	    SEPARATOR=@  testfnts${Timestamp}  test.com
+        ${Cust_Password} =  Catenate	    SEPARATOR=  TestAutomation123!
+        ${Cust_CustType} =  Catenate	    SEPARATOR=  Homeowner
+        ${Cust_Marketing_Opt_In} =  convert to boolean  True
+
+        &{Cust_Data_Create_Dict} =  Create Dictionary
+                             ...    FirstName       ${Cust_First_Name}
+                             ...    LastName        ${Cust_Last_Name}
+                             ...    Email           ${Cust_Email_Id}
+                             ...    Password        ${Cust_Password}
+                             ...    CustomerType    ${Cust_CustType}
+                             ...    EmailOptIn      ${Cust_Marketing_Opt_In}
+
+        Set Test Variable    ${Cust_Data_Create_Dict}
+
+        ${Cust_PhoneNumber} =  Generate Random String    length=7  chars=[NUMBERS]
+        ${Cust_HomeStore} =  Set Variable  241
+        ${Cust_Address1} =    Set Variable  11900 Research Rd
+        ${Cust_City} =  Set Variable  Frisco
+        ${Cust_State} =  Set Variable  Texas
+        ${Cust_Zipcode} =  Set Variable  75033
+        ${Cust_CustType_Updated} =  Set Variable  Pro
+
+        &{Cust_Data_Update_Dict} =  Create Dictionary
+                             ...    FirstName       ${Cust_First_Name}
+                             ...    LastName        ${Cust_Last_Name}
+                             ...    Email           ${Cust_Email_Id}
+                             ...    CustomerType    ${Cust_CustType_Updated}
+                             ...    EmailOptIn      ${Cust_Marketing_Opt_In}
+                             ...    PhoneNumber     972${Cust_PhoneNumber}
+                             ...    HomeStore       ${Cust_HomeStore}
+                             ...    Address1        ${Cust_Address1}
+                             ...    City            ${Cust_City}
+                             ...    State           ${Cust_State}
+                             ...    Zipcode         ${Cust_Zipcode}
+                             ...    Password        ${Cust_Password}
+                             ...    CompanyName     ${Cust_Last_Name} no assigned company
 
         Set Test Variable    ${Cust_Data_Update_Dict}
     END
