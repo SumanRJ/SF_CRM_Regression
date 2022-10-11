@@ -68,10 +68,14 @@ Click on Schedule By Designer Internal DS
 
 Schedule By Date - Select Appointment Type as
     [Arguments]     ${Appointment_Type}
+    Click Element    ${Select_Appointment_Type_ByDate}
+    Sleep    2s
     Select From List By Label    ${Select_Appointment_Type_ByDate}      ${Appointment_Type}
 
 Schedule By Designer - Select Appointment Type as
     [Arguments]     ${Appointment_Type}
+    Click Element    ${Select_Appointment_Type_ByDesigner}
+    Sleep    2s
     Select From List By Label    ${Select_Appointment_Type_ByDesigner}      ${Appointment_Type}
 
 Schedule By Date - Select Time Slot And Duration
