@@ -51,17 +51,12 @@ pipeline {
     post{
         success{
             bitbucketStatusNotify(buildState: 'SUCCESSFUL', buildKey: env.buildKey, credentialsId: env.bitbucketNotifierCredentialsId, commitId: env.GIT_COMMIT, repoSlug: env.repoSlug)
-            office365ConnectorSend message: "Jenkins Salesforce Regression Automated Tests Passed", status: 'TESTS PASSED', webhookUrl: env.teamsWebhookUrl, color: '#FF0000'
+            office365ConnectorSend message: "Jenkins Salesforce Regression Automated Tests Passed", status: 'TESTS PASSED', webhookUrl: env.teamsWebhookUrl, color: '#00A300'
         }
 
         failure{
             bitbucketStatusNotify(buildState: 'FAILED', buildKey: env.buildKey, credentialsId: env.bitbucketNotifierCredentialsId, commitId: env.GIT_COMMIT, repoSlug: env.repoSlug)
             office365ConnectorSend message: "Jenkins Salesforce Regression Automated Tests Failed", status: 'TESTS FAILED', webhookUrl: env.teamsWebhookUrl, color: '#FF0000'
-        }
-        always {
-            emailext body: '${currentBuild.currentResult}: Job ${env.JOB_NAME}\nSalesforce Regression Automated Test Results can be found here: ${env.BUILD_URL}',
-            subject: '[${currentBuild.currentResult}] Salesforce Regression Automated Tests',
-            to: 'conrad.spear@flooranddecor.com'
         }
     }
 }
