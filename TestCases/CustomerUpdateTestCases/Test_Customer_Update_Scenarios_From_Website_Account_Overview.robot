@@ -339,7 +339,7 @@ Initialize Test Data
                              ...    State           ${Cust_State}
                              ...    Zipcode         ${Cust_Zipcode}
                              ...    Password        ${Cust_Password}
-                             ...    CompanyName     ${Cust_Last_Name} no assigned company
+                             ...    CompanyName     ${Cust_Last_Name} household
 
         Set Test Variable    ${Cust_Data_Update_Dict}
     END

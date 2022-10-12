@@ -16,7 +16,7 @@ ${Request_Catalog_Link}                     link:Request a Catalog
 
 *** Keywords ***
 Open The Ecomm App On The Chrome Browser
-    OPEN BROWSER  ${ECOMM_URL}  ${BROWSER}    options=add_argument("--disable-popup-blocking"); add_argument("--disable-notifications"); add_argument("--disable-infobars"); add_argument("--disable-geolocation"); add_experimental_option('excludeSwitches', ['enable-logging'])
+    OPEN BROWSER  ${ECOMM_URL}  ${BROWSER}    options=add_argument("--disable-popup-blocking"); add_argument("--disable-notifications"); add_argument("--disable-infobars"); add_argument("--disable-geolocation"); add_argument("--no-sandbox"); add_experimental_option('excludeSwitches', ['enable-logging']);
     MAXIMIZE BROWSER WINDOW
 
 Click Accept Cookies On The Ecomm Site
@@ -42,7 +42,8 @@ Enter The SKU Number In The Search To Add The Item In the Cart
 
 
 Click On The Sku Item
-    Click Element    css=.b-result_products-item_link
+    #Click Element    css=.b-result_products-item_link
+    Press Keys   None  RETURN
     
 Scroll To Newsletter Signup
     HomePage.Scroll To Element    ${Newsletter_FirstName_Text}

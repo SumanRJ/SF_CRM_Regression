@@ -90,7 +90,7 @@ Validate The Contractor Data In SF After The Contractor Is Created Through Custo
     Verify Customer PhoneNumber From Response Matches With  ${Cust_Data_Dict['PhoneNumber']}
     Verify Customer Type From Response And Verify Value Matches With    ${Cust_Data_Dict['CustomerType']}
     Verify Customer Marketing Email Opt In Value From Response And Verify The Value Matches With  ${Customer_Number}    ${Cust_Data_Dict['EmailOptIn']}
-    Verify Customer Company Name From Response And Verify Value Matches With    ${Cust_Data_Dict['CompanyName']}
+    Verify Contractor Company Name From Response And Verify Value Matches With    ${Cust_Data_Dict['CompanyName']}
     Verify Customer Origin System From Response And Verify Value Matches With    ${Cust_Data_Dict['OriginSystem']}
     Verify Customer Primary Store Number Value From Response And Verify The Value Matches With    ${Cust_Data_Dict['PrimaryStore']}
     Verify Contact Lead Flag From The Response And Verify The Value Matches With   ${Cust_Data_Dict['LeadFlag']}
