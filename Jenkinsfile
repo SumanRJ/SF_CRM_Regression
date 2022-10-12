@@ -41,7 +41,7 @@ pipeline {
                     }
             steps{
                 container('robot-selenium-chrome-standalone'){
-                    sh "robot -d Results --variable Browser:headlesschrome TestCases/*.robot TestCases/**/*.robot "
+                    sh "robot -d Results --variable Browser:headlesschrome --include test_homeowner .\TestCases\CustomerCreationTestCases\Test_Customer_Creation_From_Ecomm_Through_Catalog_Request.robot "
                 }
             }
             post {
