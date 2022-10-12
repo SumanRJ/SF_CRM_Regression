@@ -60,5 +60,10 @@ pipeline {
         failure{
             bitbucketStatusNotify(buildState: 'FAILED', buildKey: env.buildKey, credentialsId: env.bitbucketNotifierCredentialsId, commitId: env.GIT_COMMIT, repoSlug: env.repoSlug)
         }
+        always {
+            emailext body: '${currentBuild.currentResult}: Job ${env.JOB_NAME}\nSalesforce Regression Automated Test Results can be found here: ${env.BUILD_URL}',
+            subject: '[${currentBuild.currentResult}] Salesforce Regression Automated Tests',
+            to: 'conrad.spear@flooranddecor.com'
+        }
     }
 }
