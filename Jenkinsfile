@@ -41,7 +41,7 @@ pipeline {
                     }
             steps{
                 container('robot-selenium-chrome-standalone'){
-                    sh "robot ${params.robotOptions} -d test-results --variable Browser:headlesschrome TestCases/*.robot TestCases/**/*.robot "
+                    sh "robot ${params.robotOptions} -d test-results --variable Browser:headlesschrome TestCases/**/*.robot "
                 }
             }
             post {
