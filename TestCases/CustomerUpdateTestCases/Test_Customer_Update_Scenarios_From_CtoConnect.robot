@@ -26,7 +26,7 @@ TC1: Verify Customer Update From Ecomm Through CtoConnect-Scenario 1
     [Documentation]  Existing customer is available in CRM/SF with customer type as Pro and email opted in.
     ...  Now through Ctoconnect,using same email id  select customer type as Homeowner and email flag as optout.
     ...  Make sure First name and last name is different from SF data. Validate in CRM/SF that contact with email id is updated only with email optout.
-    [Tags]  Scenario_1
+    [Tags]  Scenario_1 c_to_connect
     Initialize Test Data  Scenario_1
     #${Customer_Number_Pro} =    Create A New Customer On MyProject   ${Cust_Data_Create_Dict}
     #${Customer_Number_Pro} =  Set Variable  910007345

@@ -26,7 +26,7 @@ ${ECOMM_URL}                                   https://storefront:***REMOVED_ECO
 *** Test Cases ***
 Verify Customer Registration As Homeowner In Cto Connect
     [Documentation]  Register a new customer as homeowner and verify the details in CRM and Salesforce Through API's
-    [Tags]    test_homeowner
+    [Tags]    test_homeowner c_to_connect
 
     Initialize Test Data Homeowner
     Register A Customer On Cto Connect As  "Homeowner"
@@ -42,7 +42,7 @@ Verify Customer Registration As Homeowner In Cto Connect
 
 Verify Customer Registration As Pro In Cto Connect
     [Documentation]  Register a new customer as Pro and verify the details in CRM and Salesforce Through API's
-    [Tags]    test_pro
+    [Tags]    test_pro c_to_connect
     
     Initialize Test Data Pro
     Register A Customer On Cto Connect As  "Pro"
