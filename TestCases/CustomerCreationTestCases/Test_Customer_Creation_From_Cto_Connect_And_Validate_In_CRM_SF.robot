@@ -1,6 +1,5 @@
 *** Settings ***
 
-Force Tags  c_to_connect
 
 Documentation    Verify Customer Registered From Cto Connect Is Validated In Both CRM and Salesforce Through API's
 Library               RequestsLibrary
@@ -17,6 +16,7 @@ Resource              ../../Resources/Salesforce/SalesforceDeleteCustomerAPI.rob
 
 Test Setup           Open Cto Connect App
 Test Teardown        Close All Browsers
+Force Tags              c_to_connect
 
 *** Variables ***
 

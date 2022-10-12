@@ -1,6 +1,5 @@
 *** Settings ***
 
-Force Tags  c_to_connect
 
 Documentation    Verify All Customer Update Scenarios Through Website CtoConnect
 
@@ -14,6 +13,7 @@ Resource              ../../Resources/Ecomm/CtoConnectLibrary.robot
 
 Suite Setup     Intialize Setup
 #Suite Teardown  Close All Browsers
+Force Tags              c_to_connect
 
 *** Variables ***
 ${My_Project_URL}           https://myproject-qa.app-dev.floordecor.com/login
