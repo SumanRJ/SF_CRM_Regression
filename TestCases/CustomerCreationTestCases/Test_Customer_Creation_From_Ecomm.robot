@@ -20,6 +20,8 @@ ${DEV_Salesforce_URL}                          https://flooranddecor--devint.my.
 ${BROWSER}                                     Chrome
 ${ECOMM_URL}                                   https://staging-web-flooranddecor.demandware.net/
 ${SF_USERNAME}                                 suman.juvvadi@flooranddecor.com
+${URL}                                         https://www.google.com
+${CHROMEDRIVER_PATH}                           /usr/local/bin/chromedriver
 
 
 
@@ -56,6 +58,13 @@ Verify Customer Registration As Pro In Ecomm
 
 
 *** Keywords ***
+
+Open Website
+    ${chrome_options}=  Evaluate  sys.modules['selenium.webdriver'].ChromeOptions()  sys, selenium.webdriver
+    Call Method    ${chrome_options}    add_argument    --no-sandbox
+    Call Method    ${chrome_options}    add_argument    --headless
+    Open Browser    ${URl}    chrome    options=${chrome_options}      executable_path=${CHROMEDRIVER_PATH}
+
 
 Initialize Test Data
     [Arguments]  ${Customer_Type}
