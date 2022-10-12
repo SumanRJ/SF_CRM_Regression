@@ -42,7 +42,8 @@ Enter The SKU Number In The Search To Add The Item In the Cart
 
 
 Click On The Sku Item
-    Click Element    css=.b-result_products-item_link
+    #Click Element    css=.b-result_products-item_link
+    Press Keys   None  RETURN
     
 Scroll To Newsletter Signup
     HomePage.Scroll To Element    ${Newsletter_FirstName_Text}
