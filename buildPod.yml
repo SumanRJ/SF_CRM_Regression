@@ -1,0 +1,40 @@
+#Make sure each container has consistent config values -- same order image, name, etc
+apiVersion: v1
+kind: Pod
+metadata:
+  labels:
+    label: builder
+spec:
+  containers:
+    - command:
+        - sleep
+      args:
+        - 999999
+      image: fdazregistry.azurecr.io/floordecor/testers/robot-selenium-chrome-standalone:latest
+      imagePullPolicy: IfNotPresent
+      name: robot-selenium-chrome-standalone
+      resources:
+        limits: {}
+        requests:
+          memory: 4096Mi
+          cpu: 2000m
+      securityContext:
+        privileged: false
+      tty: true
+      volumeMounts:
+        - mountPath: /root/.docker
+          name: docker-credentials-path
+        - mountPath: /home/jenkins/agent
+          name: workspace-volume
+
+  imagePullSecrets:
+    - name: azure-registry-credentials
+  volumes:
+    - name: docker-credentials-path
+      secret:
+        defaultMode: 420
+        secretName: azure-registry-credentials-opaque
+    - hostPath:
+        path: /tmp/docker/cache
+        type: DirectoryOrCreate
+      name: docker-cache
