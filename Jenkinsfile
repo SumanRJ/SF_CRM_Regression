@@ -19,7 +19,7 @@ pipeline {
     parameters {
         choice(name: 'SITE_ENV', choices: ['dev', 'qa'], description: 'Will change the base url for the targeted environment')
         string(name: 'robotOptions', defaultValue: '', description: 'Options for robot cli')
-        string(name: 'testsToRun', defaultValue: 'MyProject/Tests/*.robot', description: 'File pattern(s) for robot to run over')
+        string(name: 'testsToRun', defaultValue: 'TestCases/**/*.robot', description: 'File pattern(s) for robot to run over')
     }
 
     stages {
@@ -41,7 +41,7 @@ pipeline {
                     }
             steps{
                 container('robot-selenium-chrome-standalone'){
-                    sh "robot ${params.robotOptions} -d test-results --variable Browser:headlesschrome TestCases/**/*.robot "
+                    sh "robot ${params.robotOptions} -d test-results --variable Browser:headlesschrome ${params.testsToRun} "
                 }
             }
             post {
