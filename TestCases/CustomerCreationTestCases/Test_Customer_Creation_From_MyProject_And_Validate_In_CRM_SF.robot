@@ -1,11 +1,11 @@
 *** Settings ***
 Documentation    Verify Customer Registered From MyProject Is Validated In Both CRM and Salesforce Through API's
 
-Resource              ../Resources/CRM/CRMAPILibrary.robot
-Resource              ../Resources/Salesforce/SalesforceContactAPI.robot
-Resource              ../Resources/Salesforce/SalesforceDeleteCustomerAPI.robot
-Resource              ../Resources/MyProject/MyProjectCommonFunctions.robot
-Resource              ../PageObjects/MyProjectPageObjects/CustomerOverviewPage.robot
+Resource              ../../Resources/CRM/CRMAPILibrary.robot
+Resource              ../../Resources/Salesforce/SalesforceContactAPI.robot
+Resource              ../../Resources/Salesforce/SalesforceDeleteCustomerAPI.robot
+Resource              ../../Resources/MyProject/MyProjectCommonFunctions.robot
+Resource              ../../PageObjects/MyProjectPageObjects/CustomerOverviewPage.robot
 
 Test Setup      Open The MyProject App
 Test Teardown   Close The MyProject App

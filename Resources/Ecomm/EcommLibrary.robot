@@ -100,6 +100,20 @@ Update The Customer On The Account Overview Page
     AccountOverviewPage.Click Save Account Button
     Check If Customer Is On Account Overview Page
 
+Update Personal Details For The Customer On The Account Overview Page
+    [Arguments]  ${Cust_Data_Dict}
+    AccountOverviewPage.Enter Customer First Name    ${Cust_Data_Dict['FirstName']}
+    AccountOverviewPage.Enter Customer Last Name   ${Cust_Data_Dict['LastName']}
+    AccountOverviewPage.Enter Customer Phone Number  ${Cust_Data_Dict['PhoneNumber']}
+    AccountOverviewPage.Enter Customer Address1  ${Cust_Data_Dict['Address1']}
+    AccountOverviewPage.Enter Customer City  ${Cust_Data_Dict['City']}
+    AccountOverviewPage.Enter Customer State  ${Cust_Data_Dict['State']}
+    AccountOverviewPage.Enter Customer ZipCode  ${Cust_Data_Dict['Zipcode']}
+    AccountOverviewPage.Enter Customer Home Store  ${Cust_Data_Dict['HomeStore']}
+    AccountOverviewPage.Select Customer Type As  ${Cust_Data_Dict['CustomerType']}
+    AccountOverviewPage.Click Save Account Button
+    Check If Customer Is On Account Overview Page
+
 Get The Customer Number From Account Overview Page
     [Documentation]    Returns The Customer Number From The Account Overview Page In Ecomm
     Check If Customer Is On Account Overview Page
