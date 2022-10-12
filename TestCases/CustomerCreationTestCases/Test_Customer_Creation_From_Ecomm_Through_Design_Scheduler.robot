@@ -69,10 +69,10 @@ TC3: Verify Customer Contact Creation Through Contractor Section From Design App
     Add A Contractor For The Customer Through Ecomm Design Services And Schedule Appointment  ${Cust_Data_Create_Dict}  ${Contractor_Data_Dict}
     Validate The Contractor Data In CRM After The Contractor Is Created Through Customer Ecomm Design Appointment  ${Contractor_Data_Dict}
     Validate The Contractor Data In SF After The Contractor Is Created Through Customer Ecomm Design Appointment  ${Contractor_Number}  ${Contractor_Data_Dict}
-    Delete The Customer From CRM Through Through API    ${Customer_Number_HO}
-    Delete The Customer From Salesforce Through API    ${Customer_Number_HO}
-    Delete The Customer From CRM Through Through API    ${Contractor_Number}
-    Delete The Customer From Salesforce Through API    ${Contractor_Number}
+    #Delete The Customer From CRM Through Through API    ${Customer_Number_HO}
+    #Delete The Customer From Salesforce Through API    ${Customer_Number_HO}
+    #Delete The Customer From CRM Through Through API    ${Contractor_Number}
+    #Delete The Customer From Salesforce Through API    ${Contractor_Number}
 
     
 *** Keywords ***

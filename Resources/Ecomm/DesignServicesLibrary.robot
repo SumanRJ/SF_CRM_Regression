@@ -118,7 +118,7 @@ Add A Contractor For The Customer Through Ecomm Design Services And Schedule App
     Enter Contractor Details In The Project Details Page  ${Contractor_Data_Dict}
     Click Next To Confirm The Details
     Click On Confirm And Submit To Confirm The Appointment
-    Sleep    30 seconds
+    Sleep    45 seconds
 
 Enter Contractor Details In The Project Details Page
     [Arguments]  ${Contractor_Data_Dict}
