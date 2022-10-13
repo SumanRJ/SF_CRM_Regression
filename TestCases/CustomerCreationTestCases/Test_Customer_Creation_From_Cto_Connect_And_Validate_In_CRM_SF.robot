@@ -7,11 +7,11 @@ Library               SeleniumLibrary
 Library               BuiltIn
 Library               String
 Library               DateTime
-Resource              ../Resources/Ecomm/EcommLibrary.robot
-Resource              ../Resources/Ecomm/CtoConnectLibrary.robot
-Resource              ../Resources/CRM/CRMAPILibrary.robot
-Resource              ../Resources/Salesforce/SalesforceContactAPI.robot
-Resource              ../Resources/Salesforce/SalesforceDeleteCustomerAPI.robot
+Resource              ../../Resources/Ecomm/EcommLibrary.robot
+Resource              ../../Resources/Ecomm/CtoConnectLibrary.robot
+Resource              ../../Resources/CRM/CRMAPILibrary.robot
+Resource              ../../Resources/Salesforce/SalesforceContactAPI.robot
+Resource              ../../Resources/Salesforce/SalesforceDeleteCustomerAPI.robot
 
 Test Setup           Open Cto Connect App
 Test Teardown        Close All Browsers

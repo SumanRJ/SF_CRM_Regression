@@ -2,6 +2,7 @@
 Documentation       Homepage after the user has logged in
 Library             SeleniumLibrary
 Library             String
+Library             DateTime
 
 *** Variables ***
 ${Schedule_Availabilty}                 css:div[id='Schedule Availability']
@@ -14,7 +15,6 @@ ${Calendar_Button_ByDate}               xpath:(//button[@class='btn btn-default'
 ${Calendar_Button_ByDesigner}           xpath:(//button[@class='btn btn-default'])[2]
 ${Date_For_Appointment_ByDate}          xpath:(//*[@class='btn btn-default btn-sm'])[28]
 ${Date_For_Appointment_ByDesigner}      xpath:(//*[@class='btn btn-default btn-sm'])[30]
-${Date_For_Appointment}                 xpath:(//*[@class='btn btn-sm btn-info uib-datepicker-current ng-binding'])[1]
 ${Time_Slot_ByDate}                     xpath://*[@id='time-select']
 ${Time_Slot_ByDesigner}                 xpath://*[@id='time-select2']
 ${Appointment_Duration_ByDate}          xpath://*[@id='duration-select']
@@ -47,6 +47,14 @@ ${Search_Field}                         xpath://input[@id='searchBoxInputText']
 ${Details_Button}                       xpath://button[contains(text(),'Details')]
 ${Cancel_Button}                        xpath://button[@id='cancel-app']
 ${Confirm_Button}                       xpath://button[@id="confirm-remove-app"]
+${Extend_Button}                        xpath://button[@id='reschedule-app']
+${Update_Calendar_Button}               xpath://button[@class='btn btn-default']
+${UpdateDate_For_Appointment_ByDate}    xpath:(//*[@class='btn btn-default btn-sm'])[32]
+${UpdateTime_Slot}                      xpath://*[@id='rs-time-select']
+${Update_Duration}                      xpath://*[@id='rs-duration-select']
+${Update_Submit_Button}                 xpath://*[@id='rs-submit-btn']
+${Update_Designer}                      xpath://*[@id='rs-designer-select']
+
 
 
 *** Keywords ***
@@ -108,10 +116,10 @@ Schedule By Designer - Select A Designer
 
 Schedule By Date - Fill Out The Schedule Form For A New Homeowner
     [Arguments]     ${First_Name}               ${Last_Name}        ${Phone_Number}         ${Email_Id}
-    Input Text      ${First_Name_Field_ByDate}         ${First_Name}
-    Input Text      ${Last_Name_Field_ByDate}          ${Last_Name}
-    Input Text      ${Phone_Number_Field_ByDate}       ${Phone_Number}
-    Input Text      ${Email_Field_ByDate}              ${Email_Id}
+    Internal DS - Enter Customer FirstName      ${First_Name}
+    Internal DS - Enter Customer LastName       ${Last_Name}
+    Internal DS - Enter Phone Number            ${Phone_Number}
+    Internal DS - Enter Email Field             ${Email_Id}
     Select From List By Value    ${Customer_Type_ByDate}           string:Homeowner
     Sleep    2
     Click Button    ${Next_Button}
@@ -247,16 +255,16 @@ Schedule By Designer - Fill Out The Schedule Form For A New Pro In Home Appointm
     Click Button    ${Submit_Button}
     Sleep    2
 
-Click on Search field
-    Click Element    ${Search_Field}
-    Sleep    2s
-
-Enter Homepage Customer Email
+ Enter Homepage Customer Email
     [Arguments]  ${Cust_Email_Id_InternalDS}
     Input Text  ${Search_Field}     ${Cust_Email_Id_InternalDS}
     Sleep    2s
 
-Submit Search Button
+ Click on Search field
+    Click Element    ${Search_Field}
+    Sleep    2s
+
+ Submit Search Button
     Press Keys  ${Search_Field}  RETURN
     Sleep    2s
 
@@ -271,3 +279,43 @@ Click Cancel Button
 Click Confirm Button
     Click Button    ${Confirm_Button}
     Sleep    2
+
+Click Next Button
+    Click Button    ${Next_Button}
+
+Click Extend Reschedule Button
+    Click Button    ${Extend_Button}
+
+Update Appointment Type
+    [Arguments]     ${Appointment_Type}
+    Select From List By Label       ${Select_Appointment_Type_ByDate}       ${Appointment_Type}
+
+Update Date Time Slot And Duration
+    Click Element       ${Update_Calendar_Button}
+    Sleep    5s
+    Click Button        ${UpdateDate_For_Appointment_ByDate}
+    Sleep    5s
+    Select From List By Index       ${UpdateTime_Slot}      1
+    Sleep    2s
+    Select From List By Label       ${Update_Duration}    30 minutes
+    Sleep    2s
+    Select From List By Label       ${Update_Designer}      Celeste Ousley
+
+Click Submit Button
+    Click Button    ${Update_Submit_Button}
+
+Internal DS - Enter Customer FirstName
+    [Arguments]     ${First_Name}
+    Input Text    ${First_Name_Field_ByDate}         ${First_Name}
+
+Internal DS - Enter Customer LastName
+    [Arguments]     ${Last_Name}
+    Input Text      ${Last_Name_Field_ByDate}          ${Last_Name}
+
+Internal DS - Enter Phone Number
+    [Arguments]     ${Phone_Number}
+    Input Text      ${Phone_Number_Field_ByDate}       ${Phone_Number}
+
+Internal DS - Enter Email Field
+    [Arguments]     ${Email_Id}
+    Input Text      ${Email_Field_ByDate}              ${Email_Id}

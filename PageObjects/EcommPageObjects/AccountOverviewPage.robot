@@ -27,6 +27,9 @@ ${Account_Overview_Save_Button}         name:dwfrm_profile_confirm
 ${Account_Overview_Update_Button}       name:dwfrm_profile_updatePassword
 ${Email_Preferences_Link}               link:Email Preferences
 ${Customer_AccountOverview_EmailOptIn_CheckBox}         id:optIn
+${Customer_Type_HO_RadioButton}                  id:registration-Homeowner
+${Customer_Type_Pro_RadioButton}                  id:registration-Professional
+
 *** Keywords ***
 
 Check If Customer Is On Account Overview Page
@@ -113,11 +116,21 @@ Enter Customer ZipCode
 
 Select Customer Type As
     [Arguments]  ${Cust_Type}
-    Run Keyword If  '${Cust_Type}' == 'Homeowner'
-                    ...  select radio button  ${Customer_Type_Radio}  H
+    #Run Keyword If  '${Cust_Type}' == 'Homeowner'
+    #                ...  select radio button  ${Customer_Type_Radio}  H
 
-    Run Keyword If  '${Cust_Type}' == 'Pro'
-                    ...  select radio button  ${Customer_Type_Radio}  P
+    #Run Keyword If  '${Cust_Type}' == 'Pro'
+    #                ...  select radio button  ${Customer_Type_Radio}  P
+
+    IF    '${Cust_Type}' == 'Homeowner'
+         ${CustomerType_Options}    Get WebElement         ${Customer_Type_HO_RadioButton}
+         Execute Javascript    arguments[0].click();     ARGUMENTS    ${CustomerType_Options}
+    END
+
+    IF    '${Cust_Type}' == 'Pro'
+         ${CustomerType_Options}    Get WebElement         ${Customer_Type_Pro_RadioButton}
+         Execute Javascript    arguments[0].click();     ARGUMENTS    ${CustomerType_Options}
+    END
 
 
 Enter Customer Home Store
