@@ -14,7 +14,7 @@ Resource    ../../PageObjects/MyProjectPageObjects/CustomerOverviewPage.robot
 *** Keywords ***
 
 Open The MyProject App
-    OPEN BROWSER  ${My_Project_URL}  ${BROWSER}    options=add_argument("--disable-popup-blocking"); add_argument("--disable-notifications"); add_argument("--disable-infobars"); add_argument("--disable-geolocation"); add_argument("--ignore-certificate-errors"); add_experimental_option('excludeSwitches', ['enable-logging'])
+    OPEN BROWSER  ${My_Project_URL}  ${BROWSER}    options=add_argument("--no-sandbox"); add_argument('--disable-dev-shm-usage'); add_argument("--disable-popup-blocking"); add_argument("--disable-notifications"); add_argument("--disable-infobars"); add_argument("--disable-geolocation"); add_argument("--ignore-certificate-errors"); add_experimental_option('excludeSwitches', ['enable-logging'])
     MAXIMIZE BROWSER WINDOW
 
 Close The MyProject App
