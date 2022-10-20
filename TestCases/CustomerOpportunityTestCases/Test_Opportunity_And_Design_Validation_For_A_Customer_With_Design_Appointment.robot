@@ -16,6 +16,9 @@ Resource              ../../Resources/Ecomm/DesignServicesLibrary.robot
 Resource              ../../Resources/CRM/CRMDesignAppointmentValidations.robot
 Resource              ../../Resources/Salesforce/SalesforceDesignAppointmentValidations.robot
 Resource              ../../Resources/Salesforce/SalesforceOpportunityAPI.robot
+Resource    ../../Resources/IME/IMEAPI_Customer_Creation.robot
+Resource    ../../Resources/IME/IMEAPI_Quote_Creation.robot
+Resource    ../../Resources/MyProject/MyProjectCommonFunctions.robot
 
 Suite Setup     Intialize Setup
 Suite Teardown  Close All Browsers
@@ -23,7 +26,7 @@ Suite Teardown  Close All Browsers
 *** Variables ***
 
 ${ECOMM_URL}                https://storefront:***REMOVED_ECOMM_PASSWORD***@staging-web-flooranddecor.demandware.net/s/floor-decor/account
-${BROWSER}                  Chrome
+${BROWSER}                  Edge
 ${Project_Create_API}               https://fdazapidev.azure-api.net/universal-project-service-qa/v1/create-project
 ${Project_CreateRoom_API}           https://fdazapidev.azure-api.net/universal-project-service-qa/v1/create-project-room
 ${Project_CreateArea_API}           https://fdazapidev.azure-api.net/universal-project-service-qa/v1/create-project-area
@@ -44,6 +47,11 @@ ${expected_widthFt}                 ${15}
 ${expected_SKU1}                    100080639
 ${expected_rb_projectname}          MyProject_RB_Project_13
 ${Project_MultiRooms_API}           https://fdazapidev.azure-api.net/universal-project-service/v1/create-project-multi-rooms
+${My_Project_URL}           https://myproject-qa.app-dev.floordecor.com/login
+${BROWSER}                  Chrome
+${MY_Project_Username}              102
+${MY_Project_Password}              102
+${MY_Project_Store}                 104
 
 
 *** Test Cases ***
@@ -73,7 +81,8 @@ TC2: Verify Opportunity A For A Customer Created From A Catalog Request
 
 TC3 : Verify Opportunity Validation On MyProject Quote
     [Documentation]  Create A Myproject Quote And Validate Opportunity On The Quote
-    [Tags]  MyProject_Opportunity
+    [Tags]  MyProject_Opportunity_Quote
+
 
     Initialize Test Data    MyProject_Quote_Opportunity
     Open The Staging Ecomm
@@ -108,6 +117,44 @@ TC4: Verify Opportunity For A Contact With A Sample Sale
     Get The Salesforce Authorization Token
     Post The Sale Data Through API  ${Post_Body_Sale_Data}
     Validate Opportunity For The Customer With Sample Sale In Salesforce Through API  ${Customer_Number_HO}
+
+TC5: Verify Opportunity For A Contact With IME Quote
+
+   [Documentation]  Create a IME Quote through API  and validate project opportunity generated with stage as purchasing.
+   [Tags]  Opportunity_IME_Quote
+
+    Initialize Post Data For Customer Creation To Send The Post Request For The IME API
+    Make The Post Request To The IME API Endpoint For Customer Creation  ${IME_URL}  ${Post_Body_IME_API}
+    ${Customer_Number_IME} =  Get The Customer Number From The IME Post Response
+    ${Quote_Id}=  Create IME Quote with generic and specific SKU's using API  ${Customer_Number_IME}
+    sleep  60s
+    Validate Opportunity For The Customer With IME Quote In Salesforce Through API  ${Customer_Number_IME}  ${Quote_Id}
+    ${Quote_Id}=  Create IME Quote with generic and specific SKU's using API  ${Customer_Number_IME}
+    sleep  60s
+    Validate Opportunity For The Customer With IME Quote In Salesforce Through API  ${Customer_Number_IME}  ${Quote_Id}
+
+TC6 : Verify Opportunity Validation On MyProject Creation
+    [Documentation]  Create A Project From Myproject Api And Validate Opportunity On The Project
+    [Tags]  MyProject_Opportunity
+
+    Initialize Test Data    MyProject_Quote_Opportunity
+    Open The MyProject App
+    Login Into MyProject    ${MY_Project_Username}    ${MY_Project_Password}    ${MY_Project_Store}
+    Register A New Customer Through My Project  ${Cust_Data_Create_Dict}
+    ${Customer_Number_MyProject} =  Get The Customer Number From MyProject
+    Close The MyProject App
+    ${Post_Body_Project} =   Intialize Post Data For Project Creation  ${Customer_Number_MyProject}
+    ${Project_Create_Response} =  Create A Project Through API  ${Project_Create_API}  ${Post_Body_Project}  ${Authorization_Header_MyProject}
+    ${Project_Id} =  Get Project Id From The Response  ${Project_Create_Response}
+    ${Post_Body_ProjectRoom} =   Intialize Post Data For Project Room Creation    ${Project_Id}    ${CreatedBy_User}  KITCHEN  Kitchen Room01
+    ${Project_Room_Response} =    Create Project Room For The Project  ${Project_CreateRoom_API}  ${Post_Body_ProjectRoom}  ${Authorization_Header_MyProject}
+    ${Project_RoomId} =  Get Project Room Id From The Response  ${Project_Room_Response}
+    ${Post_Body_ProjectArea} =  Intialize Post Data For Project Area Creation  ${Project_RoomId}    ${CreatedBy_User}
+    ${Project_Area_Response}=    Create Project Area For The Project  ${Project_CreateArea_API}  ${Post_Body_ProjectArea}  ${Authorization_Header_MyProject}
+    ${Project_Area_Id} =    Get Project Area Id From The Response  ${Project_Area_Response}
+    Sleep  45 s
+    Validate Opportunity For The Customer With MyProject In Salesforce Through API  ${Customer_Number_MyProject}  ${Project_Id}
+
 
 
 
@@ -150,6 +197,7 @@ Initialize Test Data
 
 
         Set Test Variable    ${Cust_Data_Create_Dict}
+
     END
 
     IF    '${Scenario}' == 'MyProject_Quote_Opportunity'
@@ -185,6 +233,8 @@ Initialize Test Data
             ${Cust_Password} =  Catenate	    SEPARATOR=  TestAutomation123!
             ${Cust_CustType} =  Catenate	    SEPARATOR=  Homeowner
             ${Cust_Marketing_Opt_In} =  convert to boolean  True
+            ${Cust_PhoneNumber} =  Generate Random String    length=10  chars=[NUMBERS]
+
 
             &{Cust_Data_Create_Dict} =  Create Dictionary
                                  ...    FirstName       ${Cust_First_Name}
@@ -193,9 +243,12 @@ Initialize Test Data
                                  ...    Password        ${Cust_Password}
                                  ...    CustomerType    ${Cust_CustType}
                                  ...    EmailOptIn      ${Cust_Marketing_Opt_In}
+                                 ...    PhoneNumber     ${Cust_PhoneNumber}
+                                 ...    CompanyName     Flooring
 
             Set Test Variable    ${Cust_Data_Create_Dict}
     END
+
 
 Intialize Setup
     ${Implicit_Wait_Time} =  Set Selenium Implicit Wait	 15 seconds
