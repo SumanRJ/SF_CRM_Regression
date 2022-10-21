@@ -27,6 +27,7 @@ ${expected_qty}=  ${10}
 *** Keywords ***
 
 Create IME Quote with generic and specific SKU's using API
+   [Arguments]  ${customernumber}
    ${expected_QuoteId}=    Generate Random String    length=6  chars=[NUMBERS]
    ${expected_quote_result}=  Convert To String  IME${expected_QuoteId}
    log  ${expected_QuoteId}
@@ -49,7 +50,7 @@ Create IME Quote with generic and specific SKU's using API
     ${products}  Create List   ${sku1}   ${sku2}
     &{IME_Quote_Json_body}=     Create Dictionary
     ...  storeNumber   ${expected_store}
-    ...  customerId   ${expected_customerid}
+    ...  customerId   ${customernumber}
     ...  createDate   2022-01-04 19:01:25.107
     ...  affiliateId   ${expected_affiliateid}
     ...  woId   189375211119
@@ -58,14 +59,15 @@ Create IME Quote with generic and specific SKU's using API
     ...  products   ${products}
 
     log  ${IME_Quote_Json_body.items()}
-    @{body2}  Create List   ${IME_Quote_Json_body}
+    @{IME_Quote_Json}  Create List   ${IME_Quote_Json_body}
     log  ${IME_Quote_Json_body}
     ${headers}=  Create Dictionary  Ocp-Apim-Subscription-Key  ***REMOVED_SUBSCRIPTION_KEY***
     log  ${headers}
 
-    ${IME_Quote_response}=  POST  https://fdazapidev.azure-api.net/ime-quote-proxy-service/v1.0.0/ime/create-quote  json=@{body2}  headers=${headers}  expected_status=200
+    ${IME_Quote_response}=  POST  https://fdazapidev.azure-api.net/ime-quote-proxy-service/v1.0.0/ime/create-quote  json=@{IME_Quote_Json}  headers=${headers}  expected_status=200
     log  ${IME_Quote_response}
     Set Test Variable    ${IME_Quote_response}
+    [Return]  IME${expected_QuoteId}
 
 Create IME Quote with generic SKU's using API
    ${expected_QuoteId}=    Generate Random String    length=6  chars=[NUMBERS]
@@ -92,11 +94,11 @@ Create IME Quote with generic SKU's using API
     ...  products   ${products}
 
     log  ${IME_Quote_Json_body.items()}
-    ${body2}  Create List   ${IME_Quote_Json_body}
+    ${IME_Quote_Json}  Create List   ${IME_Quote_Json_body}
 
     ${headers}=  Create Dictionary  Ocp-Apim-Subscription-Key  ***REMOVED_SUBSCRIPTION_KEY***
     log  ${headers}
-    ${IME_Quote_response}=  POST  https://fdazapidev.azure-api.net/ime-quote-proxy-service/v1.0.0/ime/create-quote  json=${body2}  headers=${headers}  expected_status=200
+    ${IME_Quote_response}=  POST  https://fdazapidev.azure-api.net/ime-quote-proxy-service/v1.0.0/ime/create-quote  json=${IME_Quote_Json}  headers=${headers}  expected_status=200
     log  ${IME_Quote_response}
     Set Test Variable    ${IME_Quote_response}
 
