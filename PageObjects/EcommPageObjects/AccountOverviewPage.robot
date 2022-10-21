@@ -29,6 +29,9 @@ ${Email_Preferences_Link}               link:Email Preferences
 ${Customer_AccountOverview_EmailOptIn_CheckBox}         id:optIn
 ${Customer_Type_HO_RadioButton}                  id:registration-Homeowner
 ${Customer_Type_Pro_RadioButton}                  id:registration-Professional
+${Customer_MarketingPreferences_GeneralOptIn_CheckBox}     id:general_marketing_optin
+${Customer_MarketingPreferences_PPROptIn_CheckBox}          id:ppr_optin
+${Cust_Marketing_Preferences_Button}                id:marketing-optin-submit
 
 *** Keywords ***
 
@@ -42,6 +45,39 @@ Click On The Personal Data Link
 Click On The Email Preferences Link
     click element  ${MY_Account_Header}
     Click link  ${Email_Preferences_Link}
+
+Click On The Preference Customizations Link
+    Click Link    link:Click Here for more Preference Customizations
+    Wait Until Page Contains  Unsubscribe From All Marketing  timeout=15 seconds
+
+Subscribe Or Unsunscribe To General Marketing OptIn
+    [Arguments]  ${GeneralOptIn}
+    IF  '${GeneralOptIn}' == 'True'
+        ${General_OptIn}    Get WebElement    ${Customer_MarketingPreferences_GeneralOptIn_CheckBox}
+        Execute Javascript    arguments[0].checked = true;     ARGUMENTS    ${General_OptIn}
+    END
+
+    IF  '${GeneralOptIn}' == 'False'
+        ${General_OptOut}    Get WebElement    ${Customer_MarketingPreferences_GeneralOptIn_CheckBox}
+        Execute Javascript    arguments[0].checked = false;     ARGUMENTS    ${General_OptOut}
+    END
+
+Subscribe Or Unsunscribe To PPR OptIn
+    [Arguments]  ${PPROptIn}
+    IF  '${PPROptIn}' == 'True'
+        ${PPR_OptIn}    Get WebElement    ${Customer_MarketingPreferences_PPROptIn_CheckBox}
+        Execute Javascript    arguments[0].checked = true;     ARGUMENTS    ${PPR_OptIn}
+    END
+
+    IF  '${PPROptIn}' == 'False'
+        ${PPR_OptOut}    Get WebElement    ${Customer_MarketingPreferences_PPROptIn_CheckBox}
+        Execute Javascript    arguments[0].checked = false;     ARGUMENTS    ${PPR_OptOut}
+    END
+Click On The Save Marketing Preferences Button
+    ${Marketing_Preferences}    Get WebElement         ${Cust_Marketing_Preferences_Button}
+    Execute Javascript    arguments[0].click();     ARGUMENTS    ${Marketing_Preferences}
+    Wait Until Page Contains    Saved  timeout=15 seconds
+
 
 Get The Customer Number
     wait until element is visible  ${Customer_Profile_FirstName_Text}
