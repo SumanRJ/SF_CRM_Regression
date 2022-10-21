@@ -16,7 +16,7 @@ ${Request_Catalog_Link}                     link:Request a Catalog
 
 *** Keywords ***
 Open The Ecomm App On The Chrome Browser
-    OPEN BROWSER  ${ECOMM_URL}  ${BROWSER}    options=add_argument("--disable-popup-blocking"); add_argument("--disable-notifications"); add_argument("--disable-infobars"); add_argument("--disable-geolocation"); add_argument("--no-sandbox"); add_experimental_option('excludeSwitches', ['enable-logging']);
+    OPEN BROWSER  ${ECOMM_URL}  ${BROWSER}    options=add_argument("--no-sandbox"); add_argument('--disable-dev-shm-usage'); add_argument("--disable-popup-blocking"); add_argument("--disable-notifications"); add_argument("--disable-infobars"); add_argument("--disable-geolocation"); add_experimental_option('excludeSwitches', ['enable-logging'])
     MAXIMIZE BROWSER WINDOW
 
 Click Accept Cookies On The Ecomm Site
