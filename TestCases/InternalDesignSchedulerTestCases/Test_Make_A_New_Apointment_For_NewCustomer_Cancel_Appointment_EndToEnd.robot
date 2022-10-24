@@ -44,8 +44,8 @@ Verify Cancellation Of A New In-Store Appointment Through Internal Designer Sche
     Login To Internal Design Scheduler      ${Internal_Design_Scheduler_Username}       ${Internal_Design_Scheduler_Password}
     Register A New Customer As Homeowner With In-Store Appointment  ${Cust_First_Name_InternalDS}   ${Cust_Last_Name_InternalDS}    ${Cust_PhoneNumber_InternalDS}  ${Cust_Email_Id_InternalDS}    In-Store
     Sleep    30 s
-    Search for In-Store Appointment for Homeowner  ${Cust_Email_Id_InternalDS}
-    Cancel In-Store Appointment for Homeowner
+    Search For Appointment for Homeowner  ${Cust_Email_Id_InternalDS}
+    Cancel Appointment for Homeowner
     Make A Get Request To ES CRM API TO Get Contact Details By Email    ${Cust_Email_Id_InternalDS}
     ${Customer_Number_CRM} =  Get The Customer Number Of The Customer From The Response
     Validate Cancellation of Design Appointment Created Through Internal Designer Schedular In Salesforce Through API for Internal DS   ${Customer_Number_CRM}  s
@@ -69,6 +69,22 @@ Verify Cancellation Of A New In-Home Appointment Through Internal Designer Sched
     Delete The Customer From Salesforce Through API  ${Customer_Number_CRM}
     Delete The Customer From CRM Through Through API Internal DS  ${Customer_Number_CRM}
 
+Verify Cancellation Of A New In-Store Appointment For Pro Through Internal Designer Scheduler And Salesforce API
+    [Documentation]  Cancel a new In-Store appointment and verify the cancellation in Design Scheduler and Salesforce Through API's
+    [Tags]    HO_Cancel_Pro_Appointment
+
+    Initialize Test Data Homeowner
+    Open the Design Scheduler App
+    Login To Internal Design Scheduler      ${Internal_Design_Scheduler_Username}       ${Internal_Design_Scheduler_Password}
+    Register A New Customer As Pro For In-Store Appointment With Schedule By Date  ${Cust_First_Name_InternalDS}   ${Cust_Last_Name_InternalDS}    ${Cust_PhoneNumber_InternalDS}  ${Cust_Email_Id_InternalDS}    In-Store
+    Sleep    20 s
+    Search For Appointment for Homeowner  ${Cust_Email_Id_InternalDS}
+    Cancel Appointment for Homeowner
+    Make A Get Request To ES CRM API TO Get Contact Details By Email    ${Cust_Email_Id_InternalDS}
+    ${Customer_Number_CRM} =  Get The Customer Number Of The Customer From The Response
+    Validate Cancellation of Design Appointment Created Through Internal Designer Schedular In Salesforce Through API for Internal DS   ${Customer_Number_CRM}  s
+    Delete The Customer From Salesforce Through API  ${Customer_Number_CRM}
+    Delete The Customer From CRM Through Through API Internal DS  ${Customer_Number_CRM}
 *** Keywords ***
 
 Initialize Test Data Homeowner

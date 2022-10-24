@@ -101,6 +101,18 @@ Register A New Customer As Pro InHome Appointment With Schedule By Designer
     Schedule By Designer - Select Time Slot And Duration
     Schedule By Designer - Fill Out The Schedule Form For A New Pro In Home Appointment     ${First_Name}        ${Last_Name}       ${Phone_Number}       ${Email_Id}    ${Address_Line1}    ${City}     ${ZipCode}
 
+Register A New Customer As Pro For In-Store Appointment With Schedule By Date
+    [Arguments]     ${First_Name}       ${Last_Name}        ${Phone_Number}     ${Email_Id}    ${Appointment_Type}
+    Choose A Store From The Dropdown
+    Click On Schedule Appointment Button
+    Click On Schedule By Date Internal DS
+    Sleep    5s
+    Schedule By Date - Select Appointment Type as     ${Appointment_Type}
+    Sleep    5s
+    Schedule By Date - Select Time Slot And Duration
+    Schedule By Date - Select A Designer
+    Schedule By Date - Fill Out The Schedule Form For A New Pro    ${First_Name}        ${Last_Name}       ${Phone_Number}       ${Email_Id}
+
 Register A New Customer As Pro With Schedule By Designer
     [Arguments]     ${First_Name}       ${Last_Name}        ${Phone_Number}     ${Email_Id}     ${Appointment_Type}
     Choose A Store From The Dropdown
