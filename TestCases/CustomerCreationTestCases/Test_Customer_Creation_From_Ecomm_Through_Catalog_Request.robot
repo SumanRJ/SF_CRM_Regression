@@ -1,11 +1,11 @@
 *** Settings ***
 Documentation    Verify Customer Registered From Ecomm Through Catalog Request Is Validated In Both CRM and Salesforce Through API's
 
-Resource              ../Resources/Ecomm/EcommLibrary.robot
-Resource              ../Resources/CRM/CRMAPILibrary.robot
-Resource              ../Resources/Salesforce/SalesforceContactAPI.robot
-Resource              ../Resources/Salesforce/SalesforceDeleteCustomerAPI.robot
-Resource               ../Resources/IME/IMEAPI_Customer_Creation.robot
+Resource              ../../Resources/Ecomm/EcommLibrary.robot
+Resource              ../../Resources/CRM/CRMAPILibrary.robot
+Resource              ../../Resources/Salesforce/SalesforceContactAPI.robot
+Resource              ../../Resources/Salesforce/SalesforceDeleteCustomerAPI.robot
+Resource              ../../Resources/IME/IMEAPI_Customer_Creation.robot
 
 Suite Setup           Initialize Suite Variables
 Suite Teardown        Close All Browsers

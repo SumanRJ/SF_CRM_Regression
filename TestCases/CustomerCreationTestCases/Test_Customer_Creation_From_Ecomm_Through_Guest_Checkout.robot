@@ -8,12 +8,12 @@ Library               SeleniumLibrary
 Library               BuiltIn
 Library               String
 Library               DateTime
-Resource              ../Resources/Ecomm/EcommLibrary.robot
-Resource              ../Resources/Ecomm/GuestCheckoutLibrary.robot
+Resource              ../../Resources/Ecomm/EcommLibrary.robot
+Resource              ../../Resources/Ecomm/GuestCheckoutLibrary.robot
 
-Resource              ../Resources/CRM/CRMAPILibrary.robot
-Resource              ../Resources/Salesforce/SalesforceContactAPI.robot
-Resource              ../Resources/Salesforce/SalesforceDeleteCustomerAPI.robot
+Resource              ../../Resources/CRM/CRMAPILibrary.robot
+Resource              ../../Resources/Salesforce/SalesforceContactAPI.robot
+Resource              ../../Resources/Salesforce/SalesforceDeleteCustomerAPI.robot
 
 Suite Setup           Initialize Suite Variables
 #Suite Teardown        Close All Browsers

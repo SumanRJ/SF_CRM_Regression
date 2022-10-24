@@ -2,9 +2,9 @@
 
 Documentation    Verify Customer Created Through Third Party Pickup Is Validated In CRM And SF
 
-Resource    ../Resources/Salesforce/SalesforceContactAPI.robot
-Resource    ../Resources/CRM/CRMAPILibrary.robot
-Resource    ../Resources/Salesforce/SalesforceDeleteCustomerAPI.robot
+Resource    ../../Resources/Salesforce/SalesforceContactAPI.robot
+Resource    ../../Resources/CRM/CRMAPILibrary.robot
+Resource    ../../Resources/Salesforce/SalesforceDeleteCustomerAPI.robot
 
 
 *** Variables ***
@@ -35,7 +35,7 @@ Initialize Post Data For Third Party Pickup
     ${Cust_First_Name} =  Catenate	SEPARATOR=	testFN
     ${Cust_Last_Name} =  Catenate	SEPARATOR=  testLN
     ${Cust_Email_Id} =  Catenate	    SEPARATOR=@  testfnts${Timestamp}  test.com
-    ${Cust_CustType} =  Catenate	    SEPARATOR=  Pro
+    ${Cust_CustType} =  Catenate	    SEPARATOR=  Homeowner
     ${Cust_Marketing_Opt_In} =  convert to boolean  False
     ${Cust_PhoneNumber} =  Generate Random String    length=10  chars=[NUMBERS]
     ${Cust_Origin_System} =  Set Variable  TPP API

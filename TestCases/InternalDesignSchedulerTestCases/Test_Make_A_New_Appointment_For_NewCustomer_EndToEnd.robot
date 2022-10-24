@@ -9,6 +9,7 @@ Library               String
 Library               DateTime
 Resource              ../../Resources/Ecomm/EcommLibrary.robot
 Resource              ../../Resources/Ecomm/DesignServicesLibrary.robot
+Library                base64
 
 Resource              ../../Resources/CRM/CRMAPILibrary_InternalDS.robot
 Resource              ../../Resources/Salesforce/SalesforceContactAPI_InternalDS.robot
@@ -29,7 +30,7 @@ Suite Teardown        Close All Browsers
 
 ${BROWSER}                                     Chrome
 ${Internal_Design_Scheduler_URL}               http://fd-dcwappdev.floordecor.com:8080/design-scheduler/
-${Internal_Design_Scheduler_Username}          #inputusername
+${Internal_Design_Scheduler_Username}          #inputuserName
 ${Internal_Design_Scheduler_Password}          #inputpassword
 ${MY_Project_Store}                            117
 

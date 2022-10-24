@@ -7,15 +7,15 @@ Library               SeleniumLibrary
 Library               BuiltIn
 Library               String
 Library               DateTime
-Resource              ../Resources/Ecomm/EcommLibrary.robot
-Resource              ../Resources/Ecomm/DesignServicesLibrary.robot
+Resource              ../../Resources/Ecomm/EcommLibrary.robot
+Resource              ../../Resources/Ecomm/DesignServicesLibrary.robot
 
-Resource              ../Resources/CRM/CRMAPILibrary.robot
-Resource              ../Resources/Salesforce/SalesforceContactAPI.robot
-Resource              ../Resources/Salesforce/SalesforceDeleteCustomerAPI.robot
-Resource              ../Resources/MyProject/MyProjectCommonFunctions.robot
-Resource              ../Resources/CRM/CRMDesignAppointmentValidations.robot
-Resource              ../Resources/Salesforce/SalesforceDesignAppointmentValidations.robot
+Resource              ../../Resources/CRM/CRMAPILibrary.robot
+Resource              ../../Resources/Salesforce/SalesforceContactAPI.robot
+Resource              ../../Resources/Salesforce/SalesforceDeleteCustomerAPI.robot
+Resource              ../../Resources/MyProject/MyProjectCommonFunctions.robot
+Resource              ../../Resources/CRM/CRMDesignAppointmentValidations.robot
+Resource              ../../Resources/Salesforce/SalesforceDesignAppointmentValidations.robot
 
 Suite Setup           Initialize Suite Variables
 Suite Teardown        Close All Browsers
@@ -42,7 +42,7 @@ Verify Customer Registration As Homeowner In Ecomm Through Design Scheduler
     Register A Customer In Ecomm On The Design Scheduler As  "Homeowner"
     Make A Get Request To ES CRM API TO Get Contact Details By Email  ${Cust_Email_Id_Ecomm}
     Verify The Customer Contact Details In CRM Matches With Values Created In Ecomm Through Design Services
-    Validate The Customer Contact Details Created In Ecomm In Salesforce Through API's    ${Customer_Number_CRM}
+    Validate The Customer Contact Details Created In Ecomm Through Design Scheduler In Salesforce Through API's    ${Customer_Number_CRM}
     Delete The Customer From Salesforce Through API    ${Customer_Number_CRM}
     Delete The Customer From CRM Through Through API   ${Customer_Number_CRM}
 
@@ -55,7 +55,7 @@ Verify Customer Registration As Pro In Ecomm Through Design Scheduler
     Register A Customer In Ecomm On The Design Scheduler As  "Pro"
     Make A Get Request To ES CRM API TO Get Contact Details By Email  ${Cust_Email_Id_Ecomm}
     Verify The Customer Contact Details In CRM Matches With Values Created In Ecomm Through Design Services
-    Validate The Customer Contact Details Created In Ecomm In Salesforce Through API's    ${Customer_Number_CRM}
+    Validate The Customer Contact Details Created In Ecomm Through Design Scheduler In Salesforce Through API's    ${Customer_Number_CRM}
     Delete The Customer From Salesforce Through API    ${Customer_Number_CRM}
     Delete The Customer From CRM Through Through API   ${Customer_Number_CRM}
 
