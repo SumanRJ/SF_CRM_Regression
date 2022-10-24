@@ -56,7 +56,7 @@ Register A New Customer As Homeowner With In-Store appointment
     Sleep    5s
     Schedule By Date - Select Time Slot And Duration
     Schedule By Date - Select A Designer
-    Schedule By Date - Fill Out The Schedule Form For A New Homeowner     ${First_Name}        ${Last_Name}       ${Phone_Number}       ${Email_Id}
+    Schedule By Date - Fill Out The Schedule Form For A New Pro     ${First_Name}        ${Last_Name}       ${Phone_Number}       ${Email_Id}
 
 Register A New Customer As Homeowner With In-Home Appointment
     [Arguments]     ${First_Name}       ${Last_Name}        ${Phone_Number}     ${Email_Id}     ${Address_Line1}     ${City}      ${ZipCode}        ${Appointment_Type}
@@ -123,14 +123,14 @@ Register A New Customer As Pro With Schedule By Designer
     Schedule By Designer - Select Time Slot And Duration
     Schedule By Designer - Fill Out The Schedule Form For A New Pro      ${First_Name}        ${Last_Name}       ${Phone_Number}         ${Email_Id}
 
-Search For Appointment for Homeowner
+Search For Appointment
     [Arguments]     ${Cust_Email_Id_InternalDS}
     Click on Search field
     Enter Homepage Customer Email  ${Cust_Email_Id_InternalDS}
     Submit Search Button
     Sleep    10s
 
-Cancel Appointment for Homeowner
+Cancel Appointment
     Click Details Button
     Sleep    10s
     Click Cancel Button
