@@ -56,7 +56,7 @@ Register A New Customer As Homeowner With In-Store appointment
     Sleep    5s
     Schedule By Date - Select Time Slot And Duration
     Schedule By Date - Select A Designer
-    Schedule By Date - Fill Out The Schedule Form For A New Pro     ${First_Name}        ${Last_Name}       ${Phone_Number}       ${Email_Id}
+    Schedule By Date - Fill Out The Schedule Form For A New Homeowner    ${First_Name}        ${Last_Name}       ${Phone_Number}       ${Email_Id}
 
 Register A New Customer As Homeowner With In-Home Appointment
     [Arguments]     ${First_Name}       ${Last_Name}        ${Phone_Number}     ${Email_Id}     ${Address_Line1}     ${City}      ${ZipCode}        ${Appointment_Type}

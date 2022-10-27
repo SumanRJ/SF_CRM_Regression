@@ -30,8 +30,8 @@ Suite Teardown        Close All Browsers
 
 ${BROWSER}                                     Chrome
 ${Internal_Design_Scheduler_URL}               http://fd-dcwappdev.floordecor.com:8080/design-scheduler/
-${Internal_Design_Scheduler_Username}          #inputUsername
-${Internal_Design_Scheduler_Password}          #inputPassword
+${Internal_Design_Scheduler_Username}          sd082121
+${Internal_Design_Scheduler_Password}          Corvette1963!
 ${MY_Project_Store}                            117
 
 *** Test Cases ***
@@ -76,7 +76,7 @@ Verify Cancellation Of A New In-Store Appointment For Pro Through Internal Desig
     Initialize Test Data Homeowner
     Open the Design Scheduler App
     Login To Internal Design Scheduler      ${Internal_Design_Scheduler_Username}       ${Internal_Design_Scheduler_Password}
-    Register A New Customer As Homeowner With In-Store Appointment  ${Cust_First_Name_InternalDS}   ${Cust_Last_Name_InternalDS}    ${Cust_PhoneNumber_InternalDS}  ${Cust_Email_Id_InternalDS}    In-Store
+    Register A New Customer As Pro For In-Store Appointment With Schedule By Date   ${Cust_First_Name_InternalDS}   ${Cust_Last_Name_InternalDS}    ${Cust_PhoneNumber_InternalDS}  ${Cust_Email_Id_InternalDS}    In-Store
     Sleep    30 s
     Search For Appointment  ${Cust_Email_Id_InternalDS}
     Cancel Appointment
