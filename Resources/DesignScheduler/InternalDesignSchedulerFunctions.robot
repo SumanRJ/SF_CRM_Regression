@@ -111,14 +111,14 @@ Register A New Customer As Pro With Schedule By Designer
     Schedule By Designer - Select Time Slot And Duration
     Schedule By Designer - Fill Out The Schedule Form For A New Pro      ${First_Name}        ${Last_Name}       ${Phone_Number}         ${Email_Id}
 
-Search for In-Store Appointment for Homeowner
+Search For Appointment for Homeowner
     [Arguments]     ${Cust_Email_Id_InternalDS}
     Click on Search field
     Enter Homepage Customer Email  ${Cust_Email_Id_InternalDS}
     Submit Search Button
     Sleep    10s
 
-Cancel In-Store Appointment for Homeowner
+Cancel Appointment for Homeowner
     Click Details Button
     Sleep    10s
     Click Cancel Button
