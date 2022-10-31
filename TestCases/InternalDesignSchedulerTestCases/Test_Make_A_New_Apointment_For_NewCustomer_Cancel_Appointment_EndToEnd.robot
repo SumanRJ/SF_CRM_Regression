@@ -71,7 +71,7 @@ Verify Cancellation Of A New In-Home Appointment Through Internal Designer Sched
 
 Verify Cancellation Of A New In-Store Appointment For Pro Through Internal Designer Scheduler And Salesforce API
     [Documentation]  Cancel a new In-Store appointment and verify the cancellation in Design Scheduler and Salesforce Through API's
-    [Tags]    HO_Cancel_Pro_Appointment
+    [Tags]    Pro_Cancel_Appoinment_In_Store
 
     Initialize Test Data Homeowner
     Open the Design Scheduler App
