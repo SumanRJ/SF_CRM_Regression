@@ -2,11 +2,15 @@
 Documentation    Automate Adding and Updating preferences for a contact in ecomm and validate in CRM/SF
 
 Library             SeleniumLibrary
+Library    Collections
 Resource            ../../Resources/Ecomm/EcommLibrary.robot
+Resource    ../../Resources/CRM/CRMAPILibrary.robot
+Resource    ../../Resources/Salesforce/SalesforceContactAPI.robot
+Resource    ../../Resources/Salesforce/SalesforceDeleteCustomerAPI.robot
 
 
 Suite Setup           Initialize Suite Variables
-#Suite Teardown        Cleanup Resources
+Suite Teardown        Cleanup Resources
 
 *** Variables ***
 
@@ -24,7 +28,18 @@ Verify Adding Marketing Preferences For A Homeowner Customer And Validating Pref
     Open The Staging Ecomm
     Register A Customer From Account Registration Page  ${Cust_Data_Create_Dict}
     ${Customer_Number_HO} =  Get The Customer Number From Account Overview Page
-    Add Marketing Preferences For The Contact In Ecomm    ${Cust_Data_Create_Dict}
+    Add Or Update Marketing Preferences For The Contact In Ecomm    ${Cust_Data_Create_Dict}
+    Make A Get Request To The ES CRM API To Get The Customer Contact Details    ${Customer_Number_HO}
+    Validate The Customer Data And Preferences In CRM  ${Cust_Data_Create_Dict}
+    Validate The Customer Data And Customer Preferences In Salesforce For The Contact  ${Customer_Number_HO}  ${Cust_Data_Create_Dict}
+    Set To Dictionary  ${Cust_Data_Create_Dict}   EmailOptIn=${EmailOptIn_Updated}
+    Add Or Update Marketing Preferences For The Contact In Ecomm    ${Cust_Data_Create_Dict}
+    Make A Get Request To The ES CRM API To Get The Customer Contact Details    ${Customer_Number_HO}
+    Validate The Customer Data And Preferences In CRM  ${Cust_Data_Create_Dict}
+    Validate The Customer Data And Customer Preferences In Salesforce For The Contact  ${Customer_Number_HO}  ${Cust_Data_Create_Dict}
+    Delete The Customer From Salesforce Through API    ${Customer_Number_HO}
+    Delete The Customer From CRM Through Through API  ${Customer_Number_HO}
+
 
 
 Verify Adding Marketing Preferences And PPR Prferences For A Pro PPR Enrolled Customer And Validating Preferences In CRM And SF
@@ -35,17 +50,18 @@ Verify Adding Marketing Preferences And PPR Prferences For A Pro PPR Enrolled Cu
     Open The Staging Ecomm
     Register A Pro Customer And Enroll In PPR From Account Registration Page  ${Cust_Data_Create_Dict}
     ${Customer_Number} =    Get The Customer Number From Account Overview Page
-    Add Marketing Preferences For The Contact In Ecomm    ${Cust_Data_Create_Dict}
-
-Verify Updating Marketing Preferences For A Homeowner Customer And Validating Preferences In CRM And SF
-    [Documentation]  When Homeowner user can login to account and update marketing preferences through Robot framework
-    ...  and validate preference object in CRM and SF
-    [Tags]  Preferences_Ho_Update
-
-Verify Updating Marketing Preferences And PPR Prferences For A Pro PPR Enrolled Customer And Validating Preferences In CRM And SF
-    [Documentation]  When pro user can login to the account and update Marketing and PPR preferences for a Pro PPR enrolled contact through Robot framework
-     ...  and validate preference object in CRM and SF.
-     [Tags]  Preferences_Pro_Update
+    Add Or Update Marketing Preferences For The Contact In Ecomm    ${Cust_Data_Create_Dict}
+    Make A Get Request To The ES CRM API To Get The Customer Contact Details    ${Customer_Number}
+    Validate The Customer Contact Details In CRM For The Customer Created In Ecomm And Enrolled In PPR  ${Cust_Data_Create_Dict}
+    Validate The Customer Contact Details In SF For The Customer Created In Ecomm And Enrolled In PPR    ${Customer_Number}  ${Cust_Data_Create_Dict}
+    Set To Dictionary  ${Cust_Data_Create_Dict}   EmailOptIn=${EmailOptIn_Updated}  PPRMarketingOptIn=${Cust_PPRMarketingOptIn_Updated}  LastUpdatedSystem=SF Outbound Service
+    Add Or Update Marketing Preferences For The Contact In Ecomm    ${Cust_Data_Create_Dict}
+    Make A Get Request To The ES CRM API To Get The Customer Contact Details    ${Customer_Number}
+    Validate The Customer Contact Details In CRM For The Customer Created In Ecomm And Enrolled In PPR  ${Cust_Data_Create_Dict}
+    Set To Dictionary  ${Cust_Data_Create_Dict}   LastUpdatedSystem=Website - Preference Center
+    Validate The Customer Contact Details In SF For The Customer Created In Ecomm And Enrolled In PPR    ${Customer_Number}  ${Cust_Data_Create_Dict}
+    Delete The Customer From Salesforce Through API    ${Customer_Number}
+    Delete The Customer From CRM Through Through API    ${Customer_Number}
 
 *** Keywords ***
 
@@ -73,8 +89,12 @@ Initialize Test Data
                              ...    CustomerType    ${Cust_CustType}
                              ...    EmailOptIn      ${Cust_Marketing_Opt_In}
                              ...    GeneralOptIn    ${Cust_General_Opt_In}
+                             ...    CompanyName     ${Cust_Last_Name} household
 
         Set Test Variable    ${Cust_Data_Create_Dict}
+
+        ${EmailOptIn_Updated} =  Convert To Boolean    False
+        Set Test Variable    ${EmailOptIn_Updated}
 
     END
 
@@ -95,6 +115,7 @@ Initialize Test Data
         ${Cust_State_Ecomm} =  Set Variable  Texas
         ${Cust_Zipcode_Ecomm} =  Set Variable  75033
         ${Cust_General_Opt_In} =  convert to boolean  True
+        ${Cust_PPR_Marketing_OptIn} =  convert to boolean  True
 
         &{Cust_Data_Create_Dict} =  Create Dictionary
                              ...    FirstName       ${Cust_First_Name_Ecomm}
@@ -114,11 +135,17 @@ Initialize Test Data
                              ...    State           ${Cust_State_Ecomm}
                              ...    Zipcode         ${Cust_Zipcode_Ecomm}
                              ...    OriginSystem    PPR Account Creation
-                             ...    LastUpdatedSystem  Website - PPR Enrollment
-                             ...    PPRMarketingOptIn  True
+                             ...    LastUpdatedSystem   Website - Preference Center
+                             ...    PPRMarketingOptIn   ${Cust_PPR_Marketing_OptIn}
                              ...    PrimaryStore    104
 
+        ${EmailOptIn_Updated} =  Convert To Boolean    False
+        ${Cust_PPRMarketingOptIn_Updated} =  convert to boolean  False
+
         Set Test Variable    ${Cust_Data_Create_Dict}
+        Set Test Variable    ${EmailOptIn_Updated}
+        Set Test Variable    ${Cust_PPRMarketingOptIn_Updated}
+
     END
 
 Initialize Suite Variables

@@ -79,6 +79,7 @@ Click On The Save Marketing Preferences Button
     Wait Until Page Contains    Saved  timeout=15 seconds
 
 
+
 Get The Customer Number
     wait until element is visible  ${Customer_Profile_FirstName_Text}
     capture page screenshot  Ecomm_Customer_Number.png

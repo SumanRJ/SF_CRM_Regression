@@ -122,16 +122,17 @@ Get The Customer Number From Account Overview Page
     set suite variable  ${Customer_Number_Ecomm}
     [Return]    ${Customer_Number_Ecomm}
 
-Add Marketing Preferences For The Contact In Ecomm
+Add Or Update Marketing Preferences For The Contact In Ecomm
     [Arguments]  ${Customer_Data_Dict}
     Check If Customer Is On Account Overview Page
     Click On The Email Preferences Link
     Click On The Preference Customizations Link
-    Subscribe Or Unsunscribe To General Marketing OptIn  ${Customer_Data_Dict['GeneralOptIn']}
+    Subscribe Or Unsunscribe To General Marketing OptIn  ${Customer_Data_Dict['EmailOptIn']}
     IF    '${Customer_Data_Dict['CustomerType']}' == 'Pro'
-         Subscribe Or Unsunscribe To PPR OptIn  ${Customer_Data_Dict['ProPPROptIn']}
+         Subscribe Or Unsunscribe To PPR OptIn  ${Customer_Data_Dict['PPRMarketingOptIn']}
     END
     Click On The Save Marketing Preferences Button
+    Sleep  10 s
     Click On The Personal Data Link
 
 Logout From Ecomm
