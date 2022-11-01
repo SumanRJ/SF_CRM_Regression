@@ -15,7 +15,7 @@ ${Salesforce_Sales_Link}                link:Sales
 
 *** Keywords ***
 Open Chrome And Navigate To The Salesforce Dev Site
-    OPEN BROWSER  ${Dev_Salesforce_URL}  ${BROWSER}  alias=MY_CHROME  	options=add_argument("--disable-popup-blocking"); add_argument("--disable-notifications"); add_argument("--disable-infobars"); add_argument("--disable-geolocation")
+    OPEN BROWSER  ${Dev_Salesforce_URL}  ${BROWSER}  alias=MY_CHROME  	options=add_argument("--no-sandbox"); add_argument('--disable-dev-shm-usage'); add_argument("--disable-popup-blocking"); add_argument("--disable-notifications"); add_argument("--disable-infobars"); add_argument("--disable-geolocation")
     MAXIMIZE BROWSER WINDOW
     page should contain  Username
 
