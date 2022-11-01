@@ -211,6 +211,16 @@ Validate The Customer Data In SF After The Customer Is Updated In Ecomm Account 
     Verify Customer Primary Store Number Value From Response And Verify The Value Matches With    ${Cust_Data_Dict['HomeStore']}
     Verify Customer Company Name From Response And Verify Value Matches With    ${Cust_Data_Dict['CompanyName']}
 
+Validate The Customer Data And Customer Preferences In Salesforce For The Contact
+    [Arguments]  ${Customer_Number}  ${Cust_Data_Dict}
+    Get The Salesforce Authorization Token
+    Make A Get Request To The Salesforce Contact API For The Ecomm Customer And Verify The Response    ${Customer_Number}
+    Verify Customer Name From Response Matches With The Name  ${Cust_Data_Dict['FirstName']} ${Cust_Data_Dict['LastName']}
+    Verify Customer Email From Response And Verify Value Matches With    ${Cust_Data_Dict['Email']}
+    Verify Customer Type From Response And Verify Value Matches With    ${Cust_Data_Dict['CustomerType']}
+    Verify Customer Marketing Email Opt In Value From Response And Verify The Value Matches With  ${Customer_Number}    ${Cust_Data_Dict['EmailOptIn']}
+    Verify Customer Company Name From Response And Verify Value Matches With    ${Cust_Data_Dict['CompanyName']}
+
 Get The Salesforce Authorization Token
     [Documentation]    Creates a SalesForce Authorization Token And Sets The SF_Authorization_Header As A Global Variable
     

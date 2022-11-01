@@ -178,7 +178,7 @@ Validate The Customer Contact Details In CRM For The Customer Created In Ecomm A
     Verify Customer EmailMarketingOptIn Value From The Response Matches With The Value    ${Customer_Data_Dict['EmailOptIn']}
     Verify Customer OriginSystem Value From The Response Matches With The value    ${Customer_Data_Dict['OriginSystem']}
     Verify Customer CompanyName From Response Matches With The Value    ${Customer_Data_Dict['CompanyName']}
-    Verify Customer LastUpdatedSystem Value From The Response Matches With The value   SF Outbound Service
+    Verify Customer LastUpdatedSystem Value From The Response Matches With The value   ${Customer_Data_Dict['LastUpdatedSystem']}
     Verify Customer PPRMarketingOptIn Value From The Response Matches With The Value    ${Customer_Data_Dict['PPRMarketingOptIn']}
     Verify Customer PrimaryStore Value From The Response Matches With The value    ${Customer_Data_Dict['PrimaryStore']}
 
@@ -199,6 +199,14 @@ Validate The Customer Data In CRM After The Customer Is Updated In Ecomm Account
     Verify Customer EmailMarketingOptIn Value From The Response Matches With The Value    ${Customer_Data_Dict['EmailOptIn']}
     Verify Customer CompanyName From Response Matches With The Value    ${Customer_Data_Dict['CompanyName']}
     Verify Customer PrimaryStore Value From The Response Matches With The value    ${Customer_Data_Dict['HomeStore']}
+
+Validate The Customer Data And Preferences In CRM
+    [Arguments]  ${Customer_Data_Dict}
+    Verify FirstName LastName From The Response Matches With The Values    ${Customer_Data_Dict['FirstName']}    ${Customer_Data_Dict['LastName']}
+    Verify Email From The Response Matches With The Value    ${Customer_Data_Dict['Email']}
+    Verify CustomerType From The Response Matches With The Value    ${Customer_Data_Dict['CustomerType']}
+    Verify Customer EmailMarketingOptIn Value From The Response Matches With The Value    ${Customer_Data_Dict['EmailOptIn']}
+    Verify Customer CompanyName From Response Matches With The Value    ${Customer_Data_Dict['CompanyName']}
 
 Delete The Customer From CRM Through Through API
     [Documentation]    Deletes The Customer Number From CRM
