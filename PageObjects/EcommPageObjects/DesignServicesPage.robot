@@ -29,6 +29,7 @@ ${Next_Month_Button}                    xpath=//button[@id='btnNext']
 *** Keywords ***
     
 Click On Design Services Header In The Ecomm Home Page
+    Click Element  //*[@id="ext-gen44"]/body/div[1]/header/div[2]/div[5]/div/a/img
     #Click Element    ${Design_Services_Header}
     #Click Link    href:https://staging-web-flooranddecor.demandware.net/s/floor-decor/contact-a-designer
     ${Design_Services_Nav_Header}    Get WebElement    ${Design_Services_Header}
