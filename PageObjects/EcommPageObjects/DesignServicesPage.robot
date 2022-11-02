@@ -51,10 +51,10 @@ Go To The Schedule Design Appointment Page
     IF    ${Cto_Connect_Close_Count} == 1
         Click Element    //*[@id="ext-gen44"]/body/div[17]/div/button
     END
-    
+
     #${Sch_Appoint_Link}  Get WebElement    ${Schedule_Appointment_Link}
     #Execute Javascript    arguments[0].click();     ARGUMENTS    ${Sch_Appoint_Link}
-
+    Wait Until Element Is Enabled    ${Schedule_Appointment_Link}  timeout=9 seconds
     Click Element    ${Schedule_Appointment_Link}
     #Wait For Condition    condition
     ${Appoint_Link}  Get WebElement    //*[@id="primary"]/section/div[2]/div/div[1]/a/picture/img
