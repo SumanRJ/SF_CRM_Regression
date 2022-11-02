@@ -45,8 +45,10 @@ Click On Design Appointment
 Go To The Schedule Design Appointment Page
     Sleep    3 seconds
     Press Keys    None    ESC
-    Click Element    ${Schedule_Appointment_Link}
-    
+    #Click Element    ${Schedule_Appointment_Link}
+    ${Sch_Appoint_Link}  Get WebElement    ${Schedule_Appointment_Link}
+    Execute Javascript    arguments[0].click();     ARGUMENTS    ${Sch_Appoint_Link}
+
     #Wait For Condition    condition
     ${Appoint_Link}  Get WebElement    //*[@id="primary"]/section/div[2]/div/div[1]/a/picture/img
     Execute Javascript    arguments[0].click();     ARGUMENTS    ${Appoint_Link}
