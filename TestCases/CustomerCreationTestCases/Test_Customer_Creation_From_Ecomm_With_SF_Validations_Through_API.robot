@@ -29,7 +29,7 @@ ${ECOMM_URL}                                  https://storefront:***REMOVED_ECOM
 *** Test Cases ***
 Verify Customer Registration As Homeowner In Ecomm
     [Documentation]  Register a new customer as homeowner and verify the details in CRM and Salesforce Through API's
-    [Tags]    test_homeowner
+    [Tags]    test_homeowner  Regression_Customer_Creation
 
     Initialize Test Data Homeowner
     Open The Staging Ecomm
@@ -44,7 +44,7 @@ Verify Customer Registration As Homeowner In Ecomm
 
 Verify Customer Registration As Pro In Ecomm
     [Documentation]  Register a new customer as pro and verify the details in CRM and Salesforce Through API's
-    [Tags]    test_pro
+    [Tags]    test_pro  Regression_Customer_Creation
 
     Initialize Test Data Pro
     Open The Staging Ecomm
@@ -59,7 +59,7 @@ Verify Customer Registration As Pro In Ecomm
 
 Verify Enrolling Pro In PPR On Ecomm
     [Documentation]  Register A New Customer As Pro And Enroll In PPR And Validate The Contact Details In CRM and Salesforce Through API's
-    [Tags]    test_pro_ppr
+    [Tags]    test_pro_ppr  Regression_Customer_Creation
 
     Initialize Test Data  Pro_Enroll_PPR
     Open The Staging Ecomm
