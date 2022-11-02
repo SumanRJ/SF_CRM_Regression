@@ -46,14 +46,16 @@ Click On Design Appointment
 Go To The Schedule Design Appointment Page
     #Sleep    3 seconds
     #Press Keys    None    RETURN
-    #Click Element    ${Schedule_Appointment_Link}
-    ${Cto_Connect_Close_Count} =  Get Element Count  //*[@id="ext-gen44"]/body/div[17]/div/button
+
+    ${Cto_Connect_Close_Count} =  SeleniumLibrary.Get Element Count  //*[@id="ext-gen44"]/body/div[17]/div/button
     IF    ${Cto_Connect_Close_Count} == 1
         Click Element    //*[@id="ext-gen44"]/body/div[17]/div/button
     END
-    ${Sch_Appoint_Link}  Get WebElement    ${Schedule_Appointment_Link}
-    Execute Javascript    arguments[0].click();     ARGUMENTS    ${Sch_Appoint_Link}
+    
+    #${Sch_Appoint_Link}  Get WebElement    ${Schedule_Appointment_Link}
+    #Execute Javascript    arguments[0].click();     ARGUMENTS    ${Sch_Appoint_Link}
 
+    Click Element    ${Schedule_Appointment_Link}
     #Wait For Condition    condition
     ${Appoint_Link}  Get WebElement    //*[@id="primary"]/section/div[2]/div/div[1]/a/picture/img
     Execute Javascript    arguments[0].click();     ARGUMENTS    ${Appoint_Link}
