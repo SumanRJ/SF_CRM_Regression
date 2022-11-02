@@ -37,14 +37,14 @@ Click On Design Services Header In The Ecomm Home Page
 
 Click On Design Appointment
     Sleep    3 seconds
-    Press Keys    None    ESC
+    Press Keys    None    RETURN
     ${Design_Services}    Get WebElement    ${Design_Appointment_Link}
     Execute Javascript    arguments[0].click();     ARGUMENTS    ${Design_Services}
     #Click Link    ${Design_Appointment_Link}
     
 Go To The Schedule Design Appointment Page
     Sleep    3 seconds
-    Press Keys    None    ESC
+    Press Keys    None    RETURN
     #Click Element    ${Schedule_Appointment_Link}
     ${Sch_Appoint_Link}  Get WebElement    ${Schedule_Appointment_Link}
     Execute Javascript    arguments[0].click();     ARGUMENTS    ${Sch_Appoint_Link}
