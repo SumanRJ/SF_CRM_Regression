@@ -29,7 +29,7 @@ ${Next_Month_Button}                    xpath=//button[@id='btnNext']
 *** Keywords ***
     
 Click On Design Services Header In The Ecomm Home Page
-    Click Element  //*[@id="ext-gen44"]/body/div[1]/header/div[2]/div[5]/div/a/img
+    #Click Element  //*[@id="ext-gen44"]/body/div[1]/header/div[2]/div[5]/div/a/img
     #Click Element    ${Design_Services_Header}
     #Click Link    href:https://staging-web-flooranddecor.demandware.net/s/floor-decor/contact-a-designer
     ${Design_Services_Nav_Header}    Get WebElement    ${Design_Services_Header}
@@ -44,9 +44,13 @@ Click On Design Appointment
     #Click Link    ${Design_Appointment_Link}
     
 Go To The Schedule Design Appointment Page
-    Sleep    3 seconds
-    Press Keys    None    RETURN
+    #Sleep    3 seconds
+    #Press Keys    None    RETURN
     #Click Element    ${Schedule_Appointment_Link}
+    ${Cto_Connect_Close_Count} =  Get Element Count  //*[@id="ext-gen44"]/body/div[17]/div/button
+    IF    ${Cto_Connect_Close_Count} == 1
+        Click Element    //*[@id="ext-gen44"]/body/div[17]/div/button
+    END
     ${Sch_Appoint_Link}  Get WebElement    ${Schedule_Appointment_Link}
     Execute Javascript    arguments[0].click();     ARGUMENTS    ${Sch_Appoint_Link}
 
