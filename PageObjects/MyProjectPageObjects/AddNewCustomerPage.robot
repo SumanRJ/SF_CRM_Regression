@@ -73,9 +73,12 @@ Select Customer Pro SubType
     Sleep    3 seconds
     ${Customer_Pro_SubType_Select}    Get WebElement    id:add-pro-subtype-select
     Execute Javascript    arguments[0].click();     ARGUMENTS    ${Customer_Pro_SubType_Select}
-    
+
     Sleep    3 seconds
-    Click Element    (//button[@class='action-sheet-button ion-activatable ion-focusable action-sheet- select-interface-option md sc-ion-action-sheet-md'])[1]
+    ${Customer_Pro_SubType_GeneralContractor}    Get WebElement    (//button[@class='action-sheet-button ion-activatable ion-focusable action-sheet- select-interface-option md sc-ion-action-sheet-md'])[1]
+    Execute Javascript    arguments[0].click();     ARGUMENTS    ${Customer_Pro_SubType_GeneralContractor}
+
+    #Click Element    (//button[@class='action-sheet-button ion-activatable ion-focusable action-sheet- select-interface-option md sc-ion-action-sheet-md'])[1]
 
     
 Input Company Name
