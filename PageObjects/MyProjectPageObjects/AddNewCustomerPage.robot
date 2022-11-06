@@ -80,16 +80,16 @@ Select Customer Pro SubType
 
     #Click Element    (//button[@class='action-sheet-button ion-activatable ion-focusable action-sheet- select-interface-option md sc-ion-action-sheet-md'])[1]
     Sleep    3 seconds
-    Press Keys  NONE  ESC
+    Press Keys  NONE  RETURN
     
 Input Company Name
     [Arguments]  ${Company_Name}
     Sleep    3 seconds
-    Wait Until Element Is Enabled    //*[@id="add-customer-company"]/input  timeout=15 seconds
+    #Wait Until Element Is Enabled    //*[@id="add-customer-company"]/input  timeout=15 seconds
     Input Text    //*[@id="add-customer-company"]/input    ${Company_Name}
     Sleep    3 seconds
-    #${Company_Name_Input}    Get WebElement         id:add-customer-company
-    #Execute Javascript    arguments[0].innerHTML = ${Company_Name};     ARGUMENTS    ${Company_Name_Input}
+    #${Company_Name_Input}    Get WebElement         //*[@id="add-customer-company"]/input
+    #Execute Javascript    arguments[0].value = ${Company_Name};     ARGUMENTS    ${Company_Name_Input}
 
 Click Create Customer On The Add New Customer
     
