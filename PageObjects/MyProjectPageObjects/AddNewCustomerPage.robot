@@ -79,7 +79,8 @@ Select Customer Pro SubType
     Execute Javascript    arguments[0].click();     ARGUMENTS    ${Customer_Pro_SubType_GeneralContractor}
 
     #Click Element    (//button[@class='action-sheet-button ion-activatable ion-focusable action-sheet- select-interface-option md sc-ion-action-sheet-md'])[1]
-
+    Sleep    3 seconds
+    Press Keys  NONE  ESC
     
 Input Company Name
     [Arguments]  ${Company_Name}
