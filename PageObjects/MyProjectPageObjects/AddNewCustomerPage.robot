@@ -84,6 +84,7 @@ Select Customer Pro SubType
 Input Company Name
     [Arguments]  ${Company_Name}
     Sleep    3 seconds
+    Wait Until Element Is Enabled    //*[@id="add-customer-company"]/input  timeout=15 seconds
     Input Text    //*[@id="add-customer-company"]/input    ${Company_Name}
     Sleep    3 seconds
     #${Company_Name_Input}    Get WebElement         id:add-customer-company
