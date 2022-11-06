@@ -231,7 +231,7 @@ Get The Salesforce Authorization Token
                                         ...    client_id=***REMOVED_SF_CLIENT_ID***
                                         ...    client_secret=***REMOVED_SF_CLIENT_SECRET***
 
-    ${Auth_Token_URL} =  set variable          https://flooranddecor--devint.my.salesforce.com/services/oauth2/token
+    ${Auth_Token_URL} =  set variable          https://flooranddecor--devint.sandbox.my.salesforce.com/services/oauth2/token
 
     ${Post_Response} =  Post  ${Auth_Token_URL}  params=${Query_Params_Auth}  expected_status=any
     Status Should Be    200    ${Post_Response}

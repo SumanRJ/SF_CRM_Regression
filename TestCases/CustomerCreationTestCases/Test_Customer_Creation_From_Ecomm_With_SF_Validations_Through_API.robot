@@ -34,10 +34,11 @@ Verify Customer Registration As Homeowner In Ecomm
     Initialize Test Data Homeowner
     Open The Staging Ecomm
     Register A Customer As  Homeowner
-    Get The Customer Number From Account Overview Page
+    #Get The Customer Number From Account Overview Page
     Logout From Ecomm
-    Make A Get Request To The ES CRM API To Get The Customer Contact Details    ${Customer_Number_Ecomm}
+    Make A Get Request To ES CRM API TO Get Contact Details By Email    ${Cust_Email_Id_Ecomm}
     Verify The Customer Contact Details From CRM Matches With Values Created In Ecomm
+    ${Customer_Number_Ecomm} =  Get The Customer Number Of The Customer From The Response
     Validate The Customer Contact Details Created In Ecomm In Salesforce Through API's    ${Customer_Number_Ecomm}
     Delete The Customer From Salesforce Through API    ${Customer_Number_Ecomm}
     Delete The Customer From CRM Through Through API  ${Customer_Number_Ecomm}
@@ -49,10 +50,11 @@ Verify Customer Registration As Pro In Ecomm
     Initialize Test Data Pro
     Open The Staging Ecomm
     Register A Customer As  "Pro"
-    Get The Customer Number From Account Overview Page
+    #Get The Customer Number From Account Overview Page
     Logout From Ecomm
-    Make A Get Request To The ES CRM API To Get The Customer Contact Details    ${Customer_Number_Ecomm}
-    Verify The Customer Contact Details From CRM Matches With Values Created In Ecomm  
+    Make A Get Request To ES CRM API TO Get Contact Details By Email  ${Cust_Email_Id_Ecomm}
+    Verify The Customer Contact Details From CRM Matches With Values Created In Ecomm
+    ${Customer_Number_Ecomm} =  Get The Customer Number Of The Customer From The Response
     Validate The Customer Contact Details Created In Ecomm In Salesforce Through API's    ${Customer_Number_Ecomm}
     Delete The Customer From Salesforce Through API    ${Customer_Number_Ecomm}
     Delete The Customer From CRM Through Through API    ${Customer_Number_Ecomm}
@@ -64,10 +66,11 @@ Verify Enrolling Pro In PPR On Ecomm
     Initialize Test Data  Pro_Enroll_PPR
     Open The Staging Ecomm
     Register A Pro Customer And Enroll In PPR From Account Registration Page  ${Cust_Data_Create_Dict}
-    ${Customer_Number} =    Get The Customer Number From Account Overview Page
+    #${Customer_Number} =    Get The Customer Number From Account Overview Page
     Logout From Ecomm
-    Make A Get Request To The ES CRM API To Get The Customer Contact Details    ${Customer_Number}
+    Make A Get Request To ES CRM API TO Get Contact Details By Email    ${Cust_Data_Create_Dict['Email']}
     Validate The Customer Contact Details In CRM For The Customer Created In Ecomm And Enrolled In PPR  ${Cust_Data_Create_Dict}
+    ${Customer_Number} =  Get The Customer Number Of The Customer From The Response
     Validate The Customer Contact Details In SF For The Customer Created In Ecomm And Enrolled In PPR    ${Customer_Number}  ${Cust_Data_Create_Dict}
     Delete The Customer From Salesforce Through API    ${Customer_Number}
     Delete The Customer From CRM Through Through API    ${Customer_Number}
@@ -83,13 +86,14 @@ Initialize Test Data Homeowner
     ${Cust_First_Name_Ecomm} =  Catenate	SEPARATOR=	testHOFN
     ${Cust_Last_Name_Ecomm} =  Catenate	SEPARATOR=  testHOLN
     ${Cust_Email_Id_Ecomm} =  Catenate	    SEPARATOR=@  testhots${timestamp}  test.com
+    ${Cust_PhoneNumber_Ecomm} =  Generate Random String    length=10  chars=[NUMBERS]
     ${Cust_CustType_Ecomm} =  Catenate	    SEPARATOR=  Homeowner
     ${Cust_Is_Pro_Ecomm} =  convert to boolean  False
     ${Cust_Name_Ecomm} =  Catenate	    SEPARATOR=${SPACE}  ${Cust_First_Name_Ecomm}  ${Cust_Last_Name_Ecomm}
     ${Cust_CompanyName} =  Catenate	    SEPARATOR=${SPACE}  ${Cust_Last_Name_Ecomm}  Household
     ${Cust_Password_Ecomm} =  Catenate	    SEPARATOR=  TestAutomation123!
     ${Cust_Marketing_Opt_In_Ecomm} =  convert to boolean  True
-    ${Cust_Pro_SubType_HO_SF_Expected} =  Set Variable    Unknown
+    ${Cust_Pro_SubType_HO_SF_Expected} =  Set Variable    None
     ${Cust_OriginSystem_Ecomm} =  Catenate	 SEPARATOR=   Website - Account Creation
     ${Cust_LastSystemUpdated_Ecomm} =  Catenate	 SEPARATOR=   Website - Account Creation
     
@@ -104,7 +108,8 @@ Initialize Test Data Homeowner
     set suite variable  ${Cust_CompanyName}
     Set Suite Variable  ${Cust_OriginSystem_Ecomm}
     Set Suite Variable  ${Cust_LastSystemUpdated_Ecomm}       
-    Set Suite Variable  ${Cust_Pro_SubType_HO_SF_Expected}   
+    Set Suite Variable  ${Cust_Pro_SubType_HO_SF_Expected}
+    Set Suite Variable    ${Cust_PhoneNumber_Ecomm}
     
 
 Initialize Test Data Pro
@@ -114,6 +119,7 @@ Initialize Test Data Pro
     ${Cust_First_Name_Ecomm} =  Catenate	SEPARATOR=	testProFN
     ${Cust_Last_Name_Ecomm} =  Catenate	SEPARATOR=  testProLN
     ${Cust_Email_Id_Ecomm} =  Catenate	    SEPARATOR=@  testprots${timestamp}  test.com
+    ${Cust_PhoneNumber_Ecomm} =  Generate Random String    length=10  chars=[NUMBERS]
     ${Cust_CustType_Ecomm} =  Catenate	    SEPARATOR=  Pro
     ${Cust_Is_Pro_Ecomm} =  convert to boolean  True
     ${Cust_Name_Ecomm} =  Catenate	    SEPARATOR=${SPACE}  ${Cust_First_Name_Ecomm}  ${Cust_Last_Name_Ecomm}
@@ -122,7 +128,7 @@ Initialize Test Data Pro
     ${Cust_CompanyName} =  Catenate	    SEPARATOR=${SPACE}  ${Cust_Last_Name_Ecomm}   no assigned company
     ${Cust_LastSystemUpdated_Ecomm} =  Catenate	 SEPARATOR=   Website - Account Creation
     ${Cust_OriginSystem_Ecomm} =  Catenate	 SEPARATOR=   Website - Account Creation
-    ${Cust_Pro_SubType_Pro_SF_Expected} =  Set Variable    Unknown
+    ${Cust_Pro_SubType_Pro_SF_Expected} =  Set Variable    None
 
     
     
@@ -138,6 +144,7 @@ Initialize Test Data Pro
     Set Suite Variable  ${Cust_OriginSystem_Ecomm}
     Set Suite Variable  ${Cust_LastSystemUpdated_Ecomm}       
     Set Suite Variable  ${Cust_Pro_SubType_Pro_SF_Expected}    
+    Set Suite Variable    ${Cust_PhoneNumber_Ecomm}
     
 Initialize Test Data
     [Arguments]  ${Scenario}

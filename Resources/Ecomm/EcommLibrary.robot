@@ -23,16 +23,19 @@ Register A Customer As
 
     RegisterCustomerPage.Click On My Account
     Click On Register
-    RegisterCustomerPage.Enter Customer First Name  ${cust_first_name_ecomm}
-    RegisterCustomerPage.Enter Customer Last Name   ${cust_last_name_ecomm}
-    RegisterCustomerPage.Enter Customer Email   ${cust_email_id_ecomm}
-    RegisterCustomerPage.Confirm Customer Email  ${cust_email_id_ecomm}
-    RegisterCustomerPage.Enter Customer Password    ${cust_password_ecomm}
-    RegisterCustomerPage.Confirm Customer Password  ${cust_password_ecomm}
+    RegisterCustomerPage.Enter Customer First Name  ${Cust_First_Name_Ecomm}
+    RegisterCustomerPage.Enter Customer Last Name   ${Cust_Last_Name_Ecomm}
+    RegisterCustomerPage.Enter Customer Email   ${Cust_Email_Id_Ecomm}
+    RegisterCustomerPage.Confirm Customer Email  ${Cust_Email_Id_Ecomm}
+    RegisterCustomerPage.Enter Customer PhoneNumber  ${Cust_PhoneNumber_Ecomm}
+
+    RegisterCustomerPage.Enter Customer Password    ${Cust_Password_Ecomm}
+    RegisterCustomerPage.Confirm Customer Password  ${Cust_Password_Ecomm}
     RegisterCustomerPage.Select Customer Type As  ${Cust_CustType_Ecomm}
     RegisterCustomerPage.Select Email Opt In For Customer  ${Cust_Marketing_Opt_In_Ecomm}
     RegisterCustomerPage.Click Submit To Register The Customer
-    
+    Check If Customer Is On Account Overview Page
+
 Register A Customer From Account Registration Page
     [Arguments]  ${Cust_Create_Dict}
 
@@ -42,6 +45,7 @@ Register A Customer From Account Registration Page
     RegisterCustomerPage.Enter Customer Last Name   ${Cust_Create_Dict['LastName']}
     RegisterCustomerPage.Enter Customer Email   ${Cust_Create_Dict['Email']}
     RegisterCustomerPage.Confirm Customer Email  ${Cust_Create_Dict['Email']}
+    RegisterCustomerPage.Enter Customer PhoneNumber   ${Cust_Create_Dict['Phone']}
     RegisterCustomerPage.Enter Customer Password    ${Cust_Create_Dict['Password']}
     RegisterCustomerPage.Confirm Customer Password  ${Cust_Create_Dict['Password']}
     RegisterCustomerPage.Select Customer Type As  ${Cust_Create_Dict['CustomerType']}
@@ -57,6 +61,7 @@ Register A Pro Customer And Enroll In PPR From Account Registration Page
     RegisterCustomerPage.Enter Customer Last Name   ${Cust_Create_Dict['LastName']}
     RegisterCustomerPage.Enter Customer Email   ${Cust_Create_Dict['Email']}
     RegisterCustomerPage.Confirm Customer Email  ${Cust_Create_Dict['Email']}
+    RegisterCustomerPage.Enter Customer PhoneNumber   ${Cust_Create_Dict['PhoneNumber']}
     RegisterCustomerPage.Enter Customer Password    ${Cust_Create_Dict['Password']}
     RegisterCustomerPage.Confirm Customer Password  ${Cust_Create_Dict['Password']}
     RegisterCustomerPage.Select Customer Type As  ${Cust_Create_Dict['CustomerType']}
@@ -65,7 +70,7 @@ Register A Pro Customer And Enroll In PPR From Account Registration Page
     RegisterCustomerPage.Click Submit To Register The Customer
     RegisterCustomerPage.Enter Customer Company Name  ${Cust_Create_Dict['CompanyName']}
     RegisterCustomerPage.Enter Customer Home Store  ${Cust_Create_Dict['HomeStore']}
-    RegisterCustomerPage.Enter Customer Phone Number  ${Cust_Create_Dict['PhoneNumber']}
+    #RegisterCustomerPage.Enter Customer PhoneNumber  ${Cust_Create_Dict['PhoneNumber']}
     #Press Keys    None    ESC
     RegisterCustomerPage.Enter Customer Address1  ${Cust_Create_Dict['Address1']}
     RegisterCustomerPage.Enter Customer City  ${Cust_Create_Dict['City']}
@@ -73,7 +78,7 @@ Register A Pro Customer And Enroll In PPR From Account Registration Page
     RegisterCustomerPage.Enter Customer ZipCode  ${Cust_Create_Dict['Zipcode']}
     RegisterCustomerPage.Select PPR Terms And Conditions
     RegisterCustomerPage.Click Submit To Register The Pro Customer In PPR
-    RegisterCustomerPage.Click On Enroll New Account To Enroll The Pro PPR Customer
+    RegisterCustomerPage.Verify Account Is Enrolled In PPR
 
 Update The Customer On The Account Overview Page
     [Arguments]  ${Cust_Data_Dict}

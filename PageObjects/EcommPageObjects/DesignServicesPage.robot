@@ -29,7 +29,6 @@ ${Next_Month_Button}                    xpath=//button[@id='btnNext']
 *** Keywords ***
     
 Click On Design Services Header In The Ecomm Home Page
-    #Click Element  //*[@id="ext-gen44"]/body/div[1]/header/div[2]/div[5]/div/a/img
     #Click Element    ${Design_Services_Header}
     #Click Link    href:https://staging-web-flooranddecor.demandware.net/s/floor-decor/contact-a-designer
     ${Design_Services_Nav_Header}    Get WebElement    ${Design_Services_Header}
@@ -37,32 +36,12 @@ Click On Design Services Header In The Ecomm Home Page
     Execute Javascript    arguments[0].click();     ARGUMENTS    ${Design_Services_Nav_Header}
 
 Click On Design Appointment
-    Sleep    3 seconds
-    Press Keys    None    RETURN
     ${Design_Services}    Get WebElement    ${Design_Appointment_Link}
     Execute Javascript    arguments[0].click();     ARGUMENTS    ${Design_Services}
     #Click Link    ${Design_Appointment_Link}
     
 Go To The Schedule Design Appointment Page
-    #Sleep    3 seconds
-    #Press Keys    None    RETURN
-
-    ${Cto_Connect_Close_Count} =  SeleniumLibrary.Get Element Count  //*[@id="ext-gen44"]/body/div[17]/div/button
-    IF    ${Cto_Connect_Close_Count} == 1
-        Click Element    //*[@id="ext-gen44"]/body/div[17]/div/button
-    END
-    ${counter} =  Convert To Integer    1
-    FOR    ${counter}    IN RANGE    1    10
-        ${Design_Image_Count} =  SeleniumLibrary.Get Element Count    xpath://*[@id="wrapper"]/div[${counter}]/a/div/picture/img
-         IF    ${Design_Image_Count} == 1
-              Click Element    xpath://*[@id="wrapper"]/div[${counter}]/a/div/picture/img
-              Exit For Loop
-         END
-    END
-    #${Sch_Appoint_Link}  Get WebElement    ${Schedule_Appointment_Link}
-    #Execute Javascript    arguments[0].click();     ARGUMENTS    ${Sch_Appoint_Link}
-    #Wait Until Element Is Enabled    ${Schedule_Appointment_Link}  timeout=9 seconds
-    #Click Element    ${Schedule_Appointment_Link}
+    Click Element    ${Schedule_Appointment_Link}
     #Wait For Condition    condition
     ${Appoint_Link}  Get WebElement    //*[@id="primary"]/section/div[2]/div/div[1]/a/picture/img
     Execute Javascript    arguments[0].click();     ARGUMENTS    ${Appoint_Link}

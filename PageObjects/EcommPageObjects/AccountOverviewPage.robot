@@ -32,11 +32,11 @@ ${Customer_Type_Pro_RadioButton}                  id:registration-Professional
 ${Customer_MarketingPreferences_GeneralOptIn_CheckBox}     id:general_marketing_optin
 ${Customer_MarketingPreferences_PPROptIn_CheckBox}          id:ppr_optin
 ${Cust_Marketing_Preferences_Button}                id:marketing-optin-submit
-
+${Cust_AccountOverview_Label}                       (//div[contains(text(),'ACCOUNT OVERVIEW')])[1]
 *** Keywords ***
 
 Check If Customer Is On Account Overview Page
-    wait until page contains  Personal Data
+    Wait Until Element Is Visible  ${Cust_AccountOverview_Label}  timeout=30 seconds
 
 Click On The Personal Data Link
     click element  ${MY_Account_Header}

@@ -67,7 +67,7 @@ Initialize Test Data Homeowner
     ${Cust_OriginSystem_Ecomm} =  Catenate	 SEPARATOR=   Website - Newsletter
     ${Cust_LastSystemUpdated_Ecomm} =  Catenate	 SEPARATOR=   Website - Newsletter
     ${Cust_Pro_SubType_HO_CRM_Expected} =  Set Variable    None
-    ${Cust_Pro_SubType_HO_SF_Expected} =  Set Variable    Unknown
+    ${Cust_Pro_SubType_HO_SF_Expected} =  Set Variable    None
 
     set suite variable  ${Cust_First_Name_Ecomm}
     set suite variable  ${Cust_Last_Name_Ecomm}
@@ -100,7 +100,7 @@ Initialize Test Data Pro
     ${Cust_LastSystemUpdated_Ecomm} =  Catenate	 SEPARATOR=   Website - Newsletter
     ${Cust_OriginSystem_Ecomm} =  Catenate	 SEPARATOR=   Website - Newsletter
     ${Cust_Pro_SubType_Pro_CRM_Expected} =  Set Variable    None
-    ${Cust_Pro_SubType_Pro_SF_Expected} =  Set Variable    Unknown
+    ${Cust_Pro_SubType_Pro_SF_Expected} =  Set Variable    None
     
     set suite variable  ${Cust_First_Name_Ecomm}
     set suite variable  ${Cust_Last_Name_Ecomm}

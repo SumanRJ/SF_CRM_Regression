@@ -69,7 +69,7 @@ Initialize Test Data Homeowner
     ${Cust_LastSystemUpdated_Ecomm} =  Catenate	 SEPARATOR=   Website - Billing Page
     ${Cust_PhoneNumber_Ecomm} =  Generate Random String    length=10  chars=[NUMBERS]
     ${Cust_Pro_SubType_HO_CRM_Expected} =  Set Variable    None
-    ${Cust_Pro_SubType_HO_SF_Expected} =  Set Variable    Unknown
+    ${Cust_Pro_SubType_HO_SF_Expected} =  Set Variable    None
     ${Cust_Address1_Ecomm} =  Generate Random String    length=10  chars=[NUMBERS][LETTERS]
     ${Cust_City_Ecomm} =  Set Variable    Dallas
     ${Cust_Zipcode_Ecomm} =  Set Variable    75234
@@ -114,7 +114,7 @@ Initialize Test Data Pro
     ${Cust_OriginSystem_Ecomm} =  Catenate	 SEPARATOR=   Website - Billing Page
     
     ${Cust_Pro_SubType_Pro_CRM_Expected} =  Set Variable    None
-    ${Cust_Pro_SubType_Pro_SF_Expected} =  Set Variable    Unknown
+    ${Cust_Pro_SubType_Pro_SF_Expected} =  Set Variable    None
     ${Cust_Address1_Ecomm} =  Generate Random String    length=10  chars=[NUMBERS][LETTERS]
     ${Cust_City_Ecomm} =  Set Variable    Dallas
     ${Cust_Zipcode_Ecomm} =  Set Variable    75234

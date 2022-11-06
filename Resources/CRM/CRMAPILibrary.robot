@@ -50,7 +50,7 @@ Verify The Customer Contact Details In CRM Matches With Values Created In Cto Co
 Verify The Customer Contact Details From CRM Matches With Values Created In Ecomm
     [Documentation]  The Customer Details Created In ECOMM Are Verified In CRM For The Customer Number Passed
    
-    Verify CustomerNumber Value From The Response Matches With The Value    ${Customer_Number_Ecomm}
+    #Verify CustomerNumber Value From The Response Matches With The Value    ${Customer_Number_Ecomm}
     Verify FirstName LastName From The Response Matches With The Values    ${Cust_First_Name_Ecomm}    ${Cust_Last_Name_Ecomm}
     Verify Email From The Response Matches With The Value    ${Cust_Email_Id_Ecomm}
     Verify CustomerType From The Response Matches With The Value    ${Cust_CustType_Ecomm}
