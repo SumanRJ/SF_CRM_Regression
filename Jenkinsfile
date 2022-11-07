@@ -37,7 +37,7 @@ pipeline {
         stage('Run Robot Tests'){
             steps{
                 container('robot-selenium-chrome-standalone'){
-                    sh "robot -d test-results --variable Browser:headlesschrome ${params.robotOptions} ${params.testsToRun} "
+                    sh "robot -d test-results -N Regresion_Suite --variable Browser:headlesschrome ${params.robotOptions} ${params.testsToRun} "
                 }
             }
             post {
