@@ -69,19 +69,10 @@ UnSelect Email Opt In
 
 Select Customer Pro SubType
     [Arguments]     ${Customer_Pro_SubType}
-    #Click Element        id:add-pro-subtype-select
+    Click Element        id:add-pro-subtype-select
     Sleep    3 seconds
-    ${Customer_Pro_SubType_Select}    Get WebElement    id:add-pro-subtype-select
-    Execute Javascript    arguments[0].click();     ARGUMENTS    ${Customer_Pro_SubType_Select}
+    Click Element    (//button[@class='action-sheet-button ion-activatable ion-focusable action-sheet- select-interface-option md sc-ion-action-sheet-md'])[1]
 
-    Sleep    3 seconds
-    ${Customer_Pro_SubType_GeneralContractor}    Get WebElement    (//button[@class='action-sheet-button ion-activatable ion-focusable action-sheet- select-interface-option md sc-ion-action-sheet-md'])[1]
-    Execute Javascript    arguments[0].click();     ARGUMENTS    ${Customer_Pro_SubType_GeneralContractor}
-
-    #Click Element    (//button[@class='action-sheet-button ion-activatable ion-focusable action-sheet- select-interface-option md sc-ion-action-sheet-md'])[1]
-    Sleep    3 seconds
-    Press Keys  NONE  RETURN
-    
 Input Company Name
     [Arguments]  ${Company_Name}
     Sleep    3 seconds
