@@ -26,6 +26,7 @@ ${Customer_Type_Radio}                  dwfrm_profile_customer_fieldUserType
 ${Account_Overview_Save_Button}         name:dwfrm_profile_confirm
 ${Account_Overview_Update_Button}       name:dwfrm_profile_updatePassword
 ${Email_Preferences_Link}               link:Email Preferences
+${My_Account_Overview_Link}             link:Account Overview
 ${Customer_AccountOverview_EmailOptIn_CheckBox}         id:optIn
 ${Customer_Type_HO_RadioButton}                  id:registration-Homeowner
 ${Customer_Type_Pro_RadioButton}                  id:registration-Professional
@@ -45,6 +46,10 @@ Click On The Personal Data Link
 Click On The Email Preferences Link
     click element  ${MY_Account_Header}
     Click link  ${Email_Preferences_Link}
+
+Navigate To The Account Overview Page
+    click element  ${MY_Account_Header}
+    Click link  ${My_Account_Overview_Link}
 
 Click On The Preference Customizations Link
     Click Link    link:Click Here for more Preference Customizations

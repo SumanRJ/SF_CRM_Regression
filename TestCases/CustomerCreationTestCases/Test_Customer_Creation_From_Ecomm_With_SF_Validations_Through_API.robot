@@ -66,8 +66,8 @@ Verify Enrolling Pro In PPR On Ecomm
     Validate The Customer Contact Details In CRM For The Customer Created In Ecomm And Enrolled In PPR  ${Cust_Data_Create_Dict}
     ${Customer_Number} =  Get The Customer Number Of The Customer From The Response
     Validate The Customer Contact Details In SF For The Customer Created In Ecomm And Enrolled In PPR    ${Customer_Number}  ${Cust_Data_Create_Dict}
-    #Delete The Customer From Salesforce Through API    ${Customer_Number}
-    #Delete The Customer From CRM Through Through API    ${Customer_Number}
+    Delete The Customer From Salesforce Through API    ${Customer_Number}
+    Delete The Customer From CRM Through Through API    ${Customer_Number}
 
 
 *** Keywords ***

@@ -86,7 +86,9 @@ Initialize Test Data
         Set Suite Variable    ${Cust_Pro_SubType_MyProject}
     END
 
-    ${Cust_PhoneNumber_MyProject} =  Generate Random String    length=10  chars=[NUMBERS]
+    ${Cust_PhoneNumber_MyProject} =  Generate Random String    length=7  chars=[NUMBERS]
+    ${Cust_PhoneNumber_MyProject} =  Set Variable   972${Cust_PhoneNumber_MyProject}
+
     ${Cust_Name_MyProject} =  Catenate	    SEPARATOR=${SPACE}  ${Cust_First_Name_MyProject}  ${Cust_Last_Name_MyProject}
     ${Cust_OriginSystem_Expected} =  Catenate	 SEPARATOR=   MyProject - Add Customer Page
     ${Cust_LastSystemUpdated_Expected} =  Catenate	 SEPARATOR=   MyProject - Add Customer Page

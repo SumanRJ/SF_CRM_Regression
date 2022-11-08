@@ -45,12 +45,13 @@ Register A Customer From Account Registration Page
     RegisterCustomerPage.Enter Customer Last Name   ${Cust_Create_Dict['LastName']}
     RegisterCustomerPage.Enter Customer Email   ${Cust_Create_Dict['Email']}
     RegisterCustomerPage.Confirm Customer Email  ${Cust_Create_Dict['Email']}
-    RegisterCustomerPage.Enter Customer PhoneNumber   ${Cust_Create_Dict['Phone']}
+    RegisterCustomerPage.Enter Customer PhoneNumber   ${Cust_Create_Dict['PhoneNumber']}
     RegisterCustomerPage.Enter Customer Password    ${Cust_Create_Dict['Password']}
     RegisterCustomerPage.Confirm Customer Password  ${Cust_Create_Dict['Password']}
     RegisterCustomerPage.Select Customer Type As  ${Cust_Create_Dict['CustomerType']}
     RegisterCustomerPage.Select Email Opt In For Customer  ${Cust_Create_Dict['EmailOptIn']}
     RegisterCustomerPage.Click Submit To Register The Customer
+    Check If Customer Is On Account Overview Page
 
 Register A Pro Customer And Enroll In PPR From Account Registration Page
     [Arguments]  ${Cust_Create_Dict}
@@ -131,14 +132,15 @@ Add Or Update Marketing Preferences For The Contact In Ecomm
     [Arguments]  ${Customer_Data_Dict}
     Check If Customer Is On Account Overview Page
     Click On The Email Preferences Link
-    Click On The Preference Customizations Link
+    #Click On The Preference Customizations Link
     Subscribe Or Unsunscribe To General Marketing OptIn  ${Customer_Data_Dict['EmailOptIn']}
     IF    '${Customer_Data_Dict['CustomerType']}' == 'Pro'
          Subscribe Or Unsunscribe To PPR OptIn  ${Customer_Data_Dict['PPRMarketingOptIn']}
     END
     Click On The Save Marketing Preferences Button
     Sleep  10 s
-    Click On The Personal Data Link
+    Navigate To The Account Overview Page
+    #Click On The Personal Data Link
 
 Logout From Ecomm
 
