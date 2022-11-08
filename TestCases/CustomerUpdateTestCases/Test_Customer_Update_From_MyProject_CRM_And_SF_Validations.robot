@@ -34,9 +34,11 @@ Verify Customer Update For Homeowner Customer In MyProject
     Initialize Test Data  Homeowner
     Open The Staging Ecomm
     Register A Customer From Account Registration Page  ${Cust_Data_Create_Dict}
-    ${Customer_Number_HO} =  Get The Customer Number From Account Overview Page
+    #${Customer_Number_HO} =  Get The Customer Number From Account Overview Page
     Logout From Ecomm
     #${Customer_Number_HO} =  Set Variable  910007582
+    Make A Get Request To ES CRM API TO Get Contact Details By Email    ${Cust_Data_Create_Dict['Email']}
+    ${Customer_Number_HO} =  Get The Customer Number Of The Customer From The Response
     Update The Customer On MyProject  ${Customer_Number_HO}  ${Cust_Data_Update_Dict}
     Validate The Customer Data In CRM After The Customer Is Updated In MyProject  ${Customer_Number_HO}  ${Cust_Data_Update_Dict}
     Validate The Customer Data In SF After The Customer Is Updated In MyProject  ${Customer_Number_HO}  ${Cust_Data_Update_Dict}
@@ -50,9 +52,10 @@ Verify Customer Update For Pro Customer In MyProject
     Initialize Test Data  Pro
     Open The Staging Ecomm
     Register A Customer From Account Registration Page  ${Cust_Data_Create_Dict}
-    ${Customer_Number_Pro} =  Get The Customer Number From Account Overview Page
+    #${Customer_Number_Pro} =  Get The Customer Number From Account Overview Page
     Logout From Ecomm
-    Close Browser
+    Make A Get Request To ES CRM API TO Get Contact Details By Email    ${Cust_Data_Create_Dict['Email']}
+    ${Customer_Number_Pro} =  Get The Customer Number Of The Customer From The Response
     Update The Customer On MyProject  ${Customer_Number_Pro}  ${Cust_Data_Update_Dict}
     Validate The Customer Data In CRM After The Customer Is Updated In MyProject  ${Customer_Number_Pro}  ${Cust_Data_Update_Dict}
     Validate The Customer Data In SF After The Customer Is Updated In MyProject  ${Customer_Number_Pro}  ${Cust_Data_Update_Dict}
