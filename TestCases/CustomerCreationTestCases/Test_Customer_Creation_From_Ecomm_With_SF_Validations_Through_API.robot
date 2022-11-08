@@ -185,7 +185,7 @@ Initialize Test Data
                              ...    City            ${Cust_City_Ecomm}
                              ...    State           ${Cust_State_Ecomm}
                              ...    Zipcode         ${Cust_Zipcode_Ecomm}
-                             ...    OriginSystem    PPR Account Creation
+                             ...    OriginSystem    Website - Account Creation
                              ...    LastUpdatedSystem  Website - PPR Enrollment
                              ...    PPRMarketingOptIn  True
                              ...    PrimaryStore    104
