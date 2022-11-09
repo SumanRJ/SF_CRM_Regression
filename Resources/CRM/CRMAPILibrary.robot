@@ -190,6 +190,14 @@ Validate The Customer Data In CRM After The Customer Is Updated In Ecomm Billing
     Verify CustomerType From The Response Matches With The Value    ${Customer_Data_Dict['CustomerType']}
     Verify Customer EmailMarketingOptIn Value From The Response Matches With The Value    ${Cust_Marketing_Opt_In_Updated}
 
+Validate The Customer Data In ES CRM For The Contact With Duplicate EmailID
+    [Arguments]  ${Customer_Data_Dict}
+    Verify FirstName LastName From The Response Matches With The Values    ${Customer_Data_Dict['FirstName']}    ${Customer_Data_Dict['LastName']}
+    Verify Email From The Response Matches With The Value    ${Customer_Data_Dict['Email']}
+    Verify Customer PhoneNumber From CRM Response Matches With The Value    ${Customer_Data_Dict['PhoneNumber']}
+    Verify CustomerType From The Response Matches With The Value    ${Customer_Data_Dict['CustomerType']}
+    Get EcommID Of The Customer In CRM
+
 Validate The Customer Data In CRM After The Customer Is Updated In Ecomm Account Overview Page
     [Arguments]  ${Customer_Data_Dict}
     Verify FirstName LastName From The Response Matches With The Values    ${Customer_Data_Dict['FirstName']}    ${Customer_Data_Dict['LastName']}
