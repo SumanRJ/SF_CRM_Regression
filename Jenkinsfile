@@ -51,7 +51,6 @@ pipeline {
     post{
         success{
             bitbucketStatusNotify(buildState: 'SUCCESSFUL', buildKey: env.buildKey, credentialsId: env.bitbucketNotifierCredentialsId, commitId: env.GIT_COMMIT, repoSlug: env.repoSlug)
-            office365ConnectorSend message: "Jenkins Salesforce Regression Automated Tests Passed", status: 'TESTS PASSED', webhookUrl: env.teamsWebhookUrl, color: '#00A300'
         }
 
         failure{
