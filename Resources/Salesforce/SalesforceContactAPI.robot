@@ -361,7 +361,7 @@ Update The Customer Contact Details In SF
     Status Should Be    200    ${GET_SF_Contact_Response}
     ${Customer_Id_SF} =  set variable  ${GET_SF_Contact_Response.json()['records'][0]["Id"]}
     log  ${Customer_Id_SF}
-    ${Customer_Update_Response} =  PATCH    url=https://flooranddecor--devint.my.salesforce.com/services/data/v54.0/sobjects/Contact/${Customer_Id_SF}    headers=${SF_Authorization_Header}    json=${Customer_Data_Dict}
+    ${Customer_Update_Response} =  PATCH    url=https://flooranddecor--devint.sandbox.my.salesforce.com/services/data/v54.0/sobjects/Contact/${Customer_Id_SF}    headers=${SF_Authorization_Header}    json=${Customer_Data_Dict}
     Status Should Be    204      ${Customer_Update_Response}
 
 Make A Get Request To The Salesforce Contact API For The Ecomm Customer Updated Through Guest Checkout And Verify The Response

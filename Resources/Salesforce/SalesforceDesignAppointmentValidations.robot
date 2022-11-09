@@ -104,7 +104,7 @@ Validate The Design Appointment Details In Salesforce Through API
     Verify Opportunity Name For The Design Appointment Matches With The Value  ${Contact_Opportunity_Name_SF}
     Verify Appointment Type For The Design Appointment Matches With The Value  s
     Verify Customer Number For The Design Appointment Matches With The Value  ${Customer_Number}
-    Verify The Store Name For The Design Appointment Matches With The Value  104 - Dallas
+    Verify The Store Name For The Design Appointment Matches With The Value  106 - Kennesaw
 
 
 Make A Get Request To The Salesforce Design Appointment API For The Design Appointment Customer And Verify The Response

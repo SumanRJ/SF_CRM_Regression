@@ -26,7 +26,7 @@ Suite Teardown  Close All Browsers
 *** Variables ***
 
 ${ECOMM_URL}                https://storefront:***REMOVED_ECOMM_PASSWORD***@staging-web-flooranddecor.demandware.net/s/floor-decor/account
-${BROWSER}                  Edge
+#${BROWSER}                  Edge
 ${Project_Create_API}               https://fdazapidev.azure-api.net/universal-project-service-qa/v1/create-project
 ${Project_CreateRoom_API}           https://fdazapidev.azure-api.net/universal-project-service-qa/v1/create-project-room
 ${Project_CreateArea_API}           https://fdazapidev.azure-api.net/universal-project-service-qa/v1/create-project-area
@@ -87,7 +87,9 @@ TC3 : Verify Opportunity Validation On MyProject Quote
     Initialize Test Data    MyProject_Quote_Opportunity
     Open The Staging Ecomm
     Register A Customer From Account Registration Page  ${Cust_Data_Create_Dict}
-    ${Customer_Number_HO} =  Get The Customer Number From Account Overview Page
+    #${Customer_Number_HO} =  Get The Customer Number From Account Overview Page
+    Make A Get Request To ES CRM API TO Get Contact Details By Email    ${Cust_Data_Create_Dict['Email']}
+    ${Customer_Number_HO} =  Get The Customer Number Of The Customer From The Response
 
     ${Post_Body_Project} =   Intialize Post Data For Project Creation  ${Customer_Number_HO}
     ${Project_Create_Response} =  Create A Project Through API  ${Project_Create_API}  ${Post_Body_Project}  ${Authorization_Header_MyProject}
@@ -112,7 +114,10 @@ TC4: Verify Opportunity For A Contact With A Sample Sale
     Initialize Test Data  Customer_Data_HO
     Open The Staging Ecomm
     Register A Customer From Account Registration Page  ${Cust_Data_Create_Dict}
-    ${Customer_Number_HO} =  Get The Customer Number From Account Overview Page
+    #${Customer_Number_HO} =  Get The Customer Number From Account Overview Page
+    Make A Get Request To ES CRM API TO Get Contact Details By Email    ${Cust_Data_Create_Dict['Email']}
+    ${Customer_Number_HO} =  Get The Customer Number Of The Customer From The Response
+
     Initialize Sample Sale Data  ${Customer_Number_HO}  90
     Get The Salesforce Authorization Token
     Post The Sale Data Through API  ${Post_Body_Sale_Data}

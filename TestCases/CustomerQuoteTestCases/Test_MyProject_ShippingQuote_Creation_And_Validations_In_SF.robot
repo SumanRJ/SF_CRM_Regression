@@ -1,12 +1,12 @@
 *** Settings ***
 Documentation  This Suite Validates Different Types Of MyProject Quotes And Quote Data In SF
 
-Resource             ../Resources/MyProject/ProjectAPI.robot
-Resource             ../Resources/MyProject/ProjectAreasAPI.robot
-Resource             ../Resources/MyProject/ProjectRoomsAPI.robot
-Resource             ../Resources/MyProject/MyprojectQuoteAPI.robot
-Resource             ../Resources/MyProject/QuoteLineItemsAPI.robot
-Resource             ../Resources/MyProject/ProjectFulfillmentAPI.robot
+Resource             ../../Resources/MyProject/ProjectAPI.robot
+Resource             ../../Resources/MyProject/ProjectAreasAPI.robot
+Resource             ../../Resources/MyProject/ProjectRoomsAPI.robot
+Resource             ../../Resources/MyProject/MyprojectQuoteAPI.robot
+Resource             ../../Resources/MyProject/QuoteLineItemsAPI.robot
+Resource             ../../Resources/MyProject/ProjectFulfillmentAPI.robot
 
 Test Setup           Initialize Test Setup
 

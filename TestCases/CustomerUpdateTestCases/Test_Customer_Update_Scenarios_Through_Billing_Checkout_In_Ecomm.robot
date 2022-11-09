@@ -32,8 +32,11 @@ Verify Customer Update For Homeowner Customer With Email Optout
     Initialize Test Data  Scenario_1
     Open The Staging Ecomm
     Register A Customer From Account Registration Page  ${Cust_Data_Create_Dict}
-    ${Customer_Number_HO} =  Get The Customer Number From Account Overview Page
-    Update The Customer Contact Details In SF  ${Customer_Number_HO}  ${Cust_Update_Body_SF}
+    #${Customer_Number_HO} =  Get The Customer Number From Account Overview Page
+    #Update The Customer Contact Details In SF  ${Customer_Number_HO}  ${Cust_Update_Body_SF}
+    Sleep    10 seconds
+    Make A Get Request To ES CRM API TO Get Contact Details By Email    ${Cust_Data_Create_Dict['Email']}
+    ${Customer_Number_HO} =  Get The Customer Number Of The Customer From The Response
     Update The Customer On Ecomm Through Billing Checkout Page  ${Cust_Data_Update_Dict}
     Make A Get Request To The ES CRM API To Get The Customer Contact Details    ${Customer_Number_HO}
     Validate The Customer Data In CRM After The Customer Is Updated In Ecomm Billing Checkout Page  ${Cust_Data_Create_Dict}
@@ -45,13 +48,16 @@ Verify Customer Update For Pro Customer With Email Optin
     [Documentation]  Login with existing customer in ecomm with type as Pro and email flag as optin.
     ...  Make sure user updated First name, last name, email address, phone number, customer type and optin flag on checkout billing page.
     ...  Validate in CRM/SF only email optin flag should update and none of the existing data should be updated.
-    [Tags]    test_pro
+    [Tags]    test_pro  Regression_Customer_Update1
 
     Initialize Test Data  Scenario_2
     Open The Staging Ecomm
     Register A Customer From Account Registration Page  ${Cust_Data_Create_Dict}
-    ${Customer_Number_Pro} =  Get The Customer Number From Account Overview Page
-    Update The Customer Contact Details In SF  ${Customer_Number_Pro}  ${Cust_Update_Body_SF}
+    #${Customer_Number_Pro} =  Get The Customer Number From Account Overview Page
+    #Update The Customer Contact Details In SF  ${Customer_Number_Pro}  ${Cust_Update_Body_SF}
+    Sleep    10 seconds
+    Make A Get Request To ES CRM API TO Get Contact Details By Email    ${Cust_Data_Create_Dict['Email']}
+    ${Customer_Number_Pro} =  Get The Customer Number Of The Customer From The Response
     Update The Customer On Ecomm Through Billing Checkout Page  ${Cust_Data_Update_Dict}
     Make A Get Request To The ES CRM API To Get The Customer Contact Details    ${Customer_Number_Pro}
     Validate The Customer Data In CRM After The Customer Is Updated In Ecomm Billing Checkout Page  ${Cust_Data_Create_Dict}
@@ -68,7 +74,11 @@ Verify Customer Update For Pro Customer With Email Optout And Blank Phone Number
     Initialize Test Data  Scenario_3
     Open The Staging Ecomm
     Register A Customer From Account Registration Page  ${Cust_Data_Create_Dict}
-    ${Customer_Number_Pro} =  Get The Customer Number From Account Overview Page
+    #${Customer_Number_Pro} =  Get The Customer Number From Account Overview Page
+    Sleep    10 seconds
+    Make A Get Request To ES CRM API TO Get Contact Details By Email    ${Cust_Data_Create_Dict['Email']}
+    ${Customer_Number_Pro} =  Get The Customer Number Of The Customer From The Response
+    Update The Customer Contact Details In SF  ${Customer_Number_Pro}  ${Cust_Update_Body_SF}
     Update The Customer On Ecomm Through Billing Checkout Page  ${Cust_Data_Update_Dict}
     Make A Get Request To The ES CRM API To Get The Customer Contact Details    ${Customer_Number_Pro}
     Validate The Customer Data In CRM After The Customer Is Updated In Ecomm Billing Checkout Page  ${Cust_Data_Create_Dict}
@@ -212,6 +222,9 @@ Initialize Test Data
         ${Cust_Marketing_Opt_In_Updated} =  convert to boolean  True
         ${Cust_CustType_Updated} =  Catenate	    SEPARATOR=  Homeowner
 
+        &{Cust_Update_Body_SF} =  Create Dictionary
+                                  ...  Phone    ${EMPTY}
+
         &{Cust_Data_Update_Dict} =  Create Dictionary
                              ...    FirstName       ${Cust_First_Name} Updated
                              ...    LastName        ${Cust_Last_Name} Updated
@@ -227,6 +240,7 @@ Initialize Test Data
         Set Test Variable    ${Cust_Data_Create_Dict}
         Set Test Variable    ${Cust_Data_Update_Dict}
         Set Test Variable    ${Cust_Marketing_Opt_In_Updated}
+        Set Test Variable    ${Cust_Update_Body_SF}
     END
 
 

@@ -154,7 +154,7 @@ Initialize Test Data
 
 Initialize Suite Variables
 
-    ${Implicit_Wait_Time} =  Set Selenium Implicit Wait	10 seconds
+    ${Implicit_Wait_Time} =  Set Selenium Implicit Wait	 10 seconds
     set global variable  ${Implicit_Wait_Time}
 
 Cleanup Resources
