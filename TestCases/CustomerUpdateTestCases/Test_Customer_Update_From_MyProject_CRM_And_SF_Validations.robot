@@ -29,7 +29,7 @@ ${MY_Project_Store}         104
 
 Verify Customer Update For Homeowner Customer In MyProject
     [Documentation]  Register a new customer as homeowner and verify the details in CRM and Salesforce Through API's
-    [Tags]    test_homeowner
+    [Tags]    test_homeowner  Regression_Customer_Update
 
     Initialize Test Data  Homeowner
     Open The Staging Ecomm
@@ -47,7 +47,7 @@ Verify Customer Update For Homeowner Customer In MyProject
 
 Verify Customer Update For Pro Customer In MyProject
     [Documentation]  Register a new customer as pro and verify the details in CRM and Salesforce Through API's
-    [Tags]    test_pro
+    [Tags]    test_pro  Regression_Customer_Update
 
     Initialize Test Data  Pro
     Open The Staging Ecomm
