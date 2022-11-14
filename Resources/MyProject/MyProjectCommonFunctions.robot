@@ -9,13 +9,17 @@ Resource    ../../PageObjects/MyProjectPageObjects/CustomersSearchScreenPage.rob
 Resource    ../../PageObjects/MyProjectPageObjects/CustomerOverviewPage.robot
 
 *** Variables ***
-
+${ROBOT_CI}         False
 
 *** Keywords ***
 
 Open The MyProject App
-    OPEN BROWSER  ${My_Project_URL}  ${BROWSER}    options=add_argument("--no-sandbox"); add_argument('--disable-dev-shm-usage'); add_argument("--disable-popup-blocking"); add_argument("--disable-notifications"); add_argument("--disable-infobars"); add_argument("--disable-geolocation"); add_argument("--ignore-certificate-errors"); add_experimental_option('excludeSwitches', ['enable-logging'])
-    MAXIMIZE BROWSER WINDOW
+    IF    '${ROBOT_CI}' == 'True'
+        OPEN BROWSER  ${My_Project_URL}  ${BROWSER}    options=add_argument("--disable-gpu"); add_argument("window-size=1920,1080"); add_argument("--no-sandbox"); add_argument('--disable-dev-shm-usage'); add_argument("--disable-popup-blocking"); add_argument("--disable-notifications"); add_argument("--disable-infobars"); add_argument("--disable-geolocation"); add_argument("--ignore-certificate-errors"); add_experimental_option('excludeSwitches', ['enable-logging'])
+    ELSE
+        OPEN BROWSER  ${My_Project_URL}  ${BROWSER}    options=add_argument("--no-sandbox"); add_argument('--disable-dev-shm-usage'); add_argument("--disable-popup-blocking"); add_argument("--disable-notifications"); add_argument("--disable-infobars"); add_argument("--disable-geolocation"); add_argument("--ignore-certificate-errors"); add_experimental_option('excludeSwitches', ['enable-logging'])
+        MAXIMIZE BROWSER WINDOW
+    END
 
 Close The MyProject App
     Close All Browsers

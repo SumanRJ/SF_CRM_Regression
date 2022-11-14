@@ -28,7 +28,7 @@ ${expected_moQuoteId__c_pro}          MQ104CKBTCGNDLT
 Sale Validation For A Homeowner With Sale Less Than 100
 
     [Documentation]  Sale without quote id and amount less than $100 on open project opportunity for a homeowner
-    [Tags]    Homeowner_salelessthan100_without_quote
+    [Tags]    Homeowner_salelessthan100_without_quote  Regression_Customer_Quote
 
     Get The Salesforce Authorization Token
     Update Total Sale Value To Zero On Opportunity Object    ${opportunity_id_withoutquote}
@@ -40,7 +40,7 @@ Sale Validation For A Homeowner With Sale Less Than 100
 
 Sale Validation For A Homeowner For Sale Greater Than 100
     [Documentation]  Sale without quote id and amount greater than $100 on open project opportunity for a homeowner
-    [Tags]  [without_quote]
+    [Tags]  [without_quote]  Regression_Customer_Quote
     Get The Salesforce Authorization Token
     Update Total Sale Value To Zero On Opportunity Object    ${opportunity_id_withoutquote}
     Initialize Sale Data  ${expected_customer_withoutquote}  100
@@ -51,7 +51,7 @@ Sale Validation For A Homeowner For Sale Greater Than 100
 
 Sale Validation For A Homeowner With Quote And Sale Less Than 100
     [Documentation]  Sale with quote id and amount less than $100 on open project opportunity for a homeowner
-    [Tags]  [with_quote]
+    [Tags]  [with_quote]  Regression_Customer_Quote
     Get The Salesforce Authorization Token
     Update Total Sale Value To Zero On Opportunity Object    ${opportunity_id_withquote}
     Initialize Sale Data With Quote  ${expected_customer_withquote}  90   ${expected_moQuoteId__c_homeowner}
@@ -64,7 +64,7 @@ Sale Validation For A Homeowner With Quote And Sale Less Than 100
 
 Sale Validation For A Homeowner With Quote And Sale Greater Than 100
     [Documentation]  Sale with quote id and amount greater than $100 on open project opportunity for a homeowner
-    [Tags]  [with_quote]
+    [Tags]  [with_quote]  Regression_Customer_Quote
     Get The Salesforce Authorization Token
     Update Total Sale Value To Zero On Opportunity Object    ${opportunity_id_withquote}
     Initialize Sale Data With Quote  ${expected_customer_withquote}  100  ${expected_moQuoteId__c_homeowner}
@@ -76,7 +76,7 @@ Sale Validation For A Homeowner With Quote And Sale Greater Than 100
 
 Sale Validation For A Pro With Quote And Sale Less Than 100
     [Documentation]  Sale with quote id and amount less than $100 on open project opportunity for a pro
-    [Tags]  [with_quote]
+    [Tags]  [with_quote]  Regression_Customer_Quote
     Get The Salesforce Authorization Token
     Update Total Sale Value To Zero On Opportunity Object    ${opportunity_id_pro_withquote}
     Initialize Sale Data With Quote  ${expected_procustomer_withquote}  90  ${expected_moQuoteId__c_pro}
@@ -89,7 +89,7 @@ Sale Validation For A Pro With Quote And Sale Less Than 100
 
 Sale Validation For A Pro With Quote And Sale Greater Than 100
     [Documentation]  Sale with quote id and amount greater than $100 on open project opportunity for a pro
-    [Tags]  [with_quote]
+    [Tags]  [with_quote]  Regression_Customer_Quote
     Get The Salesforce Authorization Token
     Update Total Sale Value To Zero On Opportunity Object    ${opportunity_id_pro_withquote}
     Initialize Sale Data With Quote  ${expected_procustomer_withquote}  100  ${expected_moQuoteId__c_pro}

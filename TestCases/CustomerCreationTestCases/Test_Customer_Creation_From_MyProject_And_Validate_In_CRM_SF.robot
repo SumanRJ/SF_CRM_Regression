@@ -21,7 +21,8 @@ ${MY_Project_Store}         104
 
 Verify Customer Registration As Homeowner In MyProject
     [Documentation]  Register A New Customer As Homeowner In MyProject And Verify The Details In CRM And Salesforce Through API's
-    [Tags]    test_homeowner
+    [Tags]    test_homeowner  Regression_Customer_Creation
+
     Initialize Test Data    Homeowner
     Login Into MyProject    ${MY_Project_Username}    ${MY_Project_Password}    ${MY_Project_Store}
     Register A New Customer Through My Project As  "Homeowner"
@@ -36,7 +37,7 @@ Verify Customer Registration As Homeowner In MyProject
 
 Verify Customer Registration As Pro In MyProject
     [Documentation]  Register A New Customer As Pro In MyProject And Verify The Details In CRM And Salesforce Through API's
-    [Tags]    test_pro
+    [Tags]    test_pro  Regression_Customer_Creation
     Initialize Test Data    Pro
     Login Into MyProject    ${MY_Project_Username}  ${MY_Project_Password}  ${MY_Project_Store}
     Register A New Customer Through My Project As  "pro"
@@ -85,7 +86,9 @@ Initialize Test Data
         Set Suite Variable    ${Cust_Pro_SubType_MyProject}
     END
 
-    ${Cust_PhoneNumber_MyProject} =  Generate Random String    length=10  chars=[NUMBERS]
+    ${Cust_PhoneNumber_MyProject} =  Generate Random String    length=7  chars=[NUMBERS]
+    ${Cust_PhoneNumber_MyProject} =  Set Variable   972${Cust_PhoneNumber_MyProject}
+
     ${Cust_Name_MyProject} =  Catenate	    SEPARATOR=${SPACE}  ${Cust_First_Name_MyProject}  ${Cust_Last_Name_MyProject}
     ${Cust_OriginSystem_Expected} =  Catenate	 SEPARATOR=   MyProject - Add Customer Page
     ${Cust_LastSystemUpdated_Expected} =  Catenate	 SEPARATOR=   MyProject - Add Customer Page

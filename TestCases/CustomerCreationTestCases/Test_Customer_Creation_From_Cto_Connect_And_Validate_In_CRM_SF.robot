@@ -20,7 +20,7 @@ Force Tags              c_to_connect
 
 *** Variables ***
 
-${BROWSER}                                     headlesschrome
+${BROWSER}                                     Chrome
 ${ECOMM_URL}                                   https://storefront:***REMOVED_ECOMM_PASSWORD***@staging-web-flooranddecor.demandware.net/s/floor-decor/account
 
 
@@ -28,7 +28,7 @@ ${ECOMM_URL}                                   https://storefront:***REMOVED_ECO
 *** Test Cases ***
 Verify Customer Registration As Homeowner In Cto Connect
     [Documentation]  Register a new customer as homeowner and verify the details in CRM and Salesforce Through API's
-    [Tags]    test_homeowner
+    [Tags]    test_homeowner  C_To_Connect
 
     Initialize Test Data Homeowner
     Register A Customer On Cto Connect As  "Homeowner"
@@ -44,7 +44,7 @@ Verify Customer Registration As Homeowner In Cto Connect
 
 Verify Customer Registration As Pro In Cto Connect
     [Documentation]  Register a new customer as Pro and verify the details in CRM and Salesforce Through API's
-    [Tags]    test_pro
+    [Tags]    test_pro  C_To_Connect
     
     Initialize Test Data Pro
     Register A Customer On Cto Connect As  "Pro"

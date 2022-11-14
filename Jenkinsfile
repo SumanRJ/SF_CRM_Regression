@@ -19,7 +19,7 @@ pipeline {
 
     parameters {
         string(name: 'robotOptions', defaultValue: '', description: 'Options for robot cli')
-        string(name: 'testsToRun', defaultValue: 'TestCases/**/*.robot', description: 'File pattern(s) for robot to run over')
+        string(name: 'testsToRun', defaultValue: 'TestCases/Customer**/*.robot', description: 'File pattern(s) for robot to run over')
     }
 
     stages {
@@ -37,7 +37,7 @@ pipeline {
         stage('Run Robot Tests'){
             steps{
                 container('robot-selenium-chrome-standalone'){
-                    sh "robot -d test-results --variable Browser:headlesschrome ${params.robotOptions} ${params.testsToRun} "
+                    sh "robot -d test-results -N Regresion_Suite --variable Browser:headlesschrome --variable ROBOT_CI:True --include Regression_Customer_Creation --include Regression_Customer_Update --include Regression_Customer_Opportunity --include Regression_Customer_Quote ${params.robotOptions} ${params.testsToRun} "
                 }
             }
             post {
