@@ -20,7 +20,7 @@ Force Tags              c_to_connect
 
 *** Variables ***
 
-${BROWSER}                                     headlesschrome
+${BROWSER}                                     Chrome
 ${ECOMM_URL}                                   https://storefront:***REMOVED_ECOMM_PASSWORD***@staging-web-flooranddecor.demandware.net/s/floor-decor/account
 
 

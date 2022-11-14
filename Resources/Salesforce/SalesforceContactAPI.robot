@@ -220,6 +220,7 @@ Validate The Customer Data In SF For The Contact With Duplicate EmailID
     Verify Customer PhoneNumber From Response Matches With  ${Cust_Data_Dict['PhoneNumber']}
     Verify Customer Type From Response And Verify Value Matches With    ${Cust_Data_Dict['CustomerType']}
     Verify Customer EcommID From Response And Verify Value Matches With CRM    ${Customer_EcommId_CRM}
+    Verify Customer Last System Updated From Response And Verify Value Matches With    ${Cust_Data_Dict['LastUpdatedSystem']}
 
 Validate The Customer Data And Customer Preferences In Salesforce For The Contact
     [Arguments]  ${Customer_Number}  ${Cust_Data_Dict}
