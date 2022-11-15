@@ -18,7 +18,7 @@ Validate Opportunity For The Customer With Design Appointment In Salesforce Thro
     Get The Opportunity Details For The Design Appointment Contact  ${Customer_Number}
     Verify Opportunity Stage Name For The Contact Matches With The Value  	Shopping
     Verify Has Design Appointment Flag On The Opportunity Matches With The Value  True
-    Verify Store Name On The Opportunity Matches With The Value  104 - Dallas
+    Verify Store Name On The Opportunity Matches With The Value  	106 - Kennesaw
     Get The Opportunity Name For The Design Appointment Contact From The Opportunity API Response
 
 Validate Opportunity For The Customer Created From Catalog Request In Salesforce Through API
@@ -34,7 +34,7 @@ Validate Opportunity For The Customer With MyProject Quote In Salesforce Through
     Verify Store Name On The Opportunity Matches With The Value  104 - Dallas
     Get The Opportunity Name For The Design Appointment Contact From The Opportunity API Response
     Verify Customer Number For The Contact On The Opportunity Matches With The Value  ${Customer_Number}
-    ${Quote_Opportunity_Name} =  Get The Opportunity Name For The MyProject Quote Contact From The Opportunity API Response
+    ${Quote_Opportunity_Name} =  Get The Opportunity Name From The Opportunity API Response
     Verify Quote Is Attached To The Opportunity  ${MyProject_QuoteId}  ${Quote_Opportunity_Name}
 
 Validate Opportunity For The Customer With Sample Sale In Salesforce Through API
@@ -44,7 +44,41 @@ Validate Opportunity For The Customer With Sample Sale In Salesforce Through API
     Verify Store Name On The Opportunity Matches With The Value  104 - Dallas
     Verify Customer Number For The Contact On The Opportunity Matches With The Value  ${Customer_Number}
     Verify Related Event On The Opportunity Matches With The Value  Sample Sale
-    ${Opportunity_Name} =  Get The Opportunity Name For The MyProject Quote Contact From The Opportunity API Response
+    ${Opportunity_Name} =  Get The Opportunity Name From The Opportunity API Response
+    Verify Sale Is Attached To The Opportunity  ${Opportunity_Name}  ${Customer_Number}
+
+Validate Opportunity For The Customer With IME Quote In Salesforce Through API
+    [Arguments]  ${Customer_Number}  ${Quote_Id}
+    Get The Opportunity Details For The Customer With IME Quote  ${Customer_Number}
+    Verify Opportunity Stage Name For The Contact Matches With The Value  Purchasing
+    Verify Customer Number For The Contact On The Opportunity Matches With The Value  ${Customer_Number}
+    ${Opportunity_Name} =  Get The Opportunity Name From The Opportunity API Response
+    Verify IME Quote Is Attached To The Opportunity  ${Quote_Id}  ${Opportunity_Name}
+
+Validate Opportunity For The Customer With MyProject In Salesforce Through API
+   [Arguments]  ${Customer_Number}  ${Project_Id}
+    Get The Opportunity Details For The Customer With MyProject  ${Customer_Number}
+    Verify Opportunity Stage Name For The Contact Matches With The Value  shopping
+    Verify Customer Number For The Contact On The Opportunity Matches With The Value  ${Customer_Number}
+    ${Opportunity_Name} =  Get The Opportunity Name From The Opportunity API Response
+    Verify Project Id From The Opportunity Matches With The Value  ${Project_Id}
+
+Validate Opportunity For The Customer With Regular Sale Greater Than $100 In Salesforce Through API
+    [Arguments]  ${Customer_Number}
+    Get The Opportunity Details For The Customer With regular Sale  ${Customer_Number}
+    Verify Opportunity Stage Name For The Contact Matches With The Value  Installation
+    Verify Store Name On The Opportunity Matches With The Value  104 - Dallas
+    Verify Customer Number For The Contact On The Opportunity Matches With The Value  ${Customer_Number}
+    ${Opportunity_Name} =  Get The Opportunity Name From The Opportunity API Response
+    Verify Sale Is Attached To The Opportunity  ${Opportunity_Name}  ${Customer_Number}
+
+Validate Opportunity For The Customer With Regular Sale Less Than $100 In Salesforce Through API
+    [Arguments]  ${Customer_Number}
+    Get The Opportunity Details For The Customer With regular Sale  ${Customer_Number}
+    Verify Opportunity Stage Name For The Contact Matches With The Value  Purchasing
+    Verify Store Name On The Opportunity Matches With The Value  104 - Dallas
+    Verify Customer Number For The Contact On The Opportunity Matches With The Value  ${Customer_Number}
+    ${Opportunity_Name} =  Get The Opportunity Name From The Opportunity API Response
     Verify Sale Is Attached To The Opportunity  ${Opportunity_Name}  ${Customer_Number}
 
 Get The Opportunity Details For The IME Contact
@@ -87,6 +121,32 @@ Get The Opportunity Details For The Customer With Sample Sale
     Status Should Be    200    ${GET_SF_Opportunity_Response}
     Set Test Variable    ${GET_SF_Opportunity_Response}
 
+Get The Opportunity Details For The Customer With IME Quote
+    [Arguments]  ${Customer_Number}
+    ${SF_Authorization_Header} =  Get The Salesforce Authorization Token
+    ${SF_Opportunity_Contact_Query} =  CATENATE  SEPARATOR=+  q=SELECT  Name,  Id,  StageName,  Project_Customer__r.CUSTOMERNUMBER__c,   Related_Events__c  FROM  Opportunity  WHERE  Project_Customer__r.CUSTOMERNUMBER__c='${Customer_Number}'
+    ${GET_SF_Opportunity_Response} =  Get  url=${SF_Query_URL}  params=${SF_Opportunity_Contact_Query}  headers=${SF_Authorization_Header}  expected_status=any
+    Status Should Be    200    ${GET_SF_Opportunity_Response}
+    Set Test Variable    ${GET_SF_Opportunity_Response}
+
+Get The Opportunity Details For The Customer With MyProject
+    [Arguments]  ${Customer_Number}
+    ${SF_Authorization_Header} =  Get The Salesforce Authorization Token
+    ${SF_Opportunity_Contact_Query} =  CATENATE  SEPARATOR=+  q=SELECT  Name,  Id,  StageName,  Project_Customer__r.CUSTOMERNUMBER__c,  Project_Id__c  FROM  Opportunity  WHERE  Project_Customer__r.CUSTOMERNUMBER__c='${Customer_Number}'
+    ${GET_SF_Opportunity_Response} =  Get  url=${SF_Query_URL}  params=${SF_Opportunity_Contact_Query}  headers=${SF_Authorization_Header}  expected_status=any
+    Status Should Be    200    ${GET_SF_Opportunity_Response}
+    Set Test Variable    ${GET_SF_Opportunity_Response}
+
+Get The Opportunity Details For The Customer With Regular Sale
+    [Arguments]  ${Customer_Number}
+    ${SF_Authorization_Header} =  Get The Salesforce Authorization Token
+    ${SF_Opportunity_Contact_Query} =  CATENATE  SEPARATOR=+  q=SELECT  Name,  Id,  StageName,  Project_Customer__r.CUSTOMERNUMBER__c,  Store_Name__r.Name,  Related_Events__c  FROM  Opportunity  WHERE  Project_Customer__r.CUSTOMERNUMBER__c='${Customer_Number}'
+    ${GET_SF_Opportunity_Response} =  Get  url=${SF_Query_URL}  params=${SF_Opportunity_Contact_Query}  headers=${SF_Authorization_Header}  expected_status=any
+    Status Should Be    200    ${GET_SF_Opportunity_Response}
+    Set Test Variable    ${GET_SF_Opportunity_Response}
+
+
+
 Verify Opportunity Stage Name For The Contact Matches With The Value
     [Arguments]  ${Expected_Stage_Name}
     ${Contact_Opportunity_StageName_SF} =  set variable  ${GET_SF_Opportunity_Response.json()['records'][0]["StageName"]}
@@ -115,6 +175,16 @@ Verify Quote Is Attached To The Opportunity
     Set Test Variable    ${GET_SF_Opportunity_Quote_Response}
     Verify Opportunity Name For The Quote Matches With The Value  ${Quote_Opportunity_Name}
 
+ Verify IME Quote Is Attached To The Opportunity
+    [Arguments]  ${Quote_Id}  ${Quote_Opportunity_Name}
+    ${SF_Authorization_Header} =  Get The Salesforce Authorization Token
+    ${SF_Opportunity_Quote_Query} =  CATENATE  SEPARATOR=+  q=SELECT  Opportunity.Name,  Contact.CUSTOMERNUMBER__c  FROM  Quote  WHERE  myOrderId__c='${Quote_Id}'
+    ${GET_SF_Opportunity_Quote_Response} =  Get  url=${SF_Query_URL}  params=${SF_Opportunity_Quote_Query}  headers=${SF_Authorization_Header}  expected_status=any
+    Status Should Be    200    ${GET_SF_Opportunity_Quote_Response}
+    Set Test Variable    ${GET_SF_Opportunity_Quote_Response}
+    Verify Opportunity Name For The Quote Matches With The Value  ${Quote_Opportunity_Name}
+
+
 Verify Sale Is Attached To The Opportunity
     [Arguments]  ${Opportunity_Name}  ${Customer_Number}
     ${SF_Authorization_Header} =  Get The Salesforce Authorization Token
@@ -129,7 +199,7 @@ Get The Opportunity Name For The Design Appointment Contact From The Opportunity
     Set Test Variable     ${Contact_Opportunity_Name_SF}
     [Return]  ${Contact_Opportunity_Name_SF}
 
-Get The Opportunity Name For The MyProject Quote Contact From The Opportunity API Response
+Get The Opportunity Name From The Opportunity API Response
     ${Contact_Opportunity_Name_SF} =  set variable  ${GET_SF_Opportunity_Response.json()['records'][0]["Name"]}
     log  ${Contact_Opportunity_Name_SF}
     Set Test Variable     ${Contact_Opportunity_Name_SF}
@@ -153,6 +223,12 @@ Verify Related Event On The Opportunity Matches With The Value
     log  ${Contact_Opportunity_RelatedEvent_SF}
     Run Keyword And Continue On Failure  Should Be Equal As Strings  ${Contact_Opportunity_RelatedEvent_SF}  ${Expected_Related_Event}  ignore_case=True
 
+Verify Project Id From The Opportunity Matches With The Value
+     [Arguments]  ${Project_Id}
+     ${Contact_Opportunity_Project_Id_SF} =  set variable  ${GET_SF_Opportunity_Response.json()['records'][0]["Project_Id__c"]}
+    log  ${Contact_Opportunity_Project_Id_SF}
+    Run Keyword And Continue On Failure  Should Be Equal As Strings  ${Contact_Opportunity_Project_Id_SF}  ${Project_Id}  ignore_case=True
+
 
 Validate Opportunity Details Created Through Internal Designer Schedular In Salesforce Through API's for Internal DS
     [Documentation]    The Opportunity Details Created For The Customer In The Internal Designer Schedular Are Verified In SF For The Customer Number Passed
@@ -161,4 +237,5 @@ Validate Opportunity Details Created Through Internal Designer Schedular In Sale
     Verify Has Design Appointment Flag On The Opportunity Matches With The Value  True
     Verify Store Name On The Opportunity Matches With The Value  117 - Arvada
     Get The Opportunity Name For The Design Appointment Contact From The Opportunity API Response
+
 

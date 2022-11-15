@@ -90,7 +90,7 @@ Validate The Contractor Data In SF After The Contractor Is Created Through Custo
     Verify Customer PhoneNumber From Response Matches With  ${Cust_Data_Dict['PhoneNumber']}
     Verify Customer Type From Response And Verify Value Matches With    ${Cust_Data_Dict['CustomerType']}
     Verify Customer Marketing Email Opt In Value From Response And Verify The Value Matches With  ${Customer_Number}    ${Cust_Data_Dict['EmailOptIn']}
-    Verify Customer Company Name From Response And Verify Value Matches With    ${Cust_Data_Dict['CompanyName']}
+    Verify Contractor Company Name From Response And Verify Value Matches With    ${Cust_Data_Dict['CompanyName']}
     Verify Customer Origin System From Response And Verify Value Matches With    ${Cust_Data_Dict['OriginSystem']}
     Verify Customer Primary Store Number Value From Response And Verify The Value Matches With    ${Cust_Data_Dict['PrimaryStore']}
     Verify Contact Lead Flag From The Response And Verify The Value Matches With   ${Cust_Data_Dict['LeadFlag']}
@@ -104,7 +104,7 @@ Validate The Design Appointment Details In Salesforce Through API
     Verify Opportunity Name For The Design Appointment Matches With The Value  ${Contact_Opportunity_Name_SF}
     Verify Appointment Type For The Design Appointment Matches With The Value  s
     Verify Customer Number For The Design Appointment Matches With The Value  ${Customer_Number}
-    Verify The Store Name For The Design Appointment Matches With The Value  104 - Dallas
+    Verify The Store Name For The Design Appointment Matches With The Value  106 - Kennesaw
 
 
 Make A Get Request To The Salesforce Design Appointment API For The Design Appointment Customer And Verify The Response

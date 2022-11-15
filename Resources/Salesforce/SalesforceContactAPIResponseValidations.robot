@@ -133,12 +133,16 @@ Verify Customer Primary Store Number Value From Response And Verify The Value Ma
 Verify Customer Company Name From Response And Verify Value Matches With
     [Documentation]    Verifies The Customer Primary Store In SF Matches With The Primary Store In Origin And CRM
     [Arguments]    ${Customer_CompanyName_Expected}
-    ${Customer_CompanyName_SF} =  set variable  ${GET_SF_Contact_Response.json()['records'][0]["Company_Name_Migration__c"]}
+    ${Customer_CompanyName_SF} =  set variable  ${GET_SF_Contact_Response.json()['records'][0]["Company_Name__c"]}
     log  ${Customer_CompanyName_SF}
     run keyword and continue on failure  Should Be Equal As Strings  ${Customer_CompanyName_SF}  ${Customer_CompanyName_Expected}  ignore_case=True
-    #run keyword and continue on failure  Should Be Equal As Strings  ${Customer_CompanyName_SF}  ${Customer_CompanyName_CRM}  ignore_case=True
-    
-    #run keyword and continue on failure  Should Be Equal As Strings  ${Customer_Type_SF}  ${Cust_CustType_Ecomm}    ignore_case=True
+
+Verify Contractor Company Name From Response And Verify Value Matches With
+    [Documentation]    Verifies The Customer Primary Store In SF Matches With The Primary Store In Origin And CRM
+    [Arguments]    ${Contractor_CompanyName_Expected}
+    ${Contractor_CompanyName_SF} =  set variable  ${GET_SF_Contact_Response.json()['records'][0]["Company_Name__c"]}
+    log  ${Contractor_CompanyName_SF}
+    run keyword and continue on failure  Should Be Equal As Strings  ${Contractor_CompanyName_SF}  ${Contractor_CompanyName_Expected}  ignore_case=True
 
 Verify Preferred Store Number From Response Matches With
     [Documentation]    Verifies The Customer Preferred Store In SF Matches With The Assigned Store In CRM

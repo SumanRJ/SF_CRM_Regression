@@ -1,12 +1,12 @@
 *** Settings ***
 Documentation  This Suite Validates Different Types Of MyProject Quotes And Quote Data In SF
 
-Resource             ../Resources/MyProject/ProjectAPI.robot
-Resource             ../Resources/MyProject/ProjectAreasAPI.robot
-Resource             ../Resources/MyProject/ProjectRoomsAPI.robot
-Resource             ../Resources/MyProject/MyprojectQuoteAPI.robot
-Resource             ../Resources/MyProject/QuoteLineItemsAPI.robot
-Resource             ../Resources/MyProject/ProjectFulfillmentAPI.robot
+Resource             ../../Resources/MyProject/ProjectAPI.robot
+Resource             ../../Resources/MyProject/ProjectAreasAPI.robot
+Resource             ../../Resources/MyProject/ProjectRoomsAPI.robot
+Resource             ../../Resources/MyProject/MyprojectQuoteAPI.robot
+Resource             ../../Resources/MyProject/QuoteLineItemsAPI.robot
+Resource             ../../Resources/MyProject/ProjectFulfillmentAPI.robot
 
 Test Setup           Initialize Test Setup
 
@@ -40,7 +40,7 @@ ${BROWSER}                          Chrome
 
 Verify MyProject Shipping Quote Creation
     [Documentation]  This Test Validates MyProject Shipping Quote Creation And The Quote Fulfillment Details In SF
-    [Tags]    MyProject_Shipping_Quote
+    [Tags]    MyProject_Shipping_Quote  Regression_Customer_Quote
 
     ${Post_Body_Project} =   Intialize Post Data For Project Creation  ${expected_customernumber}
     ${Project_Create_Response} =  Create A Project Through API  ${Project_Create_API}  ${Post_Body_Project}  ${Authorization_Header_MyProject}
@@ -75,7 +75,7 @@ Verify MyProject Shipping Quote Creation
     #Validate MyprojectQuote response from SF with expected values
 Verify MyProject Remote Buy Quote Creation
     [Documentation]  This Test Validates MyProject Remote Buy Quote Creation And The Quote Fulfillment Details In SF
-    [Tags]    MyProject_Remote_Quote
+    [Tags]    MyProject_Remote_Quote  Regression_Customer_Quote
 
     ${Post_Body_Shipping_Project} =   Intialize Post Data For Remote Buy Project Creation  ${CreatedBy_User}
     ${Project_Create_Response} =  Create A Project Through API  ${Project_Create_API}  ${Post_Body_Shipping_Project}  ${Authorization_Header_MyProject}

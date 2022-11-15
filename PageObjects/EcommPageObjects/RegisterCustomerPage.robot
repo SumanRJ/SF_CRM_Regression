@@ -6,28 +6,30 @@ Library               String
 *** Variables ***
 ${MY_Account_Header}                    class:b-header_account-control
 ${MY_Account_Register_Link}             link:Register
-${Customer_FirstName_Text}              id:dwfrm_profile_customer_firstname
-${Customer_LastName_Text}               id:dwfrm_profile_customer_lastname
-${Customer_Email_Text}                  id:dwfrm_profile_customer_email
-${Customer_EmailConfirm_Text}           id:dwfrm_profile_customer_emailconfirm
-${Customer_Login_Password_Text}         id:dwfrm_profile_login_password
-${Customer_Login_PasswordConfirm_Text}  id:dwfrm_profile_login_passwordconfirm
-${Customer_Type_Radio}                  dwfrm_profile_customer_fieldUserType
-${Customer_EmailOptIn_CheckBox}         id:dwfrm_profile_customer_addtoemaillist
-${Customer_Submit_Button}               xpath://*[@id="sendBtn"]
-${Customer_ProPPROptIn_CheckBox}        id:dwfrm_profile_customer_enrollPpr
-${Ecomm_RegisterPage_CompanyName_Text}  id:dwfrm_profile_customer_companyNameMandatory
-${Customer_HomeStore_Link}              xpath://*[@id="pprStorePicker"]/h3
+${Customer_FirstName_Text}              name=firstName      #id:dwfrm_profile_customer_firstname
+${Customer_LastName_Text}               name=lastName       #id:dwfrm_profile_customer_lastname
+${Customer_Email_Text}                  name=email          #id:dwfrm_profile_customer_email
+${Customer_EmailConfirm_Text}           name=confirmEmail   #id:dwfrm_profile_customer_emailconfirm
+${Customer_Phone_Text}                  name=phone   #id:dwfrm_profile_customer_emailconfirm
+
+${Customer_Login_Password_Text}         name=password   #id:dwfrm_profile_login_password
+${Customer_Login_PasswordConfirm_Text}  name=confirmPassword  #id:dwfrm_profile_login_passwordconfirm
+${Customer_Type_Radio}                  name=customerType
+${Customer_EmailOptIn_CheckBox}         name=newsletterOptIn    #id:dwfrm_profile_customer_addtoemaillist
+${Customer_Submit_Button}               (//button[contains(text(),'CREATE ACCOUNT')])[1]   #xpath://*[@id="sendBtn"]
+${Customer_ProPPROptIn_CheckBox}        name=pprOptIn  #id:dwfrm_profile_customer_enrollPpr
+${Ecomm_RegisterPage_CompanyName_Text}  name=company    #id:dwfrm_profile_customer_companyNameMandatory
+${Customer_HomeStore_Select}            name=store      #xpath://*[@id="pprStorePicker"]/h3
 ${Customer_HomeStore_Zipcode_Text}      xpath://*[@id="pprStorePicker"]/div[2]/input
 ${Customer_HomeStore_Search_Button}     xpath://*[@id="pprStorePicker"]/div[2]/div[2]/button
 ${First_HomeStore_Link}                 xpath://*[@id="pprStorePicker"]/div[2]/div[3]/div/div[2]/div[1]/h4
 ${Ecomm_RegisterPage_PhoneNumber_Text}  id:dwfrm_profile_customer_phone
-${Ecomm_RegisterPage_State_Select}      id:dwfrm_profile_address_states_stateUS
-${Ecomm_RegisterPage_PPRTerms_Checkbox}  name:dwfrm_profile_customer_acceptPprTerms
-${Customer_PPR_Submit_Button}            xpath://*[@id="PprEnrollForm"]/div/button
-${Ecomm_RegisterPage_Address1_Text}      id:dwfrm_profile_address_address1
-${Ecomm_RegisterPage_City_Text}          id:dwfrm_profile_address_city
-${Ecomm_RegisterPage_Zipcode_Text}       id:dwfrm_profile_address_zip
+${Ecomm_RegisterPage_State_Select}      name=usStates       #id:dwfrm_profile_address_states_stateUS
+${Ecomm_RegisterPage_PPRTerms_Checkbox}  name=pprTerms      #name:dwfrm_profile_customer_acceptPprTerms
+${Customer_PPR_Submit_Button}            (//button[contains(text(),'ENROLL')])[1]   #xpath://*[@id="PprEnrollForm"]/div/button
+${Ecomm_RegisterPage_Address1_Text}      name=address1      #id:dwfrm_profile_address_address1
+${Ecomm_RegisterPage_City_Text}          name=city      #id:dwfrm_profile_address_city
+${Ecomm_RegisterPage_Zipcode_Text}       name=zipCode   #id:dwfrm_profile_address_zip
 ${Ecomm_RegisterPage_Enroll_Button}      (//button[contains(text(),'ENROLL NEW ACCOUNT')])[1]
 
 *** Keywords ***
@@ -57,6 +59,10 @@ Confirm Customer Email
     [Arguments]  ${Email}
     input text  ${Customer_EmailConfirm_Text}  ${Email}
 
+Enter Customer PhoneNumber
+    [Arguments]  ${PhoneNumber}
+    Input Text    ${Customer_Phone_Text}    ${PhoneNumber}
+
 Enter Customer Password
     [Arguments]  ${Password}
     input password  ${Customer_Login_Password_Text}  ${Password}
@@ -67,16 +73,20 @@ Confirm Customer Password
 
 Select Customer Type As
     [Arguments]  ${Cust_Type}
-    Run Keyword If  '${Cust_Type}' == 'Homeowner'
-                    ...  select radio button  ${Customer_Type_Radio}  H
 
-    Run Keyword If  '${Cust_Type}' == 'Pro'
-                    ...  select radio button  ${Customer_Type_Radio}  P
+    IF  '${Cust_Type}' == 'Homeowner'
+        ${Customer_Type_HO}    Get WebElement    id:profile_homeowner
+        Execute Javascript    arguments[0].click();     ARGUMENTS    ${Customer_Type_HO}
+    END
 
+    IF  '${Cust_Type}' == 'Pro'
+        ${Customer_Type_Pro}    Get WebElement    id:profile_pro
+        Execute Javascript    arguments[0].click();     ARGUMENTS    ${Customer_Type_Pro}
+    END
 
 Select Email Opt In For Customer
     [Arguments]  ${EmailOptIn}
-    Scroll Element Into View  ${Customer_Type_Radio}
+    #Scroll Element Into View  ${Customer_Type_Radio}
     IF  '${EmailOptIn}' == 'True'
         #select checkbox  ${Customer_EmailOptIn_CheckBox}
         ${Email_OptIn}    Get WebElement    ${Customer_EmailOptIn_CheckBox}
@@ -91,27 +101,35 @@ Select Email Opt In For Customer
 
 Select Pro PPR Opt In For Customer
     [Arguments]  ${ProPPROptIn}
-    Run Keyword If  '${ProPPROptIn}' == 'True'
-                    ...  select checkbox  ${Customer_ProPPROptIn_CheckBox}
-
-    Run Keyword If  '${ProPPROptIn}' == 'False'
-                    ...  Unselect Checkbox    ${Customer_ProPPROptIn_CheckBox}
+    IF  '${ProPPROptIn}' == 'True'
+        #select checkbox  ${Customer_ProPPROptIn_CheckBox}
+        ${Pro_PPR_Opt_In}    Get WebElement    ${Customer_ProPPROptIn_CheckBox}
+        Execute Javascript    arguments[0].checked = true;     ARGUMENTS    ${Pro_PPR_Opt_In}
+    END
+    IF  '${ProPPROptIn}' == 'False'
+        #select checkbox  ${Customer_ProPPROptIn_CheckBox}
+        ${Pro_PPR_Opt_Out}    Get WebElement    ${Customer_ProPPROptIn_CheckBox}
+        Execute Javascript    arguments[0].checked = false;     ARGUMENTS    ${Pro_PPR_Opt_Out}
+    END
 
 Enter Customer Company Name
     [Arguments]     ${CompanyName}
-    Wait Until Element Is Enabled    ${Ecomm_RegisterPage_CompanyName_Text}
+    Wait Until Element Is Visible    ${Ecomm_RegisterPage_CompanyName_Text}  timeout=15 seconds
     Input Text    ${Ecomm_RegisterPage_CompanyName_Text}    ${CompanyName}
 
 Enter Customer Home Store
     [Arguments]   ${Zipcode}
-    Click On Home Store Picker Link
-    Enter The Customer HomeStore Zipcode  ${Zipcode}
-    Click The HomeStore Search Button
-    Select The First Home Store From The Search Results
+    #Click On Home Store Picker Link
+    #Enter The Customer HomeStore Zipcode  ${Zipcode}
+    #Click The HomeStore Search Button
+    #Select The First Home Store From The Search Results
+    ${Cust_Homestore_104}    Get WebElement    ${Customer_HomeStore_Select}
+    Execute Javascript    arguments[0].value="104";     ARGUMENTS    ${Cust_Homestore_104}
 
-Enter Customer Phone Number
-    [Arguments]   ${PhoneNumber}
-    Input Text    ${Ecomm_RegisterPage_PhoneNumber_Text}    ${PhoneNumber}
+
+#Enter Customer Phone Number
+#    [Arguments]   ${PhoneNumber}
+#    Input Text    ${Ecomm_RegisterPage_PhoneNumber_Text}    ${PhoneNumber}
 
 Enter Customer Address1
     [Arguments]  ${Address1}
@@ -124,7 +142,9 @@ Enter Customer City
 
 Enter Customer State
     [Arguments]  ${State}
-    Select From List By Label    ${Ecomm_RegisterPage_State_Select}  ${State}
+    #Select From List By Label    ${Ecomm_RegisterPage_State_Select}  ${State}
+    ${Cust_State_Texas}    Get WebElement    ${Ecomm_RegisterPage_State_Select}
+    Execute Javascript    arguments[0].value='${State}';     ARGUMENTS    ${Cust_State_Texas}
 
 Enter Customer ZipCode
     [Arguments]  ${Zipcode}
@@ -147,9 +167,9 @@ Click Submit To Register The Pro Customer In PPR
     Execute Javascript    arguments[0].click();     ARGUMENTS    ${Submit_Button}
     Sleep    5 seconds
 
-Click On Home Store Picker Link
-    ${HomeStore_Link}    Get WebElement    ${Customer_HomeStore_Link}
-    Execute Javascript    arguments[0].click();     ARGUMENTS    ${HomeStore_Link}
+#Click On Home Store Picker Link
+#    ${HomeStore_Link}    Get WebElement    ${Customer_HomeStore_Link}
+#    Execute Javascript    arguments[0].click();     ARGUMENTS    ${HomeStore_Link}
 
 Enter The Customer HomeStore Zipcode
     [Arguments]  ${Zipcode}
@@ -170,3 +190,6 @@ Click On Enroll New Account To Enroll The Pro PPR Customer
     ${PPR_Enroll}    Get WebElement    ${Ecomm_RegisterPage_Enroll_Button}
     Execute Javascript    arguments[0].click();     ARGUMENTS    ${PPR_Enroll}
 
+Verify Account Is Enrolled In PPR
+    Wait Until Element Is Visible    (//a[contains(text(),'Redeem Points Now')])[1]  timeout=18 seconds
+    Run Keyword And Continue On Failure    Page Should Contain    Redeem Points

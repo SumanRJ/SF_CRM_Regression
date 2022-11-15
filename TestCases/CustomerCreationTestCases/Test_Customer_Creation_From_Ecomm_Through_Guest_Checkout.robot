@@ -16,7 +16,7 @@ Resource              ../../Resources/Salesforce/SalesforceContactAPI.robot
 Resource              ../../Resources/Salesforce/SalesforceDeleteCustomerAPI.robot
 
 Suite Setup           Initialize Suite Variables
-#Suite Teardown        Close All Browsers
+Suite Teardown        Close All Browsers
 
 *** Variables ***
 ${BROWSER}                                     Chrome
@@ -26,7 +26,7 @@ ${ECOMM_URL}                                   https://storefront:***REMOVED_ECO
 *** Test Cases ***
 Verify Customer Registration As Homeowner In Ecomm Through Guest Checkout
     [Documentation]  Register A New Customer As Homeowner In Ecomm Through Guest Checkout And Verify The Details In CRM And Salesforce Through API's
-    [Tags]    test_homeowner
+    [Tags]    test_homeowner  Regression_Customer_Creation
 
     Initialize Test Data Homeowner
     Open The Staging Ecomm
@@ -39,7 +39,7 @@ Verify Customer Registration As Homeowner In Ecomm Through Guest Checkout
 
 Verify Customer Registration As Pro In Ecomm Through Guest Checkout
     [Documentation]  Register A New Customer As Pro In Ecomm Through Guest Checkout And Verify The Details In CRM And Salesforce Through API's
-    [Tags]    test_pro
+    [Tags]    test_pro  Regression_Customer_Creation
 
     Initialize Test Data Pro
     Open The Staging Ecomm
@@ -47,8 +47,8 @@ Verify Customer Registration As Pro In Ecomm Through Guest Checkout
     Make A Get Request To ES CRM API TO Get Contact Details By Email  ${Cust_Email_Id_Ecomm}
     Verify The Customer Contact Details In CRM Matches With Values Created In Ecomm Through Guest Checkout
     Validate The Customer Contact Details Created Through Guest Checkout In Ecomm In Salesforce Through API's    ${Customer_Number_CRM}
-    Delete The Customer From Salesforce Through API    ${Customer_Number_CRM}
-    Delete The Customer From CRM Through Through API   ${Customer_Number_CRM}
+    #Delete The Customer From Salesforce Through API    ${Customer_Number_CRM}
+    #Delete The Customer From CRM Through Through API   ${Customer_Number_CRM}
 
 *** Keywords ***
 
@@ -69,7 +69,7 @@ Initialize Test Data Homeowner
     ${Cust_LastSystemUpdated_Ecomm} =  Catenate	 SEPARATOR=   Website - Billing Page
     ${Cust_PhoneNumber_Ecomm} =  Generate Random String    length=10  chars=[NUMBERS]
     ${Cust_Pro_SubType_HO_CRM_Expected} =  Set Variable    None
-    ${Cust_Pro_SubType_HO_SF_Expected} =  Set Variable    Unknown
+    ${Cust_Pro_SubType_HO_SF_Expected} =  Set Variable    None
     ${Cust_Address1_Ecomm} =  Generate Random String    length=10  chars=[NUMBERS][LETTERS]
     ${Cust_City_Ecomm} =  Set Variable    Dallas
     ${Cust_Zipcode_Ecomm} =  Set Variable    75234
@@ -114,7 +114,7 @@ Initialize Test Data Pro
     ${Cust_OriginSystem_Ecomm} =  Catenate	 SEPARATOR=   Website - Billing Page
     
     ${Cust_Pro_SubType_Pro_CRM_Expected} =  Set Variable    None
-    ${Cust_Pro_SubType_Pro_SF_Expected} =  Set Variable    Unknown
+    ${Cust_Pro_SubType_Pro_SF_Expected} =  Set Variable    None
     ${Cust_Address1_Ecomm} =  Generate Random String    length=10  chars=[NUMBERS][LETTERS]
     ${Cust_City_Ecomm} =  Set Variable    Dallas
     ${Cust_Zipcode_Ecomm} =  Set Variable    75234

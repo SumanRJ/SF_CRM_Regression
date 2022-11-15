@@ -35,7 +35,7 @@ ${MY_Project_Store}                            104
 *** Test Cases ***
 Verify Customer Registration As Homeowner In Ecomm Through Design Scheduler
     [Documentation]  Register a new customer as homeowner In Ecomm Through Design Scheduler and verify the details in CRM and Salesforce Through API's
-    [Tags]    test_homeowner
+    [Tags]    test_homeowner  Regression_Customer_Creation
 
     Initialize Test Data Homeowner
     Open The Staging Ecomm
@@ -48,7 +48,7 @@ Verify Customer Registration As Homeowner In Ecomm Through Design Scheduler
 
 Verify Customer Registration As Pro In Ecomm Through Design Scheduler
     [Documentation]  Register a new customer as Pro In Ecomm Through Design Scheduler and verify the details in CRM and Salesforce Through API's
-    [Tags]    test_pro
+    [Tags]    test_pro  Regression_Customer_Creation
 
     Initialize Test Data Pro
     Open The Staging Ecomm
@@ -61,7 +61,7 @@ Verify Customer Registration As Pro In Ecomm Through Design Scheduler
 
 TC3: Verify Customer Contact Creation Through Contractor Section From Design Appointment
     [Documentation]  Automate Contact creation through contractor section from design appointment.
-    [Tags]  TC3
+    [Tags]  TC3  Regression_Customer_Creation
 
     Initialize Test Data  Contractor_Scenario
     ${Customer_Number_HO} =    Create A New Customer On MyProject   ${Cust_Data_Create_Dict}
@@ -69,10 +69,10 @@ TC3: Verify Customer Contact Creation Through Contractor Section From Design App
     Add A Contractor For The Customer Through Ecomm Design Services And Schedule Appointment  ${Cust_Data_Create_Dict}  ${Contractor_Data_Dict}
     Validate The Contractor Data In CRM After The Contractor Is Created Through Customer Ecomm Design Appointment  ${Contractor_Data_Dict}
     Validate The Contractor Data In SF After The Contractor Is Created Through Customer Ecomm Design Appointment  ${Contractor_Number}  ${Contractor_Data_Dict}
-    Delete The Customer From CRM Through Through API    ${Customer_Number_HO}
-    Delete The Customer From Salesforce Through API    ${Customer_Number_HO}
-    Delete The Customer From CRM Through Through API    ${Contractor_Number}
-    Delete The Customer From Salesforce Through API    ${Contractor_Number}
+    #Delete The Customer From CRM Through Through API    ${Customer_Number_HO}
+    #Delete The Customer From Salesforce Through API    ${Customer_Number_HO}
+    #Delete The Customer From CRM Through Through API    ${Contractor_Number}
+    #Delete The Customer From Salesforce Through API    ${Contractor_Number}
 
     
 *** Keywords ***
