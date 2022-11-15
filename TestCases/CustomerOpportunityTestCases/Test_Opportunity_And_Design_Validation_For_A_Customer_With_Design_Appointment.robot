@@ -160,7 +160,59 @@ TC6 : Verify Opportunity Validation On MyProject Creation
     Sleep  45 s
     Validate Opportunity For The Customer With MyProject In Salesforce Through API  ${Customer_Number_MyProject}  ${Project_Id}
 
+TC7 : Verify Opportunity Validation On Sale Creation With Greater Than $100
+    [Documentation]  Create a Regular sale with greater than $100 through API  and validate project opportunity updated with stage as installation.
+    [Tags]  Opportunity_RegularSale_GreaterThanHundredDollors
 
+    Initialize Test Data    MyProject_Quote_Opportunity
+    Open The MyProject App
+    Login Into MyProject    ${MY_Project_Username}    ${MY_Project_Password}    ${MY_Project_Store}
+    Register A New Customer Through My Project  ${Cust_Data_Create_Dict}
+    ${Customer_Number_MyProject} =  Get The Customer Number From MyProject
+    Close The MyProject App
+    ${Post_Body_Project} =   Intialize Post Data For Project Creation  ${Customer_Number_MyProject}
+    ${Project_Create_Response} =  Create A Project Through API  ${Project_Create_API}  ${Post_Body_Project}  ${Authorization_Header_MyProject}
+    ${Project_Id} =  Get Project Id From The Response  ${Project_Create_Response}
+    ${Post_Body_ProjectRoom} =   Intialize Post Data For Project Room Creation    ${Project_Id}    ${CreatedBy_User}  KITCHEN  Kitchen Room01
+    ${Project_Room_Response} =    Create Project Room For The Project  ${Project_CreateRoom_API}  ${Post_Body_ProjectRoom}  ${Authorization_Header_MyProject}
+    ${Project_RoomId} =  Get Project Room Id From The Response  ${Project_Room_Response}
+    ${Post_Body_ProjectArea} =  Intialize Post Data For Project Area Creation  ${Project_RoomId}    ${CreatedBy_User}
+    ${Project_Area_Response}=    Create Project Area For The Project  ${Project_CreateArea_API}  ${Post_Body_ProjectArea}  ${Authorization_Header_MyProject}
+    ${Project_Area_Id} =    Get Project Area Id From The Response  ${Project_Area_Response}
+    ${Project_Quote_Body} =  Intialize Post Data For Quote Creation  ${Project_Id}  ${Project_Area_Id}  ${CreatedBy_User}
+    ${Project_Quote_Response} =  Create The Quote For The Project  ${Project_CreateQuote_API}  ${Project_Quote_Body}  ${Authorization_Header_MyProject}
+    ${Project_QuoteId} =  Get Quote Id From The Response  ${Project_Quote_Response}
+    Initialize Regular Sale Data  ${Customer_Number_MyProject}  125
+    Get The Salesforce Authorization Token
+    Post The Sale Data Through API  ${Post_Body_Sale_Data}
+    Validate Opportunity For The Customer With Regular Sale Greater Than $100 In Salesforce Through API  ${Customer_Number_MyProject}
+
+TC8 : Verify Opportunity Validation On Sale Creation With Less Than $100
+    [Documentation]  Create a Regular sale with less than $100 through API  and validate project opportunity updated with stage as Purchasing.
+    [Tags]  Opportunity_RegularSale_LessThanHundredDollors
+
+    Initialize Test Data    MyProject_Quote_Opportunity
+    Open The MyProject App
+    Login Into MyProject    ${MY_Project_Username}    ${MY_Project_Password}    ${MY_Project_Store}
+    Register A New Customer Through My Project  ${Cust_Data_Create_Dict}
+    ${Customer_Number_MyProject} =  Get The Customer Number From MyProject
+    Close The MyProject App
+    ${Post_Body_Project} =   Intialize Post Data For Project Creation  ${Customer_Number_MyProject}
+    ${Project_Create_Response} =  Create A Project Through API  ${Project_Create_API}  ${Post_Body_Project}  ${Authorization_Header_MyProject}
+    ${Project_Id} =  Get Project Id From The Response  ${Project_Create_Response}
+    ${Post_Body_ProjectRoom} =   Intialize Post Data For Project Room Creation    ${Project_Id}    ${CreatedBy_User}  KITCHEN  Kitchen Room01
+    ${Project_Room_Response} =    Create Project Room For The Project  ${Project_CreateRoom_API}  ${Post_Body_ProjectRoom}  ${Authorization_Header_MyProject}
+    ${Project_RoomId} =  Get Project Room Id From The Response  ${Project_Room_Response}
+    ${Post_Body_ProjectArea} =  Intialize Post Data For Project Area Creation  ${Project_RoomId}    ${CreatedBy_User}
+    ${Project_Area_Response}=    Create Project Area For The Project  ${Project_CreateArea_API}  ${Post_Body_ProjectArea}  ${Authorization_Header_MyProject}
+    ${Project_Area_Id} =    Get Project Area Id From The Response  ${Project_Area_Response}
+    ${Project_Quote_Body} =  Intialize Post Data For Quote Creation  ${Project_Id}  ${Project_Area_Id}  ${CreatedBy_User}
+    ${Project_Quote_Response} =  Create The Quote For The Project  ${Project_CreateQuote_API}  ${Project_Quote_Body}  ${Authorization_Header_MyProject}
+    ${Project_QuoteId} =  Get Quote Id From The Response  ${Project_Quote_Response}
+    Initialize Regular Sale Data  ${Customer_Number_MyProject}  12
+    Get The Salesforce Authorization Token
+    Post The Sale Data Through API  ${Post_Body_Sale_Data}
+    Validate Opportunity For The Customer With Regular Sale Less Than $100 In Salesforce Through API  ${Customer_Number_MyProject}
 
 
 *** Keywords ***
@@ -293,3 +345,38 @@ Post The Sale Data Through API
     ${Post_Sale_Response_Status}  Set variable   ${Post_Sale_Response.json()['success']}
     Should be True   ${Post_Sale_Response_Status}
     Sleep  1m
+
+Initialize Regular Sale Data
+    [arguments]  ${expected_customer}  ${expected_amount}
+
+    ${Timestamp} =  Evaluate    '{dt.month}{dt.day}{dt.year}{dt.hour}{dt.minute}{dt.second}'.format(dt=datetime.datetime.now())    modules=datetime
+    log  ${Timestamp}
+
+    ${expected_transaction_id} =  Convert To Integer  ${Timestamp}
+    Set Test Variable    ${expected_transaction_id}
+
+    &{Post_Body_Sale_Data}=  Create Dictionary
+
+        ...    customerNumber__c              ${expected_customer}
+        ...    pickupCustomerNumber__c        null
+        ...    transactionNumber__c           ${expected_transaction_id}
+        ...    created__c                     2021-08-17
+        ...    deliveredTotal__c              100.00
+        ...    writtenTotal__c                ${expected_amount}
+        ...    storeNum__c                    ${expected_store}
+        ...    associateId__c                 102
+        ...    associateName__c               System Administrator
+        ...    transactionLines__c            [{"skuNumber" : "100112689","quantity" : 10,"eachPrice" : 0.85,"originalTransactionNumber" : "8888901591705673","originalTransactionTimestamp" : "","orderNumber" : "RB078901591706894","sample" : false},{"skuNumber" : "100584390","quantity" : 5,"eachPrice" : 5.0,"originalTransactionNumber" : "8888901591705673","originalTransactionTimestamp" : "","orderNumber" : "RB078901591706894","sample" : false}]
+        ...    sample__c                      ${False}
+        ...    contractor_number__c           0101010802
+
+    set Test variable  ${Post_Body_Sale_Data}
+
+Post Regular Sale Data Through API
+    [Arguments]   ${Post_Body_Sale_Data}
+
+    ${Post_Sale_Response}=   POST   https://flooranddecor--devint.sandbox.my.salesforce.com/services/data/v41.0/sobjects/newsale__e  json=${Post_Body_Sale_Data}  headers=${SF_Authorization_Header}  expected_status=201
+    log   ${Post_Sale_Response}
+    ${Post_Sale_Response_Status}  Set variable   ${Post_Sale_Response.json()['success']}
+    Should be True   ${Post_Sale_Response_Status}
+
