@@ -10,11 +10,11 @@ ${Email_Text}                        id:signup_email
 ${Homeowner_RadioButton}             id:signup_homeowner
 ${Pro_RadioButton}                   id:signup_pro
 ${Email_OptIn_Checkbox}              id:signup_optin
-${Next_Button}                       xpath:/html/body/div[10`]/div/div/div/div[1]/div[2]/div/form/div[5]/button
+${Next_Button}                       xpath://button[contains(text(), 'Next') and @type='submit']
 ${PhoneNumber_Text}                  id:create_phone
 ${Password_Text}                     id:create_password
 ${Password_ConfirmText}              id:create_confirmPassword
-${Create_Contact_Button}             xpath:/html/body/div[11]/div/div/div/div[2]/div[2]/div[2]/form/div[4]/button[2]
+${Create_Contact_Button}             xpath://button[contains(text(),'Create Account') and @type='submit']
 ${Login_Link}                        link:Login
 
 *** Keywords ***
@@ -51,10 +51,10 @@ ClickEmailOptIn
 Click Next To Enter Customer Phone Details
     #Click Button    xpath:/html/body/div[12]/div/div/div/div[1]/div[2]/div/form/div[5]/button
     Sleep    3 seconds
-    #Click Button    ${Next_Button}
-    ${Next}    Get WebElement    (//button[contains(text(),'Next')])[1]
-    Wait Until Element Is Enabled    ${Next}  timeout=20 seconds
-    Execute Javascript    arguments[0].click();     ARGUMENTS    ${Next}
+    Click Button    ${Next_Button}
+#    ${Next}    Get WebElement    //button[text()='Next' and @type='submit']
+#    Wait Until Element Is Enabled    ${Next}  timeout=20 seconds
+#    Execute Javascript    arguments[0].click();     ARGUMENTS    ${Next}
     #Delete All Cookies
     #Set Focus To Element  (//button[contains(text(),'Next')])[1]
     #Click Element    (//button[contains(text(),'Next')])[1]
@@ -74,9 +74,10 @@ Enter Password
 Enter Confirm Password    
     Input Password    ${Password_ConfirmText}    ${Cust_Password_CtoConnect}    
     
-Click Submit Button 
-        ${Submit_Button}    Get WebElement    ${Create_Contact_Button}
-        Execute Javascript    arguments[0].click();     ARGUMENTS    ${Submit_Button}
+Click Submit Button
+    click button   ${Create_Contact_Button}
+#        ${Submit_Button}    Get WebElement    ${Create_Contact_Button}
+#        Execute Javascript    arguments[0].click();     ARGUMENTS    ${Submit_Button}
 
 Enter FirstName In CtoConnect
     [Arguments]  ${Cust_FirstName}

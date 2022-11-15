@@ -21,7 +21,10 @@ Force Tags              c_to_connect
 *** Variables ***
 
 ${BROWSER}                                     Chrome
+# When username and password passed in the url for authentication pop up, C to Connect account creation is not working,
+# need to implement solution to enter username and password on authentication pop up
 ${ECOMM_URL}                                   https://storefront:***REMOVED_ECOMM_PASSWORD***@staging-web-flooranddecor.demandware.net/s/floor-decor/account
+${ECOMM_URL_WITHOUT_CREDS}                     https://staging-web-flooranddecor.demandware.net/on/demandware.store/Sites-floor-decor-Site/default/Home-Show
 
 
 
@@ -32,7 +35,7 @@ Verify Customer Registration As Homeowner In Cto Connect
 
     Initialize Test Data Homeowner
     Register A Customer On Cto Connect As  "Homeowner"
-    Login Into Ecomm    ${Cust_Email_Id_CtoConnect}    ${Cust_Password_CtoConnect}
+#    Login Into Ecomm    ${Cust_Email_Id_CtoConnect}    ${Cust_Password_CtoConnect}
     ${Customer_Number_CtoConnect} =  Get The Customer Number From Account Overview Page
     Get The Home Store Of The Customer
     Logout From Ecomm
@@ -48,7 +51,7 @@ Verify Customer Registration As Pro In Cto Connect
     
     Initialize Test Data Pro
     Register A Customer On Cto Connect As  "Pro"
-    Login Into Ecomm    ${Cust_Email_Id_CtoConnect}    ${Cust_Password_CtoConnect}
+#    Login Into Ecomm    ${Cust_Email_Id_CtoConnect}    ${Cust_Password_CtoConnect}
     ${Customer_Number_CtoConnect} =  Get The Customer Number From Account Overview Page
     Get The Home Store Of The Customer
     Logout From Ecomm

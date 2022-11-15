@@ -16,6 +16,8 @@ Open Cto Connect App
     
     Open The Ecomm App On The Chrome Browser
     Click Accept Cookies On The Ecomm Site
+    go to  ${ECOMM_URL_WITHOUT_CREDS}
+    sleep   10s
     #Delete All Cookies
     #CtoConnectPage.Verify Cto Connect App Is Dispalyed
     Verify Cto Connect App Is Dispalyed`
@@ -40,6 +42,7 @@ Register A Customer On Cto Connect As
                     ...  Log    Marketing Email OptIn Is Already Selected    
     
     Click Next To Enter Customer Phone Details
+    sleep   10s
     Verify Contact Phone Details Page Is Displayed
     Enter Phone
     Enter Password    
