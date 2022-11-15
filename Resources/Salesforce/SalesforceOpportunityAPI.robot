@@ -18,7 +18,7 @@ Validate Opportunity For The Customer With Design Appointment In Salesforce Thro
     Get The Opportunity Details For The Design Appointment Contact  ${Customer_Number}
     Verify Opportunity Stage Name For The Contact Matches With The Value  	Shopping
     Verify Has Design Appointment Flag On The Opportunity Matches With The Value  True
-    Verify Store Name On The Opportunity Matches With The Value  104 - Dallas
+    Verify Store Name On The Opportunity Matches With The Value  	106 - Kennesaw
     Get The Opportunity Name For The Design Appointment Contact From The Opportunity API Response
 
 Validate Opportunity For The Customer Created From Catalog Request In Salesforce Through API

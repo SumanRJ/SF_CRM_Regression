@@ -24,7 +24,7 @@ ${ECOMM_URL}                                  https://storefront:***REMOVED_ECOM
 *** Test Cases ***
 Verify Customer Registration As Homeowner In Ecomm Through Newsletter Signup
     [Documentation]  Register A New Customer As Homeowner In Ecomm Through Newsletter Signup And Verify The Details In CRM And Salesforce Through API's
-    [Tags]    test_homeowner
+    [Tags]    test_homeowner  Regression_Customer_Creation
 
     Initialize Test Data Homeowner
     Open The Staging Ecomm
@@ -37,7 +37,7 @@ Verify Customer Registration As Homeowner In Ecomm Through Newsletter Signup
 
 Verify Customer Registration As Pro In Ecomm Through Newsletter Signup
     [Documentation]  Register A New Customer As Pro In Ecomm Through Newsletter Signup And Verify The Details In CRM And Salesforce Through API's
-    [Tags]    test_pro
+    [Tags]    test_pro  Regression_Customer_Creation
 
     Initialize Test Data Pro
     Open The Staging Ecomm
@@ -67,7 +67,7 @@ Initialize Test Data Homeowner
     ${Cust_OriginSystem_Ecomm} =  Catenate	 SEPARATOR=   Website - Newsletter
     ${Cust_LastSystemUpdated_Ecomm} =  Catenate	 SEPARATOR=   Website - Newsletter
     ${Cust_Pro_SubType_HO_CRM_Expected} =  Set Variable    None
-    ${Cust_Pro_SubType_HO_SF_Expected} =  Set Variable    Unknown
+    ${Cust_Pro_SubType_HO_SF_Expected} =  Set Variable    None
 
     set suite variable  ${Cust_First_Name_Ecomm}
     set suite variable  ${Cust_Last_Name_Ecomm}
@@ -100,7 +100,7 @@ Initialize Test Data Pro
     ${Cust_LastSystemUpdated_Ecomm} =  Catenate	 SEPARATOR=   Website - Newsletter
     ${Cust_OriginSystem_Ecomm} =  Catenate	 SEPARATOR=   Website - Newsletter
     ${Cust_Pro_SubType_Pro_CRM_Expected} =  Set Variable    None
-    ${Cust_Pro_SubType_Pro_SF_Expected} =  Set Variable    Unknown
+    ${Cust_Pro_SubType_Pro_SF_Expected} =  Set Variable    None
     
     set suite variable  ${Cust_First_Name_Ecomm}
     set suite variable  ${Cust_Last_Name_Ecomm}

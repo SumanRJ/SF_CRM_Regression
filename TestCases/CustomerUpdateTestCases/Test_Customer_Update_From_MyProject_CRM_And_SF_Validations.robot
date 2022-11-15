@@ -29,14 +29,16 @@ ${MY_Project_Store}         104
 
 Verify Customer Update For Homeowner Customer In MyProject
     [Documentation]  Register a new customer as homeowner and verify the details in CRM and Salesforce Through API's
-    [Tags]    test_homeowner
+    [Tags]    test_homeowner  Regression_Customer_Update
 
     Initialize Test Data  Homeowner
     Open The Staging Ecomm
     Register A Customer From Account Registration Page  ${Cust_Data_Create_Dict}
-    ${Customer_Number_HO} =  Get The Customer Number From Account Overview Page
+    #${Customer_Number_HO} =  Get The Customer Number From Account Overview Page
     Logout From Ecomm
     #${Customer_Number_HO} =  Set Variable  910007582
+    Make A Get Request To ES CRM API TO Get Contact Details By Email    ${Cust_Data_Create_Dict['Email']}
+    ${Customer_Number_HO} =  Get The Customer Number Of The Customer From The Response
     Update The Customer On MyProject  ${Customer_Number_HO}  ${Cust_Data_Update_Dict}
     Validate The Customer Data In CRM After The Customer Is Updated In MyProject  ${Customer_Number_HO}  ${Cust_Data_Update_Dict}
     Validate The Customer Data In SF After The Customer Is Updated In MyProject  ${Customer_Number_HO}  ${Cust_Data_Update_Dict}
@@ -45,14 +47,15 @@ Verify Customer Update For Homeowner Customer In MyProject
 
 Verify Customer Update For Pro Customer In MyProject
     [Documentation]  Register a new customer as pro and verify the details in CRM and Salesforce Through API's
-    [Tags]    test_pro
+    [Tags]    test_pro  Regression_Customer_Update
 
     Initialize Test Data  Pro
     Open The Staging Ecomm
     Register A Customer From Account Registration Page  ${Cust_Data_Create_Dict}
-    ${Customer_Number_Pro} =  Get The Customer Number From Account Overview Page
+    #${Customer_Number_Pro} =  Get The Customer Number From Account Overview Page
     Logout From Ecomm
-    Close Browser
+    Make A Get Request To ES CRM API TO Get Contact Details By Email    ${Cust_Data_Create_Dict['Email']}
+    ${Customer_Number_Pro} =  Get The Customer Number Of The Customer From The Response
     Update The Customer On MyProject  ${Customer_Number_Pro}  ${Cust_Data_Update_Dict}
     Validate The Customer Data In CRM After The Customer Is Updated In MyProject  ${Customer_Number_Pro}  ${Cust_Data_Update_Dict}
     Validate The Customer Data In SF After The Customer Is Updated In MyProject  ${Customer_Number_Pro}  ${Cust_Data_Update_Dict}
@@ -151,7 +154,7 @@ Initialize Test Data
 
 Initialize Suite Variables
 
-    ${Implicit_Wait_Time} =  Set Selenium Implicit Wait	10 seconds
+    ${Implicit_Wait_Time} =  Set Selenium Implicit Wait	 10 seconds
     set global variable  ${Implicit_Wait_Time}
 
 Cleanup Resources
