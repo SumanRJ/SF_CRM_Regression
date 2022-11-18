@@ -62,6 +62,7 @@ Verify Enrolling Pro In PPR On Ecomm
     Register A Pro Customer And Enroll In PPR From Account Registration Page  ${Cust_Data_Create_Dict}
     #${Customer_Number} =    Get The Customer Number From Account Overview Page
     Logout From Ecomm
+    Sleep    30 s
     Make A Get Request To ES CRM API TO Get Contact Details By Email    ${Cust_Data_Create_Dict['Email']}
     Validate The Customer Contact Details In CRM For The Customer Created In Ecomm And Enrolled In PPR  ${Cust_Data_Create_Dict}
     ${Customer_Number} =  Get The Customer Number Of The Customer From The Response
@@ -81,7 +82,7 @@ Initialize Test Data Homeowner
     ${Cust_Last_Name_Ecomm} =  Catenate	SEPARATOR=  testHOLN
     ${Cust_Email_Id_Ecomm} =  Catenate	    SEPARATOR=@  testhots${timestamp}  test.com
     ${Cust_PhoneNumber} =  Generate Random String    length=7  chars=[NUMBERS]
-    ${Cust_PhoneNumber_Ecomm} =  Set Variable  972${Cust_PhoneNumber_Ecomm}
+    ${Cust_PhoneNumber_Ecomm} =  Set Variable  972${Cust_PhoneNumber}
     ${Cust_CustType_Ecomm} =  Catenate	    SEPARATOR=  Homeowner
     ${Cust_Is_Pro_Ecomm} =  convert to boolean  False
     ${Cust_Name_Ecomm} =  Catenate	    SEPARATOR=${SPACE}  ${Cust_First_Name_Ecomm}  ${Cust_Last_Name_Ecomm}
@@ -115,8 +116,7 @@ Initialize Test Data Pro
     ${Cust_Last_Name_Ecomm} =  Catenate	SEPARATOR=  testProLN
     ${Cust_Email_Id_Ecomm} =  Catenate	    SEPARATOR=@  testprots${timestamp}  test.com
     ${Cust_PhoneNumber} =  Generate Random String    length=7  chars=[NUMBERS]
-    ${Cust_PhoneNumber_Ecomm} =  Set Variable  972${Cust_PhoneNumber_Ecomm}
-
+    ${Cust_PhoneNumber_Ecomm} =  Set Variable  972${Cust_PhoneNumber}
     ${Cust_CustType_Ecomm} =  Catenate	    SEPARATOR=  Pro
     ${Cust_Is_Pro_Ecomm} =  convert to boolean  True
     ${Cust_Name_Ecomm} =  Catenate	    SEPARATOR=${SPACE}  ${Cust_First_Name_Ecomm}  ${Cust_Last_Name_Ecomm}
