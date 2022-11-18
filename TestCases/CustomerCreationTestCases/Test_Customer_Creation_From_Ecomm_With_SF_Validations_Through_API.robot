@@ -80,7 +80,8 @@ Initialize Test Data Homeowner
     ${Cust_First_Name_Ecomm} =  Catenate	SEPARATOR=	testHOFN
     ${Cust_Last_Name_Ecomm} =  Catenate	SEPARATOR=  testHOLN
     ${Cust_Email_Id_Ecomm} =  Catenate	    SEPARATOR=@  testhots${timestamp}  test.com
-    ${Cust_PhoneNumber_Ecomm} =  Generate Random String    length=10  chars=[NUMBERS]
+    ${Cust_PhoneNumber} =  Generate Random String    length=7  chars=[NUMBERS]
+    ${Cust_PhoneNumber_Ecomm} =  Set Variable  972${Cust_PhoneNumber_Ecomm}
     ${Cust_CustType_Ecomm} =  Catenate	    SEPARATOR=  Homeowner
     ${Cust_Is_Pro_Ecomm} =  convert to boolean  False
     ${Cust_Name_Ecomm} =  Catenate	    SEPARATOR=${SPACE}  ${Cust_First_Name_Ecomm}  ${Cust_Last_Name_Ecomm}
@@ -113,7 +114,9 @@ Initialize Test Data Pro
     ${Cust_First_Name_Ecomm} =  Catenate	SEPARATOR=	testProFN
     ${Cust_Last_Name_Ecomm} =  Catenate	SEPARATOR=  testProLN
     ${Cust_Email_Id_Ecomm} =  Catenate	    SEPARATOR=@  testprots${timestamp}  test.com
-    ${Cust_PhoneNumber_Ecomm} =  Generate Random String    length=10  chars=[NUMBERS]
+    ${Cust_PhoneNumber} =  Generate Random String    length=7  chars=[NUMBERS]
+    ${Cust_PhoneNumber_Ecomm} =  Set Variable  972${Cust_PhoneNumber_Ecomm}
+
     ${Cust_CustType_Ecomm} =  Catenate	    SEPARATOR=  Pro
     ${Cust_Is_Pro_Ecomm} =  convert to boolean  True
     ${Cust_Name_Ecomm} =  Catenate	    SEPARATOR=${SPACE}  ${Cust_First_Name_Ecomm}  ${Cust_Last_Name_Ecomm}

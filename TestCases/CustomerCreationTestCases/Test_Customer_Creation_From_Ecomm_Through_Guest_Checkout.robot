@@ -66,7 +66,7 @@ Initialize Test Data Homeowner
     ${Cust_CompanyName} =  Catenate	    SEPARATOR=${SPACE}  ${Cust_Last_Name_Ecomm}  Household
     ${Cust_Marketing_Opt_In_Ecomm} =  convert to boolean  False
     ${Cust_OriginSystem_Ecomm} =  Catenate	 SEPARATOR=   Website - Billing Page
-    ${Cust_LastSystemUpdated_Ecomm} =  Catenate	 SEPARATOR=   Website - Billing Page
+    ${Cust_LastSystemUpdated_Ecomm} =  Catenate	 SEPARATOR=   POS Central
     ${Cust_PhoneNumber_Ecomm} =  Generate Random String    length=10  chars=[NUMBERS]
     ${Cust_Pro_SubType_HO_CRM_Expected} =  Set Variable    None
     ${Cust_Pro_SubType_HO_SF_Expected} =  Set Variable    None
@@ -110,7 +110,7 @@ Initialize Test Data Pro
     ${Cust_Marketing_Opt_In_Ecomm} =  convert to boolean  True
     ${Cust_CompanyName} =  Catenate	    SEPARATOR=${SPACE}  ${Cust_Last_Name_Ecomm}  no assigned company
     ${Cust_PhoneNumber_Ecomm} =  Generate Random String    length=10  chars=[NUMBERS]
-    ${Cust_LastSystemUpdated_Ecomm} =  Catenate	 SEPARATOR=   Website - Billing Page
+    ${Cust_LastSystemUpdated_Ecomm} =  Catenate	 SEPARATOR=   POS Central
     ${Cust_OriginSystem_Ecomm} =  Catenate	 SEPARATOR=   Website - Billing Page
     
     ${Cust_Pro_SubType_Pro_CRM_Expected} =  Set Variable    None

@@ -53,6 +53,7 @@ Verify Customer Registration As Pro In Ecomm Through Design Scheduler
     Initialize Test Data Pro
     Open The Staging Ecomm
     Register A Customer In Ecomm On The Design Scheduler As  "Pro"
+    Sleep    30 s
     Make A Get Request To ES CRM API TO Get Contact Details By Email  ${Cust_Email_Id_Ecomm}
     Verify The Customer Contact Details In CRM Matches With Values Created In Ecomm Through Design Services
     Validate The Customer Contact Details Created In Ecomm Through Design Scheduler In Salesforce Through API's    ${Customer_Number_CRM}

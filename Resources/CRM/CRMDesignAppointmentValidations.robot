@@ -87,3 +87,14 @@ Validate The Contractor Data In CRM After The Contractor Is Created Through Cust
     Verify Customer CompanyName From Response Matches With The Value    ${Cust_Data_Dict['CompanyName']}
     ${Contractor_Number} =  Get The Customer Number Of The Customer From The Response
     Set Test Variable    ${Contractor_Number}
+
+Validate The Customer Data In CRM After The Customer Is Updated In Ecomm Design Appointment
+    [Arguments]  ${Customer_Number}  ${Cust_Data_Dict}
+    Make A Get Request To The ES CRM API To Get The Customer Contact Details    ${Customer_Number}
+    Verify FirstName LastName From The Response Matches With The Values  ${Cust_Data_Dict['FirstName']}  ${Cust_Data_Dict['LastName']}
+    Verify Email From The Response Matches With The Value    ${Cust_Data_Dict['Email']}
+    Verify Customer PhoneNumber From CRM Response Matches With The Value    ${Cust_Data_Dict['PhoneNumber']}
+    Verify CustomerType From The Response Matches With The Value    ${Cust_Data_Dict['CustomerType']}
+    Verify Customer EmailMarketingOptIn Value From The Response Matches With The Value    ${Cust_Data_Dict['EmailOptIn']}
+    Verify Customer CompanyName From Response Matches With The Value    ${Cust_Data_Dict['CompanyName']}
+    Verify Customer LastUpdatedSystem Value From The Response Matches With The value      ${Cust_Data_Dict['LastUpdatedSystem']}
