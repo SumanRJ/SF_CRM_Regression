@@ -2,7 +2,7 @@
 Documentation    Automate Adding and Updating preferences for a contact in ecomm and validate in CRM/SF
 
 Library             SeleniumLibrary
-Library    Collections
+Library              Collections
 Resource            ../../Resources/Ecomm/EcommLibrary.robot
 Resource            ../../Resources/CRM/CRMAPILibrary.robot
 Resource            ../../Resources/Salesforce/SalesforceContactAPI.robot
@@ -52,12 +52,14 @@ Verify Adding Marketing Preferences And PPR Prferences For A Pro PPR Enrolled Cu
     Register A Pro Customer And Enroll In PPR From Account Registration Page  ${Cust_Data_Create_Dict}
     #${Customer_Number} =    Get The Customer Number From Account Overview Page
     Add Or Update Marketing Preferences For The Contact In Ecomm    ${Cust_Data_Create_Dict}
+    Sleep    15 s
     Make A Get Request To ES CRM API TO Get Contact Details By Email    ${Cust_Data_Create_Dict['Email']}
     Validate The Customer Contact Details In CRM For The Customer Created In Ecomm And Enrolled In PPR  ${Cust_Data_Create_Dict}
     ${Customer_Number} =  Get The Customer Number Of The Customer From The Response
     Validate The Customer Contact Details In SF For The Customer Created In Ecomm And Enrolled In PPR    ${Customer_Number}  ${Cust_Data_Create_Dict}
     Set To Dictionary  ${Cust_Data_Create_Dict}   EmailOptIn=${EmailOptIn_Updated}  PPRMarketingOptIn=${Cust_PPRMarketingOptIn_Updated}  LastUpdatedSystem=SF Outbound Service
     Add Or Update Marketing Preferences For The Contact In Ecomm    ${Cust_Data_Create_Dict}
+    Sleep    15 s
     Make A Get Request To The ES CRM API To Get The Customer Contact Details    ${Customer_Number}
     Validate The Customer Contact Details In CRM For The Customer Created In Ecomm And Enrolled In PPR  ${Cust_Data_Create_Dict}
     Set To Dictionary  ${Cust_Data_Create_Dict}   LastUpdatedSystem=Website - Preference Center
@@ -93,7 +95,7 @@ Initialize Test Data
                              ...    EmailOptIn      ${Cust_Marketing_Opt_In}
                              ...    GeneralOptIn    ${Cust_General_Opt_In}
                              ...    CompanyName     ${Cust_Last_Name} household
-                             ...    PhoneNumber           972${Cust_PhoneNumber_Ecomm}
+                             ...    PhoneNumber           214${Cust_PhoneNumber_Ecomm}
 
         Set Test Variable    ${Cust_Data_Create_Dict}
 
@@ -129,7 +131,7 @@ Initialize Test Data
                              ...    CompanyName     ${Cust_CompanyName}
                              ...    EmailOptIn      ${Cust_Marketing_Opt_In_Ecomm}
                              ...    GeneralOptIn    ${Cust_General_Opt_In}
-                             ...    PhoneNumber     972${Cust_PhoneNumber_Ecomm}
+                             ...    PhoneNumber     214${Cust_PhoneNumber_Ecomm}
                              ...    Name            ${Cust_Name_Ecomm}
                              ...    ProPPROptIn     ${Cust_Pro_PPR_Opt_In_Ecomm}
                              ...    Password        ${Cust_Password_Ecomm}

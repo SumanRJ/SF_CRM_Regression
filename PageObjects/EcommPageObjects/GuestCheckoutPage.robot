@@ -141,6 +141,6 @@ Click On Place Order
     Execute Javascript    arguments[0].click();     ARGUMENTS    ${Place_Order}
 
 Verify Order Is Placed Successfully
-    Wait Until Page Contains Element    ${Order_Confirmation_Title}     timeout=30 seconds   
+    Wait Until Page Contains Element    ${Order_Confirmation_Title}     timeout=45 seconds
 
 

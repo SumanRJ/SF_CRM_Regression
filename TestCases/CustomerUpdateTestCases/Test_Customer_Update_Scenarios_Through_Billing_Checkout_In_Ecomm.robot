@@ -102,7 +102,7 @@ Initialize Test Data
         ${Cust_CustType} =  Catenate	    SEPARATOR=  Homeowner
         ${Cust_CompanyName} =  Catenate	    SEPARATOR=${SPACE}  ${Cust_Last_Name}  Household
         ${Cust_Marketing_Opt_In} =  convert to boolean  False
-        ${Cust_PhoneNumber} =  Generate Random String    length=10  chars=[NUMBERS]
+        ${Cust_PhoneNumber} =  Generate Random String    length=7  chars=[NUMBERS]
         ${Cust_Name} =  Catenate	    SEPARATOR=${SPACE}  ${Cust_First_Name}  ${Cust_Last_Name}
 
         &{Cust_Data_Create_Dict} =  Create Dictionary
@@ -113,11 +113,11 @@ Initialize Test Data
                              ...    CustomerType    ${Cust_CustType}
                              ...    CompanyName     ${Cust_CompanyName}
                              ...    EmailOptIn      ${Cust_Marketing_Opt_In}
-                             ...    PhoneNumber     ${Cust_PhoneNumber}
+                             ...    PhoneNumber     214${Cust_PhoneNumber}
                              ...    Name            ${Cust_Name}
 
         &{Cust_Update_Body_SF} =  Create Dictionary
-                                  ...  Phone    ${Cust_PhoneNumber}
+                                  ...  Phone    628${Cust_PhoneNumber}
 
         ${Cust_Address1} =  Generate Random String    length=10  chars=[NUMBERS][LETTERS]
         ${Cust_City} =  Set Variable    Dallas
@@ -125,7 +125,7 @@ Initialize Test Data
         ${Cust_State_Ecomm} =  Set Variable    Texas
         ${Cust_Marketing_Opt_In_Updated} =  convert to boolean  True
         ${Cust_CustType_Updated} =  Catenate	    SEPARATOR=  Pro
-        ${Cust_PhoneNumber_Updated} =  Generate Random String    length=10  chars=[NUMBERS]
+        ${Cust_PhoneNumber_Updated} =  Generate Random String    length=7  chars=[NUMBERS]
 
         &{Cust_Data_Update_Dict} =  Create Dictionary
                              ...    FirstName       ${Cust_First_Name} Updated
@@ -134,7 +134,7 @@ Initialize Test Data
                              ...    CustomerType    ${Cust_CustType_Updated}
                              ...    CompanyName     ${Cust_CompanyName}
                              ...    EmailOptIn      ${Cust_Marketing_Opt_In_Updated}
-                             ...    PhoneNumber     ${Cust_PhoneNumber_Updated}
+                             ...    PhoneNumber     214${Cust_PhoneNumber_Updated}
                              ...    Name            ${Cust_Name}
                              ...    Address1        ${Cust_Address1}
                              ...    City            ${Cust_City}
@@ -153,7 +153,7 @@ Initialize Test Data
         ${Cust_Password} =  Catenate	    SEPARATOR=  TestAutomation123!
         ${Cust_CustType} =  Catenate	    SEPARATOR=  Pro
         ${Cust_Marketing_Opt_In} =  convert to boolean  True
-        ${Cust_PhoneNumber} =  Generate Random String    length=10  chars=[NUMBERS]
+        ${Cust_PhoneNumber} =  Generate Random String    length=7  chars=[NUMBERS]
         ${Cust_Name} =  Catenate	    SEPARATOR=${SPACE}  ${Cust_First_Name}  ${Cust_Last_Name}
 
         &{Cust_Data_Create_Dict} =  Create Dictionary
@@ -163,11 +163,11 @@ Initialize Test Data
                              ...    Password        ${Cust_Password}
                              ...    CustomerType    ${Cust_CustType}
                              ...    EmailOptIn      ${Cust_Marketing_Opt_In}
-                             ...    PhoneNumber     ${Cust_PhoneNumber}
+                             ...    PhoneNumber     628${Cust_PhoneNumber}
                              ...    Name            ${Cust_Name}
 
         &{Cust_Update_Body_SF} =  Create Dictionary
-                                  ...  Phone    ${Cust_PhoneNumber}
+                                  ...  Phone    214${Cust_PhoneNumber}
 
         ${Cust_Address1} =  Generate Random String    length=10  chars=[NUMBERS][LETTERS]
         ${Cust_City} =  Set Variable    Dallas
@@ -175,7 +175,7 @@ Initialize Test Data
         ${Cust_State_Ecomm} =  Set Variable    Texas
         ${Cust_Marketing_Opt_In_Updated} =  convert to boolean  False
         ${Cust_CustType_Updated} =  Catenate	    SEPARATOR=  Homeowner
-        ${Cust_PhoneNumber_Updated} =  Generate Random String    length=10  chars=[NUMBERS]
+        ${Cust_PhoneNumber_Updated} =  Generate Random String    length=7  chars=[NUMBERS]
 
         &{Cust_Data_Update_Dict} =  Create Dictionary
                              ...    FirstName       ${Cust_First_Name} Updated
@@ -183,7 +183,7 @@ Initialize Test Data
                              ...    Email           update${Cust_Email_Id}
                              ...    CustomerType    ${Cust_CustType_Updated}
                              ...    EmailOptIn      ${Cust_Marketing_Opt_In_Updated}
-                             ...    PhoneNumber     ${Cust_PhoneNumber_Updated}
+                             ...    PhoneNumber     214${Cust_PhoneNumber_Updated}
                              ...    Name            ${Cust_Name}
                              ...    Address1        ${Cust_Address1}
                              ...    City            ${Cust_City}
@@ -202,7 +202,7 @@ Initialize Test Data
         ${Cust_Password} =  Catenate	    SEPARATOR=  TestAutomation123!
         ${Cust_CustType} =  Catenate	    SEPARATOR=  Pro
         ${Cust_Marketing_Opt_In} =  convert to boolean  False
-        ${Cust_PhoneNumber} =  Generate Random String    length=10  chars=[NUMBERS]
+        ${Cust_PhoneNumber} =  Generate Random String    length=7  chars=[NUMBERS]
         ${Cust_Name} =  Catenate	    SEPARATOR=${SPACE}  ${Cust_First_Name}  ${Cust_Last_Name}
 
         &{Cust_Data_Create_Dict} =  Create Dictionary
@@ -212,7 +212,7 @@ Initialize Test Data
                              ...    Password        ${Cust_Password}
                              ...    CustomerType    ${Cust_CustType}
                              ...    EmailOptIn      ${Cust_Marketing_Opt_In}
-                             ...    PhoneNumber     ${Cust_PhoneNumber}
+                             ...    PhoneNumber     214${Cust_PhoneNumber}
                              ...    Name            ${Cust_Name}
 
         ${Cust_Address1} =  Generate Random String    length=10  chars=[NUMBERS][LETTERS]
@@ -231,7 +231,7 @@ Initialize Test Data
                              ...    Email           update${Cust_Email_Id}
                              ...    CustomerType    ${Cust_CustType_Updated}
                              ...    EmailOptIn      ${Cust_Marketing_Opt_In_Updated}
-                             ...    PhoneNumber     ${Cust_PhoneNumber}
+                             ...    PhoneNumber     214${Cust_PhoneNumber}
                              ...    Name            ${Cust_Name}
                              ...    Address1        ${Cust_Address1}
                              ...    City            ${Cust_City}

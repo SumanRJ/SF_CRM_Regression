@@ -231,7 +231,8 @@ Initialize Test Data
         ${Cust_CustType} =  Catenate	    SEPARATOR=  Homeowner
         ${Cust_CompanyName} =  Catenate	    SEPARATOR=${SPACE}  ${Cust_Last_Name}  Household
         ${Cust_Marketing_Opt_In} =  convert to boolean  True
-        ${Cust_PhoneNumber} =  Generate Random String    length=10  chars=[NUMBERS]
+        ${Cust_PhoneNumber} =  Generate Random String    length=7  chars=[NUMBERS]
+
         ${Cust_Name} =  Catenate	    SEPARATOR=${SPACE}  ${Cust_First_Name}  ${Cust_Last_Name}
 
 
@@ -243,7 +244,7 @@ Initialize Test Data
                              ...    CustomerType    ${Cust_CustType}
                              ...    CompanyName     ${Cust_CompanyName}
                              ...    EmailOptIn      ${Cust_Marketing_Opt_In}
-                             ...    PhoneNumber     ${Cust_PhoneNumber}
+                             ...    PhoneNumber     214${Cust_PhoneNumber}
                              ...    Password        TestAutomation123!
                              ...    Name            ${Cust_Name}
                              ...    StoreName       106 - Kennesaw
@@ -290,7 +291,7 @@ Initialize Test Data
             ${Cust_Password} =  Catenate	    SEPARATOR=  TestAutomation123!
             ${Cust_CustType} =  Catenate	    SEPARATOR=  Homeowner
             ${Cust_Marketing_Opt_In} =  convert to boolean  True
-            ${Cust_PhoneNumber} =  Generate Random String    length=10  chars=[NUMBERS]
+            ${Cust_PhoneNumber} =  Generate Random String    length=7  chars=[NUMBERS]
 
 
             &{Cust_Data_Create_Dict} =  Create Dictionary
@@ -300,7 +301,7 @@ Initialize Test Data
                                  ...    Password        ${Cust_Password}
                                  ...    CustomerType    ${Cust_CustType}
                                  ...    EmailOptIn      ${Cust_Marketing_Opt_In}
-                                 ...    PhoneNumber     ${Cust_PhoneNumber}
+                                 ...    PhoneNumber     214${Cust_PhoneNumber}
                                  ...    CompanyName     Flooring
 
             Set Test Variable    ${Cust_Data_Create_Dict}

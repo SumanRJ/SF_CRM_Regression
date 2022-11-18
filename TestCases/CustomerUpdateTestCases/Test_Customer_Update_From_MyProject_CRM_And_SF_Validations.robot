@@ -79,7 +79,7 @@ Initialize Test Data
         ${Cust_CompanyName} =  Catenate	    SEPARATOR=    Flooring Services Company
         ${Cust_Pro_SubType} =  Set Variable    General Contractor
         ${Cust_Marketing_Opt_In} =  convert to boolean  True
-        ${Cust_PhoneNumber} =  Generate Random String    length=10  chars=[NUMBERS]
+        ${Cust_PhoneNumber} =  Generate Random String    length=7  chars=[NUMBERS]
         ${Cust_Name} =  Catenate	    SEPARATOR=${SPACE}  ${Cust_First_Name}  ${Cust_Last_Name}
 
         ${Cust_Marketing_Opt_In_Updated} =  convert to boolean  False
@@ -93,7 +93,7 @@ Initialize Test Data
                              ...    CompanyName     ${Cust_CompanyName}
                              ...    ProSubType      ${Cust_Pro_SubType}
                              ...    EmailOptIn      ${Cust_Marketing_Opt_In}
-                             ...    PhoneNumber     ${Cust_PhoneNumber}
+                             ...    PhoneNumber     214${Cust_PhoneNumber}
                              ...    Name            ${Cust_Name}
         Set Test Variable    ${Cust_Data_Create_Dict}
 
@@ -105,7 +105,7 @@ Initialize Test Data
                              ...    CompanyName     ${Cust_CompanyName}
                              ...    ProSubType      ${Cust_Pro_SubType}
                              ...    EmailOptIn      ${Cust_Marketing_Opt_In_Updated}
-                             ...    PhoneNumber     ${Cust_PhoneNumber}
+                             ...    PhoneNumber     214${Cust_PhoneNumber}
                              ...    Name            ${Cust_Name}
 
         Set Test Variable    ${Cust_Data_Update_Dict}
@@ -119,7 +119,7 @@ Initialize Test Data
         ${Cust_CustType} =  Catenate	    SEPARATOR=  Homeowner
         ${Cust_CompanyName} =  Catenate	    SEPARATOR=${SPACE}  ${Cust_Last_Name}  Household
         ${Cust_Marketing_Opt_In} =  convert to boolean  False
-        ${Cust_PhoneNumber} =  Generate Random String    length=10  chars=[NUMBERS]
+        ${Cust_PhoneNumber} =  Generate Random String    length=7  chars=[NUMBERS]
         ${Cust_Name} =  Catenate	    SEPARATOR=${SPACE}  ${Cust_First_Name}  ${Cust_Last_Name}
 
         ${Cust_Marketing_Opt_In_Updated} =  convert to boolean  True
@@ -133,7 +133,7 @@ Initialize Test Data
                              ...    CustomerType    ${Cust_CustType}
                              ...    CompanyName     ${Cust_CompanyName}
                              ...    EmailOptIn      ${Cust_Marketing_Opt_In}
-                             ...    PhoneNumber     ${Cust_PhoneNumber}
+                             ...    PhoneNumber     972${Cust_PhoneNumber}
                              ...    Name            ${Cust_Name}
 
         Set Test Variable    ${Cust_Data_Create_Dict}
@@ -145,7 +145,7 @@ Initialize Test Data
                              ...    CustomerType    ${Cust_CustType}
                              ...    CompanyName     ${Cust_CompanyName}
                              ...    EmailOptIn      ${Cust_Marketing_Opt_In_Updated}
-                             ...    PhoneNumber     ${Cust_PhoneNumber}
+                             ...    PhoneNumber     972${Cust_PhoneNumber}
                              ...    Name            ${Cust_Name}
 
         Set Test Variable    ${Cust_Data_Update_Dict}
@@ -154,7 +154,7 @@ Initialize Test Data
 
 Initialize Suite Variables
 
-    ${Implicit_Wait_Time} =  Set Selenium Implicit Wait	 10 seconds
+    ${Implicit_Wait_Time} =  Set Selenium Implicit Wait	 18 seconds
     set global variable  ${Implicit_Wait_Time}
 
 Cleanup Resources

@@ -134,7 +134,7 @@ Initialize Test Data
                              ...    Password        ${Cust_Password}
                              ...    CustomerType    ${Cust_CustType}
                              ...    EmailOptIn      ${Cust_Marketing_Opt_In}
-                             ...    PhoneNumber     972${Cust_PhoneNumber}
+                             ...    PhoneNumber     214${Cust_PhoneNumber}
 
         Set Test Variable    ${Cust_Data_Create_Dict}
 
@@ -182,7 +182,7 @@ Initialize Test Data
                              ...    Password        ${Cust_Password}
                              ...    CustomerType    ${Cust_CustType}
                              ...    EmailOptIn      ${Cust_Marketing_Opt_In}
-                             ...    PhoneNumber     972${Cust_PhoneNumber}
+                             ...    PhoneNumber     628${Cust_PhoneNumber}
 
         Set Test Variable    ${Cust_Data_Create_Dict}
 
@@ -231,7 +231,7 @@ Initialize Test Data
                              ...    Password        ${Cust_Password}
                              ...    CustomerType    ${Cust_CustType}
                              ...    EmailOptIn      ${Cust_Marketing_Opt_In}
-                             ...    PhoneNumber     972${Cust_PhoneNumber}
+                             ...    PhoneNumber     214${Cust_PhoneNumber}
 
         Set Test Variable    ${Cust_Data_Create_Dict}
 
@@ -280,7 +280,7 @@ Initialize Test Data
                              ...    Password        ${Cust_Password}
                              ...    CustomerType    ${Cust_CustType}
                              ...    EmailOptIn      ${Cust_Marketing_Opt_In}
-                             ...    PhoneNumber     972${Cust_PhoneNumber}
+                             ...    PhoneNumber     214${Cust_PhoneNumber}
 
         Set Test Variable    ${Cust_Data_Create_Dict}
 
@@ -301,7 +301,7 @@ Initialize Test Data
                              ...    Email           ${Cust_Email_Id_Updated}
                              ...    CustomerType    ${Cust_CustType}
                              ...    EmailOptIn      ${Cust_Marketing_Opt_In_Updated}
-                             ...    PhoneNumber     972${Cust_PhoneNumber}
+                             ...    PhoneNumber     214${Cust_PhoneNumber}
                              ...    HomeStore       ${Cust_HomeStore}
                              ...    Address1        ${Cust_Address1}
                              ...    City            ${Cust_City}

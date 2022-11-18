@@ -127,7 +127,7 @@ Initialize Test Data
         ${Cust_CompanyName_MyProject} =  Catenate	    SEPARATOR=    Flooring Services Company
         ${Cust_Pro_SubType_MyProject} =  Set Variable    General Contractor
         ${Cust_Marketing_Opt_In_MyProject} =  convert to boolean  True
-        ${Cust_PhoneNumber_MyProject} =  Generate Random String    length=10  chars=[NUMBERS]
+        ${Cust_PhoneNumber_MyProject} =  Generate Random String    length=7  chars=[NUMBERS]
         ${Cust_Name_MyProject} =  Catenate	    SEPARATOR=${SPACE}  ${Cust_First_Name_MyProject}  ${Cust_Last_Name_MyProject}
 
         ${Cust_First_Name_Updated} =  Catenate	SEPARATOR=	testProFN Updated
@@ -144,7 +144,7 @@ Initialize Test Data
                              ...    CompanyName     ${Cust_CompanyName_MyProject}
                              ...    ProSubType      ${Cust_Pro_SubType_MyProject}
                              ...    EmailOptIn      ${Cust_Marketing_Opt_In_MyProject}
-                             ...    PhoneNumber     ${Cust_PhoneNumber_MyProject}
+                             ...    PhoneNumber     214${Cust_PhoneNumber_MyProject}
                              ...    Name            ${Cust_Name_MyProject}
         Set Test Variable    ${Cust_Data_Create_Dict}
 
@@ -156,7 +156,7 @@ Initialize Test Data
                              ...    CompanyName     ${Cust_CompanyName_MyProject}
                              ...    ProSubType      ${Cust_Pro_SubType_MyProject}
                              ...    EmailOptIn      ${Cust_Marketing_Opt_In_Updated}
-                             ...    PhoneNumber     ${Cust_PhoneNumber_MyProject}
+                             ...    PhoneNumber     214${Cust_PhoneNumber_MyProject}
                              ...    Name            ${Cust_Name_MyProject}
 
         Set Test Variable    ${Cust_Data_Update_Dict}
@@ -169,7 +169,7 @@ Initialize Test Data
         ${Cust_CustType_MyProject} =  Catenate	    SEPARATOR=  Homeowner
         ${Cust_CompanyName_MyProject} =  Catenate	    SEPARATOR=${SPACE}  ${Cust_Last_Name_MyProject}  Household
         ${Cust_Marketing_Opt_In_MyProject} =  convert to boolean  False
-        ${Cust_PhoneNumber_MyProject} =  Generate Random String    length=10  chars=[NUMBERS]
+        ${Cust_PhoneNumber_MyProject} =  Generate Random String    length=7  chars=[NUMBERS]
         ${Cust_Name_MyProject} =  Catenate	    SEPARATOR=${SPACE}  ${Cust_First_Name_MyProject}  ${Cust_Last_Name_MyProject}
 
         ${Cust_CustType_Updated} =  Catenate	    SEPARATOR=  Pro
@@ -185,7 +185,7 @@ Initialize Test Data
                              ...    CustomerType    ${Cust_CustType_MyProject}
                              ...    CompanyName     ${Cust_CompanyName_MyProject}
                              ...    EmailOptIn      ${Cust_Marketing_Opt_In_MyProject}
-                             ...    PhoneNumber     ${Cust_PhoneNumber_MyProject}
+                             ...    PhoneNumber     972${Cust_PhoneNumber_MyProject}
                              ...    Name            ${Cust_Name_MyProject}
 
         Set Test Variable    ${Cust_Data_Create_Dict}
@@ -198,7 +198,7 @@ Initialize Test Data
                              ...    CompanyName     ${Cust_CompanyName_Updated}
                              ...    ProSubType      ${Cust_Pro_SubType_Updated}
                              ...    EmailOptIn      ${Cust_Marketing_Opt_In_Updated}
-                             ...    PhoneNumber     ${Cust_PhoneNumber_MyProject}
+                             ...    PhoneNumber     972${Cust_PhoneNumber_MyProject}
                              ...    Name            ${Cust_Name_MyProject}
 
         Set Test Variable    ${Cust_Data_Update_Dict}
@@ -212,7 +212,7 @@ Initialize Test Data
         ${Cust_CompanyName_MyProject} =  Catenate	    SEPARATOR=    Flooring Services Company
         ${Cust_Pro_SubType_MyProject} =  Set Variable    General Contractor
         ${Cust_Marketing_Opt_In_MyProject} =  convert to boolean  True
-        ${Cust_PhoneNumber_MyProject} =  Generate Random String    length=10  chars=[NUMBERS]
+        ${Cust_PhoneNumber_MyProject} =  Generate Random String    length=7  chars=[NUMBERS]
         ${Cust_Name_MyProject} =  Catenate	    SEPARATOR=${SPACE}  ${Cust_First_Name_MyProject}  ${Cust_Last_Name_MyProject}
 
         ${Cust_Email_Updated} =  Catenate	    SEPARATOR=@  testprots${Timestamp}  test.com
@@ -229,7 +229,7 @@ Initialize Test Data
                              ...    CompanyName     ${Cust_CompanyName_MyProject}
                              ...    ProSubType      ${Cust_Pro_SubType_MyProject}
                              ...    EmailOptIn      ${Cust_Marketing_Opt_In_MyProject}
-                             ...    PhoneNumber     ${Cust_PhoneNumber_MyProject}
+                             ...    PhoneNumber     628${Cust_PhoneNumber_MyProject}
                              ...    Name            ${Cust_Name_MyProject}
         Set Test Variable    ${Cust_Data_Create_Dict}
 
@@ -241,7 +241,7 @@ Initialize Test Data
                              ...    CompanyName     ${Cust_CompanyName_Updated}
                              ...    ProSubType      ${Cust_Pro_SubType_Updated}
                              ...    EmailOptIn      ${Cust_Marketing_Opt_In_MyProject}
-                             ...    PhoneNumber     ${Cust_PhoneNumber_MyProject}
+                             ...    PhoneNumber     628${Cust_PhoneNumber_MyProject}
                              ...    Name            ${Cust_Name_MyProject}
 
         Set Test Variable    ${Cust_Data_Update_Dict}
@@ -258,7 +258,7 @@ Initialize Test Data
         ${Cust_PhoneNumber_MyProject} =  Set Variable  ${EMPTY}
         ${Cust_Name_MyProject} =  Catenate	    SEPARATOR=${SPACE}  ${Cust_First_Name_MyProject}  ${Cust_Last_Name_MyProject}
 
-        ${Cust_PhoneNumber_Updated} =  Generate Random String    length=10  chars=[NUMBERS]
+        ${Cust_PhoneNumber_Updated} =  Generate Random String    length=7  chars=[NUMBERS]
 
         &{Cust_Data_Create_Dict} =  Create Dictionary
                              ...    FirstName       ${Cust_First_Name_MyProject}
@@ -280,7 +280,7 @@ Initialize Test Data
                              ...    CompanyName     ${Cust_CompanyName_MyProject}
                              ...    ProSubType      ${Cust_Pro_SubType_MyProject}
                              ...    EmailOptIn      ${Cust_Marketing_Opt_In_MyProject}
-                             ...    PhoneNumber     ${Cust_PhoneNumber_Updated}
+                             ...    PhoneNumber     302${Cust_PhoneNumber_Updated}
                              ...    Name            ${Cust_Name_MyProject}
 
         Set Test Variable    ${Cust_Data_Update_Dict}
@@ -293,14 +293,14 @@ Initialize Test Data
         ${Cust_CustType_MyProject} =  Catenate	    SEPARATOR=  Homeowner
         ${Cust_CompanyName_MyProject} =  Catenate	    SEPARATOR=${SPACE}  ${Cust_Last_Name_MyProject}  Household
         ${Cust_Marketing_Opt_In_MyProject} =  convert to boolean  True
-        ${Cust_PhoneNumber_MyProject} =  Generate Random String    length=10  chars=[NUMBERS]
+        ${Cust_PhoneNumber_MyProject} =  Generate Random String    length=7  chars=[NUMBERS]
         ${Cust_Name_MyProject} =  Catenate	    SEPARATOR=${SPACE}  ${Cust_First_Name_MyProject}  ${Cust_Last_Name_MyProject}
 
         ${Cust_CustType_Updated} =  Catenate	    SEPARATOR=  Pro
         ${Cust_Marketing_Opt_In_Updated} =  convert to boolean  False
         ${Cust_Pro_SubType_Updated} =  Set Variable    General Contractor
         ${Cust_CompanyName_Updated} =  Set Variable    Flooring Services Company
-        ${Cust_PhoneNumber_Updated} =  Generate Random String    length=10  chars=[NUMBERS]
+        ${Cust_PhoneNumber_Updated} =  Generate Random String    length=7  chars=[NUMBERS]
 
 
 
@@ -311,7 +311,7 @@ Initialize Test Data
                              ...    CustomerType    ${Cust_CustType_MyProject}
                              ...    CompanyName     ${Cust_CompanyName_MyProject}
                              ...    EmailOptIn      ${Cust_Marketing_Opt_In_MyProject}
-                             ...    PhoneNumber     ${Cust_PhoneNumber_MyProject}
+                             ...    PhoneNumber     972${Cust_PhoneNumber_MyProject}
                              ...    Name            ${Cust_Name_MyProject}
 
         Set Test Variable    ${Cust_Data_Create_Dict}
@@ -324,7 +324,7 @@ Initialize Test Data
                              ...    CompanyName     ${Cust_CompanyName_Updated}
                              ...    ProSubType      ${Cust_Pro_SubType_Updated}
                              ...    EmailOptIn      ${Cust_Marketing_Opt_In_Updated}
-                             ...    PhoneNumber     ${Cust_PhoneNumber_Updated}
+                             ...    PhoneNumber     214${Cust_PhoneNumber_Updated}
                              ...    Name            ${Cust_Name_MyProject}
 
         Set Test Variable    ${Cust_Data_Update_Dict}
@@ -338,7 +338,7 @@ Initialize Test Data
         ${Cust_CompanyName_MyProject} =  Catenate	    SEPARATOR=    Flooring Services Company
         ${Cust_Pro_SubType_MyProject} =  Set Variable    General Contractor
         ${Cust_Marketing_Opt_In_MyProject} =  convert to boolean  False
-        ${Cust_PhoneNumber_MyProject} =  Generate Random String    length=10  chars=[NUMBERS]
+        ${Cust_PhoneNumber_MyProject} =  Generate Random String    length=7  chars=[NUMBERS]
         ${Cust_Name_MyProject} =  Catenate	    SEPARATOR=${SPACE}  ${Cust_First_Name_MyProject}  ${Cust_Last_Name_MyProject}
 
         ${Cust_First_Name_Updated} =  Catenate	SEPARATOR=	testProFN Updated
@@ -356,7 +356,7 @@ Initialize Test Data
                              ...    CompanyName     ${Cust_CompanyName_MyProject}
                              ...    ProSubType      ${Cust_Pro_SubType_MyProject}
                              ...    EmailOptIn      ${Cust_Marketing_Opt_In_MyProject}
-                             ...    PhoneNumber     ${Cust_PhoneNumber_MyProject}
+                             ...    PhoneNumber     972${Cust_PhoneNumber_MyProject}
                              ...    Name            ${Cust_Name_MyProject}
         Set Test Variable    ${Cust_Data_Create_Dict}
 
@@ -368,7 +368,7 @@ Initialize Test Data
                              ...    CompanyName     ${Cust_CompanyName_MyProject}
                              ...    ProSubType      ${Cust_Pro_SubType_MyProject}
                              ...    EmailOptIn      ${Cust_Marketing_Opt_In_Updated}
-                             ...    PhoneNumber     ${Cust_PhoneNumber_MyProject}
+                             ...    PhoneNumber     972${Cust_PhoneNumber_MyProject}
                              ...    Name            ${Cust_Name_MyProject}
 
         Set Test Variable    ${Cust_Data_Update_Dict}
@@ -386,5 +386,5 @@ Create A New Customer On MyProject
     [Return]  ${Customer_Number_MyProject}
 
 Intialize Setup
-    ${Implicit_Wait_Time} =  Set Selenium Implicit Wait	 15 seconds
+    ${Implicit_Wait_Time} =  Set Selenium Implicit Wait	 18 seconds
     set suite variable  ${Implicit_Wait_Time}
