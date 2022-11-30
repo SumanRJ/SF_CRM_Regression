@@ -98,3 +98,4 @@ Validate The Customer Data In CRM After The Customer Is Updated In Ecomm Design 
     Verify Customer EmailMarketingOptIn Value From The Response Matches With The Value    ${Cust_Data_Dict['EmailOptIn']}
     Verify Customer CompanyName From Response Matches With The Value    ${Cust_Data_Dict['CompanyName']}
     Verify Customer LastUpdatedSystem Value From The Response Matches With The value      ${Cust_Data_Dict['LastUpdatedSystem']}
+    Verify Customer Phone Number For The Contact Matches To A Single Record  ${Cust_Data_Dict['PhoneNumber']}  ${Customer_Number}

@@ -144,3 +144,23 @@ Verify Customer PPRMarketingOptIn Value From The Response Matches With The Value
     ${Customer_PPROptIn_CRM} =  set variable  ${Customer_Response.json()[0]['preferences']['pprEmailOptIn']}
     set suite variable  ${Customer_PPROptIn_CRM}
     RUN KEYWORD AND CONTINUE ON FAILURE  should be true  ${Customer_PPROptIn_CRM} == ${PPR_OptIn_Flag}
+
+Verify Customer Phone Number For The Contact Matches To A Single Record
+    [Arguments]  ${Phone_Number}  ${Customer_Number_Expected}
+    ${Customer_Response_Phone} =  Make A Get Request To The ES CRM API To Get The Customer Contact Details By PhoneNumber  ${Phone_Number}
+    ${Number_Of_Records} =  Evaluate   len(${Customer_Response_Phone.json()})
+    Run Keyword And Continue On Failure    Should Be True    ${Number_Of_Records}==1
+    ${Customer_Number} =  Get The Customer Number Of The Customer From The Response
+    Run Keyword And Continue On Failure    Should Be Equal As Strings    ${Customer_Number}    ${Customer_Number_Expected}  ignore_case=True
+
+
+
+Make A Get Request To The ES CRM API To Get The Customer Contact Details By PhoneNumber
+    [Documentation]  Sends A Get Request To The ES CRM Search CustomerNumber API And Returns The Response Object.
+    [Arguments]     ${Phone_Number}
+
+    ${Customer_Param} =  convert to string  number=${Phone_Number}
+    ${Customer_Response} =  GET   http://fd-dcwebcon1-dev.floordecor.com:8090/es/search-phone-customernumber  params=${Customer_Param}
+    should be true  ${Customer_Response.status_code} == 200
+    set suite variable  ${Customer_Response}
+    [Return]  ${Customer_Response}

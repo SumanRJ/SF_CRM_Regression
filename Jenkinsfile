@@ -7,7 +7,13 @@ pipeline {
         }
     }
 
-    triggers { cron('H 7 * * *') }
+    triggers {
+    cron( env.BRANCH_NAME.equals('master') ? 'H 7 * * *' : '')
+    }
+
+    options {
+        timeout(time: 2, unit: 'HOURS')   // timeout on whole pipeline job
+    }
 
     environment{
         gitCredentialsId = "bitbucket-flooranddecor-ssh"
