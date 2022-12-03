@@ -107,6 +107,8 @@ Verify Ecomm Login Page Is Displayed
 
 Get The Home Store Of The Customer
     [Documentation]    Returns The Assigned Home Store For The Customer
+    Check If Customer Is On Account Overview Page
+    Click On The Personal Data Link
     ${Customer_PrimaryStore_Ecomm} =    Get Selected List Value  ${Customer_Store_List}
     Set Suite Variable    ${Customer_PrimaryStore_Ecomm}    
     [Return]    ${Customer_PrimaryStore_Ecomm}

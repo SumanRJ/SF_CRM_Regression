@@ -7,7 +7,7 @@ Resource        ../../PageObjects/EcommPageObjects/LoginPage.robot
 
 
 *** Variables ***
-
+${ECOMM_URL_WITHOUT_CREDS}      https://staging-web-flooranddecor.demandware.net/on/demandware.store/Sites-floor-decor-Site/default/Home-Show
 *** Keywords ***
 Open Cto Connect App
     
@@ -48,7 +48,8 @@ Register A Customer On Cto Connect As
     Enter Password    
     Enter Confirm Password
     Click Submit Button
-    Verify Login Page Is Displayed
+    Sleep    30 s
+    #Verify Login Page Is Displayed
     #Close The Catalog Popup
 
 Register Or Update A Customer On Cto Connect
@@ -70,9 +71,15 @@ Register Or Update A Customer On Cto Connect
                     ...  Log    Marketing Email OptIn Is Already Selected
 
     Click Next To Enter Customer Phone Details
+    Sleep    5 seconds
+    ${Error_Msg_Text_Count} =  Get Element Count    (//div[contains(text(),'Sorry. Your email could not be signed up. Please try again later.')])[1]
+    IF    ${Error_Msg_Text_Count} == 1
+            Return From Keyword
+    END
     Verify Contact Phone Details Page Is Displayed
     Enter Phone In CtoConnect   ${Cust_Data_Dict['PhoneNumber']}
     Enter Password In CtoConnect    ${Cust_Data_Dict['Password']}
     Enter Confirm Password In CtoConnect    ${Cust_Data_Dict['Password']}
     Click Submit Button
+    Sleep    30 s
     #Verify Login Page Is Displayed

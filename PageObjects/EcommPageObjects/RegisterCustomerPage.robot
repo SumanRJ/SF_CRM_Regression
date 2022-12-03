@@ -191,5 +191,6 @@ Click On Enroll New Account To Enroll The Pro PPR Customer
     Execute Javascript    arguments[0].click();     ARGUMENTS    ${PPR_Enroll}
 
 Verify Account Is Enrolled In PPR
-    Wait Until Element Is Visible    (//a[contains(text(),'Redeem Points Now')])[1]  timeout=18 seconds
-    Run Keyword And Continue On Failure    Page Should Contain    Redeem Points
+
+    Wait Until Element Is Visible    (//div[contains(text(),'Turn your purchases into rewards')])[1]  timeout=18 seconds
+    Run Keyword And Continue On Failure    Page Should Contain    Turn your purchases into rewards

@@ -5,9 +5,9 @@ Library               String
 
 *** Variables ***
 ${Login_Link}              link:Login
-${Email_Field_Text}        xpath:/html/body/div[10]/div/div[2]/div/div[1]/div/div/form/fieldset/div[1]/input[1]
-${Login_Password_Text}     xpath://*[@id="dwfrm_login_password"]
-${Login_Button}            xpath://*[@id="sendBtn"]
+${Email_Field_Text}        id:login_email
+${Login_Password_Text}     id:login_password
+${Login_Button}            (//button[contains(text(),'LOGIN')])[1]
 
 *** Keywords ***
 
