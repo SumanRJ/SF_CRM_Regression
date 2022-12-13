@@ -12,11 +12,11 @@ ${FirstName_Text}                   id=dwfrm_billingAddressForm_firstName
 ${LastName_Text}                    id=dwfrm_billingAddressForm_lastName
 ${Customer_Address1_Text}           id=dwfrm_billingAddressForm_address1
 ${Customer_City_Text}               id=dwfrm_billingAddressForm_city
-${Customer_State_ListValue}         //*[@id="dwfrm_billingAddressOptions"]/article[1]/div/div/div/div[6]/div/select
+${Customer_State_ListValue}         name=dwfrm_billingAddressForm_states_state
 ${Customer_Zipcode_Text}            id=dwfrm_billingAddressForm_postalCode
-${Customer_PhoneNumber_Text}        id=dwfrm_billingAddressForm_phone
+${Customer_PhoneNumber_Checkout_Text}        id=dwfrm_billingAddressForm_phone
 ${CheckOut_Customer_Email_Text}     xpath://*[@id="dwfrm_billingEmailForm_emailAddress"]
-${Email_OptIn_Checkbox}             id=dwfrm_billingEmailForm_addToEmailList
+${Email_OptIn_Checkbox_Checkout}             id=dwfrm_billingEmailForm_addToEmailList
 ${Ho_Radio_Btn}                     id=dwfrm_billingEmailForm_fieldUserType_0
 ${P_Radio_Btn}                      id=dwfrm_billingEmailForm_fieldUserType_1
 ${Credit_Card_Number}               4012000033330026
@@ -34,6 +34,7 @@ ${Order_Confirmation_Title}         css=.b-checkout_confirmation-title
 
 *** Keywords ***
 Add The Item To The Cart
+    Wait Until Element Is Visible    ${AddTo_Cart_Button}
     ${AddCart_Button}    Get WebElement         ${AddTo_Cart_Button}
     Execute Javascript    arguments[0].click();     ARGUMENTS    ${AddCart_Button}
     #Click Button    ${AddTo_Cart_Button}
@@ -71,7 +72,7 @@ Enter Customer State
     #Wait Until Element Is Visible    ${Customer_State_ListValue}   timeout=20 seconds 
     #Select From List By Label    ${Customer_State_ListValue}    ${Cust_State_Ecomm} 
     ${Select_State_List}    Get WebElement         ${Customer_State_ListValue}
-    Execute Javascript    arguments[0].selectedIndex = 42;     ARGUMENTS    ${Select_State_List}
+    Execute Javascript    arguments[0].value = 'TX';     ARGUMENTS    ${Select_State_List}
     #ARGUMENTS    ${Select_State_List}
    
 Enter Customer Zipcode
@@ -80,7 +81,7 @@ Enter Customer Zipcode
     
 Enter Customer PhoneNumber
     [Arguments]  ${Cust_PhoneNumber}
-    Input Text    ${Customer_PhoneNumber_Text}    ${Cust_PhoneNumber}
+    Input Text    ${Customer_PhoneNumber_Checkout_Text}    ${Cust_PhoneNumber}
     
 Enter Customer Email
     [Arguments]  ${Cust_Email_Id}
@@ -91,14 +92,14 @@ Unsuscribe From Email OptIn
     #${Email_OptIn}    Get WebElement    ${Email_OptIn_Checkbox}
     #Execute Javascript    arguments[0].click();     ARGUMENTS    ${Email_OptIn}
     Sleep    30 seconds
-    ${Email_Optout}    Get WebElement    ${Email_OptIn_Checkbox}
+    ${Email_Optout}    Get WebElement    ${Email_OptIn_Checkbox_Checkout}
     Execute Javascript    arguments[0].checked = false;     ARGUMENTS    ${Email_Optout}
 
     
     
 Suscribe To Email OptIn
     #Select Checkbox    ${Email_OptIn_Checkbox}
-    ${Email_OptIn}    Get WebElement    ${Email_OptIn_Checkbox}
+    ${Email_OptIn}    Get WebElement    ${Email_OptIn_Checkbox_Checkout}
     Execute Javascript    arguments[0].checked = true;     ARGUMENTS    ${Email_OptIn}
 
     
@@ -140,6 +141,6 @@ Click On Place Order
     Execute Javascript    arguments[0].click();     ARGUMENTS    ${Place_Order}
 
 Verify Order Is Placed Successfully
-    Wait Until Page Contains Element    ${Order_Confirmation_Title}     timeout=30 seconds   
+    Wait Until Page Contains Element    ${Order_Confirmation_Title}     timeout=45 seconds
 
 

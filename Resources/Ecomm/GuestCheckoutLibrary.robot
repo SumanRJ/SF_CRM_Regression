@@ -20,7 +20,7 @@ Register A Customer In Ecomm Through Guest Checkout As
     Enter The Customer Details And Select Customer Type As  ${Cust_CustType_Ecomm}
     Enter The Customer Billing Details And Place The Order  ${Cust_Name_Ecomm}
     Verify Order Is Placed Successfully
-    Sleep    60s
+    Sleep    120s
 
     
 Enter The Customer Details And Select Customer Type As

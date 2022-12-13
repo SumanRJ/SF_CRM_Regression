@@ -1,5 +1,6 @@
 *** Settings ***
 
+
 Documentation    Verify Customer Registered From Cto Connect Is Validated In Both CRM and Salesforce Through API's
 Library               RequestsLibrary
 Library               Collections
@@ -15,22 +16,26 @@ Resource              ../../Resources/Salesforce/SalesforceDeleteCustomerAPI.rob
 
 Test Setup           Open Cto Connect App
 Test Teardown        Close All Browsers
+Force Tags              c_to_connect
 
 *** Variables ***
 
 ${BROWSER}                                     Chrome
+# When username and password passed in the url for authentication pop up, C to Connect account creation is not working,
+# need to implement solution to enter username and password on authentication pop up
 ${ECOMM_URL}                                   https://storefront:***REMOVED_ECOMM_PASSWORD***@staging-web-flooranddecor.demandware.net/s/floor-decor/account
+${ECOMM_URL_WITHOUT_CREDS}                     https://staging-web-flooranddecor.demandware.net/on/demandware.store/Sites-floor-decor-Site/default/Home-Show
 
 
 
 *** Test Cases ***
 Verify Customer Registration As Homeowner In Cto Connect
     [Documentation]  Register a new customer as homeowner and verify the details in CRM and Salesforce Through API's
-    [Tags]    test_homeowner
+    [Tags]    test_homeowner  C_To_Connect
 
     Initialize Test Data Homeowner
     Register A Customer On Cto Connect As  "Homeowner"
-    Login Into Ecomm    ${Cust_Email_Id_CtoConnect}    ${Cust_Password_CtoConnect}
+#    Login Into Ecomm    ${Cust_Email_Id_CtoConnect}    ${Cust_Password_CtoConnect}
     ${Customer_Number_CtoConnect} =  Get The Customer Number From Account Overview Page
     Get The Home Store Of The Customer
     Logout From Ecomm
@@ -42,11 +47,11 @@ Verify Customer Registration As Homeowner In Cto Connect
 
 Verify Customer Registration As Pro In Cto Connect
     [Documentation]  Register a new customer as Pro and verify the details in CRM and Salesforce Through API's
-    [Tags]    test_pro
+    [Tags]    test_pro  C_To_Connect
     
     Initialize Test Data Pro
     Register A Customer On Cto Connect As  "Pro"
-    Login Into Ecomm    ${Cust_Email_Id_CtoConnect}    ${Cust_Password_CtoConnect}
+#    Login Into Ecomm    ${Cust_Email_Id_CtoConnect}    ${Cust_Password_CtoConnect}
     ${Customer_Number_CtoConnect} =  Get The Customer Number From Account Overview Page
     Get The Home Store Of The Customer
     Logout From Ecomm

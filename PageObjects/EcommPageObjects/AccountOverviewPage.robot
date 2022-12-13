@@ -10,30 +10,35 @@ ${Customer_Profile_FirstName_Text}      id:dwfrm_profile_customer_firstname
 ${Customer_Number_Label}                xpath://*[@id="RegistrationForm"]/div[1]/span[2]
 ${MY_Account_Header}                    class:b-header_account-control
 ${Customer_Logout_Link}                 link:Log Out
-${Customer_Store_List}                  id:homeStore
-${Customer_FirstName_Text}              id:dwfrm_profile_customer_firstname
-${Customer_LastName_Text}               id:dwfrm_profile_customer_lastname
-${Customer_PhoneNumber_Text}            id:dwfrm_profile_customer_phone
-${Ecomm_AccountPage_Address1_Text}      id:dwfrm_profile_address_address1
-${Ecomm_AccountPage_City_Text}          id:dwfrm_profile_address_city
-${Ecomm_AccountPage_State_Select}       id:dwfrm_profile_address_states_stateUS
-${Ecomm_AccountPage_Zipcode_Text}       id:dwfrm_profile_address_zip
-${Ecomm_AccountPage_CompanyName_Text}   id:dwfrm_profile_customer_companyName
-${Customer_Email_Text}                  id:dwfrm_profile_customer_email
-${Customer_Login_Password_Text}         id:dwfrm_profile_login_password
-${Customer_Login_PasswordConfirm_Text}  id:dwfrm_profile_login_passwordconfirm
-${Customer_Type_Radio}                  dwfrm_profile_customer_fieldUserType
-${Account_Overview_Save_Button}         name:dwfrm_profile_confirm
-${Account_Overview_Update_Button}       name:dwfrm_profile_updatePassword
+${Customer_Store_List}                  name=store  #id:homeStore
+${Customer_FirstName_Text}              name=firstName      #id:dwfrm_profile_customer_firstname
+${Customer_LastName_Text}               name=lastName  #id:dwfrm_profile_customer_lastname
+${Customer_PhoneNumber_Text}            name=phone   #id:dwfrm_profile_customer_phone
+${Ecomm_AccountPage_Address1_Text}      name=address1   #id:dwfrm_profile_address_address1
+${Ecomm_AccountPage_City_Text}          name=city  #id:dwfrm_profile_address_city
+${Ecomm_AccountPage_State_Select}       name=usStates  #id:dwfrm_profile_address_states_stateUS
+${Ecomm_AccountPage_Zipcode_Text}       name=zipCode  #id:dwfrm_profile_address_zip
+${Ecomm_AccountPage_CompanyName_Text}   name=company  #id:dwfrm_profile_customer_companyName
+${Customer_Email_Text}                  name=email  #id:dwfrm_profile_customer_email
+${Customer_Login_Password_Text}         name=password  #id:dwfrm_profile_login_password
+${Customer_Login_PasswordConfirm_Text}  name=confirmPassword  #id:dwfrm_profile_login_passwordconfirm
+${Customer_Type_Radio}                  name=customerType  #dwfrm_profile_customer_fieldUserType
+${Account_Overview_Save_Button}         (//button[contains(text(),'SAVE ACCOUNT')])[1]  #name:dwfrm_profile_confirm
+${Account_Overview_Change_Password_Button}       (//button[contains(text(),'CHANGE PASSWORD')])[1]
 ${Email_Preferences_Link}               link:Email Preferences
-${Customer_AccountOverview_EmailOptIn_CheckBox}         id:optIn
-${Customer_Type_HO_RadioButton}                  id:registration-Homeowner
-${Customer_Type_Pro_RadioButton}                  id:registration-Professional
-
+${My_Account_Overview_Link}             link:Account Overview
+${Customer_AccountOverview_EmailOptIn_CheckBox}         id:general_marketing_optin
+${Customer_Type_HO_RadioButton}                  id:profile_homeowner
+${Customer_Type_Pro_RadioButton}                  id:profile_pro
+${Customer_MarketingPreferences_GeneralOptIn_CheckBox}     id:general_marketing_optin
+${Customer_MarketingPreferences_PPROptIn_CheckBox}          id:ppr_optin
+${Cust_Marketing_Preferences_Button}                id:marketing-optin-submit
+${Cust_AccountOverview_Label}                       (//div[contains(text(),'ACCOUNT OVERVIEW')])[1]
+${Customer_Update_Password_Text}            name=editProfilePassword
 *** Keywords ***
 
 Check If Customer Is On Account Overview Page
-    wait until page contains  Personal Data
+    Wait Until Element Is Visible  ${Cust_AccountOverview_Label}  timeout=45 seconds
 
 Click On The Personal Data Link
     click element  ${MY_Account_Header}
@@ -42,6 +47,45 @@ Click On The Personal Data Link
 Click On The Email Preferences Link
     click element  ${MY_Account_Header}
     Click link  ${Email_Preferences_Link}
+
+Navigate To The Account Overview Page
+    click element  ${MY_Account_Header}
+    Click link  ${My_Account_Overview_Link}
+
+Click On The Preference Customizations Link
+    Click Link    link:Click Here for more Preference Customizations
+    Wait Until Page Contains  Unsubscribe From All Marketing  timeout=15 seconds
+
+Subscribe Or Unsunscribe To General Marketing OptIn
+    [Arguments]  ${GeneralOptIn}
+    IF  '${GeneralOptIn}' == 'True'
+        ${General_OptIn}    Get WebElement    ${Customer_MarketingPreferences_GeneralOptIn_CheckBox}
+        Execute Javascript    arguments[0].checked = true;     ARGUMENTS    ${General_OptIn}
+    END
+
+    IF  '${GeneralOptIn}' == 'False'
+        ${General_OptOut}    Get WebElement    ${Customer_MarketingPreferences_GeneralOptIn_CheckBox}
+        Execute Javascript    arguments[0].checked = false;     ARGUMENTS    ${General_OptOut}
+    END
+
+Subscribe Or Unsunscribe To PPR OptIn
+    [Arguments]  ${PPROptIn}
+    IF  '${PPROptIn}' == 'True'
+        ${PPR_OptIn}    Get WebElement    ${Customer_MarketingPreferences_PPROptIn_CheckBox}
+        Execute Javascript    arguments[0].checked = true;     ARGUMENTS    ${PPR_OptIn}
+    END
+
+    IF  '${PPROptIn}' == 'False'
+        ${PPR_OptOut}    Get WebElement    ${Customer_MarketingPreferences_PPROptIn_CheckBox}
+        Execute Javascript    arguments[0].checked = false;     ARGUMENTS    ${PPR_OptOut}
+    END
+
+Click On The Save Marketing Preferences Button
+    ${Marketing_Preferences}    Get WebElement         ${Cust_Marketing_Preferences_Button}
+    Execute Javascript    arguments[0].click();     ARGUMENTS    ${Marketing_Preferences}
+    Wait Until Page Contains    Saved  timeout=15 seconds
+
+
 
 Get The Customer Number
     wait until element is visible  ${Customer_Profile_FirstName_Text}
@@ -88,6 +132,11 @@ Confirm Customer Password
     [Arguments]  ${Password}
     input password  ${Customer_Login_PasswordConfirm_Text}  ${Password}
 
+Enter Updated Password
+    [Arguments]  ${Password}
+    input password  ${Customer_Update_Password_Text}  ${Password}
+    Press Keys  NONE  RETURN
+
 Enter Customer Company Name
     [Arguments]     ${CompanyName}
     Wait Until Element Is Enabled    ${Ecomm_AccountPage_CompanyName_Text}
@@ -108,7 +157,10 @@ Enter Customer City
 
 Enter Customer State
     [Arguments]  ${State}
-    Select From List By Label    ${Ecomm_AccountPage_State_Select}  ${State}
+    #Select From List By Label    ${Ecomm_AccountPage_State_Select}  ${State}
+    Wait Until Element Is Enabled    ${Ecomm_AccountPage_State_Select}  timeout=10 seconds
+    ${Select_State_List}    Get WebElement         ${Ecomm_AccountPage_State_Select}
+    Execute Javascript    arguments[0].value = '${State}';     ARGUMENTS    ${Select_State_List}
 
 Enter Customer ZipCode
     [Arguments]  ${Zipcode}
@@ -136,15 +188,16 @@ Select Customer Type As
 Enter Customer Home Store
     [Arguments]  ${Homestore}
     ${Select_Store_List}    Get WebElement         ${Customer_Store_List}
-    Execute Javascript    arguments[0].selectedValue = ${Homestore};     ARGUMENTS    ${Select_Store_List}
+    Execute Javascript    arguments[0].value = '${Homestore}';     ARGUMENTS    ${Select_Store_List}
 
 Click Save Account Button
+    Wait Until Element Is Enabled    ${Account_Overview_Save_Button}  timeout=12 seconds
     ${Save_Button}    Get WebElement    ${Account_Overview_Save_Button}
     Execute Javascript    arguments[0].click();     ARGUMENTS    ${Save_Button}
 
-Click Update Button
-    ${Update_Button}    Get WebElement    ${Account_Overview_Update_Button}
-    Execute Javascript    arguments[0].click();     ARGUMENTS    ${Update_Button}
+Click Change Password Button
+    ${Change_Passord_Button}    Get WebElement    ${Account_Overview_Change_Password_Button}
+    Execute Javascript    arguments[0].click();     ARGUMENTS    ${Change_Passord_Button}
 
 Select Email Opt In For Customer
     [Arguments]  ${EmailOptIn}

@@ -14,10 +14,12 @@ ${TPP_URL}          https://flooranddecor--devint.sandbox.my.salesforce.com/serv
 
 Verify Customer Creation Through Third Party PickUp
     [Documentation]  Verify A Customer Is Created Through Third Party Pickup API And Validated In CRM And SF
+    [Tags]  Regression_Customer_Creation
+
     Initialize Post Data For Third Party Pickup
     ${SF_Authorization_Header} =    Get The Salesforce Authorization Token
     ${Post_Response_TPP} =  Send A Post Request For Third Party Pickup  ${TPP_URL}  ${SF_Authorization_Header}  ${Post_Request_Body_TPP}
-    Sleep    5s
+    Sleep    15s
     Make A Get Request To ES CRM API TO Get Contact Details By Email  ${Post_Request_Body_TPP['email']}
     Validate The Contact Created Through Third Party Pickup In CRM   ${Post_Request_Body_TPP}
     Validate The Contact Created Through Third Party Pickup In SF   ${Customer_Number_CRM}  ${Post_Request_Body_TPP}

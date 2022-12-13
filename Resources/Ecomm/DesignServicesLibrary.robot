@@ -15,7 +15,7 @@ Register A Customer In Ecomm On The Design Scheduler As
     Enter The Customer Details In The Design Appointment Page
     Select Design Appointment InStore And Select Time
     Confirm And Submit The Design Appointment
-    Sleep    30s
+    Sleep    60 s
     
 Navigate To Design Services Schedule Appointment Page
     Click On Design Services Header In The Ecomm Home Page
@@ -71,7 +71,7 @@ Update Customer Data And Schedule Appointment In Ecomm Design Appointment
     Add Or Update The Customer Details In The Design Appointment Page  ${Customer_Data_Dict}
     Select Design Appointment InStore And Select Time
     Confirm And Submit The Design Appointment
-    Sleep    30s
+    Sleep    45s
 
 Add Customer Data And Schedule Appointment In Ecomm Design Appointment
     [Arguments]     ${Customer_Data_Dict}
@@ -118,7 +118,7 @@ Add A Contractor For The Customer Through Ecomm Design Services And Schedule App
     Enter Contractor Details In The Project Details Page  ${Contractor_Data_Dict}
     Click Next To Confirm The Details
     Click On Confirm And Submit To Confirm The Appointment
-    Sleep    30 seconds
+    Sleep    45 seconds
 
 Enter Contractor Details In The Project Details Page
     [Arguments]  ${Contractor_Data_Dict}

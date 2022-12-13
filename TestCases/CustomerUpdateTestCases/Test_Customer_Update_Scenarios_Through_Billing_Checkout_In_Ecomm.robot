@@ -27,13 +27,16 @@ Verify Customer Update For Homeowner Customer With Email Optout
     [Documentation]  Login with existing customer in ecomm with type as Homeowner and email flag as optout.
     ...  Make sure user updated First name, last name, email address, phone number, customer type and optin flag on checkout billing page.
     ...  Validate in CRM/SF only email optin flag should update and none of the existing data should be updated.
-    [Tags]    test_homeowner
+    [Tags]    test_homeowner  Regression_Customer_Update
 
     Initialize Test Data  Scenario_1
     Open The Staging Ecomm
     Register A Customer From Account Registration Page  ${Cust_Data_Create_Dict}
-    ${Customer_Number_HO} =  Get The Customer Number From Account Overview Page
-    Update The Customer Contact Details In SF  ${Customer_Number_HO}  ${Cust_Update_Body_SF}
+    #${Customer_Number_HO} =  Get The Customer Number From Account Overview Page
+    #Update The Customer Contact Details In SF  ${Customer_Number_HO}  ${Cust_Update_Body_SF}
+    Sleep    10 seconds
+    Make A Get Request To ES CRM API TO Get Contact Details By Email    ${Cust_Data_Create_Dict['Email']}
+    ${Customer_Number_HO} =  Get The Customer Number Of The Customer From The Response
     Update The Customer On Ecomm Through Billing Checkout Page  ${Cust_Data_Update_Dict}
     Make A Get Request To The ES CRM API To Get The Customer Contact Details    ${Customer_Number_HO}
     Validate The Customer Data In CRM After The Customer Is Updated In Ecomm Billing Checkout Page  ${Cust_Data_Create_Dict}
@@ -45,13 +48,16 @@ Verify Customer Update For Pro Customer With Email Optin
     [Documentation]  Login with existing customer in ecomm with type as Pro and email flag as optin.
     ...  Make sure user updated First name, last name, email address, phone number, customer type and optin flag on checkout billing page.
     ...  Validate in CRM/SF only email optin flag should update and none of the existing data should be updated.
-    [Tags]    test_pro
+    [Tags]    test_pro  Regression_Customer_Update1
 
     Initialize Test Data  Scenario_2
     Open The Staging Ecomm
     Register A Customer From Account Registration Page  ${Cust_Data_Create_Dict}
-    ${Customer_Number_Pro} =  Get The Customer Number From Account Overview Page
-    Update The Customer Contact Details In SF  ${Customer_Number_Pro}  ${Cust_Update_Body_SF}
+    #${Customer_Number_Pro} =  Get The Customer Number From Account Overview Page
+    #Update The Customer Contact Details In SF  ${Customer_Number_Pro}  ${Cust_Update_Body_SF}
+    Sleep    10 seconds
+    Make A Get Request To ES CRM API TO Get Contact Details By Email    ${Cust_Data_Create_Dict['Email']}
+    ${Customer_Number_Pro} =  Get The Customer Number Of The Customer From The Response
     Update The Customer On Ecomm Through Billing Checkout Page  ${Cust_Data_Update_Dict}
     Make A Get Request To The ES CRM API To Get The Customer Contact Details    ${Customer_Number_Pro}
     Validate The Customer Data In CRM After The Customer Is Updated In Ecomm Billing Checkout Page  ${Cust_Data_Create_Dict}
@@ -63,12 +69,16 @@ Verify Customer Update For Pro Customer With Email Optout And Blank Phone Number
     [Documentation]  Login with existing customer without contact number,first name in ecomm with type as Pro and email flag as optout.
     ...  Make sure user updated First name, last name, email address, phone number, customer type and optin flag on checkout billing page.
     ...  Validate in CRM/SF only email optin flag,First name and contact number should update and none of the existing data should be updated.
-    [Tags]    test_pro_2
+    [Tags]    test_pro_2  Regression_Customer_Update
 
     Initialize Test Data  Scenario_3
     Open The Staging Ecomm
     Register A Customer From Account Registration Page  ${Cust_Data_Create_Dict}
-    ${Customer_Number_Pro} =  Get The Customer Number From Account Overview Page
+    #${Customer_Number_Pro} =  Get The Customer Number From Account Overview Page
+    Sleep    10 seconds
+    Make A Get Request To ES CRM API TO Get Contact Details By Email    ${Cust_Data_Create_Dict['Email']}
+    ${Customer_Number_Pro} =  Get The Customer Number Of The Customer From The Response
+    Update The Customer Contact Details In SF  ${Customer_Number_Pro}  ${Cust_Update_Body_SF}
     Update The Customer On Ecomm Through Billing Checkout Page  ${Cust_Data_Update_Dict}
     Make A Get Request To The ES CRM API To Get The Customer Contact Details    ${Customer_Number_Pro}
     Validate The Customer Data In CRM After The Customer Is Updated In Ecomm Billing Checkout Page  ${Cust_Data_Create_Dict}
@@ -92,7 +102,7 @@ Initialize Test Data
         ${Cust_CustType} =  Catenate	    SEPARATOR=  Homeowner
         ${Cust_CompanyName} =  Catenate	    SEPARATOR=${SPACE}  ${Cust_Last_Name}  Household
         ${Cust_Marketing_Opt_In} =  convert to boolean  False
-        ${Cust_PhoneNumber} =  Generate Random String    length=10  chars=[NUMBERS]
+        ${Cust_PhoneNumber} =  Generate Random String    length=7  chars=[NUMBERS]
         ${Cust_Name} =  Catenate	    SEPARATOR=${SPACE}  ${Cust_First_Name}  ${Cust_Last_Name}
 
         &{Cust_Data_Create_Dict} =  Create Dictionary
@@ -103,11 +113,11 @@ Initialize Test Data
                              ...    CustomerType    ${Cust_CustType}
                              ...    CompanyName     ${Cust_CompanyName}
                              ...    EmailOptIn      ${Cust_Marketing_Opt_In}
-                             ...    PhoneNumber     ${Cust_PhoneNumber}
+                             ...    PhoneNumber     214${Cust_PhoneNumber}
                              ...    Name            ${Cust_Name}
 
         &{Cust_Update_Body_SF} =  Create Dictionary
-                                  ...  Phone    ${Cust_PhoneNumber}
+                                  ...  Phone    628${Cust_PhoneNumber}
 
         ${Cust_Address1} =  Generate Random String    length=10  chars=[NUMBERS][LETTERS]
         ${Cust_City} =  Set Variable    Dallas
@@ -115,7 +125,7 @@ Initialize Test Data
         ${Cust_State_Ecomm} =  Set Variable    Texas
         ${Cust_Marketing_Opt_In_Updated} =  convert to boolean  True
         ${Cust_CustType_Updated} =  Catenate	    SEPARATOR=  Pro
-        ${Cust_PhoneNumber_Updated} =  Generate Random String    length=10  chars=[NUMBERS]
+        ${Cust_PhoneNumber_Updated} =  Generate Random String    length=7  chars=[NUMBERS]
 
         &{Cust_Data_Update_Dict} =  Create Dictionary
                              ...    FirstName       ${Cust_First_Name} Updated
@@ -124,7 +134,7 @@ Initialize Test Data
                              ...    CustomerType    ${Cust_CustType_Updated}
                              ...    CompanyName     ${Cust_CompanyName}
                              ...    EmailOptIn      ${Cust_Marketing_Opt_In_Updated}
-                             ...    PhoneNumber     ${Cust_PhoneNumber_Updated}
+                             ...    PhoneNumber     214${Cust_PhoneNumber_Updated}
                              ...    Name            ${Cust_Name}
                              ...    Address1        ${Cust_Address1}
                              ...    City            ${Cust_City}
@@ -143,7 +153,7 @@ Initialize Test Data
         ${Cust_Password} =  Catenate	    SEPARATOR=  TestAutomation123!
         ${Cust_CustType} =  Catenate	    SEPARATOR=  Pro
         ${Cust_Marketing_Opt_In} =  convert to boolean  True
-        ${Cust_PhoneNumber} =  Generate Random String    length=10  chars=[NUMBERS]
+        ${Cust_PhoneNumber} =  Generate Random String    length=7  chars=[NUMBERS]
         ${Cust_Name} =  Catenate	    SEPARATOR=${SPACE}  ${Cust_First_Name}  ${Cust_Last_Name}
 
         &{Cust_Data_Create_Dict} =  Create Dictionary
@@ -153,11 +163,11 @@ Initialize Test Data
                              ...    Password        ${Cust_Password}
                              ...    CustomerType    ${Cust_CustType}
                              ...    EmailOptIn      ${Cust_Marketing_Opt_In}
-                             ...    PhoneNumber     ${Cust_PhoneNumber}
+                             ...    PhoneNumber     628${Cust_PhoneNumber}
                              ...    Name            ${Cust_Name}
 
         &{Cust_Update_Body_SF} =  Create Dictionary
-                                  ...  Phone    ${Cust_PhoneNumber}
+                                  ...  Phone    214${Cust_PhoneNumber}
 
         ${Cust_Address1} =  Generate Random String    length=10  chars=[NUMBERS][LETTERS]
         ${Cust_City} =  Set Variable    Dallas
@@ -165,7 +175,7 @@ Initialize Test Data
         ${Cust_State_Ecomm} =  Set Variable    Texas
         ${Cust_Marketing_Opt_In_Updated} =  convert to boolean  False
         ${Cust_CustType_Updated} =  Catenate	    SEPARATOR=  Homeowner
-        ${Cust_PhoneNumber_Updated} =  Generate Random String    length=10  chars=[NUMBERS]
+        ${Cust_PhoneNumber_Updated} =  Generate Random String    length=7  chars=[NUMBERS]
 
         &{Cust_Data_Update_Dict} =  Create Dictionary
                              ...    FirstName       ${Cust_First_Name} Updated
@@ -173,7 +183,7 @@ Initialize Test Data
                              ...    Email           update${Cust_Email_Id}
                              ...    CustomerType    ${Cust_CustType_Updated}
                              ...    EmailOptIn      ${Cust_Marketing_Opt_In_Updated}
-                             ...    PhoneNumber     ${Cust_PhoneNumber_Updated}
+                             ...    PhoneNumber     214${Cust_PhoneNumber_Updated}
                              ...    Name            ${Cust_Name}
                              ...    Address1        ${Cust_Address1}
                              ...    City            ${Cust_City}
@@ -192,7 +202,7 @@ Initialize Test Data
         ${Cust_Password} =  Catenate	    SEPARATOR=  TestAutomation123!
         ${Cust_CustType} =  Catenate	    SEPARATOR=  Pro
         ${Cust_Marketing_Opt_In} =  convert to boolean  False
-        ${Cust_PhoneNumber} =  Generate Random String    length=10  chars=[NUMBERS]
+        ${Cust_PhoneNumber} =  Generate Random String    length=7  chars=[NUMBERS]
         ${Cust_Name} =  Catenate	    SEPARATOR=${SPACE}  ${Cust_First_Name}  ${Cust_Last_Name}
 
         &{Cust_Data_Create_Dict} =  Create Dictionary
@@ -202,7 +212,7 @@ Initialize Test Data
                              ...    Password        ${Cust_Password}
                              ...    CustomerType    ${Cust_CustType}
                              ...    EmailOptIn      ${Cust_Marketing_Opt_In}
-                             ...    PhoneNumber     ${Cust_PhoneNumber}
+                             ...    PhoneNumber     214${Cust_PhoneNumber}
                              ...    Name            ${Cust_Name}
 
         ${Cust_Address1} =  Generate Random String    length=10  chars=[NUMBERS][LETTERS]
@@ -212,13 +222,16 @@ Initialize Test Data
         ${Cust_Marketing_Opt_In_Updated} =  convert to boolean  True
         ${Cust_CustType_Updated} =  Catenate	    SEPARATOR=  Homeowner
 
+        &{Cust_Update_Body_SF} =  Create Dictionary
+                                  ...  Phone    ${EMPTY}
+
         &{Cust_Data_Update_Dict} =  Create Dictionary
                              ...    FirstName       ${Cust_First_Name} Updated
                              ...    LastName        ${Cust_Last_Name} Updated
                              ...    Email           update${Cust_Email_Id}
                              ...    CustomerType    ${Cust_CustType_Updated}
                              ...    EmailOptIn      ${Cust_Marketing_Opt_In_Updated}
-                             ...    PhoneNumber     ${Cust_PhoneNumber}
+                             ...    PhoneNumber     214${Cust_PhoneNumber}
                              ...    Name            ${Cust_Name}
                              ...    Address1        ${Cust_Address1}
                              ...    City            ${Cust_City}
@@ -227,6 +240,7 @@ Initialize Test Data
         Set Test Variable    ${Cust_Data_Create_Dict}
         Set Test Variable    ${Cust_Data_Update_Dict}
         Set Test Variable    ${Cust_Marketing_Opt_In_Updated}
+        Set Test Variable    ${Cust_Update_Body_SF}
     END
 
 

@@ -1,4 +1,6 @@
 *** Settings ***
+
+
 Documentation    Verify All Customer Update Scenarios Through Website CtoConnect
 
 Resource              ../../Resources/CRM/CRMAPILibrary.robot
@@ -11,6 +13,7 @@ Resource              ../../Resources/Ecomm/CtoConnectLibrary.robot
 
 Suite Setup     Intialize Setup
 #Suite Teardown  Close All Browsers
+Force Tags              c_to_connect
 
 *** Variables ***
 ${My_Project_URL}           https://myproject-qa.app-dev.floordecor.com/login
