@@ -124,7 +124,6 @@ Register A New Customer As Pro For In-Home Appointment With Schedule By Date
     Schedule By Date - Select Time Slot And Duration
     Schedule By Date - Select A Designer
     Schedule By Date - Fill Out The Schedule Form For A New Pro In Home Appointment    ${First_Name}        ${Last_Name}       ${Phone_Number}       ${Email_Id}    ${Address_Line1}    ${City}     ${ZipCode}
-    #For a Pro
 
 Register A New Customer As Pro With Schedule By Designer
     [Arguments]     ${First_Name}       ${Last_Name}        ${Phone_Number}     ${Email_Id}     ${Appointment_Type}
