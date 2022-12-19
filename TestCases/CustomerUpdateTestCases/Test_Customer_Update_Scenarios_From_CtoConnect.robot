@@ -10,7 +10,7 @@ Resource              ../../Resources/Ecomm/EcommLibrary.robot
 Resource              ../../Resources/Ecomm/CtoConnectLibrary.robot
 
 Suite Setup     Intialize Setup
-#Suite Teardown  Close All Browsers
+Suite Teardown  Close All Browsers
 Force Tags              c_to_connect
 
 *** Variables ***
@@ -38,11 +38,64 @@ TC1: Verify Customer Update From Ecomm Through CtoConnect-Scenario 1
     Sleep    30 seconds
     Make A Get Request To ES CRM API TO Get Contact Details By Email   ${Cust_Data_Create_Dict['Email']}
     ${Customer_Number} =  Get The Customer Number Of The Customer From The Response
-    Validate The Customer Data In CRM After The Customer Is Updated In CtoConnect    ${Cust_Data_Create_Dict}  ${Cust_Data_Update_Dict}
-    Validate The Customer Data In SF After The Customer Is Updated In CtoConnect    ${Customer_Number}  ${Cust_Data_Create_Dict}  ${Cust_Data_Update_Dict}
+    Validate The Customer Data In CRM After The Customer Is Updated In CtoConnect    ${Cust_Data_Expected_Dict}
+    Validate The Customer Data In SF After The Customer Is Updated In CtoConnect    ${Customer_Number}  ${Cust_Data_Expected_Dict}
     Delete The Customer From CRM Through Through API    ${Customer_Number}
     Delete The Customer From Salesforce Through API    ${Customer_Number}
 
+TC2: Verify Customer Update From Ecomm Through CtoConnect-Scenario 2
+    [Documentation]  Existing customer is available in CRM/SF with customer type as Homeowner and email opted out.
+    ...  Now through Ctoconnect,  using same email id select customer type as pro and email flag as optin with different first name and last name.
+    ...  Validate in CRM/SF that contact with email id is updated only  email optin flag.
+    [Tags]  Scenario_2
+    #Initialize Test Data  Scenario_1
+    Initialize Test Data  Scenario_2
+    ${Customer_Number} =    Create A New Customer On MyProject   ${Cust_Data_Create_Dict}
+    Open Cto Connect App
+    Register Or Update A Customer On Cto Connect    ${Cust_Data_Update_Dict}
+    Sleep    30 seconds
+    Make A Get Request To The ES CRM API To Get The Customer Contact Details    ${Customer_Number}
+    Validate The Customer Data In CRM After The Customer Is Updated In CtoConnect    ${Cust_Data_Expected_Dict}
+    Validate The Customer Data In SF After The Customer Is Updated In CtoConnect    ${Customer_Number}  ${Cust_Data_Expected_Dict}
+    Delete The Customer From CRM Through Through API    ${Customer_Number}
+    Delete The Customer From Salesforce Through API    ${Customer_Number}
+
+TC3: Verify Customer Update From Ecomm Through CtoConnect-Scenario 3
+    [Documentation]  Existing customer is available in CRM/SF with customer type as pro and email is blank and with a valid phone number.
+    ...  Now through Ctoconnect add different first name, last name, email address, customer type as Homeowner with  same phone number (as in SF).
+    ...  Validate in CRM/SF only email should be updated.
+    [Tags]  Scenario_3
+    #Initialize Test Data  Scenario_1
+    Initialize Test Data  Scenario_3
+    ${Customer_Number_Pro} =    Create A New Customer On MyProject   ${Cust_Data_Create_Dict}
+    Open Cto Connect App
+    Register Or Update A Customer On Cto Connect    ${Cust_Data_Update_Dict}
+    Sleep    30 seconds
+    Make A Get Request To The ES CRM API To Get The Customer Contact Details    ${Customer_Number_Pro}
+    Validate The Customer Data In CRM After The Customer Is Updated In CtoConnect    ${Cust_Data_Expected_Dict}
+    Validate The Customer Data In SF After The Customer Is Updated In CtoConnect    ${Customer_Number_Pro}  ${Cust_Data_Expected_Dict}
+    #Delete The Customer From CRM Through Through API    ${Customer_Number_Pro}
+    #Delete The Customer From Salesforce Through API    ${Customer_Number_Pro}
+
+TC4: Verify Customer Update From Ecomm Through CtoConnect-Scenario 4
+    [Documentation]  Existing Homeowner customer is available in CRM/SF with blank First name, valid last name, blank phone number, valid email address and opted in.
+     ...    Now through create a contact with first name, different last name, email address and valid phone number, customer type to Pro.
+     ...    Validate in CRM/SF, first name, phone number are updated, last name and customer type should not be changed.
+    [Tags]  Scenario_4
+    #Initialize Test Data  Scenario_1
+    Initialize Test Data  Scenario_4
+    ${Customer_Number_Ho} =    Create A New Customer On MyProject   ${Cust_Data_Create_Dict}
+    Sleep    5 seconds
+    Update The Customer Contact Details In SF  ${Customer_Number_Ho}  ${Cust_Update_Body_SF}
+    Sleep    15 seconds
+    Open Cto Connect App
+    Register Or Update A Customer On Cto Connect    ${Cust_Data_Update_Dict}
+    Sleep    30 seconds
+    Make A Get Request To The ES CRM API To Get The Customer Contact Details    ${Customer_Number_Ho}
+    Validate The Customer Data In CRM After The Customer Is Updated In CtoConnect    ${Cust_Data_Expected_Dict}
+    Validate The Customer Data In SF After The Customer Is Updated In CtoConnect    ${Customer_Number_Ho}  ${Cust_Data_Expected_Dict}
+    Delete The Customer From CRM Through Through API    ${Customer_Number_Ho}
+    Delete The Customer From Salesforce Through API    ${Customer_Number_Ho}
 
 *** Keywords ***
 
@@ -108,6 +161,16 @@ Initialize Test Data
                              ...    Password        ${Cust_Password_Ecomm}
 
         Set Test Variable    ${Cust_Data_Update_Dict}
+
+        &{Cust_Data_Expected_Dict} =  Create Dictionary
+                             ...    FirstName       ${Cust_First_Name_Ecomm}
+                             ...    LastName        ${Cust_Last_Name_Ecomm}
+                             ...    Email           ${Cust_Email_Id_Ecomm}
+                             ...    CustomerType    ${Cust_CustType_Ecomm}
+                             ...    EmailOptIn      ${EmailOptIn_Updated}
+                             ...    PhoneNumber     214${Cust_PhoneNumber_Ecomm}
+
+        Set Test Variable    ${Cust_Data_Expected_Dict}
     END
 
     IF  '${Scenario}' == 'Scenario_2'
@@ -122,9 +185,7 @@ Initialize Test Data
 
         ${Cust_CustType_Updated} =  Catenate	    SEPARATOR=  Pro
         ${Cust_Marketing_Opt_In_Updated} =  convert to boolean  True
-        ${Cust_Pro_SubType_Updated} =  Set Variable    General Contractor
-        ${Cust_CompanyName_Updated} =  Set Variable    Flooring Services Company
-
+        ${Cust_Password_Ecomm} =  Catenate	    SEPARATOR=  TestAutomation123!
 
         &{Cust_Data_Create_Dict} =  Create Dictionary
                              ...    FirstName       ${Cust_First_Name_MyProject}
@@ -139,20 +200,31 @@ Initialize Test Data
         Set Test Variable    ${Cust_Data_Create_Dict}
 
         &{Cust_Data_Update_Dict} =  Create Dictionary
+                             ...    FirstName       ${Cust_First_Name_MyProject} update
+                             ...    LastName        ${Cust_Last_Name_MyProject} update
+                             ...    Email           ${Cust_Email_Id_MyProject}
+                             ...    CustomerType    ${Cust_CustType_Updated}
+                             ...    EmailOptIn      ${Cust_Marketing_Opt_In_Updated}
+                             ...    PhoneNumber     ${Cust_PhoneNumber_MyProject}
+                             ...    Password        ${Cust_Password_Ecomm}
+
+        Set Test Variable    ${Cust_Data_Update_Dict}
+
+        &{Cust_Data_Expected_Dict} =  Create Dictionary
                              ...    FirstName       ${Cust_First_Name_MyProject}
                              ...    LastName        ${Cust_Last_Name_MyProject}
                              ...    Email           ${Cust_Email_Id_MyProject}
-                             ...    CustomerType    ${Cust_CustType_Updated}
-                             ...    CompanyName     ${Cust_CompanyName_Updated}
-                             ...    ProSubType      ${Cust_Pro_SubType_Updated}
+                             ...    CustomerType    ${Cust_CustType_MyProject}
                              ...    EmailOptIn      ${Cust_Marketing_Opt_In_Updated}
                              ...    PhoneNumber     ${Cust_PhoneNumber_MyProject}
-                             ...    Name            ${Cust_Name_MyProject}
+                             ...    Password        ${Cust_Password_Ecomm}
 
-        Set Test Variable    ${Cust_Data_Update_Dict}
+        Set Test Variable    ${Cust_Data_Expected_Dict}
+
     END
 
     IF  '${Scenario}' == 'Scenario_3'
+
         ${Cust_First_Name_MyProject} =  Catenate	SEPARATOR=	testProFN
         ${Cust_Last_Name_MyProject} =  Catenate	SEPARATOR=  testProLN
         ${Cust_Email_Id_MyProject} =  Set Variable  ${EMPTY}
@@ -166,8 +238,7 @@ Initialize Test Data
         ${Cust_Email_Updated} =  Catenate	    SEPARATOR=@  testprots${Timestamp}  test.com
         ${Cust_Pro_SubType_Updated} =  Set Variable    Flooring Installer
         ${Cust_CompanyName_Updated} =  Set Variable    Flooring Installer Company
-
-
+        ${Cust_Password_Ecomm} =  Catenate	    SEPARATOR=  TestAutomation123!
 
         &{Cust_Data_Create_Dict} =  Create Dictionary
                              ...    FirstName       ${Cust_First_Name_MyProject}
@@ -182,76 +253,48 @@ Initialize Test Data
         Set Test Variable    ${Cust_Data_Create_Dict}
 
         &{Cust_Data_Update_Dict} =  Create Dictionary
+                             ...    FirstName       ${Cust_First_Name_MyProject} Update
+                             ...    LastName        ${Cust_Last_Name_MyProject} Update
+                             ...    Email           ${Cust_Email_Updated}
+                             ...    CustomerType    Homeowner
+                             ...    EmailOptIn      False
+                             ...    PhoneNumber     ${Cust_PhoneNumber_MyProject}
+                             ...    Name            ${Cust_Name_MyProject}
+                             ...    Password        ${Cust_Password_Ecomm}
+
+        Set Test Variable    ${Cust_Data_Update_Dict}
+
+        &{Cust_Data_Expected_Dict} =  Create Dictionary
                              ...    FirstName       ${Cust_First_Name_MyProject}
                              ...    LastName        ${Cust_Last_Name_MyProject}
                              ...    Email           ${Cust_Email_Updated}
                              ...    CustomerType    ${Cust_CustType_MyProject}
-                             ...    CompanyName     ${Cust_CompanyName_Updated}
-                             ...    ProSubType      ${Cust_Pro_SubType_Updated}
-                             ...    EmailOptIn      ${Cust_Marketing_Opt_In_MyProject}
+                             ...    EmailOptIn      False
                              ...    PhoneNumber     ${Cust_PhoneNumber_MyProject}
-                             ...    Name            ${Cust_Name_MyProject}
+                             ...    Password        ${Cust_Password_Ecomm}
 
-        Set Test Variable    ${Cust_Data_Update_Dict}
+        Set Test Variable    ${Cust_Data_Expected_Dict}
     END
 
     IF  '${Scenario}' == 'Scenario_4'
-        ${Cust_First_Name_MyProject} =  Catenate	SEPARATOR=	testProFN
-        ${Cust_Last_Name_MyProject} =  Catenate	SEPARATOR=  testProLN
-        ${Cust_Email_Id_MyProject} =   Catenate	    SEPARATOR=@  testprots${Timestamp}  test.com
-        ${Cust_CustType_MyProject} =  Catenate	    SEPARATOR=  Pro
-        ${Cust_CompanyName_MyProject} =  Catenate	    SEPARATOR=    Flooring Services Company
-        ${Cust_Pro_SubType_MyProject} =  Set Variable    General Contractor
-        ${Cust_Marketing_Opt_In_MyProject} =  convert to boolean  True
-        ${Cust_PhoneNumber_MyProject} =  Set Variable  ${EMPTY}
-        ${Cust_Name_MyProject} =  Catenate	    SEPARATOR=${SPACE}  ${Cust_First_Name_MyProject}  ${Cust_Last_Name_MyProject}
-
-        ${Cust_PhoneNumber_Updated} =  Generate Random String    length=10  chars=[NUMBERS]
-
-        &{Cust_Data_Create_Dict} =  Create Dictionary
-                             ...    FirstName       ${Cust_First_Name_MyProject}
-                             ...    LastName        ${Cust_Last_Name_MyProject}
-                             ...    Email           ${Cust_Email_Id_MyProject}
-                             ...    CustomerType    ${Cust_CustType_MyProject}
-                             ...    CompanyName     ${Cust_CompanyName_MyProject}
-                             ...    ProSubType      ${Cust_Pro_SubType_MyProject}
-                             ...    EmailOptIn      ${Cust_Marketing_Opt_In_MyProject}
-                             ...    PhoneNumber     ${Cust_PhoneNumber_MyProject}
-                             ...    Name            ${Cust_Name_MyProject}
-        Set Test Variable    ${Cust_Data_Create_Dict}
-
-        &{Cust_Data_Update_Dict} =  Create Dictionary
-                             ...    FirstName       ${Cust_First_Name_MyProject}
-                             ...    LastName        ${Cust_Last_Name_MyProject}
-                             ...    Email           ${Cust_Email_Id_MyProject}
-                             ...    CustomerType    ${Cust_CustType_MyProject}
-                             ...    CompanyName     ${Cust_CompanyName_MyProject}
-                             ...    ProSubType      ${Cust_Pro_SubType_MyProject}
-                             ...    EmailOptIn      ${Cust_Marketing_Opt_In_MyProject}
-                             ...    PhoneNumber     ${Cust_PhoneNumber_Updated}
-                             ...    Name            ${Cust_Name_MyProject}
-
-        Set Test Variable    ${Cust_Data_Update_Dict}
-    END
-
-    IF  '${Scenario}' == 'Scenario_5'
         ${Cust_First_Name_MyProject} =  Catenate	SEPARATOR=	testFN
         ${Cust_Last_Name_MyProject} =  Catenate	SEPARATOR=  testLN
         ${Cust_Email_Id_MyProject} =  Catenate	    SEPARATOR=@  testfnts${Timestamp}  test.com
         ${Cust_CustType_MyProject} =  Catenate	    SEPARATOR=  Homeowner
         ${Cust_CompanyName_MyProject} =  Catenate	    SEPARATOR=${SPACE}  ${Cust_Last_Name_MyProject}  Household
         ${Cust_Marketing_Opt_In_MyProject} =  convert to boolean  True
-        ${Cust_PhoneNumber_MyProject} =  Generate Random String    length=10  chars=[NUMBERS]
+        ${Cust_PhoneNumber_MyProject} =  Set Variable  ${EMPTY}
         ${Cust_Name_MyProject} =  Catenate	    SEPARATOR=${SPACE}  ${Cust_First_Name_MyProject}  ${Cust_Last_Name_MyProject}
 
+        &{Cust_Update_Body_SF} =  Create Dictionary
+                                  ...  firstName  ${EMPTY}
+
+        Set Test Variable    ${Cust_Update_Body_SF}
+        
         ${Cust_CustType_Updated} =  Catenate	    SEPARATOR=  Pro
-        ${Cust_Marketing_Opt_In_Updated} =  convert to boolean  False
-        ${Cust_Pro_SubType_Updated} =  Set Variable    General Contractor
-        ${Cust_CompanyName_Updated} =  Set Variable    Flooring Services Company
+        ${Cust_Password_Ecomm} =  Catenate	    SEPARATOR=  TestAutomation123!
         ${Cust_PhoneNumber_Updated} =  Generate Random String    length=10  chars=[NUMBERS]
-
-
-
+        
         &{Cust_Data_Create_Dict} =  Create Dictionary
                              ...    FirstName       ${Cust_First_Name_MyProject}
                              ...    LastName        ${Cust_Last_Name_MyProject}
@@ -265,63 +308,28 @@ Initialize Test Data
         Set Test Variable    ${Cust_Data_Create_Dict}
 
         &{Cust_Data_Update_Dict} =  Create Dictionary
-                             ...    FirstName       ${Cust_First_Name_MyProject}
+                             ...    FirstName       ${Cust_First_Name_MyProject} update
                              ...    LastName        ${Cust_Last_Name_MyProject}
                              ...    Email           ${Cust_Email_Id_MyProject}
                              ...    CustomerType    ${Cust_CustType_Updated}
-                             ...    CompanyName     ${Cust_CompanyName_Updated}
-                             ...    ProSubType      ${Cust_Pro_SubType_Updated}
-                             ...    EmailOptIn      ${Cust_Marketing_Opt_In_Updated}
+                             ...    EmailOptIn      ${Cust_Marketing_Opt_In_MyProject}
                              ...    PhoneNumber     ${Cust_PhoneNumber_Updated}
-                             ...    Name            ${Cust_Name_MyProject}
+                             ...    Password        ${Cust_Password_Ecomm}
 
         Set Test Variable    ${Cust_Data_Update_Dict}
-    END
 
-    IF  '${Scenario}' == 'Scenario_6'
-        ${Cust_First_Name_MyProject} =  Catenate	SEPARATOR=	testProFN
-        ${Cust_Last_Name_MyProject} =  Catenate	SEPARATOR=  testProLN
-        ${Cust_Email_Id_MyProject} =  Catenate	    SEPARATOR=@  testprots${Timestamp}  test.com
-        ${Cust_CustType_MyProject} =  Catenate	    SEPARATOR=  Pro
-        ${Cust_CompanyName_MyProject} =  Catenate	    SEPARATOR=    Flooring Services Company
-        ${Cust_Pro_SubType_MyProject} =  Set Variable    General Contractor
-        ${Cust_Marketing_Opt_In_MyProject} =  convert to boolean  False
-        ${Cust_PhoneNumber_MyProject} =  Generate Random String    length=10  chars=[NUMBERS]
-        ${Cust_Name_MyProject} =  Catenate	    SEPARATOR=${SPACE}  ${Cust_First_Name_MyProject}  ${Cust_Last_Name_MyProject}
-
-        ${Cust_First_Name_Updated} =  Catenate	SEPARATOR=	testProFN Updated
-        ${Cust_Last_Name_Updated} =  Catenate	SEPARATOR=	testProLN Updated
-        ${Cust_CustType_Updated} =  Catenate	    SEPARATOR=  Homeowner
-        ${Cust_Marketing_Opt_In_Updated} =  convert to boolean  True
-        ${Cust_Email_Id_Updated} =  Catenate	    SEPARATOR=@  testhots${Timestamp}  test.com
-
-
-        &{Cust_Data_Create_Dict} =  Create Dictionary
-                             ...    FirstName       ${Cust_First_Name_MyProject}
+        &{Cust_Data_Expected_Dict} =  Create Dictionary
+                             ...    FirstName       ${Cust_First_Name_MyProject} update
                              ...    LastName        ${Cust_Last_Name_MyProject}
                              ...    Email           ${Cust_Email_Id_MyProject}
                              ...    CustomerType    ${Cust_CustType_MyProject}
-                             ...    CompanyName     ${Cust_CompanyName_MyProject}
-                             ...    ProSubType      ${Cust_Pro_SubType_MyProject}
                              ...    EmailOptIn      ${Cust_Marketing_Opt_In_MyProject}
-                             ...    PhoneNumber     ${Cust_PhoneNumber_MyProject}
-                             ...    Name            ${Cust_Name_MyProject}
-        Set Test Variable    ${Cust_Data_Create_Dict}
+                             ...    PhoneNumber     ${Cust_PhoneNumber_Updated}
+                             ...    Password        ${Cust_Password_Ecomm}
 
-        &{Cust_Data_Update_Dict} =  Create Dictionary
-                             ...    FirstName       ${Cust_First_Name_Updated}
-                             ...    LastName        ${Cust_Last_Name_Updated}
-                             ...    Email           ${Cust_Email_Id_Updated}
-                             ...    CustomerType    ${Cust_CustType_Updated}
-                             ...    CompanyName     ${Cust_CompanyName_MyProject}
-                             ...    ProSubType      ${Cust_Pro_SubType_MyProject}
-                             ...    EmailOptIn      ${Cust_Marketing_Opt_In_Updated}
-                             ...    PhoneNumber     ${Cust_PhoneNumber_MyProject}
-                             ...    Name            ${Cust_Name_MyProject}
+        Set Test Variable    ${Cust_Data_Expected_Dict}
 
-        Set Test Variable    ${Cust_Data_Update_Dict}
     END
-
 
 
 Create A New Customer On MyProject

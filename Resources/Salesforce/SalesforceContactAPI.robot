@@ -200,14 +200,14 @@ Validate The Customer Data In SF After The Customer Is Updated In Ecomm Billing 
     Verify Customer Marketing Email Opt In Value From Response And Verify The Value Matches With  ${Customer_Number}    ${Cust_Marketing_Opt_In_Updated}
 
 Validate The Customer Data In SF After The Customer Is Updated In CtoConnect
-    [Arguments]  ${Customer_Number}  ${Cust_Data_Create_Dict}  ${Cust_Data_Update_Dict}
+    [Arguments]  ${Customer_Number}  ${Cust_Data_Expected_Dict}
     Get The Salesforce Authorization Token
     Make A Get Request To The Salesforce Contact API For The Ecomm Customer And Verify The Response    ${Customer_Number}
-    Verify Customer Name From Response Matches With The Name  ${Cust_Data_Create_Dict['FirstName']} ${Cust_Data_Create_Dict['LastName']}
-    Verify Customer Email From Response And Verify Value Matches With    ${Cust_Data_Create_Dict['Email']}
-    Verify Customer PhoneNumber From Response Matches With  ${Cust_Data_Create_Dict['PhoneNumber']}
-    Verify Customer Type From Response And Verify Value Matches With    ${Cust_Data_Create_Dict['CustomerType']}
-    Verify Customer Marketing Email Opt In Value From Response And Verify The Value Matches With  ${Customer_Number}    ${Cust_Data_Update_Dict['EmailOptIn']}
+    Verify Customer Name From Response Matches With The Name  ${Cust_Data_Expected_Dict['FirstName']} ${Cust_Data_Expected_Dict['LastName']}
+    Verify Customer Email From Response And Verify Value Matches With    ${Cust_Data_Expected_Dict['Email']}
+    Verify Customer PhoneNumber From Response Matches With  ${Cust_Data_Expected_Dict['PhoneNumber']}
+    Verify Customer Type From Response And Verify Value Matches With    ${Cust_Data_Expected_Dict['CustomerType']}
+    Verify Customer Marketing Email Opt In Value From Response And Verify The Value Matches With  ${Customer_Number}    ${Cust_Data_Expected_Dict['EmailOptIn']}
 
 Validate The Customer Data In SF After The Customer Is Updated In Ecomm Account Overview Page
     [Arguments]  ${Customer_Number}  ${Cust_Data_Dict}

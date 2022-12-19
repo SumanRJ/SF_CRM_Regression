@@ -192,5 +192,5 @@ Click On Enroll New Account To Enroll The Pro PPR Customer
 
 Verify Account Is Enrolled In PPR
 
-    Wait Until Element Is Visible    (//div[contains(text(),'Turn your purchases into rewards')])[1]  timeout=18 seconds
-    Run Keyword And Continue On Failure    Page Should Contain    Turn your purchases into rewards
+    Wait Until Element Is Visible    (//a[contains(text(),'Redeem Points Now')])[1]  timeout=30 seconds
+    Run Keyword And Continue On Failure    Page Should Contain    Redeem Points Now
