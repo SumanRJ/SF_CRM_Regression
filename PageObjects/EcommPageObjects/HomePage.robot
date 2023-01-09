@@ -28,9 +28,12 @@ Click Accept Cookies On The Ecomm Site
     ${Accept_Cookie_Count} =  SeleniumLibrary.Get Element Count  ${Accept_Cookies_Button}
 
     #${Accept_Cookies} =  Get WebElement  ${Accept_Cookies_Button}
-    Run Keyword If    ${Accept_Cookie_Count} == 1
-                      ...   click element  ${Accept_Cookies_Button}
-
+    #Run Keyword If    ${Accept_Cookie_Count} == 1
+    #                  ...   click element  ${Accept_Cookies_Button}
+    IF    ${Accept_Cookie_Count} == 1
+         ${Accept_Button}    Get WebElement    ${Accept_Cookies_Button}
+         Execute Javascript    arguments[0].click();     ARGUMENTS    ${Accept_Button}
+    END
 
 Close The Catalog Popup
 

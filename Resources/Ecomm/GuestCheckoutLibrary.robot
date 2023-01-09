@@ -22,7 +22,19 @@ Register A Customer In Ecomm Through Guest Checkout As
     Verify Order Is Placed Successfully
     Sleep    120s
 
-    
+Register A Customer In Ecomm Website Through Guest Checkout
+    [Documentation]    Creates Customer In Ecomm Through Guest Checkout
+    [Arguments]    ${Customer_Data_Dict}
+    Enter The SKU Number In The Search To Add The Item In the Cart   ${SKU_Number}
+    Click On The Sku Item
+    Add The Item To The Cart
+    Checkout The Item And Continue As Guest
+    Click Next To Enter Customer Billing Details
+    Enter The Customer Details In The Guest Checkout  ${Customer_Data_Dict}
+    Enter The Customer Billing Details And Place The Order  ${Customer_Data_Dict['FirstName']}
+    Verify Order Is Placed Successfully
+    Sleep  45 seconds
+
 Enter The Customer Details And Select Customer Type As
     [Documentation]   Enter The Customer Details In The Checkout Page
     [Arguments]    ${Customer_Type}
@@ -44,7 +56,32 @@ Enter The Customer Details And Select Customer Type As
     
     Run Keyword If  '${Cust_CustType_Ecomm}' == 'Pro'
                     ...  GuestCheckoutPage.Select Customer Type As Pro 
-    
+
+Enter The Customer Details In The Guest Checkout
+    [Arguments]  ${Customer_Data_Dict}
+    GuestCheckoutPage.Enter Customer FirstName  ${Customer_Data_Dict['FirstName']}
+    GuestCheckoutPage.Enter Customer LastName  ${Customer_Data_Dict['LastName']}
+
+    GuestCheckoutPage.Enter Customer Address1  ${Customer_Data_Dict['Address1']}
+    GuestCheckoutPage.Enter Customer City  ${Customer_Data_Dict['City']}
+    GuestCheckoutPage.Enter Customer State
+    GuestCheckoutPage.Enter Customer Zipcode  ${Customer_Data_Dict['Zipcode']}
+
+    GuestCheckoutPage.Enter Customer PhoneNumber  ${Customer_Data_Dict['PhoneNumber']}
+    GuestCheckoutPage.Enter Customer Email  ${Customer_Data_Dict['Email']}
+    #GuestCheckoutPage.Suscribe To Email OptIn
+    Run Keyword If  '${Customer_Data_Dict['EmailOptIn']}' == 'False'
+                    ...  GuestCheckoutPage.Unsuscribe From Email OptIn
+
+    Run Keyword If  '${Customer_Data_Dict['EmailOptIn']}' == 'True'
+                    ...  GuestCheckoutPage.Suscribe To Email OptIn
+
+    Run Keyword If  '${Customer_Data_Dict['CustomerType']}' == 'Homeowner'
+                    ...  GuestCheckoutPage.Select Customer Type As Homeowner
+
+    Run Keyword If  '${Customer_Data_Dict['CustomerType']}' == 'Pro'
+                    ...  GuestCheckoutPage.Select Customer Type As Pro
+
 
 Enter Customer Address
     GuestCheckoutPage.Enter Customer Address1  ${Cust_Address1_Ecomm}
