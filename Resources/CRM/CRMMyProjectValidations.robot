@@ -16,3 +16,5 @@ Validate The Customer Data In CRM After The Customer Is Updated In MyProject
     Verify Customer PhoneNumber From CRM Response Matches With The Value    ${Cust_Data_Dict['PhoneNumber']}
     Verify CustomerType From The Response Matches With The Value    ${Cust_Data_Dict['CustomerType']}
     Verify Customer EmailMarketingOptIn Value From The Response Matches With The Value    ${Cust_Data_Dict['EmailOptIn']}
+    Verify Customer ProSubType Value From The Response Matches With The Value    ${Cust_Data_Dict['ProSubType']}
+    Verify Customer CompanyName From Response Matches With The Value    ${Cust_Data_Dict['CompanyName']}

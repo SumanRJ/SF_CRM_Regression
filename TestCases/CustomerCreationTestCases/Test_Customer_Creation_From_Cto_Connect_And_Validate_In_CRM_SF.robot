@@ -35,11 +35,12 @@ Verify Customer Registration As Homeowner In Cto Connect
 
     Initialize Test Data Homeowner
     Register A Customer On Cto Connect As  "Homeowner"
-#    Login Into Ecomm    ${Cust_Email_Id_CtoConnect}    ${Cust_Password_CtoConnect}
-    ${Customer_Number_CtoConnect} =  Get The Customer Number From Account Overview Page
+    Login Into Ecomm    ${Cust_Email_Id_CtoConnect}    ${Cust_Password_CtoConnect}
+    #${Customer_Number_CtoConnect} =  Get The Customer Number From Account Overview Page
     Get The Home Store Of The Customer
     Logout From Ecomm
-    Make A Get Request To The ES CRM API To Get The Customer Contact Details    ${Customer_Number_CtoConnect}
+    Make A Get Request To ES CRM API TO Get Contact Details By Email    ${Cust_Email_Id_CtoConnect}
+    ${Customer_Number_CtoConnect} =  Get The Customer Number Of The Customer From The Response
     Verify The Customer Contact Details In CRM Matches With Values Created In Cto Connect    ${Customer_Number_CtoConnect}
     Validate The Customer Contact Details Created In CtoConnect In Salesforce Through API's    ${Customer_Number_CtoConnect}
     Delete The Customer From Salesforce Through API  ${Customer_Number_CtoConnect}

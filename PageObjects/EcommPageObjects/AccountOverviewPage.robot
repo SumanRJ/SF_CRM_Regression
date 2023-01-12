@@ -18,7 +18,8 @@ ${Ecomm_AccountPage_Address1_Text}      name=address1   #id:dwfrm_profile_addres
 ${Ecomm_AccountPage_City_Text}          name=city  #id:dwfrm_profile_address_city
 ${Ecomm_AccountPage_State_Select}       name=usStates  #id:dwfrm_profile_address_states_stateUS
 ${Ecomm_AccountPage_Zipcode_Text}       name=zipCode  #id:dwfrm_profile_address_zip
-${Ecomm_AccountPage_CompanyName_Text}   name=company  #id:dwfrm_profile_customer_companyName
+${Ecomm_AccountPage_CompanyName_Text}   name=companyName  #id:dwfrm_profile_customer_companyName
+${Ecomm_AccountPage_ProSubType_Text}    name=proType  #id:dwfrm_profile_customer_companyName
 ${Customer_Email_Text}                  name=email  #id:dwfrm_profile_customer_email
 ${Customer_Login_Password_Text}         name=password  #id:dwfrm_profile_login_password
 ${Customer_Login_PasswordConfirm_Text}  name=confirmPassword  #id:dwfrm_profile_login_passwordconfirm
@@ -107,6 +108,8 @@ Verify Ecomm Login Page Is Displayed
 
 Get The Home Store Of The Customer
     [Documentation]    Returns The Assigned Home Store For The Customer
+    Check If Customer Is On Account Overview Page
+    Click On The Personal Data Link
     ${Customer_PrimaryStore_Ecomm} =    Get Selected List Value  ${Customer_Store_List}
     Set Suite Variable    ${Customer_PrimaryStore_Ecomm}    
     [Return]    ${Customer_PrimaryStore_Ecomm}
@@ -189,6 +192,11 @@ Enter Customer Home Store
     [Arguments]  ${Homestore}
     ${Select_Store_List}    Get WebElement         ${Customer_Store_List}
     Execute Javascript    arguments[0].value = '${Homestore}';     ARGUMENTS    ${Select_Store_List}
+
+Enter Customer Pro SubType
+    [Arguments]  ${Pro_Sub_Type}
+    ${Select_ProSubType_List}    Get WebElement         ${Ecomm_AccountPage_ProSubType_Text}
+    Execute Javascript    arguments[0].value = '${Pro_Sub_Type}';     ARGUMENTS    ${Select_ProSubType_List}
 
 Click Save Account Button
     Wait Until Element Is Enabled    ${Account_Overview_Save_Button}  timeout=12 seconds

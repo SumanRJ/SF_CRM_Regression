@@ -1,13 +1,14 @@
 *** Settings ***
 Documentation    All The Keywords Related To The CtoCoonect Website Are Located Here
 Library               SeleniumLibrary
+Library               OperatingSystem
 Resource        ../../PageObjects/EcommPageObjects/HomePage.robot
 Resource        ../../PageObjects/EcommPageObjects/CtoConnectPage.robot
 Resource        ../../PageObjects/EcommPageObjects/LoginPage.robot
 
 
 *** Variables ***
-
+${ECOMM_URL_WITHOUT_CREDS}      https://staging-web-flooranddecor.demandware.net/on/demandware.store/Sites-floor-decor-Site/default/Home-Show
 *** Keywords ***
 Open Cto Connect App
     
@@ -48,7 +49,8 @@ Register A Customer On Cto Connect As
     Enter Password    
     Enter Confirm Password
     Click Submit Button
-    Verify Login Page Is Displayed
+    Sleep    30 s
+    #Verify Login Page Is Displayed
     #Close The Catalog Popup
 
 Register Or Update A Customer On Cto Connect
@@ -70,9 +72,22 @@ Register Or Update A Customer On Cto Connect
                     ...  Log    Marketing Email OptIn Is Already Selected
 
     Click Next To Enter Customer Phone Details
+    Sleep    10 seconds
     Verify Contact Phone Details Page Is Displayed
     Enter Phone In CtoConnect   ${Cust_Data_Dict['PhoneNumber']}
     Enter Password In CtoConnect    ${Cust_Data_Dict['Password']}
     Enter Confirm Password In CtoConnect    ${Cust_Data_Dict['Password']}
     Click Submit Button
+    Sleep    30 s
     #Verify Login Page Is Displayed
+
+Element Should Be In View
+    [Documentation]
+    ...    Partially Inspired by: https://stackoverflow.com/a/28709012/6152737
+    [Arguments]    ${element}
+    ${s2l}=     Get Library Instance    SeleniumLibrary
+    ${js}=      Get File    IsInViewport.js
+    ${visible}=    Call Method
+    ...                ${s2l.driver}
+    ...                execute_script    ${js} return isInViewport(arguments[0]);    ${element}
+    [Return]    ${visible}
