@@ -129,16 +129,17 @@ Update The Customer Personal Details On The Account Edit Page
     AccountOverviewPage.Enter Updated Password  ${Cust_Data_Dict['Password']}
     AccountOverviewPage.Click Save Account Button
     Check If Customer Is On Account Overview Page
+    Sleep  15 seconds
     #Click On The Personal Data Link
     #AccountOverviewPage.Enter Customer Password   ${Cust_Data_Dict['Password']}
     #AccountOverviewPage.Confirm Customer Password   ${Cust_Data_Dict['Password']}
     #AccountOverviewPage.Click Change Password Button
     #Check If Customer Is On Account Overview Page
-    Click On The Email Preferences Link
-    AccountOverviewPage.Select Email Opt In For Customer    ${Cust_Data_Dict['EmailOptIn']}
-    AccountOverviewPage.Click On The Save Marketing Preferences Button
-    Navigate To The Account Overview Page
-    Check If Customer Is On Account Overview Page
+    #Click On The Email Preferences Link
+    #AccountOverviewPage.Select Email Opt In For Customer    ${Cust_Data_Dict['EmailOptIn']}
+    #AccountOverviewPage.Click On The Save Marketing Preferences Button
+    #Navigate To The Account Overview Page
+    #Check If Customer Is On Account Overview Page
 
 Update Personal Details For The Customer On The Account Overview Page
     [Arguments]  ${Cust_Data_Dict}

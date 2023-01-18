@@ -110,7 +110,7 @@ Validate The Customer Data In SF After The Customer Is Updated In Ecomm Design A
     [Arguments]     ${Customer_Number}  ${Cust_Data_Dict}
     Get The Salesforce Authorization Token
     Make A Get Request To The Salesforce Contact API To Validate The Customer Updated In Ecomm Design Appointment    ${Customer_Number}
-    Verify Customer Name From Response Matches With The Name  ${Cust_Data_Dict['Name']}
+    Verify Customer Name From Response Matches With The Name  ${Cust_Data_Dict['FirstName']} ${Cust_Data_Dict['LastName']}
     Verify Customer Email From Response And Verify Value Matches With    ${Cust_Data_Dict['Email']}
     Verify Customer PhoneNumber From Response Matches With  ${Cust_Data_Dict['PhoneNumber']}
     Verify Customer Type From Response And Verify Value Matches With    ${Cust_Data_Dict['CustomerType']}
@@ -118,7 +118,9 @@ Validate The Customer Data In SF After The Customer Is Updated In Ecomm Design A
     Verify Customer Company Name From Response And Verify Value Matches With    ${Cust_Data_Dict['CompanyName']}
     Verify Customer Origin System From Response And Verify Value Matches With    ${Cust_Data_Dict['OriginSystem']}
     Verify Customer Last System Updated From Response And Verify Value Matches With    ${Cust_Data_Dict['LastUpdatedSystem']}
-
+    IF    '${Cust_Data_Dict['CustomerType']}' == 'Pro'
+         Verify Customer ProSubType From Response And Verify Value Matches With     ${Cust_Data_Dict['ProSubType']}
+    END
 Make A Get Request To The Salesforce Design Appointment API For The Design Appointment Customer And Verify The Response
    [Documentation]    Sends A Get Request To The SalesForce Query URL By Passing Customer Number in the Query And Verifies Response Is Successfull
    [Arguments]    ${Customer_Number}

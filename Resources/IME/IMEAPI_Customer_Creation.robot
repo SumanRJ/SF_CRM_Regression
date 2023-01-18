@@ -102,7 +102,7 @@ Verify The Customer Contact Details In CRM Matches With Values Updated Through I
     Verify Customer PhoneNumber From CRM Response Matches With The Value    ${Cust_Created_Data_Dict['PhoneNumber']}
     Verify Customer EmailMarketingOptIn Value From The Response Matches With The Value    ${Cust_Created_Data_Dict['EmailOptIn']}
     Verify Customer CompanyName From Response Matches With The Value    ${Cust_Created_Data_Dict['CompanyName']}
-    Verify Customer LastUpdatedSystem Value From The Response Matches With The value  ${Cust_LastUpdatedSytem}
+    Verify Customer LastUpdatedSystem Value From The Response Matches With The value  IME
 
 
 Validate The Customer Contact Details Updated Through IME API In Salesforce Through API's

@@ -162,6 +162,8 @@ Enter Customer State
     [Arguments]  ${State}
     #Select From List By Label    ${Ecomm_AccountPage_State_Select}  ${State}
     Wait Until Element Is Enabled    ${Ecomm_AccountPage_State_Select}  timeout=10 seconds
+    Set Focus To Element    ${Ecomm_AccountPage_State_Select}
+    #Select From List By Value    ${Ecomm_AccountPage_State_Select}  ${State}
     ${Select_State_List}    Get WebElement         ${Ecomm_AccountPage_State_Select}
     Execute Javascript    arguments[0].value = '${State}';     ARGUMENTS    ${Select_State_List}
 

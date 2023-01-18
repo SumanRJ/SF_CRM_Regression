@@ -5,7 +5,7 @@ Library          String
 
 *** Variables ***
 
-${Design_Services_Header}               xpath://*[@id="ext-gen44"]/body/div[1]/header/div[2]/div[2]/div/ul/li[4]/span
+${Design_Services_Header}               xpath:/html/body/div[1]/header/div[2]/div[2]/div/ul/li[4]/span  #//*[@id="ext-gen44"]/body/div[1]/header/div[2]/div[2]/div/ul/li[4]/span
 ${Design_Services_Link}                 link:FREE DESIGN SERVICES
 ${Design_Appointment_Link}              link:Design Services
 ${Schedule_Appointment_Link}            xpath://*[@id="wrapper"]/div[1]/a/div/picture/img
@@ -13,13 +13,13 @@ ${Store_Picker_Button}                  xpath://*[@id="dsStorePicker"]/button
 ${Zipcode_Text}                         //*[@id="dsStorePicker"]/div[2]/input
 ${Search_Zipcode_Button}                xpath://*[@id="dsStorePicker"]/div[2]/div[2]/button
 ${First_Store_Link}                     //*[@id="dsStorePicker"]/div[2]/div[3]/div/div[2]/div[1]/h4
-${FirstName_Text}                       name:request.custFirstName
-${LastName_Text}                        name:request.custLastName
-${Email_Text}                           name:request.custEmail
-${PhoneNumber_Text}                     name:request.custPhone
-${Ho_Radio_Btn}                         //*[@id="homeowner"]
-${P_Radio_Btn}                          //*[@id="pro"]
-${Marketing_OptIn_CheckBox}             id:ds-optin-checkbox
+${DS_FirstName_Text}                       name:request.custFirstName
+${DS_LastName_Text}                        name:request.custLastName
+${DS_Email_Text}                           name:request.custEmail
+${DS_PhoneNumber_Text}                     name:request.custPhone
+${DS_Ho_Radio_Btn}                         //*[@id="homeowner"]
+${DS_P_Radio_Btn}                          //*[@id="pro"]
+${DS_Marketing_OptIn_CheckBox}             id:ds-optin-checkbox
 ${Contractor_Name_TextField}            name:request.project.contractorName
 ${Contractor_Email_TextField}           name:request.project.contractorEmail
 ${Contractor_PhoneNumber_TextField}     name:request.project.contractorPhone
@@ -65,29 +65,29 @@ Select The First Store From The Search Results
     
  Enter Customer FirstName
     [Arguments]  ${FirstName}
-    Input Text     ${FirstName_Text}    ${FirstName}
+    Input Text     ${DS_FirstName_Text}    ${FirstName}
     
  Enter Customer LastName
     [Arguments]  ${LastName}
-    Input Text     ${LastName_Text}    ${LastName}
+    Input Text     ${DS_LastName_Text}    ${LastName}
 
  Enter Customer Email
     [Arguments]  ${Email}
-    Input Text     ${Email_Text}    ${Email}
+    Input Text     ${DS_Email_Text}    ${Email}
 
  Enter Customer PhoneNumber
     [Arguments]  ${PhoneNumber}
-    Input Text     ${PhoneNumber_Text}    ${PhoneNumber}
+    Input Text     ${DS_PhoneNumber_Text}    ${PhoneNumber}
     
 Select Customer Type As Homeowner
-    ${Homeowner_RadioBtn}    Get WebElement    ${Ho_Radio_Btn}
+    ${Homeowner_RadioBtn}    Get WebElement    ${DS_Ho_Radio_Btn}
     Execute Javascript    arguments[0].click();     ARGUMENTS    ${Homeowner_RadioBtn}
     capture page screenshot  Ecomm_DesignServices_CustomerDetails1.png
 
 Select Customer Type As Pro
     #Scroll Element Into View    ${Marketing_OptIn_CheckBox}
-    DesignServicesPage.Scroll To Element    ${P_Radio_Btn}
-    ${Pro_RadioBtn}    Get WebElement    ${P_Radio_Btn}
+    DesignServicesPage.Scroll To Element    ${DS_P_Radio_Btn}
+    ${Pro_RadioBtn}    Get WebElement    ${DS_P_Radio_Btn}
     Execute Javascript    arguments[0].click();     ARGUMENTS    ${Pro_RadioBtn}
 
 Select ProSubType And Enter The Company Name
@@ -97,11 +97,11 @@ Select ProSubType And Enter The Company Name
     capture page screenshot  Ecomm_DesignServices_CustomerDetails1.png
 
 Select Marketing Email OptIn Checkbox
-    Select Checkbox    ${Marketing_OptIn_CheckBox}
+    Select Checkbox    ${DS_Marketing_OptIn_CheckBox}
     capture page screenshot  Ecomm_DesignServices_CustomerDetails2.png
 
 UnSelect Marketing Email OptIn Checkbox
-    ${EmailOptIn}    Get WebElement    ${Marketing_OptIn_CheckBox}
+    ${EmailOptIn}    Get WebElement    ${DS_Marketing_OptIn_CheckBox}
     Execute Javascript    arguments[0].click();     ARGUMENTS    ${EmailOptIn}
 
     capture page screenshot  Ecomm_DesignServices_CustomerDetails2.png
