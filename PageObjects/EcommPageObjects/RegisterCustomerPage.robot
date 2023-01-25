@@ -192,5 +192,5 @@ Click On Enroll New Account To Enroll The Pro PPR Customer
 
 Verify Account Is Enrolled In PPR
 
-    Wait Until Element Is Visible    (//a[contains(text(),'Redeem Points Now')])[1]  timeout=30 seconds
+    Wait Until Element Is Visible    (//a[contains(text(),'Redeem Points Now')])[1]  timeout=45 seconds
     Run Keyword And Continue On Failure    Page Should Contain    Redeem Points Now

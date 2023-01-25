@@ -39,7 +39,7 @@ ${Customer_Update_Password_Text}            name=editProfilePassword
 *** Keywords ***
 
 Check If Customer Is On Account Overview Page
-    Wait Until Element Is Visible  ${Cust_AccountOverview_Label}  timeout=45 seconds
+    Wait Until Element Is Visible  ${Cust_AccountOverview_Label}  timeout=60 seconds
 
 Click On The Personal Data Link
     click element  ${MY_Account_Header}

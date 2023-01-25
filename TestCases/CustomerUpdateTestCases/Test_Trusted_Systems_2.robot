@@ -43,8 +43,8 @@ TC13: Verify Trusted System For A HO Contact From Website Design Appointment
     Update Customer Data And Schedule Appointment In Ecomm Design Appointment    ${Cust_Data_Update_Dict}
     Validate The Customer Data In CRM After The Customer Is Updated In Ecomm Design Appointment  ${Customer_Number}  ${Cust_Data_Expected_Dict}
     Validate The Customer Data In SF After The Customer Is Updated In Ecomm Design Appointment  ${Customer_Number}  ${Cust_Data_Expected_Dict}
-    Delete The Customer From Salesforce Through API    ${Customer_Number}
-    Delete The Customer From CRM Through Through API  ${Customer_Number}
+    #Delete The Customer From Salesforce Through API    ${Customer_Number}
+    #Delete The Customer From CRM Through Through API  ${Customer_Number}
 
 TC14: Verify Trusted System For A PRO PPR Contact From Website Design Appointment
     [Documentation]  Automate update scenario for a Pro PPR account from website design appointment and validate CRM/SF as per trusted guidelines doc(Values should update only when they are blank in CRM/SF)
