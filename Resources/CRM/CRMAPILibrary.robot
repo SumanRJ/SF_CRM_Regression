@@ -143,6 +143,18 @@ Verify The Customer Contact Details In CRM Matches With Values Created In Ecomm 
     Get The Customer Number Of The Customer From The Response
     Get The Assigned Store Number From The Response
 
+Verify The Customer Contact Details In CRM Matches With Values Updated In Ecomm Through Catalog Request
+    [Documentation]  The Customer Details Created In ECOMM Through Catalog Request Are Verified In CRM For The Customer Email Passed
+    [Arguments]  ${Customer_Data_Dict}
+    Verify FirstName LastName From The Response Matches With The Values    ${Customer_Data_Dict['FirstName']}    ${Customer_Data_Dict['LastName']}
+    Verify Email From The Response Matches With The Value    ${Customer_Data_Dict['Email']}
+    Verify Customer PhoneNumber From CRM Response Matches With The Value    ${Customer_Data_Dict['PhoneNumber']}
+    Verify CustomerType From The Response Matches With The Value    ${Customer_Data_Dict['CustomerType']}
+    Verify Customer EmailMarketingOptIn Value From The Response Matches With The Value    ${Customer_Data_Dict['EmailOptIn']}
+    Verify Customer OriginSystem Value From The Response Matches With The value  ${Customer_Data_Dict['OriginSystem']}
+    Verify Customer LastUpdatedSystem Value From The Response Matches With The value   ${Customer_Data_Dict['LastUpdatedSystem']}
+
+
 Verify The Customer Contact Details In CRM Matches With Values Created In MyProject Through Customer Creation
     [Documentation]  The Customer Details Created In MyProject Are Verified In ES CRM For The Customer
 
@@ -168,6 +180,15 @@ Validate The Contact Created Through Third Party Pickup In CRM
     Verify Customer EmailMarketingOptIn Value From The Response Matches With The Value    ${Cust_Marketing_Opt_In}
     Verify Customer OriginSystem Value From The Response Matches With The value    ${Cust_Origin_System}
     Get The Customer Number Of The Customer From The Response
+
+Validate The Contact Updated Through Third Party Pickup In CRM
+    [Documentation]     Verify The Contact Details Created Through Third Party Pickup Is Validated In CRM
+    [Arguments]     ${Customer_Data_Dict}
+    Verify FirstName LastName From The Response Matches With The Values    ${Customer_Data_Dict['FirstName']}    ${Customer_Data_Dict['LastName']}
+    Verify Email From The Response Matches With The Value    ${Customer_Data_Dict['Email']}
+    Verify Customer PhoneNumber From CRM Response Matches With The Value    ${Customer_Data_Dict['PhoneNumber']}
+    Verify Customer OriginSystem Value From The Response Matches With The value    ${Customer_Data_Dict['OriginSystem']}
+    Verify Customer LastUpdatedSystem Value From The Response Matches With The value   ${Customer_Data_Dict['LastUpdatedSystem']}
 
 Validate The Customer Contact Details In CRM For The Customer Created In Ecomm And Enrolled In PPR
     [Arguments]  ${Customer_Data_Dict}

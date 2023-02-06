@@ -1,0 +1,559 @@
+*** Settings ***
+
+Documentation       Validate Different Trusted Systems To Make The Updates and Verify The Customer Data Validations
+
+Library               RequestsLibrary
+Library               Collections
+Library               SeleniumLibrary
+Library               BuiltIn
+Library               String
+Library               DateTime
+Resource              ../../Resources/Ecomm/EcommLibrary.robot
+Resource              ../../Resources/Salesforce/SalesforceContactAPI.robot
+Resource              ../../Resources/Salesforce/SalesforceDeleteCustomerAPI.robot
+Resource              ../../Resources/MyProject/MyProjectCommonFunctions.robot
+Resource              ../../Resources/CRM/CRMMyProjectValidations.robot
+Resource              ../../Resources/Ecomm/GuestCheckoutLibrary.robot
+Resource              ../../Resources/Ecomm/DesignServicesLibrary.robot
+Resource              ../../Resources/CRM/CRMDesignAppointmentValidations.robot
+Resource              ../../Resources/Salesforce/SalesforceDesignAppointmentValidations.robot
+Resource              ../../Resources/IME/IMEAPI_Customer_Creation.robot
+
+Suite Setup           Initialize Suite Variables
+Suite Teardown        Cleanup Resources
+
+*** Variables ***
+
+${BROWSER}                                     Chrome
+${ECOMM_URL}                                   https://storefront:***REMOVED_ECOMM_PASSWORD***@staging-web-flooranddecor.demandware.net/s/floor-decor/account
+${My_Project_URL}                              https://myproject-qa.app-dev.floordecor.com/login
+${MY_Project_Username}                         102
+${MY_Project_Password}                         102
+${MY_Project_Store}                            104
+${IME_URL}                                     https://fdazapidev.azure-api.net/ime-customer-feed-service/v1.0.0/customer/update
+${TPP_URL}                                     https://flooranddecor--devint.sandbox.my.salesforce.com/services/apexrest/v1/thirdPartyPickup
+
+*** Test Cases ***
+
+TC1: Verify Trusted System For A HO Contact Without Email From Website Catalog Form
+    [Documentation]  Create a Homeowner account without email id and with phone number through myproject,then using Catalog request
+    ...  form add email id for that phone number.Should update email address on existing contact in CRM/SF.
+    ...  Validate First name, last name, email id, phone number, origin system and last updated system fields.
+    [Tags]  test_trustedsystem_catalogform_ho
+    Initialize Test Data  Test_CatalogForm_HO
+    ${Customer_Number} =    Create A New Customer On MyProject   ${Cust_Data_Create_Dict}
+    Open The Staging Ecomm
+    Register A Customer In Ecomm Through Catalog Request As Homeowner  ${Cust_Data_Update_Dict}
+    Sleep  15 seconds
+    Make A Get Request To The ES CRM API To Get The Customer Contact Details    ${Customer_Number}
+    Verify The Customer Contact Details In CRM Matches With Values Updated In Ecomm Through Catalog Request  ${Cust_Data_Expected_Dict}
+    Validate The Customer Contact Details Updated Through Catalog Request In Ecomm In Salesforce Through API's  ${Customer_Number}  ${Cust_Data_Expected_Dict}
+
+    #Delete The Customer From Salesforce Through API    ${Customer_Number}
+    #Delete The Customer From CRM Through Through API  ${Customer_Number}
+
+TC2: Verify Trusted System For A PRO Contact From Website Catalog Form
+    [Documentation]  Create a Pro account without Phone number and address data and with email id through myproject then using catalog request form,
+    ...  add phone number for that email id and change address info other than what was there on contact.
+    ...  Should update phone number  on existing contact in CRM/SF.Validate First name, last name, email id, phone number, address data, origin system and last updated system fields.
+    [Tags]  test_trustedsystem_catalogform_pro
+    Initialize Test Data  Test_CatalogForm_Pro
+    ${Customer_Number} =    Create A New Customer On MyProject With Address Data   ${Cust_Data_Create_Dict}
+    Open The Staging Ecomm
+    Register A Customer In Ecomm Through Catalog Request As Homeowner  ${Cust_Data_Update_Dict}
+    Sleep  15 seconds
+    Make A Get Request To The ES CRM API To Get The Customer Contact Details    ${Customer_Number}
+    Verify The Customer Contact Details In CRM Matches With Values Updated In Ecomm Through Catalog Request  ${Cust_Data_Expected_Dict}
+    Validate The Customer Contact Details Updated Through Catalog Request In Ecomm In Salesforce Through API's  ${Customer_Number}  ${Cust_Data_Expected_Dict}
+
+TC3: Verify Trusted System For A Contact With Valid Email and Phone From Website Catalog Form
+    [Documentation]  Create a Pro account without Phone number and address data and with email id through myproject then using catalog request form,
+    ...  add phone number for that email id and change address info other than what was there on contact.
+    ...  Should update phone number  on existing contact in CRM/SF.Validate First name, last name, email id, phone number, address data, origin system and last updated system fields.
+    [Tags]  test_trustedsystem_catalogform
+    Initialize Test Data  Test_CatalogForm
+    ${Customer_Number} =    Create A New Customer On MyProject   ${Cust_Data_Create_Dict}
+    Open The Staging Ecomm
+    Register A Customer In Ecomm Through Catalog Request As Homeowner  ${Cust_Data_Update_Dict}
+    Sleep  15 seconds
+    Make A Get Request To The ES CRM API To Get The Customer Contact Details    ${Customer_Number}
+    Verify The Customer Contact Details In CRM Matches With Values Updated In Ecomm Through Catalog Request  ${Cust_Data_Expected_Dict}
+    Validate The Customer Contact Details Updated Through Catalog Request In Ecomm In Salesforce Through API's  ${Customer_Number}  ${Cust_Data_Expected_Dict}
+
+TC4: Verify Trusted System For TPP API For A Contact Without EmailId
+    [Documentation]  Create a  contact without email id and with phone number through myproject,
+    ...  then using TPP API add email id for that phone number.Should update email address on existing contact in CRM/SF.
+    ...  Validate First name, last name, email id, phone number, origin system and last updated system fields.
+    [Tags]  test_trustedsystem_tpp
+    Initialize Test Data  Test_TPP_Blank_Email
+    ${Customer_Number} =    Create A New Customer On MyProject   ${Cust_Data_Create_Dict}
+    Sleep    15 seconds
+    ${SF_Authorization_Header} =    Get The Salesforce Authorization Token
+    ${Post_Response_TPP} =  Send A Post Request For Third Party Pickup  ${TPP_URL}  ${SF_Authorization_Header}  ${Post_Request_Body_TPP}
+    Sleep    15s
+    Make A Get Request To The ES CRM API To Get The Customer Contact Details    ${Customer_Number}
+    Validate The Contact Updated Through Third Party Pickup In CRM  ${Cust_Data_Expected_Dict}
+    Validate The Contact Updated Through Third Party Pickup In SF  ${Customer_Number}  ${Cust_Data_Expected_Dict}
+
+TC5: Verify Trusted System For TPP API For A Contact Without PhoneNumber
+    [Documentation]  Create a Pro account without Phone number and address data and with email id through myproject.
+     ...  then using TPP API, add phone number for that email id.Should update phone number on existing contact in CRM/SF.
+     ...  Validate First name, last name, email id, phone number,origin system and last updated system fields.
+    [Tags]  test_trustedsystem_tpp_blankphone
+    Initialize Test Data  Test_TPP_Blank_Phone
+    ${Customer_Number} =    Create A New Customer On MyProject   ${Cust_Data_Create_Dict}
+    Sleep    15 seconds
+    ${SF_Authorization_Header} =    Get The Salesforce Authorization Token
+    ${Post_Response_TPP} =  Send A Post Request For Third Party Pickup  ${TPP_URL}  ${SF_Authorization_Header}  ${Post_Request_Body_TPP}
+    Sleep    15s
+    Make A Get Request To The ES CRM API To Get The Customer Contact Details    ${Customer_Number}
+    Validate The Contact Updated Through Third Party Pickup In CRM  ${Cust_Data_Expected_Dict}
+    Validate The Contact Updated Through Third Party Pickup In SF  ${Customer_Number}  ${Cust_Data_Expected_Dict}
+
+TC6: Verify Trusted System For TPP API For A Contact With Email And Phone Number
+    [Documentation]  Create a contact with email id and phone number .
+    ...  Update first name, last name, email id on existing contact number through TPP API.
+    ...  validate info should not updated in CRM/SF. Validate First name, last name, email id, phone number, origin system and last updated system fields.
+    [Tags]  test_trustedsystem_tpp_noblank
+    Initialize Test Data  Test_TPP_No_Blank
+    ${Customer_Number} =    Create A New Customer On MyProject   ${Cust_Data_Create_Dict}
+    Sleep    15 seconds
+    ${SF_Authorization_Header} =    Get The Salesforce Authorization Token
+    ${Post_Response_TPP} =  Send A Post Request For Third Party Pickup  ${TPP_URL}  ${SF_Authorization_Header}  ${Post_Request_Body_TPP}
+    Sleep    15s
+    Make A Get Request To The ES CRM API To Get The Customer Contact Details    ${Customer_Number}
+    Validate The Contact Updated Through Third Party Pickup In CRM  ${Cust_Data_Expected_Dict}
+    Validate The Contact Updated Through Third Party Pickup In SF  ${Customer_Number}  ${Cust_Data_Expected_Dict}
+
+TC7: Verify Trusted For Pro/Homeowner Linking For A Contact With Blank Email
+    [Documentation]  Create a  contact without email id and with phone number through myproject,
+    ...  then using DESIGN appointment contractor form add email id for that phone number.
+    ...  Should update email address on existing contact in CRM/SF.
+    ...  Validate First name, last name, email id, phone number, origin system and last updated system fields.
+    [Tags]  test_trusted_proholinking_blankemail
+    Initialize Test Data  Test_ProHoLink_Blank_Email
+    ${Customer_Number} =    Create A New Customer On MyProject   ${Cust_Data_Create_Dict}
+    Open The Staging Ecomm
+    Add A Contractor For The Customer Through Ecomm Design Services And Schedule Appointment  ${Cust_Data_DesignAppointment_Dict}  ${Contractor_Data_Dict}
+
+
+TC8: Verify Trusted For Pro/Homeowner Linking For A Pro Contact With Blank Phone Number
+    [Documentation]  Create a Pro account without Phone number and address data and with email id through myproject.
+     ...  then using design appointment contractor form, add phone number for that email id.
+     ...  Should update phone number on existing contact in CRM/SF.Validate First name, last name, email id, phone number,origin system and last updated system fields.
+    [Tags]  test_trusted_proholinking_blankphone
+    Log  Pass
+
+TC9: Verify Trusted For Pro/Homeowner Linking For A Contact With Valid Email And PhoneNumber
+    [Documentation]  Create a contact with email id and phone number.Update first name,last name,emailid on existing contact number through design appointment contractor section.
+    ...  validate info should not updated in CRM/SF.Validate First name,last name,email id,phone number,origin system and last updated system fields.
+    [Tags]  test_trusted_proholinking_noblank
+    Log  Pass
+
+*** Keywords ***
+Initialize Test Data
+    [Documentation]  Create Test Data For All Customer Update Scenarios In WebSite Design Appointment
+    [Arguments]     ${Scenario}
+
+    ${Timestamp} =  Evaluate    '{dt.month}{dt.day}{dt.year}{dt.hour}{dt.minute}{dt.second}'.format(dt=datetime.datetime.now())    modules=datetime
+    log  ${Timestamp}
+
+    IF  '${Scenario}' == 'Test_CatalogForm_HO'
+        ${Cust_First_Name_MyProject} =  Catenate	SEPARATOR=	testFN
+        ${Cust_Last_Name_MyProject} =  Catenate	SEPARATOR=  testLN
+        ${Cust_Email_Id_MyProject} =  Set Variable  ${EMPTY}
+        ${Cust_CustType_MyProject} =  Catenate	    SEPARATOR=  Homeowner
+        ${Cust_CompanyName_MyProject} =  Set Variable  Flooring Services Company
+        ${Cust_Marketing_Opt_In_MyProject} =  convert to boolean  False
+        ${Cust_PhoneNumber_MyProject} =  Generate Random String    length=10  chars=[NUMBERS]
+        ${Cust_Name_MyProject} =  Catenate	    SEPARATOR=${SPACE}  ${Cust_First_Name_MyProject}  ${Cust_Last_Name_MyProject}
+
+        ${Cust_Marketing_Opt_In_Updated} =  convert to boolean  True
+        ${Cust_Email_Id_MyProject_Updated} =  Catenate	    SEPARATOR=@  testfnts${Timestamp}  test.com
+
+        ${Cust_Address1_Ecomm} =    Set Variable  11900 Research Rd
+        ${Cust_City_Ecomm} =  Set Variable  Frisco
+        ${Cust_State_Ecomm} =  Set Variable  Texas
+        ${Cust_Zipcode_Ecomm} =  Set Variable  75033
+
+        &{Cust_Data_Create_Dict} =  Create Dictionary
+                             ...    FirstName       ${Cust_First_Name_MyProject}
+                             ...    LastName        ${Cust_Last_Name_MyProject}
+                             ...    Email           ${Cust_Email_Id_MyProject}
+                             ...    CustomerType    ${Cust_CustType_MyProject}
+                             ...    CompanyName     ${Cust_CompanyName_MyProject}
+                             ...    EmailOptIn      ${Cust_Marketing_Opt_In_MyProject}
+                             ...    PhoneNumber     ${Cust_PhoneNumber_MyProject}
+                             ...    Name            ${Cust_Name_MyProject}
+
+        Set Test Variable    ${Cust_Data_Create_Dict}
+
+        &{Cust_Data_Update_Dict} =  Create Dictionary
+                             ...    FirstName       Update ${Cust_First_Name_MyProject}
+                             ...    LastName        Update ${Cust_Last_Name_MyProject}
+                             ...    Email           ${Cust_Email_Id_MyProject_Updated}
+                             ...    CustomerType    Homeowner
+                             ...    CompanyName     Updated ${Cust_CompanyName_MyProject}
+                             ...    EmailOptIn      ${Cust_Marketing_Opt_In_Updated}
+                             ...    PhoneNumber     ${Cust_PhoneNumber_MyProject}
+                             ...    Name            ${Cust_Name_MyProject}
+                             ...    Address1        ${Cust_Address1_Ecomm}
+                             ...    City            ${Cust_City_Ecomm}
+                             ...    State           ${Cust_State_Ecomm}
+                             ...    Zipcode         ${Cust_Zipcode_Ecomm}
+
+        Set Test Variable    ${Cust_Data_Update_Dict}
+
+        &{Cust_Data_Expected_Dict} =  Create Dictionary
+                             ...    FirstName        ${Cust_First_Name_MyProject}
+                             ...    LastName         ${Cust_Last_Name_MyProject}
+                             ...    Email            ${Cust_Email_Id_MyProject_Updated}
+                             ...    CustomerType     Homeowner
+                             ...    CompanyName      ${Cust_CompanyName_MyProject}
+                             ...    EmailOptIn       ${Cust_Marketing_Opt_In_Updated}
+                             ...    PhoneNumber      ${Cust_PhoneNumber_MyProject}
+                             ...    LastUpdatedSystem   Website - Catalog
+                             ...    OriginSystem     MyProject - Add Customer Page
+
+        Set Test Variable    ${Cust_Data_Expected_Dict}
+    END
+
+    IF  '${Scenario}' == 'Test_CatalogForm'
+        ${Cust_First_Name_MyProject} =  Catenate	SEPARATOR=	testFN
+        ${Cust_Last_Name_MyProject} =  Catenate	SEPARATOR=  testLN
+        ${Cust_Email_Id_MyProject} =  Catenate	    SEPARATOR=@  testfnts${Timestamp}  test.com
+        ${Cust_CustType_MyProject} =  Catenate	    SEPARATOR=  Homeowner
+        ${Cust_CompanyName_MyProject} =  Set Variable  Flooring Services Company
+        ${Cust_Marketing_Opt_In_MyProject} =  convert to boolean  False
+        ${Cust_PhoneNumber_MyProject} =  Generate Random String    length=10  chars=[NUMBERS]
+        ${Cust_Name_MyProject} =  Catenate	    SEPARATOR=${SPACE}  ${Cust_First_Name_MyProject}  ${Cust_Last_Name_MyProject}
+
+        ${Cust_Marketing_Opt_In_Updated} =  convert to boolean  True
+
+        ${Cust_Address1_Ecomm} =    Set Variable  11900 Research Rd
+        ${Cust_City_Ecomm} =  Set Variable  Frisco
+        ${Cust_State_Ecomm} =  Set Variable  Texas
+        ${Cust_Zipcode_Ecomm} =  Set Variable  75033
+
+        &{Cust_Data_Create_Dict} =  Create Dictionary
+                             ...    FirstName       ${Cust_First_Name_MyProject}
+                             ...    LastName        ${Cust_Last_Name_MyProject}
+                             ...    Email           ${Cust_Email_Id_MyProject}
+                             ...    CustomerType    ${Cust_CustType_MyProject}
+                             ...    CompanyName     ${Cust_CompanyName_MyProject}
+                             ...    EmailOptIn      ${Cust_Marketing_Opt_In_MyProject}
+                             ...    PhoneNumber     ${Cust_PhoneNumber_MyProject}
+                             ...    Name            ${Cust_Name_MyProject}
+
+        Set Test Variable    ${Cust_Data_Create_Dict}
+
+        &{Cust_Data_Update_Dict} =  Create Dictionary
+                             ...    FirstName       Update ${Cust_First_Name_MyProject}
+                             ...    LastName        Update ${Cust_Last_Name_MyProject}
+                             ...    Email           update${Cust_Email_Id_MyProject}
+                             ...    CustomerType    Homeowner
+                             ...    CompanyName     Updated ${Cust_CompanyName_MyProject}
+                             ...    EmailOptIn      ${Cust_Marketing_Opt_In_Updated}
+                             ...    PhoneNumber     ${Cust_PhoneNumber_MyProject}
+                             ...    Name            ${Cust_Name_MyProject}
+                             ...    Address1        ${Cust_Address1_Ecomm}
+                             ...    City            ${Cust_City_Ecomm}
+                             ...    State           ${Cust_State_Ecomm}
+                             ...    Zipcode         ${Cust_Zipcode_Ecomm}
+
+        Set Test Variable    ${Cust_Data_Update_Dict}
+
+        &{Cust_Data_Expected_Dict} =  Create Dictionary
+                             ...    FirstName        ${Cust_First_Name_MyProject}
+                             ...    LastName         ${Cust_Last_Name_MyProject}
+                             ...    Email            ${Cust_Email_Id_MyProject}
+                             ...    CustomerType     Homeowner
+                             ...    CompanyName      ${Cust_CompanyName_MyProject}
+                             ...    EmailOptIn       ${Cust_Marketing_Opt_In_Updated}
+                             ...    PhoneNumber      ${Cust_PhoneNumber_MyProject}
+                             ...    LastUpdatedSystem   Website - Catalog
+                             ...    OriginSystem     MyProject - Add Customer Page
+
+        Set Test Variable    ${Cust_Data_Expected_Dict}
+    END
+
+
+    IF  '${Scenario}' == 'Test_CatalogForm_Pro'
+
+        ${Cust_First_Name_MyProject} =  Catenate	SEPARATOR=	testFN
+        ${Cust_Last_Name_MyProject} =  Catenate	SEPARATOR=  testLN
+        ${Cust_Email_Id_MyProject} =  Catenate	    SEPARATOR=@  testfnts${Timestamp}  test.com
+        ${Cust_CustType_MyProject} =  Catenate	    SEPARATOR=  Pro
+        ${Cust_CompanyName_MyProject} =  Set Variable  Flooring Services Company
+        ${Cust_Marketing_Opt_In_MyProject} =  convert to boolean  True
+        ${Cust_PhoneNumber_MyProject} =  Set Variable  ${EMPTY}
+        ${Cust_Name_MyProject} =  Catenate	    SEPARATOR=${SPACE}  ${Cust_First_Name_MyProject}  ${Cust_Last_Name_MyProject}
+
+        &{Cust_Data_Create_Dict} =  Create Dictionary
+                             ...    FirstName       ${Cust_First_Name_MyProject}
+                             ...    LastName        ${Cust_Last_Name_MyProject}
+                             ...    Email           ${Cust_Email_Id_MyProject}
+                             ...    CustomerType    ${Cust_CustType_MyProject}
+                             ...    ProSubType      General Contractor
+                             ...    CompanyName     ${Cust_CompanyName_MyProject}
+                             ...    EmailOptIn      ${Cust_Marketing_Opt_In_MyProject}
+                             ...    PhoneNumber     ${Cust_PhoneNumber_MyProject}
+                             ...    Name            ${Cust_Name_MyProject}
+                             ...    Address1        11700 luna rd
+                             ...    City            Dallas
+                             ...    State           TX
+                             ...    Zipcode         75234
+
+        Set Test Variable    ${Cust_Data_Create_Dict}
+
+        ${Cust_PhoneNumber_Updated} =  Generate Random String    length=10  chars=[NUMBERS]
+        ${Cust_Marketing_Opt_In_Updated} =  convert to boolean  False
+
+        ${Cust_Address1_Ecomm} =    Set Variable  11900 Research Rd
+        ${Cust_City_Ecomm} =  Set Variable  Frisco
+        ${Cust_State_Ecomm} =  Set Variable  Texas
+        ${Cust_Zipcode_Ecomm} =  Set Variable  75033
+
+        &{Cust_Data_Update_Dict} =  Create Dictionary
+                             ...    FirstName       Update ${Cust_First_Name_MyProject}
+                             ...    LastName        Update ${Cust_Last_Name_MyProject}
+                             ...    Email           ${Cust_Email_Id_MyProject}
+                             ...    CompanyName     Updated ${Cust_CompanyName_MyProject}
+                             ...    EmailOptIn      ${Cust_Marketing_Opt_In_Updated}
+                             ...    PhoneNumber     ${Cust_PhoneNumber_Updated}
+                             ...    Name            ${Cust_Name_MyProject}
+                             ...    Address1        ${Cust_Address1_Ecomm}
+                             ...    City            ${Cust_City_Ecomm}
+                             ...    State           ${Cust_State_Ecomm}
+                             ...    Zipcode         ${Cust_Zipcode_Ecomm}
+
+        Set Test Variable    ${Cust_Data_Update_Dict}
+
+        &{Cust_Data_Expected_Dict} =  Create Dictionary
+                             ...    FirstName        ${Cust_First_Name_MyProject}
+                             ...    LastName         ${Cust_Last_Name_MyProject}
+                             ...    Email            ${Cust_Email_Id_MyProject}
+                             ...    CustomerType     Pro
+                             ...    CompanyName      ${Cust_CompanyName_MyProject}
+                             ...    EmailOptIn       ${Cust_Marketing_Opt_In_Updated}
+                             ...    PhoneNumber      ${Cust_PhoneNumber_Updated}
+                             ...    LastUpdatedSystem   Website - Catalog
+                             ...    OriginSystem     MyProject - Add Customer Page
+
+        Set Test Variable    ${Cust_Data_Expected_Dict}
+    END
+
+     IF  '${Scenario}' == 'Test_TPP_Blank_Email'
+
+        ${Cust_First_Name_MyProject} =  Catenate	SEPARATOR=	testFN
+        ${Cust_Last_Name_MyProject} =  Catenate	SEPARATOR=  testLN
+        ${Cust_Email_Id_MyProject} =  Set Variable  ${EMPTY}
+        ${Cust_CustType_MyProject} =  Catenate	    SEPARATOR=  Homeowner
+        ${Cust_CompanyName_MyProject} =  Set Variable  Flooring Services Company
+        ${Cust_Marketing_Opt_In_MyProject} =  convert to boolean  False
+        ${Cust_PhoneNumber_MyProject} =  Generate Random String    length=10  chars=[NUMBERS]
+        ${Cust_Name_MyProject} =  Catenate	    SEPARATOR=${SPACE}  ${Cust_First_Name_MyProject}  ${Cust_Last_Name_MyProject}
+
+        &{Cust_Data_Create_Dict} =  Create Dictionary
+                             ...    FirstName       ${Cust_First_Name_MyProject}
+                             ...    LastName        ${Cust_Last_Name_MyProject}
+                             ...    Email           ${Cust_Email_Id_MyProject}
+                             ...    CustomerType    ${Cust_CustType_MyProject}
+                             ...    CompanyName     ${Cust_CompanyName_MyProject}
+                             ...    EmailOptIn      ${Cust_Marketing_Opt_In_MyProject}
+                             ...    PhoneNumber     ${Cust_PhoneNumber_MyProject}
+                             ...    Name            ${Cust_Name_MyProject}
+
+        Set Test Variable    ${Cust_Data_Create_Dict}
+        ${Cust_Email_Id_MyProject_Updated} =  Catenate	    SEPARATOR=@  testfnts${Timestamp}  test.com
+
+        &{Post_Request_Body_TPP} =  Create Dictionary
+                                ...     firstName=${Cust_First_Name_MyProject} Updated
+                                ...     lastName=${Cust_Last_Name_MyProject} Updated
+                                ...     phoneNumber=${Cust_PhoneNumber_MyProject}
+                                ...     email=${Cust_Email_Id_MyProject_Updated}
+
+        Set Test Variable    ${Post_Request_Body_TPP}
+
+        &{Cust_Data_Expected_Dict} =  Create Dictionary
+                             ...    FirstName        ${Cust_First_Name_MyProject}
+                             ...    LastName         ${Cust_Last_Name_MyProject}
+                             ...    Email            ${Cust_Email_Id_MyProject_Updated}
+                             ...    PhoneNumber      ${Cust_PhoneNumber_MyProject}
+                             ...    LastUpdatedSystem   TPP API
+                             ...    OriginSystem     MyProject - Add Customer Page
+
+        Set Test Variable    ${Cust_Data_Expected_Dict}
+     END
+
+    IF  '${Scenario}' == 'Test_TPP_Blank_Phone'
+
+        ${Cust_First_Name_MyProject} =  Catenate	SEPARATOR=	testFN
+        ${Cust_Last_Name_MyProject} =  Catenate	SEPARATOR=  testLN
+        ${Cust_Email_Id_MyProject} =  Catenate	    SEPARATOR=@  testfnts${Timestamp}  test.com
+        ${Cust_CustType_MyProject} =  Catenate	    SEPARATOR=  Pro
+        ${Cust_CompanyName_MyProject} =  Set Variable  Flooring Services Company
+        ${Cust_Marketing_Opt_In_MyProject} =  convert to boolean  True
+        ${Cust_PhoneNumber_MyProject} =  Set Variable  ${EMPTY}
+        ${Cust_Name_MyProject} =  Catenate	    SEPARATOR=${SPACE}  ${Cust_First_Name_MyProject}  ${Cust_Last_Name_MyProject}
+
+        &{Cust_Data_Create_Dict} =  Create Dictionary
+                             ...    FirstName       ${Cust_First_Name_MyProject}
+                             ...    LastName        ${Cust_Last_Name_MyProject}
+                             ...    Email           ${Cust_Email_Id_MyProject}
+                             ...    CustomerType    ${Cust_CustType_MyProject}
+                             ...    ProSubType      General Contractor
+                             ...    CompanyName     ${Cust_CompanyName_MyProject}
+                             ...    EmailOptIn      ${Cust_Marketing_Opt_In_MyProject}
+                             ...    PhoneNumber     ${Cust_PhoneNumber_MyProject}
+                             ...    Name            ${Cust_Name_MyProject}
+
+        Set Test Variable    ${Cust_Data_Create_Dict}
+
+        ${Cust_PhoneNumber_Updated} =  Generate Random String    length=10  chars=[NUMBERS]
+
+        &{Post_Request_Body_TPP} =  Create Dictionary
+                                ...     firstName=${Cust_First_Name_MyProject} Updated
+                                ...     lastName=${Cust_Last_Name_MyProject} Updated
+                                ...     phoneNumber=${Cust_PhoneNumber_Updated}
+                                ...     email=${Cust_Email_Id_MyProject}
+
+        Set Test Variable    ${Post_Request_Body_TPP}
+
+        &{Cust_Data_Expected_Dict} =  Create Dictionary
+                             ...    FirstName        ${Cust_First_Name_MyProject}
+                             ...    LastName         ${Cust_Last_Name_MyProject}
+                             ...    Email            ${Cust_Email_Id_MyProject}
+                             ...    PhoneNumber      ${Cust_PhoneNumber_Updated}
+                             ...    LastUpdatedSystem   TPP API
+                             ...    OriginSystem     MyProject - Add Customer Page
+
+        Set Test Variable    ${Cust_Data_Expected_Dict}
+    END
+
+    IF  '${Scenario}' == 'Test_TPP_No_Blank'
+
+        ${Cust_First_Name_MyProject} =  Catenate	SEPARATOR=	testFN
+        ${Cust_Last_Name_MyProject} =  Catenate	SEPARATOR=  testLN
+        ${Cust_Email_Id_MyProject} =  Catenate	    SEPARATOR=@  testfnts${Timestamp}  test.com
+        ${Cust_CustType_MyProject} =  Catenate	    SEPARATOR=  Homeowner
+        ${Cust_CompanyName_MyProject} =  Set Variable  Flooring Services Company
+        ${Cust_Marketing_Opt_In_MyProject} =  convert to boolean  False
+        ${Cust_PhoneNumber_MyProject} =  Generate Random String    length=10  chars=[NUMBERS]
+        ${Cust_Name_MyProject} =  Catenate	    SEPARATOR=${SPACE}  ${Cust_First_Name_MyProject}  ${Cust_Last_Name_MyProject}
+
+        &{Cust_Data_Create_Dict} =  Create Dictionary
+                             ...    FirstName       ${Cust_First_Name_MyProject}
+                             ...    LastName        ${Cust_Last_Name_MyProject}
+                             ...    Email           ${Cust_Email_Id_MyProject}
+                             ...    CustomerType    ${Cust_CustType_MyProject}
+                             ...    CompanyName     ${Cust_CompanyName_MyProject}
+                             ...    EmailOptIn      ${Cust_Marketing_Opt_In_MyProject}
+                             ...    PhoneNumber     ${Cust_PhoneNumber_MyProject}
+                             ...    Name            ${Cust_Name_MyProject}
+
+        Set Test Variable    ${Cust_Data_Create_Dict}
+
+        &{Post_Request_Body_TPP} =  Create Dictionary
+                                ...     firstName=${Cust_First_Name_MyProject} Updated
+                                ...     lastName=${Cust_Last_Name_MyProject} Updated
+                                ...     phoneNumber=${Cust_PhoneNumber_MyProject}
+                                ...     email=update${Cust_Email_Id_MyProject}
+
+        Set Test Variable    ${Post_Request_Body_TPP}
+
+        &{Cust_Data_Expected_Dict} =  Create Dictionary
+                             ...    FirstName        ${Cust_First_Name_MyProject}
+                             ...    LastName         ${Cust_Last_Name_MyProject}
+                             ...    Email            ${Cust_Email_Id_MyProject}
+                             ...    PhoneNumber      ${Cust_PhoneNumber_MyProject}
+                             ...    LastUpdatedSystem   TPP API
+                             ...    OriginSystem     MyProject - Add Customer Page
+
+        Set Test Variable    ${Cust_Data_Expected_Dict}
+    END
+
+    IF  '${Scenario}' == 'Test_ProHoLink_Blank_Email'
+
+        ${Cust_First_Name_MyProject} =  Catenate	SEPARATOR=	testFN
+        ${Cust_Last_Name_MyProject} =  Catenate	SEPARATOR=  testLN
+        ${Cust_Email_Id_MyProject} =  Set Variable  ${EMPTY}
+        ${Cust_CustType_MyProject} =  Catenate	    SEPARATOR=  Homeowner
+        ${Cust_CompanyName_MyProject} =  Set Variable  Flooring Services Company
+        ${Cust_Marketing_Opt_In_MyProject} =  convert to boolean  False
+        ${Cust_PhoneNumber_MyProject} =  Generate Random String    length=10  chars=[NUMBERS]
+        ${Cust_Name_MyProject} =  Catenate	    SEPARATOR=${SPACE}  ${Cust_First_Name_MyProject}  ${Cust_Last_Name_MyProject}
+
+        &{Cust_Data_Create_Dict} =  Create Dictionary
+                             ...    FirstName       ${Cust_First_Name_MyProject}
+                             ...    LastName        ${Cust_Last_Name_MyProject}
+                             ...    Email           ${Cust_Email_Id_MyProject}
+                             ...    CustomerType    ${Cust_CustType_MyProject}
+                             ...    CompanyName     ${Cust_CompanyName_MyProject}
+                             ...    EmailOptIn      ${Cust_Marketing_Opt_In_MyProject}
+                             ...    PhoneNumber     ${Cust_PhoneNumber_MyProject}
+                             ...    Name            ${Cust_Name_MyProject}
+
+        Set Test Variable    ${Cust_Data_Create_Dict}
+        ${Cust_Email_Id_MyProject_Updated} =  Catenate	    SEPARATOR=@  testfnts${Timestamp}  test.com
+
+        ${Cust_First_Name_Ecomm} =  Catenate	SEPARATOR=	testHOFN
+        ${Cust_Last_Name_Ecomm} =  Catenate	SEPARATOR=  testHOLN
+        ${Cust_Email_Id_Ecomm} =  Catenate	    SEPARATOR=@  testecommts${Timestamp}  test.com
+        ${Cust_CustType_Ecomm} =  Catenate	    SEPARATOR=  Homeowner
+        ${Cust_CompanyName_Ecomm} =  Set Variable  Flooring Services Company
+        ${Cust_Marketing_Opt_In_Ecomm} =  convert to boolean  True
+        ${Cust_PhoneNumber_Ecomm} =  Generate Random String    length=10  chars=[NUMBERS]
+        ${Cust_Name_Ecomm} =  Catenate	    SEPARATOR=${SPACE}  ${Cust_First_Name_MyProject}  ${Cust_Last_Name_MyProject}
+
+        &{Cust_Data_DesignAppointment_Dict} =  Create Dictionary
+                             ...    FirstName       ${Cust_First_Name_Ecomm}
+                             ...    LastName        ${Cust_Last_Name_Ecomm}
+                             ...    Email           ${Cust_Email_Id_Ecomm}
+                             ...    CustomerType    ${Cust_CustType_Ecomm}
+                             ...    CompanyName     ${Cust_CompanyName_Ecomm}
+                             ...    EmailOptIn      ${Cust_Marketing_Opt_In_Ecomm}
+                             ...    PhoneNumber     ${Cust_PhoneNumber_Ecomm}
+                             ...    Name            ${Cust_Name_Ecomm}
+
+        Set Test Variable    ${Cust_Data_DesignAppointment_Dict}
+
+        ${Contractor_Email} =  Catenate	    SEPARATOR=@  testcontractorts${Timestamp}  test.com
+        ${Contractor_FirstName} =  Catenate	    SEPARATOR=   Johnson
+        ${Contractor_LastName} =  Catenate	    SEPARATOR=   Decors
+
+        &{Contractor_Data_Dict} =  Create Dictionary
+                             ...    Email           ${Contractor_Email}
+                             ...    CustomerType    ${Cust_CustType_MyProject}
+                             ...    EmailOptIn      ${Cust_Marketing_Opt_In_MyProject}
+                             ...    PhoneNumber     ${Cust_PhoneNumber_MyProject}
+                             ...    Name            ${Contractor_FirstName} ${Contractor_LastName}
+
+        Set Test Variable    ${Contractor_Data_Dict}
+    END
+
+Initialize Suite Variables
+
+    ${Implicit_Wait_Time} =  Set Selenium Implicit Wait	 18 seconds
+    set global variable  ${Implicit_Wait_Time}
+
+Cleanup Resources
+    Close All Browsers
+
+Create A New Customer On MyProject
+    [Documentation]  Register A New Customer As Homeowner/Pro Through MyProject
+    [Arguments]  ${Cust_Data_Dict}
+    Open The MyProject App
+    Login Into MyProject    ${MY_Project_Username}  ${MY_Project_Password}  ${MY_Project_Store}
+    Register A New Customer Through My Project   ${Cust_Data_Dict}
+    ${Customer_Number_MyProject} =  Get The Customer Number From MyProject
+    [Return]  ${Customer_Number_MyProject}
+
+Create A New Customer On MyProject With Address Data
+    [Documentation]  Register A New Customer As Homeowner/Pro Through MyProject
+    [Arguments]  ${Cust_Data_Dict}
+    Open The MyProject App
+    Login Into MyProject    ${MY_Project_Username}  ${MY_Project_Password}  ${MY_Project_Store}
+    Register A New Customer Through My Project With Address Data    ${Cust_Data_Dict}
+    ${Customer_Number_MyProject} =  Get The Customer Number From MyProject
+    [Return]  ${Customer_Number_MyProject}

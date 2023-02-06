@@ -36,7 +36,7 @@ TC1: Verify Trusted System For MyProject
     [Documentation]  Verify Trusted System Validations For MyProject
     [Tags]    test_trustedsystem_myproject  Regression_Customer_Update
 
-    Initialize Test Data  Test_MyProject
+    Initialize Test Data  Test_MyProject_Pro
     Open The Staging Ecomm
     Register A Customer From Account Registration Page  ${Cust_Data_Create_Dict}
     Logout From Ecomm
@@ -52,7 +52,7 @@ TC2: Verify Trusted System For Ecomm Account Page Update
     [Documentation]  Verify Trusted System Validations For Ecomm Account Page Update
     [Tags]  test_trustedsystem_webaccountupdate
 
-    Initialize Test Data  Test_WebAccountUpdate
+    Initialize Test Data  Test_WebAccountUpdate_HO
     Open The Staging Ecomm
     Register A Customer From Account Registration Page  ${Cust_Data_Create_Dict}
     Sleep    30 seconds
@@ -71,7 +71,7 @@ TC3: Verify Trusted System For Web Guest Checkout
     [Documentation]  Verify Trusted System Validations For Web Guest Checkout
     [Tags]  test_trustedsystem_webguestcheckout
 
-    Initialize Test Data  Web_Checkout
+    Initialize Test Data  Test_Web_Checkout_Pro
     Open The Staging Ecomm
     Register A Customer From Account Registration Page  ${Cust_Data_Create_Dict}
     Logout From Ecomm
@@ -92,7 +92,7 @@ TC4: Verify Trusted System For Web Authenticated Checkout
     ...  Validate in CRM/SF only email optin flag,First name and contact number should update and none of the existing data should be updated.
     [Tags]  test_trustedsystem_webauthcheckout
 
-    Initialize Test Data  Web_Auth_Checkout
+    Initialize Test Data  Test_Web_Auth_Checkout_Pro
     Open The Staging Ecomm
     Register A Customer From Account Registration Page  ${Cust_Data_Create_Dict}
     #${Customer_Number_Pro} =  Get The Customer Number From Account Overview Page
@@ -113,7 +113,7 @@ TC5: Verify Trusted System For Website Design Scheduler
     ...   create a design appointment with  email id  and same phone number from SF. Update Pro subtype and company name  to different values from values on contact.
     ...  Validate in CRM/SF email, pro subtype and company should be updated.
     [Tags]  test_trustedsystem_design
-    Initialize Test Data  Web_Design_Scheduler
+    Initialize Test Data  Test_Web_Design_Scheduler_Pro
     ${Customer_Number_Pro} =    Create A New Customer On MyProject   ${Cust_Data_Create_Dict}
     Open The Staging Ecomm
     Update Customer Data And Schedule Appointment In Ecomm Design Appointment    ${Cust_Data_Update_Dict}
@@ -156,7 +156,7 @@ TC8: Verify Trusted System For Ecomm Account Page Update For A Homeowner
     [Documentation]  Verify Trusted System Validations For Ecomm Account Page Update For A Ho
     [Tags]  test_trustedsystem_webaccountupdate_ho
 
-    Initialize Test Data  Test_WebAccountUpdate
+    Initialize Test Data  Test_WebAccountUpdate_HO
     Open The Staging Ecomm
     Register A Customer From Account Registration Page  ${Cust_Data_Create_Dict}
     Sleep    30 seconds
@@ -435,7 +435,7 @@ Initialize Test Data
 
         Set Test Variable    ${Cust_Data_Expected_Dict}
     END
-    IF  '${Scenario}' == 'Test_MyProject'
+    IF  '${Scenario}' == 'Test_MyProject_Pro'
         ${Cust_First_Name} =  Catenate	SEPARATOR=	testProFN
         ${Cust_Last_Name} =  Catenate	SEPARATOR=  testProLN
         ${Cust_Email_Id} =  Catenate	    SEPARATOR=@  testprots${Timestamp}  test.com
@@ -664,7 +664,7 @@ Initialize Test Data
         Set Test Variable    ${Cust_Data_Expected_Dict}
     END
 
-    IF  '${Scenario}' == 'Test_WebAccountUpdate'
+    IF  '${Scenario}' == 'Test_WebAccountUpdate_HO'
         ${Cust_First_Name} =  Catenate	SEPARATOR=	testFN
         ${Cust_Last_Name} =  Catenate	SEPARATOR=  testLN
         ${Cust_Email_Id} =  Catenate	    SEPARATOR=@  testfnts${Timestamp}  test.com
@@ -716,7 +716,7 @@ Initialize Test Data
         Set Test Variable    ${Cust_Data_Update_Dict}
     END
 
-    IF  '${Scenario}' == 'Web_Checkout'
+    IF  '${Scenario}' == 'Test_Web_Checkout_Pro'
         ${Cust_First_Name} =  Catenate	SEPARATOR=	testFN
         ${Cust_Last_Name} =  Catenate	SEPARATOR=  testLN
         ${Cust_Email_Id} =  Catenate	    SEPARATOR=@  testfnts${Timestamp}  test.com
@@ -783,7 +783,7 @@ Initialize Test Data
         Set Test Variable    ${Cust_Update_Body_SF}
     END
 
-    IF  '${Scenario}' == 'Web_Auth_Checkout'
+    IF  '${Scenario}' == 'Test_Web_Auth_Checkout_Pro'
         ${Cust_First_Name} =  Catenate	SEPARATOR=	testFN
         ${Cust_Last_Name} =  Catenate	SEPARATOR=  testLN
         ${Cust_Email_Id} =  Catenate	    SEPARATOR=@  testfnts${Timestamp}  test.com
@@ -840,7 +840,7 @@ Initialize Test Data
         Set Test Variable    ${Cust_Update_Body_SF}
     END
 
-    IF  '${Scenario}' == 'Web_Design_Scheduler'
+    IF  '${Scenario}' == 'Test_Web_Design_Scheduler_Pro'
         ${Cust_First_Name_MyProject} =  Catenate	SEPARATOR=	testProFN
         ${Cust_Last_Name_MyProject} =  Catenate	SEPARATOR=  testProLN
         ${Cust_Email_Id_MyProject} =  Set Variable  ${EMPTY}

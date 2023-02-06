@@ -53,6 +53,9 @@ Enter Customer PhoneNumber
 Click Email OptIn For The Customer
     Select Checkbox    ${Catalog_Email_OptIn_Checkbox}
 
+Uncheck Email OptIn For The Customer
+    Unselect Checkbox    ${Catalog_Email_OptIn_Checkbox}
+
 Click Request Catalog Button
     ${Request_Catalog}    Get WebElement    ${Request_Catalog_Button}
     Execute Javascript    arguments[0].click();     ARGUMENTS    ${Request_Catalog}

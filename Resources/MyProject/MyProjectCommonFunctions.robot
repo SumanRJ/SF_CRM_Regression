@@ -88,9 +88,43 @@ Register A New Customer Through My Project
          Input Company Name     ${Customer_Data_Dict['CompanyName']}
     END
     Capture Page Screenshot     MyProject_Customer_Details.png
+
     Click Create Customer On The Add New Customer
     Sleep    5 seconds
 
+Register A New Customer Through My Project With Address Data
+    [Arguments]  ${Customer_Data_Dict}
+    Verify MyProject Welcome Screen
+    Click on the Search Customers, Quotes, Projects button
+    Click Create New Customer Button
+    Input First Name    ${Customer_Data_Dict['FirstName']}
+    Input Last Name    ${Customer_Data_Dict['LastName']}
+    Input Phone Number    ${Customer_Data_Dict['PhoneNumber']}
+    Input Email Address    ${Customer_Data_Dict['Email']}
+    IF    '${Customer_Data_Dict['EmailOptIn']}' == 'True'
+        Select Email Opt In
+    ELSE
+        UnSelect Email Opt In
+    END
+    IF    '${Customer_Data_Dict['CustomerType']}' == 'Homeowner'
+         Click Customer Type Drop Down
+         Click Custmer Type Homeowner
+         Input Company Name     ${Customer_Data_Dict['CompanyName']}
+    END
+    IF    '${Customer_Data_Dict['CustomerType']}' == 'Pro'
+         Click Customer Type Drop Down
+         Click Customer Type Pro
+         Select Customer Pro SubType   ${Customer_Data_Dict['ProSubType']}
+         Input Company Name     ${Customer_Data_Dict['CompanyName']}
+    END
+    Capture Page Screenshot     MyProject_Customer_Details.png
+    Click On The Additional Information To Enter Address Data
+    Enter MyProject Customer Address Line 1 Info  ${Customer_Data_Dict['Address1']}
+    Enter MyProject Customer City  ${Customer_Data_Dict['City']}
+    Enter MyProject Customer State  ${Customer_Data_Dict['State']}
+    Enter MyProject Customer Zipcode  ${Customer_Data_Dict['Zipcode']}
+    Click Create Customer On The Add New Customer
+    Sleep    5 seconds
 
 Update The Customer On MyProject
     [Arguments]  ${Customer_Number}  ${Customer_Data_Dict}

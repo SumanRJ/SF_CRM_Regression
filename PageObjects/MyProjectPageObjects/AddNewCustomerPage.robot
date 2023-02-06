@@ -96,3 +96,42 @@ Click Save And Submit Button
 
     Click Element    (//ion-button[contains(text(),'Save & Update')])[1]
     Sleep    3
+
+Click On The Additional Information To Enter Address Data
+
+    #Click Element    (//p[contains(text(),'Additional Information')])[1]
+    #Sleep    10
+    #Execute JavaScript    window.scrollTo(0, document.body.scrollHeight)
+
+    ${Additional_Element_Label}    Get WebElement    (//p[contains(text(),'Additional Information')])[1]
+    Execute Javascript    arguments[0].click();     ARGUMENTS    ${Additional_Element_Label}
+
+
+Enter MyProject Customer Address Line 1 Info 
+    [Arguments]  ${Address1}
+    Sleep    3
+    #Click Element    name=addressLine1
+   #Input Text    name=addressLine1    ${Address1}
+    ${Address1_Input}    Get WebElement    name=addressLine1
+    Execute Javascript    arguments[0].value = "${Address1}";     ARGUMENTS    ${Address1_Input}
+
+Enter MyProject Customer City  
+    [Arguments]  ${City}
+    Sleep    3
+    #Input Text    name=city    ${City}
+    ${City_Input}    Get WebElement    name=city
+    Execute Javascript    arguments[0].value = "${City}";     ARGUMENTS    ${City_Input}
+
+Enter MyProject Customer State  
+    [Arguments]  ${State}
+    Sleep    3
+    #Input Text    name=provStateCode    ${State}
+    ${State_Input}    Get WebElement    name=provStateCode
+    Execute Javascript    arguments[0].value = "${State}";     ARGUMENTS    ${State_Input}
+
+Enter MyProject Customer Zipcode  
+    [Arguments]  ${Zipcode}
+    #Input Text    name=postalZipCode    ${Zipcode}
+    Sleep    3
+    ${Zipcode_Input}    Get WebElement    name=postalZipCode
+    Execute Javascript    arguments[0].value = "${Zipcode}";     ARGUMENTS    ${Zipcode_Input}

@@ -226,7 +226,11 @@ Register A Customer In Ecomm Through Catalog Request As Homeowner
    CatalogPage.Enter Customer Zipcode     ${Customer_Data_Dict['Zipcode']}
    CatalogPage.Enter Customer Email       ${Customer_Data_Dict['Email']}
    CatalogPage.Enter Customer PhoneNumber  ${Customer_Data_Dict['PhoneNumber']}
-   CatalogPage.Click Email OptIn For The Customer
+   IF    '${Customer_Data_Dict['EmailOptIn']}' == 'True'
+       CatalogPage.Click Email OptIn For The Customer
+   ELSE
+       CatalogPage.Uncheck Email OptIn For The Customer
+   END
    CatalogPage.Click Request Catalog Button
    CatalogPage.Verify Registration Successfull
-   Sleep    30 seconds
+   Sleep    15 seconds

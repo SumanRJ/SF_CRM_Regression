@@ -126,6 +126,19 @@ Validate The Customer Contact Details Created Through Catalog Request In Ecomm I
     Verify Customer Primary Store Number Value From Response And Verify The Value Matches With    ${Customer_AssignedStore_CRM}
     Verify Customer PhoneNumber From Response Matches With  ${Cust_PhoneNumber_Ecomm}
 
+Validate The Customer Contact Details Updated Through Catalog Request In Ecomm In Salesforce Through API's
+    [Documentation]    The Customer Details Updated For The Customer In The Ecomm Through Catalog Request Are Verified In SF For The Customer Number Passed
+    [Arguments]    ${Customer_Number}  ${Customer_Data_Dict}
+    Get The Salesforce Authorization Token
+    Make A Get Request To The Salesforce Contact API For The Ecomm Customer And Verify The Response     ${Customer_Number}
+    Verify Customer Name From Response Matches With The Name  ${Customer_Data_Dict['FirstName']} ${Customer_Data_Dict['LastName']}
+    Verify Customer Email From Response And Verify Value Matches With    ${Customer_Data_Dict['Email']}
+    Verify Customer Type From Response And Verify Value Matches With   ${Customer_Data_Dict['CustomerType']}
+    Verify Customer Origin System From Response And Verify Value Matches With      ${Customer_Data_Dict['OriginSystem']}
+    Verify Customer Marketing Email Opt In Value From Response And Verify The Value Matches With  ${Customer_Number}    ${Customer_Data_Dict['EmailOptIn']}
+    Verify Customer Last System Updated From Response And Verify Value Matches With    ${Customer_Data_Dict['LastUpdatedSystem']}
+    Verify Customer PhoneNumber From Response Matches With  ${Customer_Data_Dict['PhoneNumber']}
+
 Validate The Customer Contact Details Created In MyProject In Salesforce Through API's
     [Documentation]    The Customer Details Created For The Customer In MyProject Are Verified In SF For The Customer Number Passed
     [Arguments]    ${Customer_Number}
@@ -173,6 +186,16 @@ Validate The Contact Created Through Third Party Pickup In SF
     Verify Contact Lead Flag From The Response And Verify The Value Matches With   False
     Verify Contact Lead Source From The Response And Verify The Value Matches With   None
     Verify Contact Lead Stage From The Response And Verify The Value Matches With   	N/A
+
+Validate The Contact Updated Through Third Party Pickup In SF
+    [Arguments]  ${Customer_Number}     ${Cust_Data_Dict}
+    Get The Salesforce Authorization Token
+    Make A Get Request To The Salesforce Contact API For The TPP Customer And Verify The Response    ${Customer_Number}
+    Verify Customer Name From Response Matches With The Name  ${Cust_Data_Dict['FirstName']} ${Cust_Data_Dict['LastName']}
+    Verify Customer Email From Response And Verify Value Matches With    ${Cust_Data_Dict['Email']}
+    Verify Customer PhoneNumber From Response Matches With  ${Cust_Data_Dict['PhoneNumber']}
+    Verify Customer Origin System From Response And Verify Value Matches With    ${Cust_Data_Dict['OriginSystem']}
+    Verify Customer Last System Updated From Response And Verify Value Matches With    ${Cust_Data_Dict['LastUpdatedSystem']}
 
 Validate The Customer Contact Details In SF For The Customer Created In Ecomm And Enrolled In PPR
     [Arguments]  ${Customer_Number}  ${Cust_Data_Dict}
@@ -380,15 +403,15 @@ Make A Get Request To The Salesforce Contact API To Validate The Contractor Crea
 Send A Post Request For Third Party Pickup
     [Arguments]     ${URL}  ${Headers}  ${Body}
     ${Post_Response_TPP} =  POST    url=${URL}  headers=${Headers}  json=${Body}
-    Status Should Be  201     ${Post_Response_TPP}
-    Log  ${Post_Response_TPP.json()['Email']}
+    Run Keyword And Continue On Failure    Status Should Be  201     ${Post_Response_TPP}
+    #Log  ${Post_Response_TPP.json()['Email']}
     [Return]    ${Post_Response_TPP}
 
 Make A Get Request To The Salesforce Contact API For The TPP Customer And Verify The Response
     [Documentation]    Sends A Get Request To The SalesForce Query URL By Passing A Contact Query For TPP Customer And Verifies Response Is Successfull
     [Arguments]    ${Customer_Number}
     #${SF_Query_URL} =  set variable            https://flooranddecor--devint.my.salesforce.com/services/data/v50.0/query/
-    ${SF_Contact_Query} =  CATENATE  SEPARATOR=+  q=SELECT  Name,  Email,  Phone,  Customer_Type__c,  Origin_System__c,  Company_Name__c,  Lead__c,  LeadSource,  Contact_Lead_Stage__c  FROM  Contact  WHERE  CUSTOMERNUMBER__c='${Customer_Number}'
+    ${SF_Contact_Query} =  CATENATE  SEPARATOR=+  q=SELECT  Name,  Email,  Phone,  Customer_Type__c,  Origin_System__c,  Company_Name__c,  Lead__c,  Last_System_Updated__c,  LeadSource,  Contact_Lead_Stage__c  FROM  Contact  WHERE  CUSTOMERNUMBER__c='${Customer_Number}'
     ${GET_SF_Contact_Response} =  Get  url=${SF_Query_URL}  params=${SF_Contact_Query}  headers=${SF_Authorization_Header}  expected_status=any
     Status Should Be    200    ${GET_SF_Contact_Response}
     set suite variable  ${GET_SF_Contact_Response}
