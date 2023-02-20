@@ -209,7 +209,10 @@ Validate The Customer Data In CRM After The Customer Is Updated In Ecomm Billing
     Verify Email From The Response Matches With The Value    ${Customer_Data_Dict['Email']}
     Verify Customer PhoneNumber From CRM Response Matches With The Value    ${Customer_Data_Dict['PhoneNumber']}
     Verify CustomerType From The Response Matches With The Value    ${Customer_Data_Dict['CustomerType']}
-    Verify Customer EmailMarketingOptIn Value From The Response Matches With The Value    ${Cust_Marketing_Opt_In_Updated}
+    Verify Customer EmailMarketingOptIn Value From The Response Matches With The Value    ${Customer_Data_Dict['EmailOptIn']}
+    Verify Customer Address1 Value From The CRM Response Matches With The Value    ${Customer_Data_Dict['Address1']}
+    Verify Customer OriginSystem Value From The Response Matches With The value    ${Customer_Data_Dict['OriginSystem']}
+    Verify Customer LastUpdatedSystem Value From The Response Matches With The Values Website - Billing Or POS Central
 
 Validate The Customer Data In CRM After The Customer Is Updated In CtoConnect
     [Arguments]  ${Customer_Data_Expected_Dict}

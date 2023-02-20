@@ -73,6 +73,11 @@ Verify Customer LastUpdatedSystem Value From The Response Matches With The value
     set suite variable  ${Customer_lastUpdatedSystem_CRM}
     RUN KEYWORD AND CONTINUE ON FAILURE  should be true  '${Customer_lastUpdatedSystem_CRM}' == '${Customer_LastUpdatedSystem}'
 
+Verify Customer LastUpdatedSystem Value From The Response Matches With The Values Website - Billing Or POS Central
+    [Documentation]    Checks If The Customer LastUpdatedSystem Value Matches With The Customer LastUpdatedSystem Value In CRM
+    ${Customer_lastUpdatedSystem_CRM} =  set variable  ${Customer_Response.json()[0]['lastUpdatedSystem']}
+    set suite variable  ${Customer_lastUpdatedSystem_CRM}
+    RUN KEYWORD AND CONTINUE ON FAILURE  Should Contain Any    ${Customer_lastUpdatedSystem_CRM}  Website - Billing Page  POS Central
 
 Verify Customer ProSubType Value From The Response Is Null
     [Documentation]    Verify Pro SubType Is Null When No ProSubType Is Given In OriginSystem
@@ -145,6 +150,12 @@ Verify Customer PhoneNumber From CRM Response Matches With The Value
     ${PhoneNumber_LastFour_Expected} =	Get Substring	${Customer_PhoneNumber}	 -4
 
     run keyword and continue on failure  Should Be Equal As Strings  ${PhoneNumber_LastFour_CRM}  ${PhoneNumber_LastFour_Expected}
+
+Verify Customer Address1 Value From The CRM Response Matches With The Value
+    [Arguments]  ${Address1}
+    ${Customer_Address1_CRM} =  set variable  ${Customer_Response.json()[0]['addresses'][0]['addressLine1']}
+    log  ${Customer_Address1_CRM}
+    run keyword and continue on failure  Should Be Equal As Strings  ${Customer_Address1_CRM}  ${Address1}  ignore_case=True
 
 Verify Customer PPRMarketingOptIn Value From The Response Matches With The Value
     [Arguments]  ${PPR_OptIn_Flag}

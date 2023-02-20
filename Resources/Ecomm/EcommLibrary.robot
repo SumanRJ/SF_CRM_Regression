@@ -7,6 +7,7 @@ Resource        ../../PageObjects/EcommPageObjects/LoginPage.robot
 Resource        ../../PageObjects/EcommPageObjects/CatalogPage.robot
 
 *** Variables ***
+${ECOMM_URL_WITHOUT_CREDS}                      https://staging-web-flooranddecor.demandware.net/on/demandware.store/Sites-floor-decor-Site/default/Home-Show
 
 
 *** Keywords ***
@@ -16,7 +17,8 @@ Open The Staging Ecomm
     #Add Sign In Details On The PopUp
     Click Accept Cookies On The Ecomm Site
     #Close The Catalog Popup
-
+    Go To    ${ECOMM_URL_WITHOUT_CREDS}
+    Sleep    5 seconds
 
 Register A Customer As
     [Arguments]  ${Cust_Type}

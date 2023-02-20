@@ -220,7 +220,10 @@ Validate The Customer Data In SF After The Customer Is Updated In Ecomm Billing 
     Verify Customer Email From Response And Verify Value Matches With    ${Cust_Data_Dict['Email']}
     Verify Customer PhoneNumber From Response Matches With  ${Cust_Data_Dict['PhoneNumber']}
     Verify Customer Type From Response And Verify Value Matches With    ${Cust_Data_Dict['CustomerType']}
-    Verify Customer Marketing Email Opt In Value From Response And Verify The Value Matches With  ${Customer_Number}    ${Cust_Marketing_Opt_In_Updated}
+    Verify Customer Marketing Email Opt In Value From Response And Verify The Value Matches With  ${Customer_Number}    ${Cust_Data_Dict['EmailOptIn']}
+    Verify Customer Address1 Value From Response Matches With The Value  ${Cust_Data_Dict['Address1']}
+    Verify Customer Origin System From Response And Verify Value Matches With    ${Cust_Data_Dict['OriginSystem']}
+    Verify Customer Last System Updated From Response And Verify Value Matches With Website Billing Or POS Central
 
 Validate The Customer Data In SF After The Customer Is Updated In CtoConnect
     [Arguments]  ${Customer_Number}  ${Cust_Data_Expected_Dict}
@@ -324,7 +327,7 @@ Make A Get Request To The Salesforce Contact API For The Ecomm Customer And Veri
     [Documentation]    Sends A Get Request To The SalesForce Query URL By Passing A Contact Query And Verifies Response Is Successfull
     [Arguments]    ${Customer_Number}
     #${SF_Query_URL} =  set variable            https://flooranddecor--devint.my.salesforce.com/services/data/v50.0/query/
-    ${SF_Contact_Query} =  CATENATE  SEPARATOR=+  q=SELECT  Name,  Email,  Phone,  Customer_Type__c,  Company_Name_Migration__c,  Company_Name__c,  Primary_Store_Number__c,  Preferred_Store_Number__c,  PRO__c,  ecommID__c,  Last_System_Updated__c,  Origin_System__c,  Type_of_Pro__c,  Lead__c,  Contact_Lead_Stage__c,  LeadSource  FROM  Contact  WHERE  CUSTOMERNUMBER__c='${Customer_Number}'
+    ${SF_Contact_Query} =  CATENATE  SEPARATOR=+  q=SELECT  Name,  Email,  Phone,  Customer_Type__c,  Company_Name_Migration__c,  Company_Name__c,  Primary_Store_Number__c,  Preferred_Store_Number__c,  PRO__c,  ecommID__c,  Last_System_Updated__c,  Origin_System__c,  Type_of_Pro__c,  Lead__c,  Contact_Lead_Stage__c,  LeadSource,  Mailing_Address_1__c,  Lowercase_State__c  FROM  Contact  WHERE  CUSTOMERNUMBER__c='${Customer_Number}'
     ${GET_SF_Contact_Response} =  Get  url=${SF_Query_URL}  params=${SF_Contact_Query}  headers=${SF_Authorization_Header}  expected_status=any
     Status Should Be    200    ${GET_SF_Contact_Response}
     set suite variable  ${GET_SF_Contact_Response}

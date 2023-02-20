@@ -34,9 +34,13 @@ Verify Customer Registration As Homeowner In Cto Connect
     [Tags]    test_homeowner  C_To_Connect
 
     Initialize Test Data Homeowner
-    Register A Customer On Cto Connect As  "Homeowner"
-    Login Into Ecomm    ${Cust_Email_Id_CtoConnect}    ${Cust_Password_CtoConnect}
+    #Open The Staging Ecomm
+    #Register A Customer On Cto Connect As  "Homeowner"
+    #Login Into Ecomm    ${Cust_Email_Id_CtoConnect}    ${Cust_Password_CtoConnect}
     #${Customer_Number_CtoConnect} =  Get The Customer Number From Account Overview Page
+    #Open Cto Connect App
+    Register Or Update A Customer On Cto Connect    ${Cust_Data_Create_Dict}
+    Sleep    30 seconds
     Get The Home Store Of The Customer
     Logout From Ecomm
     Make A Get Request To ES CRM API TO Get Contact Details By Email    ${Cust_Email_Id_CtoConnect}
@@ -93,7 +97,20 @@ Initialize Test Data Homeowner
     set suite variable  ${Cust_CompanyName}
     Set Suite Variable  ${Cust_PhoneNumber_CtoConnect}
     Set Suite Variable  ${Cust_OriginSystem_CtoConnect} 
-    
+
+    &{Cust_Data_Create_Dict} =  Create Dictionary
+                             ...    FirstName       ${Cust_First_Name_CtoConnect}
+                             ...    LastName        ${Cust_Last_Name_CtoConnect}
+                             ...    Email           ${Cust_Email_Id_CtoConnect}
+                             ...    CustomerType    ${Cust_CustType_CtoConnect}
+                             ...    EmailOptIn      ${Cust_Marketing_Opt_In_CtoConnect}
+                             ...    PhoneNumber     ${Cust_PhoneNumber_CtoConnect}
+                             ...    Name            ${Cust_Name_CtoConnect}
+                             ...    Password        ${Cust_Password_CtoConnect}
+                             ...    IsPro           ${Cust_Is_Pro_CtoConnect}
+
+    Set Test Variable    ${Cust_Data_Create_Dict}
+
     
 
 Initialize Test Data Pro

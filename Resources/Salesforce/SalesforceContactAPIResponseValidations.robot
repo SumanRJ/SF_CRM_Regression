@@ -106,6 +106,14 @@ Verify Customer Last System Updated From Response And Verify Value Matches With
     #run keyword and continue on failure  SHOULD BE TRUE  '${Customer_LastUpdatedSystem_SF}' == '${Customer_LastUpdatedSystem_CRM}'
     run keyword and continue on failure  SHOULD BE TRUE  '${Customer_LastUpdatedSystem_SF}' == '${Customer_LastUpdatedSystem_Expected}'
 
+Verify Customer Last System Updated From Response And Verify Value Matches With Website Billing Or POS Central
+    [Documentation]    Verifies The Customer LastUpdatedSystem From SF Contact Details Matches With LastUpdatedSystem In CRM
+
+    ${Customer_LastUpdatedSystem_SF} =  set variable  ${GET_SF_Contact_Response.json()['records'][0]["Last_System_Updated__c"]}
+    log  ${Customer_LastUpdatedSystem_SF}
+    #run keyword and continue on failure  SHOULD BE TRUE  '${Customer_LastUpdatedSystem_SF}' == '${Customer_LastUpdatedSystem_CRM}'
+    run keyword and continue on failure  SHOULD Contain Any  ${Customer_LastUpdatedSystem_SF}  POS Central   Website - Billing Page
+
 Verify Customer ProSubType From Response And Verify Value Is Null
     [Documentation]    Verifies The Customer ProSubType Is Unknown When Not Set
 
@@ -208,3 +216,10 @@ Verify Contact Lead Stage From The Response And Verify The Value Matches With
     log  ${Contact_LeadStage_SF}
     #run keyword and continue on failure  SHOULD BE TRUE  ${Contact_LeadSource_SF} == ${Lead_Flag}
     Run Keyword And Continue On Failure  Should Be Equal As Strings  ${Contact_LeadStage_SF}  ${Lead_Stage}  ignore_case=True
+
+Verify Customer Address1 Value From Response Matches With The Value
+    [Arguments]  ${Address1}
+    ${Contact_Address1_SF} =  set variable  ${GET_SF_Contact_Response.json()['records'][0]["Mailing_Address_1__c"]}
+    log  ${Contact_Address1_SF}
+    #run keyword and continue on failure  SHOULD BE TRUE  ${Contact_LeadSource_SF} == ${Lead_Flag}
+    Run Keyword And Continue On Failure  Should Be Equal As Strings  ${Contact_Address1_SF}  ${Address1}  ignore_case=True
