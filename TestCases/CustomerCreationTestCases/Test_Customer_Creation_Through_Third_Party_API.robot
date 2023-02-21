@@ -14,7 +14,7 @@ ${TPP_URL}          https://flooranddecor--devint.sandbox.my.salesforce.com/serv
 
 Verify Customer Creation Through Third Party PickUp
     [Documentation]  Verify A Customer Is Created Through Third Party Pickup API And Validated In CRM And SF
-    [Tags]  Regression_Customer_Creation
+    [Tags]  Regression_Customer_Creation  Smoke_Suite
 
     Initialize Post Data For Third Party Pickup
     ${SF_Authorization_Header} =    Get The Salesforce Authorization Token

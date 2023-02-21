@@ -31,7 +31,7 @@ ${ECOMM_URL_WITHOUT_CREDS}                     https://staging-web-flooranddecor
 *** Test Cases ***
 Verify Customer Registration As Homeowner In Cto Connect
     [Documentation]  Register a new customer as homeowner and verify the details in CRM and Salesforce Through API's
-    [Tags]    test_homeowner  C_To_Connect
+    [Tags]    test_homeowner  C_To_Connect  Smoke_Suite
 
     Initialize Test Data Homeowner
     #Open The Staging Ecomm
@@ -52,15 +52,20 @@ Verify Customer Registration As Homeowner In Cto Connect
 
 Verify Customer Registration As Pro In Cto Connect
     [Documentation]  Register a new customer as Pro and verify the details in CRM and Salesforce Through API's
-    [Tags]    test_pro  C_To_Connect
+    [Tags]    test_pro  C_To_Connect  Smoke_Suite
     
     Initialize Test Data Pro
-    Register A Customer On Cto Connect As  "Pro"
-#    Login Into Ecomm    ${Cust_Email_Id_CtoConnect}    ${Cust_Password_CtoConnect}
-    ${Customer_Number_CtoConnect} =  Get The Customer Number From Account Overview Page
+    #Register A Customer On Cto Connect As  "Pro"
+    #Login Into Ecomm    ${Cust_Email_Id_CtoConnect}    ${Cust_Password_CtoConnect}
+    #${Customer_Number_CtoConnect} =  Get The Customer Number From Account Overview Page
+    Register Or Update A Customer On Cto Connect    ${Cust_Data_Create_Dict}
+    Sleep    15 seconds
     Get The Home Store Of The Customer
     Logout From Ecomm
-    Make A Get Request To The ES CRM API To Get The Customer Contact Details    ${Customer_Number_CtoConnect}
+    #Make A Get Request To The ES CRM API To Get The Customer Contact Details    ${Customer_Number_CtoConnect}
+    Make A Get Request To ES CRM API TO Get Contact Details By Email    ${Cust_Email_Id_CtoConnect}
+    ${Customer_Number_CtoConnect} =  Get The Customer Number Of The Customer From The Response
+
     Verify The Customer Contact Details In CRM Matches With Values Created In Cto Connect    ${Customer_Number_CtoConnect}
     Validate The Customer Contact Details Created In CtoConnect In Salesforce Through API's    ${Customer_Number_CtoConnect}
     Delete The Customer From Salesforce Through API    ${Customer_Number_CtoConnect}
@@ -139,7 +144,20 @@ Initialize Test Data Pro
     set suite variable  ${Cust_Name_CtoConnect}
     set suite variable  ${Cust_CompanyName}
     Set Suite Variable  ${Cust_PhoneNumber_CtoConnect}
-    Set Suite Variable  ${Cust_OriginSystem_CtoConnect} 
+    Set Suite Variable  ${Cust_OriginSystem_CtoConnect}
+
+    &{Cust_Data_Create_Dict} =  Create Dictionary
+                             ...    FirstName       ${Cust_First_Name_CtoConnect}
+                             ...    LastName        ${Cust_Last_Name_CtoConnect}
+                             ...    Email           ${Cust_Email_Id_CtoConnect}
+                             ...    CustomerType    ${Cust_CustType_CtoConnect}
+                             ...    EmailOptIn      ${Cust_Marketing_Opt_In_CtoConnect}
+                             ...    PhoneNumber     ${Cust_PhoneNumber_CtoConnect}
+                             ...    Name            ${Cust_Name_CtoConnect}
+                             ...    Password        ${Cust_Password_CtoConnect}
+                             ...    IsPro           ${Cust_Is_Pro_CtoConnect}
+
+    Set Test Variable    ${Cust_Data_Create_Dict}
     
 
 Cleanup Resources

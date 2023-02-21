@@ -119,7 +119,7 @@ Verify Customer ProSubType From Response And Verify Value Is Null
 
     ${Customer_ProSubType_SF} =  set variable  ${GET_SF_Contact_Response.json()['records'][0]["Type_of_Pro__c"]}
     log  ${Customer_ProSubType_SF}
-    run keyword and continue on failure  SHOULD BE TRUE  '${Customer_ProSubType_SF}' == 'Unknown'
+    run keyword and continue on failure  SHOULD BE TRUE  '${Customer_ProSubType_SF}' == 'None'
     
 Verify Customer ProSubType From Response And Verify Value Matches With
     [Documentation]    Verifies The Customer ProSubType From The Response Matches With The Value From Origin System

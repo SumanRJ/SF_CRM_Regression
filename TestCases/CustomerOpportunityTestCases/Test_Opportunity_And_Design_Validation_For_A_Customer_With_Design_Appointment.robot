@@ -59,7 +59,7 @@ ${MY_Project_Store}                 104
 TC1: Verify Opportunity And Design Appointment For A Customer With A Design Appointment
     [Documentation]  From website when a design appointment is created,
     ...  Validate data on Opportunity  is created when no opportunity exists and append the design appointment when already a project exists in SF.
-    [Tags]  Opportunity_Design  Regression_Customer_Opportunity
+    [Tags]  Opportunity_Design  Regression_Customer_Opportunity  Smoke_Suite
     Initialize Test Data  Customer_Data_HO
     Open The Staging Ecomm
     Add Customer Data And Schedule Appointment In Ecomm Design Appointment    ${Cust_Data_Create_Dict}
@@ -71,7 +71,7 @@ TC1: Verify Opportunity And Design Appointment For A Customer With A Design Appo
 TC2: Verify Opportunity A For A Customer Created From A Catalog Request
     [Documentation]  From website when a catalog request is created,
                      ...  Validate data on Opportunity is created when no opportunity exists and validate the stage, contact id
-    [Tags]  Opportunity_Catalog  Regression_Customer_Opportunity
+    [Tags]  Opportunity_Catalog  Regression_Customer_Opportunity  Smoke_Suite
     Initialize Test Data  Customer_Data_HO
     Open The Staging Ecomm
     Register A Customer In Ecomm Through Catalog Request As Homeowner  ${Cust_Data_Create_Dict}
@@ -81,7 +81,7 @@ TC2: Verify Opportunity A For A Customer Created From A Catalog Request
 
 TC3 : Verify Opportunity Validation On MyProject Quote
     [Documentation]  Create A Myproject Quote And Validate Opportunity On The Quote
-    [Tags]  MyProject_Opportunity_Quote  Regression_Customer_Opportunity
+    [Tags]  MyProject_Opportunity_Quote  Regression_Customer_Opportunity  Smoke_Suite
 
 
     Initialize Test Data    MyProject_Quote_Opportunity
@@ -110,7 +110,7 @@ TC3 : Verify Opportunity Validation On MyProject Quote
 
 TC4: Verify Opportunity For A Contact With A Sample Sale
     [Documentation]  Create a Sample sale through API  and validate project opportunity generated with stage as shopping.
-    [Tags]  Opportunity_SampleSale  Regression_Customer_Opportunity
+    [Tags]  Opportunity_SampleSale  Regression_Customer_Opportunity  Smoke_Suite
     Initialize Test Data  Customer_Data_HO
     Open The Staging Ecomm
     Register A Customer From Account Registration Page  ${Cust_Data_Create_Dict}
@@ -126,7 +126,7 @@ TC4: Verify Opportunity For A Contact With A Sample Sale
 TC5: Verify Opportunity For A Contact With IME Quote
 
    [Documentation]  Create a IME Quote through API  and validate project opportunity generated with stage as purchasing.
-   [Tags]  Opportunity_IME_Quote  Regression_Customer_Opportunity
+   [Tags]  Opportunity_IME_Quote  Regression_Customer_Opportunity  Smoke_Suite
 
     Initialize Post Data For Customer Creation To Send The Post Request For The IME API
     Make The Post Request To The IME API Endpoint For Customer Creation  ${IME_URL}  ${Post_Body_IME_API}
@@ -140,7 +140,7 @@ TC5: Verify Opportunity For A Contact With IME Quote
 
 TC6 : Verify Opportunity Validation On MyProject Creation
     [Documentation]  Create A Project From Myproject Api And Validate Opportunity On The Project
-    [Tags]  MyProject_Opportunity  Regression_Customer_Opportunity
+    [Tags]  MyProject_Opportunity  Regression_Customer_Opportunity  Smoke_Suite
 
     Initialize Test Data    MyProject_Quote_Opportunity
     Open The MyProject App
@@ -162,7 +162,7 @@ TC6 : Verify Opportunity Validation On MyProject Creation
 
 TC7 : Verify Opportunity Validation On Sale Creation With Greater Than $100
     [Documentation]  Create a Regular sale with greater than $100 through API  and validate project opportunity updated with stage as installation.
-    [Tags]  Opportunity_RegularSale_GreaterThanHundredDollors
+    [Tags]  Opportunity_RegularSale_GreaterThanHundredDollors  Smoke_Suite
 
     Initialize Test Data    MyProject_Quote_Opportunity
     Open The MyProject App
@@ -189,7 +189,7 @@ TC7 : Verify Opportunity Validation On Sale Creation With Greater Than $100
 
 TC8 : Verify Opportunity Validation On Sale Creation With Less Than $100
     [Documentation]  Create a Regular sale with less than $100 through API  and validate project opportunity updated with stage as Purchasing.
-    [Tags]  Opportunity_RegularSale_LessThanHundredDollors
+    [Tags]  Opportunity_RegularSale_LessThanHundredDollors  Smoke_Suite
 
     Initialize Test Data    MyProject_Quote_Opportunity
     Open The MyProject App
