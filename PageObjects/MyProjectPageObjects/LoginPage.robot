@@ -18,16 +18,19 @@ Verify MyProject Login Page Is Displayed
 Enter MyProject UserName
     [Arguments]  ${Username}
     Input Text    ${MyProject_UserName_Text}    ${Username}
+    Sleep    3 s
 
 Enter MyProject Password
     [Arguments]  ${Password}
     Input Password    ${MyProject_Password_Text}    ${Password}
+    Sleep    3 s
 
 Enter MyProject Store
     [Arguments]  ${Store}
     Wait Until Element Is Enabled    ${MyProject_Store_Select}  timeout=5 seconds
     ${Select_Store_Input}    Get WebElement           ${MyProject_Store_Select}
-    Execute Javascript    arguments[0].value = 104;     ARGUMENTS    ${Select_Store_Input}
+    Execute Javascript    arguments[0].value = 107;     ARGUMENTS    ${Select_Store_Input}
+    Sleep    2 s
 
 Click MyProject Login Button
     Click Element    ${MyProject_Login_Button}

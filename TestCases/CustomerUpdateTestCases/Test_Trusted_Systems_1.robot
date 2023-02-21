@@ -26,9 +26,9 @@ Suite Teardown        Cleanup Resources
 ${BROWSER}                                     Chrome
 ${ECOMM_URL}                                   https://storefront:***REMOVED_ECOMM_PASSWORD***@staging-web-flooranddecor.demandware.net/s/floor-decor/account
 ${My_Project_URL}                              https://myproject-qa.app-dev.floordecor.com/login
-${MY_Project_Username}                         102
-${MY_Project_Password}                         102
-${MY_Project_Store}                            104
+${MY_Project_Username}                         104
+${MY_Project_Password}                         104
+${MY_Project_Store}                            107
 ${ECOMM_URL_WITHOUT_CREDS}                      https://staging-web-flooranddecor.demandware.net/on/demandware.store/Sites-floor-decor-Site/default/Home-Show
 *** Test Cases ***
 
@@ -197,12 +197,12 @@ TC 10: Verify Trusted System For A HO Contact From Salesforce Contact Edit Page
     Open The Staging Ecomm
     Register A Customer From Account Registration Page  ${Cust_Data_Create_Dict}
     Logout From Ecomm
-    Sleep    30 seconds
+    Sleep    15 seconds
     Make A Get Request To ES CRM API TO Get Contact Details By Email    ${Cust_Data_Create_Dict['Email']}
     ${Customer_Number} =  Get The Customer Number Of The Customer From The Response
     Update The Customer Contact Details In SF  ${Customer_Number}  ${Cust_Update_Body_SF}
     Update The Email OptIn For The Contact In SF  ${Customer_Number}  ${Customer_Preferences_Dict}
-    Sleep    30 seconds
+    Sleep    15 seconds
     Make A Get Request To The ES CRM API To Get The Customer Contact Details    ${Customer_Number}
     Validate The Customer Data In CRM After The Customer Is Updated In SF Edit Page  ${Cust_Data_Expected_Dict}
     Validate The Customer Data In SF After The Customer Is Updated In SF Edit Page  ${Customer_Number}  ${Cust_Data_Expected_Dict}
@@ -214,15 +214,15 @@ TC 11: Verify Trusted System For A Pro Contact From Salesforce Contact Edit Page
     [Tags]  test_trustedsystem_salesforceedit_pro
     Initialize Test Data  Test_Salesforce_Pro
     ${Customer_Number} =    Create A New Customer On MyProject   ${Cust_Data_Create_Dict}
-    Sleep    30 seconds
+    Sleep    15 seconds
     Update The Customer Contact Details In SF  ${Customer_Number}  ${Cust_Update_Body_SF}
     Update The Email OptIn For The Contact In SF  ${Customer_Number}  ${Customer_Preferences_Dict}
-    Sleep    30 seconds
+    Sleep    15 seconds
     Make A Get Request To The ES CRM API To Get The Customer Contact Details    ${Customer_Number}
     Validate The Customer Data In CRM After The Customer Is Updated In SF Edit Page  ${Cust_Data_Expected_Dict}
     Validate The Customer Data In SF After The Customer Is Updated In SF Edit Page  ${Customer_Number}  ${Cust_Data_Expected_Dict}
-    #Delete The Customer From Salesforce Through API    ${Customer_Number}
-    #Delete The Customer From CRM Through Through API  ${Customer_Number}
+    Delete The Customer From Salesforce Through API    ${Customer_Number}
+    Delete The Customer From CRM Through Through API  ${Customer_Number}
 
 TC 12: Verify Trusted System For A Pro PPR Contact From Salesforce Contact Edit Page
     [Documentation]  Automate update scenario for a pro ppr enrolled from SF edit and validate CRM/SF as per trusted guidelines doc
@@ -235,7 +235,7 @@ TC 12: Verify Trusted System For A Pro PPR Contact From Salesforce Contact Edit 
     ${Customer_Number} =  Get The Customer Number Of The Customer From The Response
     Update The Customer Contact Details In SF  ${Customer_Number}  ${Cust_Update_Body_SF}
     Update The Email OptIn For The Contact In SF  ${Customer_Number}  ${Customer_Preferences_Dict}
-    Sleep    30 seconds
+    Sleep    15 seconds
     Make A Get Request To The ES CRM API To Get The Customer Contact Details    ${Customer_Number}
     Validate The Customer Data In CRM After The Customer Is Updated In SF Edit Page  ${Cust_Data_Expected_Dict}
     Validate The Customer Data In SF After The Customer Is Updated In SF Edit Page  ${Customer_Number}  ${Cust_Data_Expected_Dict}
