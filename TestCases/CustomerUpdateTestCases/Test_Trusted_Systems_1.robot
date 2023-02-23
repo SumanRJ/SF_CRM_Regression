@@ -149,8 +149,8 @@ TC7: Verify Trusted System For MyProject For Pro With PPR Account
     Sleep    15 s
     Validate The Customer Data In CRM After The Customer Is Updated In MyProject  ${Customer_Number}  ${Cust_Data_Expected_Dict}
     Validate The Customer Data In SF After The Customer Is Updated In MyProject  ${Customer_Number}  ${Cust_Data_Expected_Dict}
-    Delete The Customer From Salesforce Through API    ${Customer_Number}
-    Delete The Customer From CRM Through Through API    ${Customer_Number}
+    #Delete The Customer From Salesforce Through API    ${Customer_Number}
+    #Delete The Customer From CRM Through Through API    ${Customer_Number}
 
 TC8: Verify Trusted System For Ecomm Account Page Update For A Homeowner
     [Documentation]  Verify Trusted System Validations For Ecomm Account Page Update For A Ho
@@ -183,7 +183,7 @@ TC 9: Verify Trusted System For Ecomm Account Page Update For A Pro With PPR
     ${Customer_Number} =  Get The Customer Number Of The Customer From The Response
     Update The Customer Personal Details On The Account Edit Page  ${Cust_Data_Update_Dict}
     Logout From Ecomm
-    Sleep    30 seconds
+    Sleep    15 seconds
     Make A Get Request To The ES CRM API To Get The Customer Contact Details    ${Customer_Number}
     Validate The Customer Data In CRM After The Customer Is Updated In Ecomm Account Edit Page  ${Cust_Data_Expected_Dict}
     Validate The Customer Data In SF After The Customer Is Updated In Ecomm Account Edit Page  ${Customer_Number}  ${Cust_Data_Expected_Dict}

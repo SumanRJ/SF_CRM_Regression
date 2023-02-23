@@ -15,7 +15,7 @@ ${My_Project_URL}           https://myproject-qa.app-dev.floordecor.com/login
 ${BROWSER}                  Chrome
 ${MY_Project_Username}      102
 ${MY_Project_Password}      102
-${MY_Project_Store}         104
+${MY_Project_Store}         107
 
 *** Test Cases ***
 
@@ -27,6 +27,7 @@ Verify Customer Registration As Homeowner In MyProject
     Login Into MyProject    ${MY_Project_Username}    ${MY_Project_Password}    ${MY_Project_Store}
     Register A New Customer Through My Project As  "Homeowner"
     ${Customer_Number_MyProject} =  Get The Customer Number From MyProject
+    Sleep    15 s
     Make A Get Request To The ES CRM API To Get The Customer Contact Details  ${Customer_Number_MyProject}
     Verify The Customer Contact Details In CRM Matches With Values Created In MyProject Through Customer Creation
     Validate The Customer Contact Details Created In MyProject In Salesforce Through API's    ${Customer_Number_MyProject}
@@ -42,6 +43,7 @@ Verify Customer Registration As Pro In MyProject
     Login Into MyProject    ${MY_Project_Username}  ${MY_Project_Password}  ${MY_Project_Store}
     Register A New Customer Through My Project As  "pro"
     ${Customer_Number_MyProject} =  Get The Customer Number From MyProject
+    Sleep    15 s
     Make A Get Request To The ES CRM API To Get The Customer Contact Details  ${Customer_Number_MyProject}
     Verify The Customer Contact Details In CRM Matches With Values Created In MyProject Through Customer Creation
     Validate The Customer Contact Details Created In MyProject In Salesforce Through API's    ${Customer_Number_MyProject}
@@ -92,7 +94,7 @@ Initialize Test Data
     ${Cust_Name_MyProject} =  Catenate	    SEPARATOR=${SPACE}  ${Cust_First_Name_MyProject}  ${Cust_Last_Name_MyProject}
     ${Cust_OriginSystem_Expected} =  Catenate	 SEPARATOR=   MyProject - Add Customer Page
     ${Cust_LastSystemUpdated_Expected} =  Catenate	 SEPARATOR=   MyProject - Add Customer Page
-    ${Cust_Primary_Store_Expected} =    Set Variable    104
+    ${Cust_Primary_Store_Expected} =    Set Variable    ${MY_Project_Store}
 
     Set Suite Variable    ${Cust_First_Name_MyProject}
     Set Suite Variable    ${Cust_Last_Name_MyProject}
