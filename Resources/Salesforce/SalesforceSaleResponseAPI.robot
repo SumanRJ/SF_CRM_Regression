@@ -1,6 +1,7 @@
 *** Settings ***
 Library    BuiltIn
 Library    RequestsLibrary
+Resource    SalesforceContactAPI.robot
 
 *** Variables ***
 
@@ -177,3 +178,42 @@ Make A Get Request To Validate Point Events for Pro
     log   ${response7}
     ${actual_eventpoints}  Set variable  ${response7.json()['records'][0]['Points__c']}
     Should be equal  ${expected_event_points}  ${actual_eventpoints}
+
+Validate The Sale Line Item In Salesforce For The Customer
+    [Arguments]  ${Customer_Number}  ${Expected_SKU_Number}
+    ${SF_Authorization_Header} =  Get The Salesforce Authorization Token
+    ${Sales_Id} =  Get The Sales_Id For The Order Made By The Customer  ${SF_Authorization_Header}  ${Customer_Number}
+    Get The Sale Line Item Details For The Order  ${SF_Authorization_Header}  ${Sales_Id}  ${Expected_SKU_Number}
+    Verify SKU Number From The Sale Line Item Matches With The Value  	${Expected_SKU_Number}
+    Verify Sample Flag From The Sale Line Item Matches With The Value  True
+
+Get The Sales_Id For The Order Made By The Customer
+    [Arguments]  ${SF_Authorization_Header}  ${Customer_Number}
+    ${SF_Sales_ID_Query} =  CATENATE  SEPARATOR=+  q=SELECT  POSTRANSACTION__c  FROM  JDA_Sale__c  WHERE  CSCUST__c='${Customer_Number}'
+    ${GET_SF_Sale_Response} =  Get  url=${SF_Query_URL}  params=${SF_Sales_ID_Query}  headers=${SF_Authorization_Header}  expected_status=any
+    Status Should Be    200    ${GET_SF_Sale_Response}
+    Set Test Variable    ${GET_SF_Sale_Response}
+    ${SaleId_SF} =  set variable  ${GET_SF_Sale_Response.json()['records'][0]["POSTRANSACTION__c"]}
+    log  ${SaleId_SF}
+    [Return]  ${SaleId_SF}
+
+
+Get The Sale Line Item Details For The Order
+    [Arguments]  ${SF_Authorization_Header}  ${Sales_Id}  ${Expected_SKU_Number}
+    ${SF_Sales_LineItem_Query} =  CATENATE  SEPARATOR=+  q=SELECT  SKU__c,  Sample__c  FROM  JDA_Line__c  WHERE  Original_Transaction_Number__c='${Sales_Id}'  AND  SKU__c='${Expected_SKU_Number}'
+    ${GET_SF_SaleLineItem_Response} =  Get  url=${SF_Query_URL}  params=${SF_Sales_LineItem_Query}  headers=${SF_Authorization_Header}  expected_status=any
+    Status Should Be    200    ${GET_SF_SaleLineItem_Response}
+    Set Test Variable    ${GET_SF_SaleLineItem_Response}
+
+Verify SKU Number From The Sale Line Item Matches With The Value
+    [Arguments]  ${Expected_SKU_Number}
+    ${SaleLineItem_SKU_Number_SF} =  set variable  ${GET_SF_SaleLineItem_Response.json()['records'][0]["SKU__c"]}
+    log  ${SaleLineItem_SKU_Number_SF}
+    Run Keyword And Continue On Failure  Should Be Equal As Strings  ${SaleLineItem_SKU_Number_SF}  ${Expected_SKU_Number}  ignore_case=True
+
+Verify Sample Flag From The Sale Line Item Matches With The Value
+    [Arguments]  ${Expected_Sample_Flag}
+    ${SaleLineItem_SampleFlag_SF} =  set variable  ${GET_SF_SaleLineItem_Response.json()['records'][0]["Sample__c"]}
+    log  ${SaleLineItem_SampleFlag_SF}
+    Run Keyword And Continue On Failure  Should Be Equal As Strings  ${SaleLineItem_SampleFlag_SF}  ${Expected_Sample_Flag}  ignore_case=True
+

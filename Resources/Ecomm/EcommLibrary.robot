@@ -16,6 +16,7 @@ Open The Staging Ecomm
     Open The Ecomm App On The Chrome Browser
     #Add Sign In Details On The PopUp
     Click Accept Cookies On The Ecomm Site
+    Sleep    5 seconds
     #Close The Catalog Popup
     Go To    ${ECOMM_URL_WITHOUT_CREDS}
     Sleep    5 seconds
