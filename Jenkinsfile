@@ -8,7 +8,7 @@ pipeline {
     }
 
     triggers {
-    cron( env.BRANCH_NAME.equals('ATLAS_Smoke_Suite') ? 'H 7 * * *' : '')
+    cron( env.BRANCH_NAME.equals('master') ? 'H 7 * * *' : '')
     }
 
     options {
@@ -25,7 +25,7 @@ pipeline {
 
     parameters {
         string(name: 'robotOptions', defaultValue: '', description: 'Options for robot cli')
-        string(name: 'testsToRun', defaultValue: 'TestCases/Customer**/*.robot', description: 'File pattern(s) for robot to run over')
+        string(name: 'Smoke_Suite', defaultValue: 'TestCases/Customer**/*.robot', description: 'File pattern(s) for robot to run over')
     }
 
     stages {
@@ -43,7 +43,7 @@ pipeline {
         stage('Run Robot Tests'){
             steps{
                 container('robot-selenium-chrome-standalone'){
-                    sh "robot -d test-results -N Regresion_Suite --variable Browser:headlesschrome --variable ROBOT_CI:True --include Smoke_Suite ${params.robotOptions} ${params.testsToRun} "
+                    sh "robot -d test-results -N Smoke_Test_Suite --variable Browser:headlesschrome --variable ROBOT_CI:True --include Smoke_Suite ${params.robotOptions} ${params.testsToRun} "
                 }
             }
             post {

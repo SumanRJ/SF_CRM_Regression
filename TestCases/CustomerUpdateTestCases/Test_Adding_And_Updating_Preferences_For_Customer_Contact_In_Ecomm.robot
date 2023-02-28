@@ -67,6 +67,27 @@ Verify Adding Marketing Preferences And PPR Prferences For A Pro PPR Enrolled Cu
     Delete The Customer From Salesforce Through API    ${Customer_Number}
     Delete The Customer From CRM Through Through API    ${Customer_Number}
 
+Verify Updating Marketing Preferences And PPR Prferences For A Pro PPR Enrolled Customer And Validating Preferences In CRM And SF
+    [Documentation]  Create an ecomm PPR Enrolled account,Validate preferences(Marketing, ppr flags) in ecomm, CRM and SF.
+    ...  Update preferences (both to false) in SF, Validate preferences in CRM and ecomm.
+    [Tags]  Preferences_Pro_PPR  Regression_Customer_Update
+
+    Initialize Test Data  Pro_Enroll_PPR_Preferences
+    Open The Staging Ecomm
+    Register A Pro Customer And Enroll In PPR From Account Registration Page  ${Cust_Data_Create_Dict}
+    Sleep    10 s
+    Make A Get Request To ES CRM API TO Get Contact Details By Email    ${Cust_Data_Create_Dict['Email']}
+    ${Customer_Number} =  Get The Customer Number Of The Customer From The Response
+    Validate The Customer Contact Details In CRM For The Customer Created In Ecomm And Enrolled In PPR  ${Cust_Data_Create_Dict}
+    Validate The Customer Contact Details In SF For The Customer Created In Ecomm And Enrolled In PPR    ${Customer_Number}  ${Cust_Data_Create_Dict}
+    Add Or Update Marketing Preferences For The Contact In Ecomm    ${Cust_Preferences_Update_Dict}
+    Sleep    10 s
+    Make A Get Request To ES CRM API TO Get Contact Details By Email    ${Cust_Data_Create_Dict['Email']}
+    Validate The Customer Contact Details In CRM For The Customer Created In Ecomm And Enrolled In PPR  ${Cust_Data_Expected_Dict}
+    Validate The Customer Contact Details In SF For The Customer Created In Ecomm And Enrolled In PPR    ${Customer_Number}  ${Cust_Data_Expected_Dict}
+
+
+
 *** Keywords ***
 
 Initialize Test Data
@@ -153,6 +174,84 @@ Initialize Test Data
         Set Test Variable    ${Cust_PPRMarketingOptIn_Updated}
 
     END
+
+    IF  '${Scenario}' == 'Pro_Enroll_PPR_Preferences'
+        ${Cust_First_Name_Ecomm} =  Catenate	SEPARATOR=	testProFN
+        ${Cust_Last_Name_Ecomm} =  Catenate	SEPARATOR=  testProLN
+        ${Cust_Email_Id_Ecomm} =  Catenate	    SEPARATOR=@  testprots${timestamp}  test.com
+        ${Cust_CustType_Ecomm} =  Catenate	    SEPARATOR=  Pro
+        ${Cust_Name_Ecomm} =  Catenate	    SEPARATOR=${SPACE}  ${Cust_First_Name_Ecomm}  ${Cust_Last_Name_Ecomm}
+        ${Cust_Password_Ecomm} =  Catenate	    SEPARATOR=  TestAutomation123!
+        ${Cust_Marketing_Opt_In_Ecomm} =  convert to boolean  True
+        ${Cust_Pro_PPR_Opt_In_Ecomm} =  convert to boolean  True
+        ${Cust_CompanyName} =  Set Variable  Johnson Flooring Services
+        ${Cust_PhoneNumber_Ecomm} =  Generate Random String  length=7  chars=[NUMBERS]
+        ${Cust_HomeStore_Zipcode_Ecomm} =  Set Variable  75234
+        ${Cust_Address1_Ecomm} =    Set Variable  11900 Research Rd
+        ${Cust_City_Ecomm} =  Set Variable  Frisco
+        ${Cust_State_Ecomm} =  Set Variable  Texas
+        ${Cust_Zipcode_Ecomm} =  Set Variable  75033
+        ${Cust_General_Opt_In} =  convert to boolean  True
+        ${Cust_PPR_Marketing_OptIn} =  convert to boolean  True
+
+        &{Cust_Data_Create_Dict} =  Create Dictionary
+                             ...    FirstName       ${Cust_First_Name_Ecomm}
+                             ...    LastName        ${Cust_Last_Name_Ecomm}
+                             ...    Email           ${Cust_Email_Id_Ecomm}
+                             ...    CustomerType    ${Cust_CustType_Ecomm}
+                             ...    CompanyName     ${Cust_CompanyName}
+                             ...    EmailOptIn      ${Cust_Marketing_Opt_In_Ecomm}
+                             ...    GeneralOptIn    ${Cust_General_Opt_In}
+                             ...    PhoneNumber     214${Cust_PhoneNumber_Ecomm}
+                             ...    Name            ${Cust_Name_Ecomm}
+                             ...    ProPPROptIn     ${Cust_Pro_PPR_Opt_In_Ecomm}
+                             ...    Password        ${Cust_Password_Ecomm}
+                             ...    HomeStore       ${Cust_HomeStore_Zipcode_Ecomm}
+                             ...    Address1        ${Cust_Address1_Ecomm}
+                             ...    City            ${Cust_City_Ecomm}
+                             ...    State           ${Cust_State_Ecomm}
+                             ...    Zipcode         ${Cust_Zipcode_Ecomm}
+                             ...    OriginSystem    Website - Account Creation
+                             ...    LastUpdatedSystem   Salesforce
+                             ...    PPRMarketingOptIn   ${Cust_PPR_Marketing_OptIn}
+                             ...    PrimaryStore    104
+
+        ${EmailOptIn_Updated} =  Convert To Boolean    False
+        ${Cust_PPRMarketingOptIn_Updated} =  convert to boolean  False
+
+        &{Cust_Preferences_Update_Dict} =  Create Dictionary
+                             ...    EmailOptIn               ${EmailOptIn_Updated}
+                             ...    PPRMarketingOptIn        ${Cust_PPRMarketingOptIn_Updated}
+                             ...    CustomerType             Pro
+
+        &{Cust_Data_Expected_Dict} =  Create Dictionary
+                             ...    FirstName       ${Cust_First_Name_Ecomm}
+                             ...    LastName        ${Cust_Last_Name_Ecomm}
+                             ...    Email           ${Cust_Email_Id_Ecomm}
+                             ...    CustomerType    ${Cust_CustType_Ecomm}
+                             ...    CompanyName     ${Cust_CompanyName}
+                             ...    EmailOptIn      ${EmailOptIn_Updated}
+                             ...    PhoneNumber     214${Cust_PhoneNumber_Ecomm}
+                             ...    Name            ${Cust_Name_Ecomm}
+                             ...    ProPPROptIn     ${Cust_Pro_PPR_Opt_In_Ecomm}
+                             ...    Password        ${Cust_Password_Ecomm}
+                             ...    HomeStore       ${Cust_HomeStore_Zipcode_Ecomm}
+                             ...    Address1        ${Cust_Address1_Ecomm}
+                             ...    City            ${Cust_City_Ecomm}
+                             ...    State           ${Cust_State_Ecomm}
+                             ...    Zipcode         ${Cust_Zipcode_Ecomm}
+                             ...    OriginSystem    Website - Account Creation
+                             ...    LastUpdatedSystem   Website - Preference Center
+                             ...    PPRMarketingOptIn   ${Cust_PPRMarketingOptIn_Updated}
+                             ...    PrimaryStore    104
+
+        Set Test Variable    ${Cust_Data_Expected_Dict}
+        Set Test Variable    ${Cust_Data_Create_Dict}
+        Set Test Variable    ${Cust_Preferences_Update_Dict}
+        Set Test Variable    ${Cust_PPRMarketingOptIn_Updated}
+
+    END
+
 
 Initialize Suite Variables
 
