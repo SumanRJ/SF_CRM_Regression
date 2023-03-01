@@ -25,7 +25,7 @@ pipeline {
 
     parameters {
         string(name: 'robotOptions', defaultValue: '', description: 'Options for robot cli')
-        string(name: 'Smoke_Suite', defaultValue: 'TestCases/Customer**/*.robot', description: 'File pattern(s) for robot to run over')
+        string(name: 'testsToRun', defaultValue: 'TestCases/Customer**/*.robot', description: 'File pattern(s) for robot to run over')
     }
 
     stages {
