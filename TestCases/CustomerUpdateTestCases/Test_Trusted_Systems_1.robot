@@ -192,17 +192,17 @@ TC 9: Verify Trusted System For Ecomm Account Page Update For A Pro With PPR
 
 TC 10: Verify Trusted System For A HO Contact From Salesforce Contact Edit Page
     [Documentation]  Automate update scenario for a homeowner from SF edit and validate CRM/SF as per trusted guidelines doc
-    [Tags]  test_trustedsystem_salesforceedit_ho
+    [Tags]  test_trustedsystem_salesforceedit
     Initialize Test Data  Test_Salesforce_Ho
     Open The Staging Ecomm
     Register A Customer From Account Registration Page  ${Cust_Data_Create_Dict}
     Logout From Ecomm
-    Sleep    15 seconds
+    Sleep    5 seconds
     Make A Get Request To ES CRM API TO Get Contact Details By Email    ${Cust_Data_Create_Dict['Email']}
     ${Customer_Number} =  Get The Customer Number Of The Customer From The Response
     Update The Customer Contact Details In SF  ${Customer_Number}  ${Cust_Update_Body_SF}
     Update The Email OptIn For The Contact In SF  ${Customer_Number}  ${Customer_Preferences_Dict}
-    Sleep    15 seconds
+    Sleep    20 seconds
     Make A Get Request To The ES CRM API To Get The Customer Contact Details    ${Customer_Number}
     Validate The Customer Data In CRM After The Customer Is Updated In SF Edit Page  ${Cust_Data_Expected_Dict}
     Validate The Customer Data In SF After The Customer Is Updated In SF Edit Page  ${Customer_Number}  ${Cust_Data_Expected_Dict}
@@ -211,7 +211,7 @@ TC 10: Verify Trusted System For A HO Contact From Salesforce Contact Edit Page
 
 TC 11: Verify Trusted System For A Pro Contact From Salesforce Contact Edit Page
     [Documentation]  Automate update scenario for a pro from SF edit and validate CRM/SF as per trusted guidelines doc
-    [Tags]  test_trustedsystem_salesforceedit_pro
+    [Tags]  test_trustedsystem_salesforceedit
     Initialize Test Data  Test_Salesforce_Pro
     ${Customer_Number} =    Create A New Customer On MyProject   ${Cust_Data_Create_Dict}
     Sleep    15 seconds
@@ -226,7 +226,7 @@ TC 11: Verify Trusted System For A Pro Contact From Salesforce Contact Edit Page
 
 TC 12: Verify Trusted System For A Pro PPR Contact From Salesforce Contact Edit Page
     [Documentation]  Automate update scenario for a pro ppr enrolled from SF edit and validate CRM/SF as per trusted guidelines doc
-    [Tags]  test_trustedsystem_salesforceedit_proppr
+    [Tags]  test_trustedsystem_salesforceedit
     Initialize Test Data  Test_Salesforce_ProPPR
     Open The Staging Ecomm
     Register A Pro Customer And Enroll In PPR From Account Registration Page  ${Cust_Data_Create_Dict}
