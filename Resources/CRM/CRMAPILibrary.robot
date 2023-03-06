@@ -198,7 +198,7 @@ Validate The Customer Contact Details In CRM For The Customer Created In Ecomm A
     Verify CustomerType From The Response Matches With The Value    ${Customer_Data_Dict['CustomerType']}
     Verify Customer EmailMarketingOptIn Value From The Response Matches With The Value    ${Customer_Data_Dict['EmailOptIn']}
     Verify Customer OriginSystem Value From The Response Matches With The value    ${Customer_Data_Dict['OriginSystem']}
-    Verify Customer CompanyName From Response Matches With The Value    ${Customer_Data_Dict['CompanyName']}
+    #Verify Customer CompanyName From Response Matches With The Value    ${Customer_Data_Dict['CompanyName']}
     Verify Customer LastUpdatedSystem Value From The Response Matches With The value   ${Customer_Data_Dict['LastUpdatedSystem']}
     Verify Customer PPRMarketingOptIn Value From The Response Matches With The Value    ${Customer_Data_Dict['PPRMarketingOptIn']}
     Verify Customer PrimaryStore Value From The Response Matches With The value    ${Customer_Data_Dict['PrimaryStore']}

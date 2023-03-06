@@ -180,6 +180,40 @@ Add Or Update Marketing Preferences For The Contact In Ecomm
     Navigate To The Account Overview Page
     #Click On The Personal Data Link
 
+Get The Marketing Marketing Preferences Values From Ecomm
+    Click On The Email Preferences Link
+    ${Email_OptIn_Checkbox}    Get WebElement    ${Customer_MarketingPreferences_GeneralOptIn_CheckBox}
+    ${PPR_OptIn_CheckBox}    Get WebElement    ${Customer_MarketingPreferences_PPROptIn_CheckBox}
+
+    TRY
+         ${Email_OptIn_Value} =    Run Keyword And Return Status    Checkbox Should Be Selected    ${Email_OptIn_Checkbox}
+         ${PPR_Marketing_OptIn_Value} =    Run Keyword And Return Status    Checkbox Should Be Selected    ${PPR_OptIn_CheckBox}
+    EXCEPT
+        Log  message
+    FINALLY
+        Log  ${Email_OptIn_Value}
+        Log  ${PPR_Marketing_OptIn_Value}
+        Capture Page Screenshot  Marketing_Preferences_Ecomm.png
+    END
+
+Validate The Marketing Preferences In Ecomm
+    [Arguments]  ${Customer_Email_Preferences_Dict}
+    #Log  Pass
+    Click On The Email Preferences Link
+    ${Email_OptIn_Checkbox}    Get WebElement    ${Customer_MarketingPreferences_GeneralOptIn_CheckBox}
+    ${PPR_OptIn_CheckBox}    Get WebElement    ${Customer_MarketingPreferences_PPROptIn_CheckBox}
+    
+    TRY
+         ${Email_OptIn_Value} =    Run Keyword And Return Status    Checkbox Should Be Selected    ${Email_OptIn_Checkbox}
+         ${PPR_Marketing_OptIn_Value} =    Run Keyword And Return Status    Checkbox Should Be Selected    ${PPR_OptIn_CheckBox}
+    EXCEPT
+        Log  message
+    FINALLY
+        Run Keyword And Continue On Failure    Should Be Equal As Strings    ${Email_OptIn_Value}    False  ignore_case=True
+        Run Keyword And Continue On Failure    Should Be Equal As Strings    ${PPR_Marketing_OptIn_Value}    False  ignore_case=True
+        Capture Page Screenshot  Marketing_Preferences_Ecomm_1.png
+    END
+
 Logout From Ecomm
 
     AccountOverviewPage.Click On My Account

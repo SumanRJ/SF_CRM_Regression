@@ -67,7 +67,7 @@ Verify Adding Marketing Preferences And PPR Prferences For A Pro PPR Enrolled Cu
     Delete The Customer From Salesforce Through API    ${Customer_Number}
     Delete The Customer From CRM Through Through API    ${Customer_Number}
 
-Verify Updating Marketing Preferences And PPR Prferences For A Pro PPR Enrolled Customer And Validating Preferences In CRM And SF
+Verify Updating Marketing Preferences And PPR Prferences For A Pro PPR Enrolled Customer From Salesforce And Validating Preferences In CRM And Ecomm
     [Documentation]  Create an ecomm PPR Enrolled account,Validate preferences(Marketing, ppr flags) in ecomm, CRM and SF.
     ...  Update preferences (both to false) in SF, Validate preferences in CRM and ecomm.
     [Tags]  Preferences_Pro_PPR  Regression_Customer_Update  Smoke_Suite
@@ -75,16 +75,19 @@ Verify Updating Marketing Preferences And PPR Prferences For A Pro PPR Enrolled 
     Initialize Test Data  Pro_Enroll_PPR_Preferences
     Open The Staging Ecomm
     Register A Pro Customer And Enroll In PPR From Account Registration Page  ${Cust_Data_Create_Dict}
+    Get The Marketing Marketing Preferences Values From Ecomm
     Sleep    10 s
     Make A Get Request To ES CRM API TO Get Contact Details By Email    ${Cust_Data_Create_Dict['Email']}
     ${Customer_Number} =  Get The Customer Number Of The Customer From The Response
     Validate The Customer Contact Details In CRM For The Customer Created In Ecomm And Enrolled In PPR  ${Cust_Data_Create_Dict}
     Validate The Customer Contact Details In SF For The Customer Created In Ecomm And Enrolled In PPR    ${Customer_Number}  ${Cust_Data_Create_Dict}
-    Add Or Update Marketing Preferences For The Contact In Ecomm    ${Cust_Preferences_Update_Dict}
-    Sleep    10 s
+    #Add Or Update Marketing Preferences For The Contact In Ecomm    ${Cust_Preferences_Update_Dict}
+    Update The Email OptIn For The Contact In SF  ${Customer_Number}  ${Customer_Preferences_Dict}
+    Sleep    15 seconds
     Make A Get Request To ES CRM API TO Get Contact Details By Email    ${Cust_Data_Create_Dict['Email']}
+    Validate The Marketing Preferences In Ecomm   ${Cust_Preferences_Update_Dict}
     Validate The Customer Contact Details In CRM For The Customer Created In Ecomm And Enrolled In PPR  ${Cust_Data_Expected_Dict}
-    Validate The Customer Contact Details In SF For The Customer Created In Ecomm And Enrolled In PPR    ${Customer_Number}  ${Cust_Data_Expected_Dict}
+    #Validate The Customer Contact Details In SF For The Customer Created In Ecomm And Enrolled In PPR    ${Customer_Number}  ${Cust_Data_Expected_Dict}
 
 
 
@@ -224,6 +227,16 @@ Initialize Test Data
                              ...    PPRMarketingOptIn        ${Cust_PPRMarketingOptIn_Updated}
                              ...    CustomerType             Pro
 
+        ${Cust_Marketing_Opt_In_Updated} =  Convert To Boolean    False
+        ${Cust_PPR_Opt_In_Updated} =  Convert To Boolean    False
+
+        &{Customer_Preferences_Dict} =  Create Dictionary
+                                        ...     General_Marketing_Opt_In__c          ${Cust_Marketing_Opt_In_Updated}
+                                        ...     PPR_Marketing_Opt_In__c              ${Cust_PPR_Opt_In_Updated}
+        Set Test Variable    ${Customer_Preferences_Dict}
+
+
+
         &{Cust_Data_Expected_Dict} =  Create Dictionary
                              ...    FirstName       ${Cust_First_Name_Ecomm}
                              ...    LastName        ${Cust_Last_Name_Ecomm}
@@ -241,7 +254,7 @@ Initialize Test Data
                              ...    State           ${Cust_State_Ecomm}
                              ...    Zipcode         ${Cust_Zipcode_Ecomm}
                              ...    OriginSystem    Website - Account Creation
-                             ...    LastUpdatedSystem   Website - Preference Center
+                             ...    LastUpdatedSystem   Salesforce
                              ...    PPRMarketingOptIn   ${Cust_PPRMarketingOptIn_Updated}
                              ...    PrimaryStore    104
 
