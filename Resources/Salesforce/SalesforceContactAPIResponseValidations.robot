@@ -82,7 +82,7 @@ Verify Customer Origin System From Response And Verify Value Matches With
     [Arguments]    ${Customer_OriginSystem_Origin}
     ${Customer_OriginSystem_SF} =  set variable  ${GET_SF_Contact_Response.json()['records'][0]["Origin_System__c"]}
     log  ${Customer_OriginSystem_SF}
-    run keyword and continue on failure  SHOULD BE TRUE  '${Customer_OriginSystem_SF}' == '${Customer_OriginSystem_Origin}'
+    run keyword and continue on failure  SHOULD BE TRUE  '${Customer_OriginSystem_SF}' == '${Customer_OriginSystem_Origin}'  msg=The Origin System In SF For The Contact Should Be ${Customer_OriginSystem_Origin} But The Actual Value Is ${Customer_OriginSystem_SF}
     #run keyword and continue on failure  SHOULD BE TRUE  '${Customer_OriginSystem_SF}' == '${Customer_OriginSystem_CRM}'
 
 Verify Customer Marketing Email Opt In Value From Response And Verify The Value Matches With
@@ -94,7 +94,7 @@ Verify Customer Marketing Email Opt In Value From Response And Verify The Value 
     Status Should Be    200    ${GET_SF_Contact_OptIn_Response}
     ${Customer_EmailMarketingOptIn_SF} =  set variable  ${GET_SF_Contact_OptIn_Response.json()['records'][0]["General_Marketing_Opt_In__c"]}
     log  ${Customer_EmailMarketingOptIn_SF}
-    run keyword and continue on failure  SHOULD BE TRUE  ${Customer_EmailMarketingOptIn_SF} == ${Customer_EmailOptin_Origin}
+    run keyword and continue on failure  SHOULD BE TRUE  ${Customer_EmailMarketingOptIn_SF} == ${Customer_EmailOptin_Origin}  msg=The Email OptIn Value IN SF Is Supposed To Be ${Customer_EmailOptin_Origin} But The Actual Value Is ${Customer_EmailMarketingOptIn_SF}
     #run keyword and continue on failure  SHOULD BE TRUE  ${Customer_EmailMarketingOptIn_SF} == ${Customer_EmailOptin_CRM}
 
 Verify Customer Last System Updated From Response And Verify Value Matches With
@@ -104,7 +104,7 @@ Verify Customer Last System Updated From Response And Verify Value Matches With
     ${Customer_LastUpdatedSystem_SF} =  set variable  ${GET_SF_Contact_Response.json()['records'][0]["Last_System_Updated__c"]}
     log  ${Customer_LastUpdatedSystem_SF}
     #run keyword and continue on failure  SHOULD BE TRUE  '${Customer_LastUpdatedSystem_SF}' == '${Customer_LastUpdatedSystem_CRM}'
-    run keyword and continue on failure  SHOULD BE TRUE  '${Customer_LastUpdatedSystem_SF}' == '${Customer_LastUpdatedSystem_Expected}'
+    run keyword and continue on failure  SHOULD BE TRUE  '${Customer_LastUpdatedSystem_SF}' == '${Customer_LastUpdatedSystem_Expected}'  msg=The Last System Updated For The Contact In SF Was Supposed To be ${Customer_LastUpdatedSystem_Expected} But The Value Is ${Customer_LastUpdatedSystem_SF}
 
 Verify Customer Last System Updated From Response And Verify Value Matches With Website Billing Or POS Central
     [Documentation]    Verifies The Customer LastUpdatedSystem From SF Contact Details Matches With LastUpdatedSystem In CRM
@@ -143,7 +143,7 @@ Verify Customer Company Name From Response And Verify Value Matches With
     [Arguments]    ${Customer_CompanyName_Expected}
     ${Customer_CompanyName_SF} =  set variable  ${GET_SF_Contact_Response.json()['records'][0]["Company_Name__c"]}
     log  ${Customer_CompanyName_SF}
-    run keyword and continue on failure  Should Be Equal As Strings  ${Customer_CompanyName_SF}  ${Customer_CompanyName_Expected}  ignore_case=True
+    run keyword and continue on failure  Should Be Equal As Strings  ${Customer_CompanyName_SF}  ${Customer_CompanyName_Expected}  ignore_case=True  msg=The Contact Company Name In SF Was Supposed To Be ${Customer_CompanyName_Expected} But The Actual Value Is ${Customer_CompanyName_SF}
 
 Verify Contractor Company Name From Response And Verify Value Matches With
     [Documentation]    Verifies The Customer Primary Store In SF Matches With The Primary Store In Origin And CRM

@@ -55,7 +55,7 @@ Verify Customer EmailMarketingOptIn Value From The Response Matches With The Val
     
     ${Customer_MarketOptIn_CRM} =  set variable  ${Customer_Response.json()[0]['preferences']['generalMarketingOptIn']}
     set suite variable  ${Customer_MarketOptIn_CRM}
-    RUN KEYWORD AND CONTINUE ON FAILURE  should be true  ${Customer_MarketOptIn_CRM} == ${Customer_EmailMarketOptIn}
+    RUN KEYWORD AND CONTINUE ON FAILURE  should be true  ${Customer_MarketOptIn_CRM} == ${Customer_EmailMarketOptIn}  msg=The Email OptIn Value IN ES CRM Is Supposed To Be ${Customer_EmailMarketOptIn} But The Actual Value Is ${Customer_MarketOptIn_CRM}
 
 
 Verify Customer OriginSystem Value From The Response Matches With The value
@@ -64,14 +64,14 @@ Verify Customer OriginSystem Value From The Response Matches With The value
     
     ${Customer_OriginSystem_CRM} =  set variable  ${Customer_Response.json()[0]['originSystem']}
     set suite variable  ${Customer_OriginSystem_CRM}
-    RUN KEYWORD AND CONTINUE ON FAILURE  should be true  '${Customer_OriginSystem_CRM}' == '${Customer_OriginSystem}'
+    RUN KEYWORD AND CONTINUE ON FAILURE  should be true  '${Customer_OriginSystem_CRM}' == '${Customer_OriginSystem}'  msg=The Origin System In ES CRM For The Contact Should Be ${Customer_OriginSystem} But The Actual Value Is ${Customer_OriginSystem_CRM}
 
 Verify Customer LastUpdatedSystem Value From The Response Matches With The value
     [Documentation]    Checks If The Customer LastUpdatedSystem Value Matches With The Customer LastUpdatedSystem Value In CRM
     [Arguments]    ${Customer_LastUpdatedSystem}
     ${Customer_lastUpdatedSystem_CRM} =  set variable  ${Customer_Response.json()[0]['lastUpdatedSystem']}
     set suite variable  ${Customer_lastUpdatedSystem_CRM}
-    RUN KEYWORD AND CONTINUE ON FAILURE  should be true  '${Customer_lastUpdatedSystem_CRM}' == '${Customer_LastUpdatedSystem}'
+    RUN KEYWORD AND CONTINUE ON FAILURE  should be true  '${Customer_lastUpdatedSystem_CRM}' == '${Customer_LastUpdatedSystem}'  msg=The Last System Updated For The Contact In ES CRM Was Supposed To be ${Customer_LastUpdatedSystem} But The Value Is ${Customer_lastUpdatedSystem_CRM}
 
 Verify Customer LastUpdatedSystem Value From The Response Matches With The Values Website - Billing Or POS Central
     [Documentation]    Checks If The Customer LastUpdatedSystem Value Matches With The Customer LastUpdatedSystem Value In CRM
@@ -120,7 +120,7 @@ Verify Customer CompanyName From Response Matches With The Value
     ${Customer_CompanyName_CRM} =  set variable  ${Customer_Response.json()[0]['companyName']}
     log  ${Customer_CompanyName_CRM}
     Set Suite Variable    ${Customer_CompanyName_CRM}    
-    run keyword and continue on failure  Should Be Equal As Strings  ${Customer_CompanyName_CRM}  ${Customer_Company_Name}  ignore_case=True
+    run keyword and continue on failure  Should Be Equal As Strings  ${Customer_CompanyName_CRM}  ${Customer_Company_Name}  ignore_case=True  msg=The Contact Company Name In ES CRM Was Supposed To Be ${Customer_Company_Name} But The Actual Value Is ${Customer_CompanyName_CRM}
     #run keyword and continue on failure  Should Be Equal As Strings  ${Customer_Type_SF}  ${Cust_CustType_Ecomm}    ignore_case=True
 
 Get The Customer Number Of The Customer From The Response
