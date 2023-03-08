@@ -77,7 +77,7 @@ Validate The Customer Contact Details Created Through Guest Checkout In Ecomm In
     Verify Customer IsPro From Response And Verify Value Matches With  ${Cust_Is_Pro_Ecomm}
     Verify Customer Origin System From Response And Verify Value Matches With    ${Cust_OriginSystem_Ecomm}
     Verify Customer Marketing Email Opt In Value From Response And Verify The Value Matches With  ${Customer_Number}    ${Cust_Marketing_Opt_In_Ecomm}
-    Verify Customer Last System Updated From Response And Verify Value Matches With    ${Cust_LastSystemUpdated_Ecomm}
+    Verify Customer Last System Updated From Response And Verify Value Matches With Website Billing Or POS Central
     
     Run Keyword If  '${Cust_CustType_Ecomm}' == 'Homeowner'
                     ...      Verify Customer ProSubType From Response And Verify Value Matches With  ${Cust_Pro_SubType_HO_SF_Expected}

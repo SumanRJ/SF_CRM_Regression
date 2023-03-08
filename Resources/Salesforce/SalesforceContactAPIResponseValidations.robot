@@ -201,7 +201,7 @@ Verify Contact Lead Flag From The Response And Verify The Value Matches With
     [Arguments]  ${Lead_Flag}
     ${Contact_LeadFlag_SF} =  set variable  ${GET_SF_Contact_Response.json()['records'][0]["Lead__c"]}
     log  ${Contact_LeadFlag_SF}
-    run keyword and continue on failure  SHOULD BE TRUE  ${Contact_LeadFlag_SF} == ${Lead_Flag}
+    run keyword and continue on failure  SHOULD BE TRUE  ${Contact_LeadFlag_SF} == ${Lead_Flag}  msg=The Lead Flag For The Contact Was Supposed To Be ${Lead_Flag} But The Lead Flag Is ${Contact_LeadFlag_SF}
 
 Verify Contact Lead Source From The Response And Verify The Value Matches With
     [Arguments]  ${Lead_Source}
@@ -215,7 +215,7 @@ Verify Contact Lead Stage From The Response And Verify The Value Matches With
     ${Contact_LeadStage_SF} =  set variable  ${GET_SF_Contact_Response.json()['records'][0]["Contact_Lead_Stage__c"]}
     log  ${Contact_LeadStage_SF}
     #run keyword and continue on failure  SHOULD BE TRUE  ${Contact_LeadSource_SF} == ${Lead_Flag}
-    Run Keyword And Continue On Failure  Should Be Equal As Strings  ${Contact_LeadStage_SF}  ${Lead_Stage}  ignore_case=True
+    Run Keyword And Continue On Failure  Should Be Equal As Strings  ${Contact_LeadStage_SF}  ${Lead_Stage}  ignore_case=True  msg=The Lead Stage Value Was Supposed To Be ${Lead_Stage} But The Actual Value Is ${Contact_LeadStage_SF}
 
 Verify Customer Address1 Value From Response Matches With The Value
     [Arguments]  ${Address1}

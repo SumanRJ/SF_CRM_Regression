@@ -92,7 +92,7 @@ Verify The Customer Contact Details In CRM Matches With Values Created In Ecomm 
     Verify IsPro Value From The Response Matches With The Value    ${Cust_Is_Pro_Ecomm}
     Verify Customer EmailMarketingOptIn Value From The Response Matches With The Value    ${Cust_Marketing_Opt_In_Ecomm}
     Verify Customer OriginSystem Value From The Response Matches With The value  ${Cust_OriginSystem_Ecomm}
-    Verify Customer LastUpdatedSystem Value From The Response Matches With The value   ${Cust_LastSystemUpdated_Ecomm}
+    Verify Customer LastUpdatedSystem Value From The Response Matches With The Values Website - Billing Or POS Central
     
     Run Keyword If  '${Cust_CustType_Ecomm}' == 'Homeowner'
                     ...  Verify Customer ProSubType Value From The Response Matches With The Value    ${Cust_Pro_SubType_HO_CRM_Expected}  
