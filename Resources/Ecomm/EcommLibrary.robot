@@ -214,6 +214,21 @@ Validate The Marketing Preferences In Ecomm
         Capture Page Screenshot  Marketing_Preferences_Ecomm_1.png
     END
 
+Get The EmailOptIn Value From Ecomm Preferences
+    [Documentation]  Returns The Email Opt In Value From Ecomm Marketing Preferences
+    Click On The Email Preferences Link
+    ${Email_OptIn_Checkbox}    Get WebElement    ${Customer_MarketingPreferences_GeneralOptIn_CheckBox}
+
+    TRY
+         ${Email_OptIn_Value} =    Run Keyword And Return Status    Checkbox Should Be Selected    ${Email_OptIn_Checkbox}
+    EXCEPT
+        Log  message
+    FINALLY
+        Capture Page Screenshot  Email_OptIn_Screen.png
+    END
+    [Return]  ${Email_OptIn_Value}
+
+
 Logout From Ecomm
 
     AccountOverviewPage.Click On My Account

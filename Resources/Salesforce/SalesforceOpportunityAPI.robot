@@ -81,6 +81,25 @@ Validate Opportunity For The Customer With Regular Sale Less Than $100 In Salesf
     ${Opportunity_Name} =  Get The Opportunity Name From The Opportunity API Response
     Verify Sale Is Attached To The Opportunity  ${Opportunity_Name}  ${Customer_Number}
 
+Validate The Contact Role On Opportunity For The IME Contact In SF
+    [Arguments]  ${Customer_Data_Dict}
+    Get The Contact Role Details On The Opportunity Through Query API  ${Customer_Data_Dict['email']}
+    Verify Contact Name On The Contact Role Matches With The Value  ${Customer_Data_Dict['firstName']} ${Customer_Data_Dict['lastName']}
+    Verify Contact Email On The Contact Role Matches With The Value  ${Customer_Data_Dict['email']}
+    Verify Contact Phone On The Contact Role Matches With The Value  ${Customer_Data_Dict['phone']}
+    Verify Contact Company On The Contact Role Matches With The Value  ${Customer_Data_Dict['company']}
+    Verify Role On The Contact Role Matches With The Value  Primary
+    Verify IsPrimary Flag On The Contact Role Matches With The Value  True
+
+
+Get The Contact Role Details On The Opportunity Through Query API
+    [Arguments]  ${Customer_Email}
+    ${SF_Authorization_Header} =  Get The Salesforce Authorization Token
+    ${SF_ContactRole_Opportunity_Query} =  CATENATE  SEPARATOR=+  q=SELECT  Role,  IsPrimary,  Contact.Name,  Contact.Email,  Contact.Phone,  Contact.Company_Name__c  FROM  OpportunityContactRole  WHERE  Contact.Email='${Customer_Email}'
+    ${GET_SF_ContactRole_Response} =  Get  url=${SF_Query_URL}  params=${SF_ContactRole_Opportunity_Query}  headers=${SF_Authorization_Header}  expected_status=any
+    Status Should Be    200    ${GET_SF_ContactRole_Response}
+    Set Test Variable    ${GET_SF_ContactRole_Response}
+
 Get The Opportunity Details For The IME Contact
     [Arguments]  ${Customer_Number}
     ${SF_Authorization_Header} =  Get The Salesforce Authorization Token
@@ -224,8 +243,8 @@ Verify Related Event On The Opportunity Matches With The Value
     Run Keyword And Continue On Failure  Should Be Equal As Strings  ${Contact_Opportunity_RelatedEvent_SF}  ${Expected_Related_Event}  ignore_case=True
 
 Verify Project Id From The Opportunity Matches With The Value
-     [Arguments]  ${Project_Id}
-     ${Contact_Opportunity_Project_Id_SF} =  set variable  ${GET_SF_Opportunity_Response.json()['records'][0]["Project_Id__c"]}
+    [Arguments]  ${Project_Id}
+    ${Contact_Opportunity_Project_Id_SF} =  set variable  ${GET_SF_Opportunity_Response.json()['records'][0]["Project_Id__c"]}
     log  ${Contact_Opportunity_Project_Id_SF}
     Run Keyword And Continue On Failure  Should Be Equal As Strings  ${Contact_Opportunity_Project_Id_SF}  ${Project_Id}  ignore_case=True
 
@@ -239,3 +258,40 @@ Validate Opportunity Details Created Through Internal Designer Schedular In Sale
     Get The Opportunity Name For The Design Appointment Contact From The Opportunity API Response
 
 
+Verify Contact Name On The Contact Role Matches With The Value
+    [Arguments]   ${Customer_Name_Expected}
+    ${ContactRole_ContactName_SF} =  set variable  ${GET_SF_ContactRole_Response.json()['records'][0]["Contact"]["Name"]}
+    log  ${ContactRole_ContactName_SF}
+    Run Keyword And Continue On Failure  Should Be Equal As Strings  ${ContactRole_ContactName_SF}  ${Customer_Name_Expected}  ignore_case=True
+
+Verify Contact Email On The Contact Role Matches With The Value
+    [Arguments]  ${Customer_Email_Expected}
+    ${ContactRole_ContactEmail_SF} =  set variable  ${GET_SF_ContactRole_Response.json()['records'][0]["Contact"]["Email"]}
+    log  ${ContactRole_ContactEmail_SF}
+    Run Keyword And Continue On Failure  Should Be Equal As Strings  ${ContactRole_ContactEmail_SF}  ${Customer_Email_Expected}  ignore_case=True
+
+Verify Contact Phone On The Contact Role Matches With The Value
+    [Arguments]  ${Customer_Phone_Expected}
+    ${ContactRole_ContactPhone_SF} =  set variable  ${GET_SF_ContactRole_Response.json()['records'][0]["Contact"]["Phone"]}
+    log  ${ContactRole_ContactPhone_SF}
+    ${PhoneNumber_LastFour_Expected} =	Get Substring	${Customer_Phone_Expected}	 -4
+    ${PhoneNumber_LastFour_SF} =	Get Substring	${ContactRole_ContactPhone_SF}	 -4
+    Run Keyword And Continue On Failure  Should Be Equal As Strings  ${PhoneNumber_LastFour_SF}  ${PhoneNumber_LastFour_Expected}  ignore_case=True
+
+Verify Contact Company On The Contact Role Matches With The Value
+    [Arguments]  ${Customer_Company_Expected}
+    ${ContactRole_ContactCompany_SF} =  set variable  ${GET_SF_ContactRole_Response.json()['records'][0]["Contact"]["Company_Name__c"]}
+    log  ${ContactRole_ContactCompany_SF}
+    Run Keyword And Continue On Failure  Should Be Equal As Strings  ${ContactRole_ContactCompany_SF}  ${Customer_Company_Expected}  ignore_case=True
+
+Verify Role On The Contact Role Matches With The Value
+    [Arguments]  ${Customer_Role_Expected}
+    ${ContactRole_Role_SF} =  set variable  ${GET_SF_ContactRole_Response.json()['records'][0]["Role"]}
+    log  ${ContactRole_Role_SF}
+    Run Keyword And Continue On Failure  Should Be Equal As Strings  ${ContactRole_Role_SF}  ${Customer_Role_Expected}  ignore_case=True
+
+Verify IsPrimary Flag On The Contact Role Matches With The Value
+    [Arguments]  ${Primary_Flag_Expected}
+    ${ContactRole_IsRolePrimary_SF} =  set variable  ${GET_SF_ContactRole_Response.json()['records'][0]["IsPrimary"]}
+    log  ${ContactRole_IsRolePrimary_SF}
+    Run Keyword And Continue On Failure  Should Be Equal As Strings  ${ContactRole_IsRolePrimary_SF}  ${Primary_Flag_Expected}  ignore_case=True

@@ -443,6 +443,15 @@ Update The Customer Contact Details In SF
     ${Customer_Update_Response} =  PATCH    url=https://flooranddecor--devint.sandbox.my.salesforce.com/services/data/v54.0/sobjects/Contact/${Customer_Id_SF}    headers=${SF_Authorization_Header}    json=${Customer_Data_Dict}
     Status Should Be    204      ${Customer_Update_Response}
 
+Create A Contact In Salesforce
+    [Documentation]  Creates A Contact Taking In A Customer Contact Dictionary As An Argument
+    [Arguments]  ${Customer_Data_Dict}
+    ${SF_Authorization_Header} =  Get The Salesforce Authorization Token
+    ${Customer_Create_SF_Response} =  POST    url=https://flooranddecor--devint.sandbox.my.salesforce.com/services/data/v54.0/sobjects/Contact/    headers=${SF_Authorization_Header}    json=${Customer_Data_Dict}
+    Status Should Be    201      ${Customer_Create_SF_Response}
+    ${Salesforce_Contact_Id} =  Set Variable  ${Customer_Create_SF_Response.json()["id"]}
+    [Return]  ${Salesforce_Contact_Id}
+
 Update The Email OptIn For The Contact In SF
     [Arguments]  ${Customer_Number}  ${Customer_Preferences_Dict}
     ${SF_Authorization_Header} =  Get The Salesforce Authorization Token

@@ -10,7 +10,7 @@ Resource            ../../Resources/Salesforce/SalesforceDeleteCustomerAPI.robot
 
 
 Suite Setup           Initialize Suite Variables
-Suite Teardown        Cleanup Resources
+#Suite Teardown        Cleanup Resources
 
 *** Variables ***
 
@@ -88,6 +88,25 @@ Verify Updating Marketing Preferences And PPR Prferences For A Pro PPR Enrolled 
     Validate The Marketing Preferences In Ecomm   ${Cust_Preferences_Update_Dict}
     Validate The Customer Contact Details In CRM For The Customer Created In Ecomm And Enrolled In PPR  ${Cust_Data_Expected_Dict}
     #Validate The Customer Contact Details In SF For The Customer Created In Ecomm And Enrolled In PPR    ${Customer_Number}  ${Cust_Data_Expected_Dict}
+
+Verify Adding Preferences In SF And Validating The Contact In Ecomm
+    [Documentation]  Create a contact in SF with email optin , using same email id create a account on ecomm.
+    ...  Now validate preferences on ecomm is matching with preferences in CRM/SF
+    [Tags]  Preferences_Validations_SF
+    Initialize Test Data  Salesforce_Contact_Creation
+    Create A Contact In Salesforce  ${Cust_Create_Salesforce_Dict}
+    Sleep    15 s
+    Make A Get Request To ES CRM API TO Get Contact Details By Email    ${Cust_Create_Salesforce_Dict['Email']}
+    ${Customer_Number} =  Get The Customer Number Of The Customer From The Response
+    Open The Staging Ecomm
+    Register A Customer From Account Registration Page  ${Cust_Data_Ecomm_Create_Dict}
+    Sleep    10 s
+    RegisterCustomerPage.Click On My Account
+    RegisterCustomerPage.Click On Register
+    ${Email_Optin_Ecomm} =  Get The EmailOptIn Value From Ecomm Preferences
+    Verify Customer EmailMarketingOptIn Value From The Response Matches With The Value    ${Email_Optin_Ecomm}
+    Verify Customer Marketing Email Opt In Value From Response And Verify The Value Matches With  ${Customer_Number}  ${Email_Optin_Ecomm}
+
 
 
 
@@ -265,6 +284,51 @@ Initialize Test Data
 
     END
 
+    IF  '${Scenario}' == 'Salesforce_Contact_Creation'
+
+        ${Cust_First_Name} =  Catenate	SEPARATOR=	testFN
+        ${Cust_Last_Name} =  Catenate	SEPARATOR=  testLN
+        ${Cust_Email_Id} =  Catenate	    SEPARATOR=@  testfnts${Timestamp}  test.com
+        ${Cust_Password} =  Catenate	    SEPARATOR=  TestAutomation123!
+        ${Cust_CustType} =  Catenate	    SEPARATOR=  Homeowner
+        ${Cust_Marketing_Opt_In} =  convert to boolean  True
+        ${Cust_General_Opt_In} =  convert to boolean  True
+        ${Cust_PhoneNumber_Ecomm} =  Generate Random String  length=9  chars=[NUMBERS]
+
+        &{Cust_Data_Ecomm_Create_Dict} =  Create Dictionary
+                             ...    FirstName       ${Cust_First_Name}
+                             ...    LastName        ${Cust_Last_Name}
+                             ...    Email           ${Cust_Email_Id}
+                             ...    Password        ${Cust_Password}
+                             ...    CustomerType    ${Cust_CustType}
+                             ...    EmailOptIn      False
+                             ...    CompanyName     ${Cust_Last_Name} household
+                             ...    PhoneNumber     9${Cust_PhoneNumber_Ecomm}
+
+        Set Test Variable    ${Cust_Data_Ecomm_Create_Dict}
+
+        &{Cust_Create_Salesforce_Dict} =  Create Dictionary
+                             ...    firstName               ${Cust_First_Name}
+                             ...    lastName                ${Cust_Last_Name}
+                             ...    Email                   ${Cust_Email_Id}
+                             ...    Phone                   9${Cust_PhoneNumber_Ecomm}
+                             ...    Customer_Type__c        Homeowner
+
+        Set Test Variable    ${Cust_Create_Salesforce_Dict}
+
+        &{Cust_Preferences_Ecomm_Dict} =  Create Dictionary
+                             ...    EmailOptIn               ${Cust_Marketing_Opt_In}
+                             ...    CustomerType             Homeowner
+
+        Set Test Variable    ${Cust_Preferences_Ecomm_Dict}
+
+
+        &{Customer_Preferences_Salesforce_Dict} =  Create Dictionary
+                                        ...     General_Marketing_Opt_In__c          ${Cust_Marketing_Opt_In}
+
+        Set Test Variable    ${Customer_Preferences_Salesforce_Dict}
+
+    END
 
 Initialize Suite Variables
 

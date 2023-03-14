@@ -39,12 +39,12 @@ ${Customer_Update_Password_Text}            name=editProfilePassword
 *** Keywords ***
 
 Check If Customer Is On Account Overview Page
-    #${Login_Already_Exists_Count} =  SeleniumLibrary.Get Element Count    (//p[contains(text(),'A flooranddecor.com account with this email already exists')])[1]
-    #IF    ${Login_Already_Exists_Count} == 1
-    #    Log  "An Account Already Exists"
-    #ELSE
-    Wait Until Element Is Visible  ${Cust_AccountOverview_Label}  timeout=60 seconds
-    #END
+    ${Login_Already_Exists_Count} =  SeleniumLibrary.Get Element Count    (//p[contains(text(),'A flooranddecor.com account with this email already exists')])[1]
+    IF    ${Login_Already_Exists_Count} == 1
+        Log  "An Account Already Exists"
+    ELSE
+        Wait Until Element Is Visible  ${Cust_AccountOverview_Label}  timeout=60 seconds
+    END
 
 Click On The Personal Data Link
     click element  ${MY_Account_Header}
