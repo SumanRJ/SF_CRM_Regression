@@ -70,7 +70,7 @@ Verify Adding Marketing Preferences And PPR Prferences For A Pro PPR Enrolled Cu
 Verify Updating Marketing Preferences And PPR Prferences For A Pro PPR Enrolled Customer From Salesforce And Validating Preferences In CRM And Ecomm
     [Documentation]  Create an ecomm PPR Enrolled account,Validate preferences(Marketing, ppr flags) in ecomm, CRM and SF.
     ...  Update preferences (both to false) in SF, Validate preferences in CRM and ecomm.
-    [Tags]  Preferences_Pro_PPR  Regression_Customer_Update  Smoke_Suite
+    [Tags]  Preferences_Pro_PPR  Regression_Customer_Update
 
     Initialize Test Data  Pro_Enroll_PPR_Preferences
     Open The Staging Ecomm
