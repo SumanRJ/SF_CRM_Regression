@@ -40,7 +40,7 @@ Verify Customer Registration As Homeowner In Cto Connect
     #${Customer_Number_CtoConnect} =  Get The Customer Number From Account Overview Page
     #Open Cto Connect App
     Register Or Update A Customer On Cto Connect    ${Cust_Data_Create_Dict}
-    Sleep    30 seconds
+    Sleep    15 seconds
     Get The Home Store Of The Customer
     Logout From Ecomm
     Make A Get Request To ES CRM API TO Get Contact Details By Email    ${Cust_Email_Id_CtoConnect}

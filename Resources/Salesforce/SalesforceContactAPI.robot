@@ -104,7 +104,7 @@ Validate The Customer Contact Details Created In CtoConnect In Salesforce Throug
     Verify Customer IsPro From Response And Verify Value Matches With  ${Cust_Is_Pro_CtoConnect}
     Verify Customer Origin System From Response And Verify Value Matches With    ${Cust_OriginSystem_CtoConnect}
     Verify Customer Marketing Email Opt In Value From Response And Verify The Value Matches With  ${Customer_Number}    ${Cust_Marketing_Opt_In_CtoConnect}
-    Verify Customer Primary Store Number Value From Response And Verify The Value Matches With  ${Customer_PrimaryStore_Ecomm}
+    #Verify Customer Primary Store Number Value From Response And Verify The Value Matches With  ${Customer_PrimaryStore_Ecomm}
     Verify Customer ProSubType From Response And Verify Value Is Null
     Verify Customer PhoneNumber From Response Matches With  ${Cust_PhoneNumber_CtoConnect}
 

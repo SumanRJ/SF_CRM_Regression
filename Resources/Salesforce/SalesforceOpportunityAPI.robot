@@ -171,19 +171,19 @@ Verify Opportunity Stage Name For The Contact Matches With The Value
     ${Contact_Opportunity_StageName_SF} =  set variable  ${GET_SF_Opportunity_Response.json()['records'][0]["StageName"]}
     log  ${Contact_Opportunity_StageName_SF}
     #run keyword and continue on failure  SHOULD BE TRUE  ${Contact_LeadSource_SF} == ${Lead_Flag}
-    Run Keyword And Continue On Failure  Should Be Equal As Strings  ${Contact_Opportunity_StageName_SF}  ${Expected_Stage_Name}  ignore_case=True
+    Run Keyword And Continue On Failure  Should Be Equal As Strings  ${Contact_Opportunity_StageName_SF}  ${Expected_Stage_Name}  ignore_case=True  msg=The Opportunity StageName In SF Should Be ${Expected_Stage_Name} But The Actual Value Is ${Contact_Opportunity_StageName_SF}
 
 Verify Has Design Appointment Flag On The Opportunity Matches With The Value
     [Arguments]  ${Expected_Has_Design_Appointment_Flag}
     ${Contact_Opportunity_HasDesignAppointment_SF} =  set variable  ${GET_SF_Opportunity_Response.json()['records'][0]["Has_Design_Apppointment__c"]}
     log  ${Contact_Opportunity_HasDesignAppointment_SF}
-    Run Keyword And Continue On Failure  Should Be Equal As Strings  ${Contact_Opportunity_HasDesignAppointment_SF}  ${Expected_Has_Design_Appointment_Flag}  ignore_case=True
+    Run Keyword And Continue On Failure  Should Be Equal As Strings  ${Contact_Opportunity_HasDesignAppointment_SF}  ${Expected_Has_Design_Appointment_Flag}  ignore_case=True  msg=The Has Design Appointment Flag On Opportunity In SF Should Be ${Expected_Has_Design_Appointment_Flag} But The Actual Value Is ${Contact_Opportunity_HasDesignAppointment_SF}
 
 Verify Store Name On The Opportunity Matches With The Value
     [Arguments]  ${Expected_Store_Name}
     ${Contact_Opportunity_StoreName_SF} =  set variable  ${GET_SF_Opportunity_Response.json()['records'][0]["Store_Name__r"]["Name"]}
     log  ${Contact_Opportunity_StoreName_SF}
-    Run Keyword And Continue On Failure  Should Be Equal As Strings  ${Contact_Opportunity_StoreName_SF}  ${Expected_Store_Name}  ignore_case=True
+    Run Keyword And Continue On Failure  Should Be Equal As Strings  ${Contact_Opportunity_StoreName_SF}  ${Expected_Store_Name}  ignore_case=True  msg=The Store Name On Opportunity In SF Should Be ${Expected_Store_Name} But The Actual Value Is ${Contact_Opportunity_StoreName_SF}
 
 Verify Quote Is Attached To The Opportunity
     [Arguments]  ${Quote_Id}  ${Quote_Opportunity_Name}
@@ -210,7 +210,7 @@ Verify Sale Is Attached To The Opportunity
     ${SF_Sale_Query} =  CATENATE  SEPARATOR=+  q=SELECT  Project__r.Name  FROM  JDA_Sale__c  WHERE  CSCUST__c='${Customer_Number}'
     ${GET_SF_Sale_Response} =  Get  url=${SF_Query_URL}  params=${SF_Sale_Query}  headers=${SF_Authorization_Header}  expected_status=any
     ${Opportunity_Name_From_Sale} =  set variable  ${GET_SF_Sale_Response.json()['records'][0]["Project__r"]["Name"]}
-    Run Keyword And Continue On Failure    Should Be Equal As Strings    ${Opportunity_Name_From_Sale}    ${Opportunity_Name}  ignore_case=True
+    Run Keyword And Continue On Failure    Should Be Equal As Strings    ${Opportunity_Name_From_Sale}    ${Opportunity_Name}  ignore_case=True  msg=The Opportunity Name From Sale In SF Should Be ${Opportunity_Name} But The Actual Value Is ${Opportunity_Name_From_Sale}
 
 Get The Opportunity Name For The Design Appointment Contact From The Opportunity API Response
     ${Contact_Opportunity_Name_SF} =  set variable  ${GET_SF_Opportunity_Response.json()['records'][0]["Name"]}
@@ -228,25 +228,25 @@ Verify Customer Number For The Contact On The Opportunity Matches With The Value
     [Arguments]  ${Expected_Customer_Number}
     ${Contact_Opportunity_CustomerNumber_SF} =  set variable  ${GET_SF_Opportunity_Response.json()['records'][0]["Project_Customer__r"]["CUSTOMERNUMBER__c"]}
     log  ${Contact_Opportunity_CustomerNumber_SF}
-    Run Keyword And Continue On Failure  Should Be Equal As Strings  ${Contact_Opportunity_CustomerNumber_SF}  ${Expected_Customer_Number}  ignore_case=True
+    Run Keyword And Continue On Failure  Should Be Equal As Strings  ${Contact_Opportunity_CustomerNumber_SF}  ${Expected_Customer_Number}  ignore_case=True  msg=The Customer Number For Contact On Opportunity In SF Should Be ${Expected_Customer_Number} But The Actual Value Is ${Contact_Opportunity_CustomerNumber_SF}
 
 Verify Opportunity Name For The Quote Matches With The Value
     [Arguments]  ${Expected_Opportunity_Name}
     ${Contact_Opportunity_Name_SF} =  set variable  ${GET_SF_Opportunity_Quote_Response.json()['records'][0]["Opportunity"]["Name"]}
     log  ${Contact_Opportunity_Name_SF}
-    Run Keyword And Continue On Failure  Should Be Equal As Strings  ${Contact_Opportunity_Name_SF}  ${Expected_Opportunity_Name}  ignore_case=True
+    Run Keyword And Continue On Failure  Should Be Equal As Strings  ${Contact_Opportunity_Name_SF}  ${Expected_Opportunity_Name}  ignore_case=True  msg=The Opportunity Name From Quote In SF Should Be ${Expected_Opportunity_Name} But The Actual Value Is ${Contact_Opportunity_Name_SF}
 
 Verify Related Event On The Opportunity Matches With The Value
     [Arguments]  ${Expected_Related_Event}
     ${Contact_Opportunity_RelatedEvent_SF} =  set variable  ${GET_SF_Opportunity_Response.json()['records'][0]["Related_Events__c"]}
     log  ${Contact_Opportunity_RelatedEvent_SF}
-    Run Keyword And Continue On Failure  Should Be Equal As Strings  ${Contact_Opportunity_RelatedEvent_SF}  ${Expected_Related_Event}  ignore_case=True
+    Run Keyword And Continue On Failure  Should Be Equal As Strings  ${Contact_Opportunity_RelatedEvent_SF}  ${Expected_Related_Event}  ignore_case=True  msg=The Related Event On Opportunity In SF Should Be ${Expected_Related_Event} But The Actual Value Is ${Contact_Opportunity_RelatedEvent_SF}
 
 Verify Project Id From The Opportunity Matches With The Value
     [Arguments]  ${Project_Id}
     ${Contact_Opportunity_Project_Id_SF} =  set variable  ${GET_SF_Opportunity_Response.json()['records'][0]["Project_Id__c"]}
     log  ${Contact_Opportunity_Project_Id_SF}
-    Run Keyword And Continue On Failure  Should Be Equal As Strings  ${Contact_Opportunity_Project_Id_SF}  ${Project_Id}  ignore_case=True
+    Run Keyword And Continue On Failure  Should Be Equal As Strings  ${Contact_Opportunity_Project_Id_SF}  ${Project_Id}  ignore_case=True  msg=The ProjectId On Opportunity In SF Should Be ${Project_Id} But The Actual Value Is ${Contact_Opportunity_Project_Id_SF}
 
 
 Validate Opportunity Details Created Through Internal Designer Schedular In Salesforce Through API's for Internal DS
@@ -282,16 +282,16 @@ Verify Contact Company On The Contact Role Matches With The Value
     [Arguments]  ${Customer_Company_Expected}
     ${ContactRole_ContactCompany_SF} =  set variable  ${GET_SF_ContactRole_Response.json()['records'][0]["Contact"]["Company_Name__c"]}
     log  ${ContactRole_ContactCompany_SF}
-    Run Keyword And Continue On Failure  Should Be Equal As Strings  ${ContactRole_ContactCompany_SF}  ${Customer_Company_Expected}  ignore_case=True
+    Run Keyword And Continue On Failure  Should Be Equal As Strings  ${ContactRole_ContactCompany_SF}  ${Customer_Company_Expected}  ignore_case=True  msg=The Contact Company On The Contact Role In SF Should Be ${Customer_Company_Expected} But The Actual Value Is ${ContactRole_ContactCompany_SF}
 
 Verify Role On The Contact Role Matches With The Value
     [Arguments]  ${Customer_Role_Expected}
     ${ContactRole_Role_SF} =  set variable  ${GET_SF_ContactRole_Response.json()['records'][0]["Role"]}
     log  ${ContactRole_Role_SF}
-    Run Keyword And Continue On Failure  Should Be Equal As Strings  ${ContactRole_Role_SF}  ${Customer_Role_Expected}  ignore_case=True
+    Run Keyword And Continue On Failure  Should Be Equal As Strings  ${ContactRole_Role_SF}  ${Customer_Role_Expected}  ignore_case=True  msg=The Contact Role In SF Should Be ${Customer_Role_Expected} But The Actual Value Is ${ContactRole_Role_SF}
 
 Verify IsPrimary Flag On The Contact Role Matches With The Value
     [Arguments]  ${Primary_Flag_Expected}
     ${ContactRole_IsRolePrimary_SF} =  set variable  ${GET_SF_ContactRole_Response.json()['records'][0]["IsPrimary"]}
     log  ${ContactRole_IsRolePrimary_SF}
-    Run Keyword And Continue On Failure  Should Be Equal As Strings  ${ContactRole_IsRolePrimary_SF}  ${Primary_Flag_Expected}  ignore_case=True
+    Run Keyword And Continue On Failure  Should Be Equal As Strings  ${ContactRole_IsRolePrimary_SF}  ${Primary_Flag_Expected}  ignore_case=True  msg=The Primary Flag In SF Should Be ${Primary_Flag_Expected} But The Actual Value Is ${ContactRole_IsRolePrimary_SF}

@@ -10,7 +10,7 @@ Verify CustomerNumber Value From The Response Matches With The Value
     [Documentation]    Checks If The Customer Number Created In The Origin System Matches With The Customer Number In CRM
     [Arguments]    ${Customer_Number}
     ${Customer_Number_CRM} =  set variable  ${Customer_Response.json()[0]['customerNumber']}
-    RUN KEYWORD AND CONTINUE ON FAILURE  should be true  ${Customer_Number_CRM} == ${Customer_Number}
+    RUN KEYWORD AND CONTINUE ON FAILURE  should be true  ${Customer_Number_CRM} == ${Customer_Number}  msg=The Customer Number Should Be ${Customer_Number} But The Value From CRM Is ${Customer_Number_CRM}
     Set Suite Variable    ${Customer_Number_CRM}    
     
 Verify FirstName LastName From The Response Matches With The Values
@@ -22,15 +22,15 @@ Verify FirstName LastName From The Response Matches With The Values
     ${Customer_Name_CRM} =  Catenate	    SEPARATOR=${SPACE}  ${Customer_FirstName_CRM}  ${Customer_LastName_CRM}
     set suite variable  ${Customer_Name_CRM}
 
-    RUN KEYWORD AND CONTINUE ON FAILURE  should be true  '${Customer_FirstName_CRM}' == '${Customer_FirstName}'
-    RUN KEYWORD AND CONTINUE ON FAILURE  should be true  '${Customer_LastName_CRM}' == '${Customer_LastName}'
+    RUN KEYWORD AND CONTINUE ON FAILURE  should be true  '${Customer_FirstName_CRM}' == '${Customer_FirstName}'  msg=The Customer First Name Should Be ${Customer_FirstName} But The Value From CRM Is ${Customer_FirstName_CRM}
+    RUN KEYWORD AND CONTINUE ON FAILURE  should be true  '${Customer_LastName_CRM}' == '${Customer_LastName}'  msg=The Customer Last Name Should Be ${Customer_LastName} But The Value From CRM Is ${Customer_LastName_CRM}
     
 Verify Email From The Response Matches With The Value
     [Documentation]    Checks If The Customer Email Created In The Origin System Matches With The Customer Email In CRM
     [Arguments]    ${Customer_Email}
     ${Customer_Email_CRM} =  set variable  ${Customer_Response.json()[0]['emailAddress']}
     set suite variable  ${Customer_Email_CRM}
-    RUN KEYWORD AND CONTINUE ON FAILURE  should be true  '${Customer_Email_CRM}' == '${Customer_Email}'
+    RUN KEYWORD AND CONTINUE ON FAILURE  should be true  '${Customer_Email_CRM}' == '${Customer_Email}'  msg=The Customer Email Should Be ${Customer_Email} But The Value From CRM Is ${Customer_Email_CRM}
 
     
 Verify CustomerType From The Response Matches With The Value
@@ -39,7 +39,7 @@ Verify CustomerType From The Response Matches With The Value
     
     ${Customer_CustType_CRM} =  set variable  ${Customer_Response.json()[0]['customerType']}
     set suite variable  ${Customer_CustType_CRM}
-    run keyword and continue on failure  Should Be Equal As Strings  ${Customer_CustType_CRM}  ${Customer_Type}  ignore_case=True
+    run keyword and continue on failure  Should Be Equal As Strings  ${Customer_CustType_CRM}  ${Customer_Type}  ignore_case=True  msg=The Customer Type Should Be ${Customer_Type} But The Value From CRM Is ${Customer_CustType_CRM}
     
 Verify IsPro Value From The Response Matches With The Value
     [Documentation]    Checks If The Customer IsPro Value From The Origin System Matches With The Customer IsPro In CRM
@@ -47,7 +47,7 @@ Verify IsPro Value From The Response Matches With The Value
     
     ${Customer_IsPro_CRM} =  set variable  ${Customer_Response.json()[0]['isPro']}
     set suite variable  ${Customer_IsPro_CRM}
-    RUN KEYWORD AND CONTINUE ON FAILURE  should be true  ${Customer_IsPro_CRM} == ${Customer_IsPro}
+    RUN KEYWORD AND CONTINUE ON FAILURE  should be true  ${Customer_IsPro_CRM} == ${Customer_IsPro}  msg=The Customer IsPro Flag Should Be ${Customer_IsPro} But The Value From CRM Is ${Customer_IsPro_CRM}
 
 Verify Customer EmailMarketingOptIn Value From The Response Matches With The Value
     [Documentation]    Checks If The Customer EmailMarketOptIn Value From The Origin System Matches With The Customer EmailMarketOptIn In CRM
@@ -55,7 +55,7 @@ Verify Customer EmailMarketingOptIn Value From The Response Matches With The Val
     
     ${Customer_MarketOptIn_CRM} =  set variable  ${Customer_Response.json()[0]['preferences']['generalMarketingOptIn']}
     set suite variable  ${Customer_MarketOptIn_CRM}
-    RUN KEYWORD AND CONTINUE ON FAILURE  should be true  ${Customer_MarketOptIn_CRM} == ${Customer_EmailMarketOptIn}  msg=The Email OptIn Value IN ES CRM Is Supposed To Be ${Customer_EmailMarketOptIn} But The Actual Value Is ${Customer_MarketOptIn_CRM}
+    RUN KEYWORD AND CONTINUE ON FAILURE  should be true  ${Customer_MarketOptIn_CRM} == ${Customer_EmailMarketOptIn}  msg=The Email OptIn Value IN ES CRM Should Be ${Customer_EmailMarketOptIn} But The Actual Value Is ${Customer_MarketOptIn_CRM}
 
 
 Verify Customer OriginSystem Value From The Response Matches With The value
@@ -71,7 +71,7 @@ Verify Customer LastUpdatedSystem Value From The Response Matches With The value
     [Arguments]    ${Customer_LastUpdatedSystem}
     ${Customer_lastUpdatedSystem_CRM} =  set variable  ${Customer_Response.json()[0]['lastUpdatedSystem']}
     set suite variable  ${Customer_lastUpdatedSystem_CRM}
-    RUN KEYWORD AND CONTINUE ON FAILURE  should be true  '${Customer_lastUpdatedSystem_CRM}' == '${Customer_LastUpdatedSystem}'  msg=The Last System Updated For The Contact In ES CRM Was Supposed To be ${Customer_LastUpdatedSystem} But The Value Is ${Customer_lastUpdatedSystem_CRM}
+    RUN KEYWORD AND CONTINUE ON FAILURE  should be true  '${Customer_lastUpdatedSystem_CRM}' == '${Customer_LastUpdatedSystem}'  msg=The Last System Updated For The Contact In ES CRM Should be ${Customer_LastUpdatedSystem} But The Value Is ${Customer_lastUpdatedSystem_CRM}
 
 Verify Customer LastUpdatedSystem Value From The Response Matches With The Values Website - Billing Or POS Central
     [Documentation]    Checks If The Customer LastUpdatedSystem Value Matches With The Customer LastUpdatedSystem Value In CRM
@@ -92,7 +92,7 @@ Verify Customer ProSubType Value From The Response Matches With The Value
     #${Cust_Pro_SubType} =  Run Keyword And Return If    '${Cust_Pro_SubType}' == 'None'    Set Customer ProSubType To Empty And Validate Pro SubType
     ${Customer_ProSubType_CRM} =  set variable  ${Customer_Response.json()[0]['proSubtype']}
     set suite variable  ${Customer_ProSubType_CRM}
-    run keyword and continue on failure  Should Be Equal As Strings  ${Customer_ProSubType_CRM}  ${Cust_Pro_SubType}  ignore_case=True
+    run keyword and continue on failure  Should Be Equal As Strings  ${Customer_ProSubType_CRM}  ${Cust_Pro_SubType}  ignore_case=True   msg=The Customer ProSubType Should Be ${Cust_Pro_SubType} But The Value From CRM Is ${Customer_ProSubType_CRM}
     
 Get EcommID Of The Customer In CRM 
     [Documentation]    Returns The Ecomm Id Value In CRM Response   
@@ -105,14 +105,14 @@ Verify Customer PrimaryStore Value From The Response Matches With The value
     [Arguments]    ${Primary_Store_Origin}
     ${Customer_PrimaryStore_CRM} =  set variable  ${Customer_Response.json()[0]['primaryStore']}
     set suite variable  ${Customer_PrimaryStore_CRM}
-    run keyword and continue on failure  Should Be Equal As Strings  ${Customer_PrimaryStore_CRM}  ${Primary_Store_Origin}    ignore_case=True
+    run keyword and continue on failure  Should Be Equal As Strings  ${Customer_PrimaryStore_CRM}  ${Primary_Store_Origin}    ignore_case=True  msg=The Customer Primary Store Should Be ${Primary_Store_Origin} But The Value From CRM Is ${Customer_PrimaryStore_CRM}
 
 Verify Customer AssignedStore Value From The Response Matches With The value
     [Documentation]    Verifies Customer Assigned Store From Ecomm Matches With Value In CRM
     [Arguments]    ${Assigned_Store_Origin}
     ${Customer_AssignedStore_CRM} =  set variable  ${Customer_Response.json()[0]['assignedStore']}
     set suite variable  ${Customer_AssignedStore_CRM}
-    run keyword and continue on failure  Should Be Equal As Strings  ${Customer_AssignedStore_CRM}  ${Assigned_Store_Origin}    ignore_case=True
+    run keyword and continue on failure  Should Be Equal As Strings  ${Customer_AssignedStore_CRM}  ${Assigned_Store_Origin}    ignore_case=True  msg=The Customer Assigned Store Should Be ${Assigned_Store_Origin} But The Value From CRM Is ${Customer_AssignedStore_CRM}
 
 Verify Customer CompanyName From Response Matches With The Value
     [Documentation]    Verifies The Customer CompanyName From SF Contact Details Matches With Customer LastName Household
@@ -120,7 +120,7 @@ Verify Customer CompanyName From Response Matches With The Value
     ${Customer_CompanyName_CRM} =  set variable  ${Customer_Response.json()[0]['companyName']}
     log  ${Customer_CompanyName_CRM}
     Set Suite Variable    ${Customer_CompanyName_CRM}    
-    run keyword and continue on failure  Should Be Equal As Strings  ${Customer_CompanyName_CRM}  ${Customer_Company_Name}  ignore_case=True  msg=The Contact Company Name In ES CRM Was Supposed To Be ${Customer_Company_Name} But The Actual Value Is ${Customer_CompanyName_CRM}
+    run keyword and continue on failure  Should Be Equal As Strings  ${Customer_CompanyName_CRM}  ${Customer_Company_Name}  ignore_case=True  msg=The Contact Company Name In ES CRM Should Be ${Customer_Company_Name} But The Actual Value Is ${Customer_CompanyName_CRM}
     #run keyword and continue on failure  Should Be Equal As Strings  ${Customer_Type_SF}  ${Cust_CustType_Ecomm}    ignore_case=True
 
 Get The Customer Number Of The Customer From The Response
@@ -149,19 +149,19 @@ Verify Customer PhoneNumber From CRM Response Matches With The Value
     ${PhoneNumber_LastFour_CRM} =	Get Substring	${Customer_PhoneNumber_CRM}	 -4
     ${PhoneNumber_LastFour_Expected} =	Get Substring	${Customer_PhoneNumber}	 -4
 
-    run keyword and continue on failure  Should Be Equal As Strings  ${PhoneNumber_LastFour_CRM}  ${PhoneNumber_LastFour_Expected}
+    run keyword and continue on failure  Should Be Equal As Strings  ${PhoneNumber_LastFour_CRM}  ${PhoneNumber_LastFour_Expected}  msg=The Customer PhoneNumber Should Be ${Customer_PhoneNumber} But The Value From CRM Is ${Customer_PhoneNumber_CRM}
 
 Verify Customer Address1 Value From The CRM Response Matches With The Value
     [Arguments]  ${Address1}
     ${Customer_Address1_CRM} =  set variable  ${Customer_Response.json()[0]['addresses'][0]['addressLine1']}
     log  ${Customer_Address1_CRM}
-    run keyword and continue on failure  Should Be Equal As Strings  ${Customer_Address1_CRM}  ${Address1}  ignore_case=True
+    run keyword and continue on failure  Should Be Equal As Strings  ${Customer_Address1_CRM}  ${Address1}  ignore_case=True  msg=The Customer Addressline1 Should Be ${Address1} But The Value From CRM Is ${Customer_Address1_CRM}
 
 Verify Customer PPRMarketingOptIn Value From The Response Matches With The Value
     [Arguments]  ${PPR_OptIn_Flag}
     ${Customer_PPROptIn_CRM} =  set variable  ${Customer_Response.json()[0]['preferences']['pprEmailOptIn']}
     set suite variable  ${Customer_PPROptIn_CRM}
-    RUN KEYWORD AND CONTINUE ON FAILURE  should be true  ${Customer_PPROptIn_CRM} == ${PPR_OptIn_Flag}
+    RUN KEYWORD AND CONTINUE ON FAILURE  should be true  ${Customer_PPROptIn_CRM} == ${PPR_OptIn_Flag}  msg=The Customer ProPPRMarketing Optin Should Be ${PPR_OptIn_Flag} But The Value From CRM Is ${Customer_PPROptIn_CRM}
 
 Verify Customer Phone Number For The Contact Matches To A Single Record
     [Arguments]  ${Phone_Number}  ${Customer_Number_Expected}

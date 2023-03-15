@@ -16,9 +16,9 @@ Resource              ../../Resources/Ecomm/DesignServicesLibrary.robot
 Resource              ../../Resources/CRM/CRMDesignAppointmentValidations.robot
 Resource              ../../Resources/Salesforce/SalesforceDesignAppointmentValidations.robot
 Resource              ../../Resources/Salesforce/SalesforceOpportunityAPI.robot
-Resource    ../../Resources/IME/IMEAPI_Customer_Creation.robot
-Resource    ../../Resources/IME/IMEAPI_Quote_Creation.robot
-Resource    ../../Resources/MyProject/MyProjectCommonFunctions.robot
+Resource             ../../Resources/IME/IMEAPI_Customer_Creation.robot
+Resource            ../../Resources/IME/IMEAPI_Quote_Creation.robot
+Resource            ../../Resources/MyProject/MyProjectCommonFunctions.robot
 
 Suite Setup     Intialize Setup
 Suite Teardown  Close All Browsers

@@ -12,7 +12,7 @@ Verify Customer Name From Response Matches With The Name
     [Arguments]    ${Customer_Name_Origin}
     ${Customer_Name_SF} =  set variable  ${GET_SF_Contact_Response.json()['records'][0]["Name"]}
     log  ${Customer_Name_SF}
-    run keyword and continue on failure  SHOULD BE TRUE  '${Customer_Name_SF}' == '${Customer_Name_Origin}'
+    run keyword and continue on failure  SHOULD BE TRUE  '${Customer_Name_SF}' == '${Customer_Name_Origin}'  msg=The Expected Customer Name From SF Should Be ${Customer_Name_Origin} But The Value Is ${Customer_Name_SF}
 
 Verify Customer Store Name From Response Matches With The Name
     [Documentation]    Verifies The Customer Store Name From SF Contact Details Matches With Customer Store
@@ -40,7 +40,7 @@ Verify Customer Email From Response And Verify Value Matches With
     [Arguments]    ${Customer_Email_Origin}
     ${Customer_Email_SF} =  set variable  ${GET_SF_Contact_Response.json()['records'][0]["Email"]}
     log  ${Customer_Email_SF}
-    run keyword and continue on failure  SHOULD BE TRUE  '${Customer_Email_SF}' == '${Customer_Email_Origin}'
+    run keyword and continue on failure  SHOULD BE TRUE  '${Customer_Email_SF}' == '${Customer_Email_Origin}'  msg=The Expected Customer Email From SF Should Be ${Customer_Email_Origin} But The Value Is ${Customer_Email_SF}
     #run keyword and continue on failure  SHOULD BE TRUE  '${Customer_Email_SF}' == '${Customer_Email_CRM}'
 
 Verify Customer Type From Response And Verify Value Matches With
@@ -49,7 +49,7 @@ Verify Customer Type From Response And Verify Value Matches With
 
     ${Customer_Type_SF} =  set variable  ${GET_SF_Contact_Response.json()['records'][0]["Customer_Type__c"]}
     log  ${Customer_Type_SF}
-    run keyword and continue on failure  Should Be Equal As Strings  ${Customer_Type_SF}  ${Customer_Type_Origin}  ignore_case=True
+    run keyword and continue on failure  Should Be Equal As Strings  ${Customer_Type_SF}  ${Customer_Type_Origin}  ignore_case=True  msg=The Expected Customer Type From SF Should Be ${Customer_Type_Origin} But The Value Is ${Customer_Type_SF}
     #run keyword and continue on failure  Should Be Equal As Strings  ${Customer_Type_SF}  ${Customer_Type_CRM}    ignore_case=True
 
 Verify Customer CompanyName From Response Is LastName Household When The Company Name Is Not Set
@@ -94,7 +94,7 @@ Verify Customer Marketing Email Opt In Value From Response And Verify The Value 
     Status Should Be    200    ${GET_SF_Contact_OptIn_Response}
     ${Customer_EmailMarketingOptIn_SF} =  set variable  ${GET_SF_Contact_OptIn_Response.json()['records'][0]["General_Marketing_Opt_In__c"]}
     log  ${Customer_EmailMarketingOptIn_SF}
-    run keyword and continue on failure  SHOULD BE TRUE  ${Customer_EmailMarketingOptIn_SF} == ${Customer_EmailOptin_Origin}  msg=The Email OptIn Value IN SF Is Supposed To Be ${Customer_EmailOptin_Origin} But The Actual Value Is ${Customer_EmailMarketingOptIn_SF}
+    run keyword and continue on failure  SHOULD BE TRUE  ${Customer_EmailMarketingOptIn_SF} == ${Customer_EmailOptin_Origin}  msg=The Email OptIn Value IN SF Should Be ${Customer_EmailOptin_Origin} But The Actual Value Is ${Customer_EmailMarketingOptIn_SF}
     #run keyword and continue on failure  SHOULD BE TRUE  ${Customer_EmailMarketingOptIn_SF} == ${Customer_EmailOptin_CRM}
 
 Verify Customer Last System Updated From Response And Verify Value Matches With
@@ -104,7 +104,7 @@ Verify Customer Last System Updated From Response And Verify Value Matches With
     ${Customer_LastUpdatedSystem_SF} =  set variable  ${GET_SF_Contact_Response.json()['records'][0]["Last_System_Updated__c"]}
     log  ${Customer_LastUpdatedSystem_SF}
     #run keyword and continue on failure  SHOULD BE TRUE  '${Customer_LastUpdatedSystem_SF}' == '${Customer_LastUpdatedSystem_CRM}'
-    run keyword and continue on failure  SHOULD BE TRUE  '${Customer_LastUpdatedSystem_SF}' == '${Customer_LastUpdatedSystem_Expected}'  msg=The Last System Updated For The Contact In SF Was Supposed To be ${Customer_LastUpdatedSystem_Expected} But The Value Is ${Customer_LastUpdatedSystem_SF}
+    run keyword and continue on failure  SHOULD BE TRUE  '${Customer_LastUpdatedSystem_SF}' == '${Customer_LastUpdatedSystem_Expected}'  msg=The Last System Updated For The Contact In SF Should be ${Customer_LastUpdatedSystem_Expected} But The Value Is ${Customer_LastUpdatedSystem_SF}
 
 Verify Customer Last System Updated From Response And Verify Value Matches With Website Billing Or POS Central
     [Documentation]    Verifies The Customer LastUpdatedSystem From SF Contact Details Matches With LastUpdatedSystem In CRM
@@ -127,7 +127,7 @@ Verify Customer ProSubType From Response And Verify Value Matches With
     
     ${Customer_ProSubType_SF} =  set variable  ${GET_SF_Contact_Response.json()['records'][0]["Type_of_Pro__c"]}
     log  ${Customer_ProSubType_SF}
-    run keyword and continue on failure  Should Be Equal As Strings  ${Customer_ProSubType_Expected}  ${Customer_ProSubType_SF}    ignore_case=True
+    run keyword and continue on failure  Should Be Equal As Strings  ${Customer_ProSubType_Expected}  ${Customer_ProSubType_SF}    ignore_case=True  msg=The ProSubType For The Contact In SF Should be ${Customer_ProSubType_Expected} But The Value Is ${Customer_ProSubType_SF}
     
 Verify Customer Primary Store Number Value From Response And Verify The Value Matches With
     [Documentation]    Verifies The Customer Primary Store In SF Matches With The Primary Store In Origin And CRM
@@ -135,7 +135,7 @@ Verify Customer Primary Store Number Value From Response And Verify The Value Ma
     
     ${Customer_PrimaryStore_SF} =  set variable  ${GET_SF_Contact_Response.json()['records'][0]["Primary_Store_Number__c"]}
     log  ${Customer_PrimaryStore_SF}
-    run keyword and continue on failure  SHOULD BE TRUE  '${Customer_PrimaryStore_SF}' == '${Customer_PrimaryStore_Expected}'
+    run keyword and continue on failure  SHOULD BE TRUE  '${Customer_PrimaryStore_SF}' == '${Customer_PrimaryStore_Expected}'  msg=The Primary Store For The Contact In SF Should be ${Customer_PrimaryStore_Expected} But The Value Is ${Customer_PrimaryStore_SF}
     #run keyword and continue on failure  SHOULD BE TRUE  '${Customer_PrimaryStore_SF}' == '${Customer_PrimaryStore_CRM}'
 
 Verify Customer Company Name From Response And Verify Value Matches With
@@ -143,21 +143,21 @@ Verify Customer Company Name From Response And Verify Value Matches With
     [Arguments]    ${Customer_CompanyName_Expected}
     ${Customer_CompanyName_SF} =  set variable  ${GET_SF_Contact_Response.json()['records'][0]["Company_Name__c"]}
     log  ${Customer_CompanyName_SF}
-    run keyword and continue on failure  Should Be Equal As Strings  ${Customer_CompanyName_SF}  ${Customer_CompanyName_Expected}  ignore_case=True  msg=The Contact Company Name In SF Was Supposed To Be ${Customer_CompanyName_Expected} But The Actual Value Is ${Customer_CompanyName_SF}
+    run keyword and continue on failure  Should Be Equal As Strings  ${Customer_CompanyName_SF}  ${Customer_CompanyName_Expected}  ignore_case=True  msg=The Contact Company Name In SF Should Be ${Customer_CompanyName_Expected} But The Actual Value Is ${Customer_CompanyName_SF}
 
 Verify Contractor Company Name From Response And Verify Value Matches With
     [Documentation]    Verifies The Customer Primary Store In SF Matches With The Primary Store In Origin And CRM
     [Arguments]    ${Contractor_CompanyName_Expected}
     ${Contractor_CompanyName_SF} =  set variable  ${GET_SF_Contact_Response.json()['records'][0]["Company_Name__c"]}
     log  ${Contractor_CompanyName_SF}
-    run keyword and continue on failure  Should Be Equal As Strings  ${Contractor_CompanyName_SF}  ${Contractor_CompanyName_Expected}  ignore_case=True
+    run keyword and continue on failure  Should Be Equal As Strings  ${Contractor_CompanyName_SF}  ${Contractor_CompanyName_Expected}  ignore_case=True  msg=The Contact Contractor Company Name In SF Should Be ${Contractor_CompanyName_Expected} But The Actual Value Is ${Contractor_CompanyName_SF}
 
 Verify Preferred Store Number From Response Matches With
     [Documentation]    Verifies The Customer Preferred Store In SF Matches With The Assigned Store In CRM
     [Arguments]    ${Customer_Preferred_Store_CRM}
     ${Customer_PreferredStoreNumber_SF} =  set variable  ${GET_SF_Contact_Response.json()['records'][0]["Preferred_Store_Number__c"]}
     log  ${Customer_PreferredStoreNumber_SF}
-    run keyword and continue on failure  Should Be Equal As Strings  ${Customer_PreferredStoreNumber_SF}  ${Customer_Preferred_Store_CRM}
+    run keyword and continue on failure  Should Be Equal As Strings  ${Customer_PreferredStoreNumber_SF}  ${Customer_Preferred_Store_CRM}  msg=The Contact Preferred Store In SF Should Be ${Customer_Preferred_Store_CRM} But The Actual Value Is ${Customer_PreferredStoreNumber_SF}
 
 Verify Customer PhoneNumber From Response Matches With
     [Documentation]    Verifies The Customer PhoneNumber In SF Matches With The Ecomm Phone Number 
@@ -171,8 +171,7 @@ Verify Customer PhoneNumber From Response Matches With
     ELSE
         ${PhoneNumber_LastFour_Expected} =	Get Substring	${Customer_PhoneNumber_Expected}	 -4
         ${PhoneNumber_LastFour_SF} =	Get Substring	${Customer_PhoneNumber_SF}	 -4
-        run keyword and continue on failure  Should Be Equal As Strings  ${PhoneNumber_LastFour_SF}  ${PhoneNumber_LastFour_Expected}
-
+        run keyword and continue on failure  Should Be Equal As Strings  ${PhoneNumber_LastFour_SF}  ${PhoneNumber_LastFour_Expected}  msg=The Contact PhoneNumber In SF Should Be ${Customer_PhoneNumber_Expected} But The Actual Value Is ${Customer_PhoneNumber_SF}
     END
 
 Verify Customer Type From Response And Verify Value Is Homeowner
@@ -193,33 +192,33 @@ Verify Customer Marketing Email Opt In And PPR Marketing Opt In Value From Respo
     log  ${Customer_EmailMarketingOptIn_SF}
     ${Customer_PPRMarketingOptIn_SF} =  set variable  ${GET_SF_Contact_OptIn_Response.json()['records'][0]["PPR_Marketing_Opt_In__c"]}
     log  ${Customer_PPRMarketingOptIn_SF}
-    run keyword and continue on failure  SHOULD BE TRUE  ${Customer_EmailMarketingOptIn_SF} == ${Customer_EmailOptin_Origin}
-    run keyword and continue on failure  SHOULD BE TRUE  ${Customer_PPRMarketingOptIn_SF} == ${Customer_PPRMarketingOptin_Origin}
+    run keyword and continue on failure  SHOULD BE TRUE  ${Customer_EmailMarketingOptIn_SF} == ${Customer_EmailOptin_Origin}  msg=The Contact EmailOptin In SF Should Be ${Customer_EmailOptin_Origin} But The Actual Value Is ${Customer_EmailMarketingOptIn_SF}
+    run keyword and continue on failure  SHOULD BE TRUE  ${Customer_PPRMarketingOptIn_SF} == ${Customer_PPRMarketingOptin_Origin}  msg=The Contact PPRMarketingOptIn In SF Should Be ${Customer_PPRMarketingOptin_Origin} But The Actual Value Is ${Customer_PPRMarketingOptIn_SF}
 
 Verify Contact Lead Flag From The Response And Verify The Value Matches With
     [Documentation]  Verifying Contact Lead Flag For A Potential Customer
     [Arguments]  ${Lead_Flag}
     ${Contact_LeadFlag_SF} =  set variable  ${GET_SF_Contact_Response.json()['records'][0]["Lead__c"]}
     log  ${Contact_LeadFlag_SF}
-    run keyword and continue on failure  SHOULD BE TRUE  ${Contact_LeadFlag_SF} == ${Lead_Flag}  msg=The Lead Flag For The Contact Was Supposed To Be ${Lead_Flag} But The Lead Flag Is ${Contact_LeadFlag_SF}
+    run keyword and continue on failure  SHOULD BE TRUE  ${Contact_LeadFlag_SF} == ${Lead_Flag}  msg=The Lead Flag For The Contact In SF Should Be ${Lead_Flag} But The Lead Flag Is ${Contact_LeadFlag_SF}
 
 Verify Contact Lead Source From The Response And Verify The Value Matches With
     [Arguments]  ${Lead_Source}
     ${Contact_LeadSource_SF} =  set variable  ${GET_SF_Contact_Response.json()['records'][0]["LeadSource"]}
     log  ${Contact_LeadSource_SF}
     #run keyword and continue on failure  SHOULD BE TRUE  ${Contact_LeadSource_SF} == ${Lead_Flag}
-    Run Keyword And Continue On Failure  Should Be Equal As Strings  ${Contact_LeadSource_SF}  ${Lead_Source}  ignore_case=True
+    Run Keyword And Continue On Failure  Should Be Equal As Strings  ${Contact_LeadSource_SF}  ${Lead_Source}  ignore_case=True  msg=The Lead Source For The Contact In SF Should Be ${Lead_Source} But The Lead Source Is ${Contact_LeadSource_SF}
 
 Verify Contact Lead Stage From The Response And Verify The Value Matches With
     [Arguments]  ${Lead_Stage}
     ${Contact_LeadStage_SF} =  set variable  ${GET_SF_Contact_Response.json()['records'][0]["Contact_Lead_Stage__c"]}
     log  ${Contact_LeadStage_SF}
     #run keyword and continue on failure  SHOULD BE TRUE  ${Contact_LeadSource_SF} == ${Lead_Flag}
-    Run Keyword And Continue On Failure  Should Be Equal As Strings  ${Contact_LeadStage_SF}  ${Lead_Stage}  ignore_case=True  msg=The Lead Stage Value Was Supposed To Be ${Lead_Stage} But The Actual Value Is ${Contact_LeadStage_SF}
+    Run Keyword And Continue On Failure  Should Be Equal As Strings  ${Contact_LeadStage_SF}  ${Lead_Stage}  ignore_case=True  msg=The Lead Stage Value In SF Should Be ${Lead_Stage} But The Actual Value Is ${Contact_LeadStage_SF}
 
 Verify Customer Address1 Value From Response Matches With The Value
     [Arguments]  ${Address1}
     ${Contact_Address1_SF} =  set variable  ${GET_SF_Contact_Response.json()['records'][0]["Mailing_Address_1__c"]}
     log  ${Contact_Address1_SF}
     #run keyword and continue on failure  SHOULD BE TRUE  ${Contact_LeadSource_SF} == ${Lead_Flag}
-    Run Keyword And Continue On Failure  Should Be Equal As Strings  ${Contact_Address1_SF}  ${Address1}  ignore_case=True
+    Run Keyword And Continue On Failure  Should Be Equal As Strings  ${Contact_Address1_SF}  ${Address1}  ignore_case=True  msg=The Address1 For The Contact In SF Should Be ${Address1} But The Value Is ${Contact_Address1_SF}
