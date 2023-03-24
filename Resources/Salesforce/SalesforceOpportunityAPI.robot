@@ -91,11 +91,33 @@ Validate The Contact Role On Opportunity For The IME Contact In SF
     Verify Role On The Contact Role Matches With The Value  Primary
     Verify IsPrimary Flag On The Contact Role Matches With The Value  True
 
+Validate The Contact Role On Opportunity For The Design Appointment Contact In SF
+    [Arguments]  ${Customer_Data_Dict}
+    Get The Contact Role Details On The Opportunity Through Query API  ${Customer_Data_Dict['Email']}
+    Verify Contact Name On The Contact Role Matches With The Value  ${Customer_Data_Dict['FirstName']} ${Customer_Data_Dict['LastName']}
+    Verify Contact Email On The Contact Role Matches With The Value  ${Customer_Data_Dict['Email']}
+    Verify Contact Phone On The Contact Role Matches With The Value  ${Customer_Data_Dict['PhoneNumber']}
+    Verify Contact Company On The Contact Role Matches With The Value  ${Customer_Data_Dict['CompanyName']}
+    Verify Role On The Contact Role Matches With The Value  ${Customer_Data_Dict['Role']}
+    Verify IsPrimary Flag On The Contact Role Matches With The Value  ${Customer_Data_Dict['IsPrimaryFlag']}
+
+Validate The Contact Role For Contractor On Opportunity For The Design Appointment Contact In SF
+    [Arguments]  ${Contractor_Data_Dict}
+    Get The Contact Role Details On The Opportunity Through Query API  ${Contractor_Data_Dict['Email']}
+    Verify Contact Name On The Contact Role Matches With The Value  ${Contractor_Data_Dict['Name']}
+    Verify Contact Email On The Contact Role Matches With The Value  ${Contractor_Data_Dict['Email']}
+    Verify Contact Phone On The Contact Role Matches With The Value  ${Contractor_Data_Dict['PhoneNumber']}
+    Verify Contact Company On The Contact Role Matches With The Value  ${Contractor_Data_Dict['CompanyName']}
+    Verify Role On The Contact Role Matches With The Value  Installer
+    Verify IsPrimary Flag On The Contact Role Matches With The Value  False
+    Verify Origin Source On The Contact Role Matches With The Value  Salesforce
+
+
 
 Get The Contact Role Details On The Opportunity Through Query API
     [Arguments]  ${Customer_Email}
     ${SF_Authorization_Header} =  Get The Salesforce Authorization Token
-    ${SF_ContactRole_Opportunity_Query} =  CATENATE  SEPARATOR=+  q=SELECT  Role,  IsPrimary,  Contact.Name,  Contact.Email,  Contact.Phone,  Contact.Company_Name__c  FROM  OpportunityContactRole  WHERE  Contact.Email='${Customer_Email}'
+    ${SF_ContactRole_Opportunity_Query} =  CATENATE  SEPARATOR=+  q=SELECT  Role,  IsPrimary,  Contact.Name,  Contact.Email,  Contact.Phone,  Contact.Company_Name__c,  Origin_Source__c  FROM  OpportunityContactRole  WHERE  Contact.Email='${Customer_Email}'
     ${GET_SF_ContactRole_Response} =  Get  url=${SF_Query_URL}  params=${SF_ContactRole_Opportunity_Query}  headers=${SF_Authorization_Header}  expected_status=any
     Status Should Be    200    ${GET_SF_ContactRole_Response}
     Set Test Variable    ${GET_SF_ContactRole_Response}
@@ -295,3 +317,9 @@ Verify IsPrimary Flag On The Contact Role Matches With The Value
     ${ContactRole_IsRolePrimary_SF} =  set variable  ${GET_SF_ContactRole_Response.json()['records'][0]["IsPrimary"]}
     log  ${ContactRole_IsRolePrimary_SF}
     Run Keyword And Continue On Failure  Should Be Equal As Strings  ${ContactRole_IsRolePrimary_SF}  ${Primary_Flag_Expected}  ignore_case=True  msg=The Primary Flag In SF Should Be ${Primary_Flag_Expected} But The Actual Value Is ${ContactRole_IsRolePrimary_SF}
+
+Verify Origin Source On The Contact Role Matches With The Value
+    [Arguments]  ${Origin_Source}
+    ${ContactRole_OriginSource_SF} =  set variable  ${GET_SF_ContactRole_Response.json()['records'][0]["Origin_Source__c"]}
+    log  ${ContactRole_OriginSource_SF}
+    Run Keyword And Continue On Failure  Should Be Equal As Strings  ${ContactRole_OriginSource_SF}  ${Origin_Source}  ignore_case=True  msg=The Origin Source In SF Should Be ${Origin_Source} But The Actual Value Is ${ContactRole_OriginSource_SF}
