@@ -50,6 +50,7 @@ Verify Contact Roles Are Created On Opportunity When A New Contact With Contratc
     Initialize Test Data  Design_Appointment
     Open The Staging Ecomm
     Add A Contractor For The Customer Through Ecomm Design Services And Schedule Appointment  ${Cust_Data_Create_Dict}  ${Contractor_Data_Dict}
+    Sleep    15 s
     Validate The Contact Role On Opportunity For The Design Appointment Contact In SF   ${Cust_Data_Expected_Dict_With_Contractor}
     Validate The Contact Role For Contractor On Opportunity For The Design Appointment Contact In SF  ${Contractor_Data_Dict}
 
@@ -59,6 +60,7 @@ Verify Contact Role Is Created On Opportunity When A New Contact Without Contrat
     Initialize Test Data  Design_Appointment
     Open The Staging Ecomm
     Add Customer Data And Schedule Appointment In Ecomm Design Appointment  ${Cust_Data_Create_Dict}
+    Sleep    15 s
     Validate The Contact Role On Opportunity For The Design Appointment Contact In SF   ${Cust_Data_Expected_Dict_Without_Contractor}
 
 Verify Contact Roles Are Created On HO Contact Opportunity When A when myproject quote is created with stakeholder info
