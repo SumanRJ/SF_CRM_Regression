@@ -127,7 +127,7 @@ Initialize Test Data Pro
     ${Cust_Password_Ecomm} =  Catenate	    SEPARATOR=  TestAutomation123!
     ${Cust_Marketing_Opt_In_Ecomm} =  convert to boolean  True
     ${Cust_CompanyName} =  Catenate	    SEPARATOR=${SPACE}    Flooring Services Company
-    ${Cust_Pro_SubType} =  Catenate	    SEPARATOR=${SPACE}    General Contractor
+    ${Cust_Pro_SubType} =  Catenate	    SEPARATOR=${SPACE}    Property Manager
     ${Cust_PhoneNumber_Ecomm} =  Generate Random String    length=10  chars=[NUMBERS]
 
     ${Cust_LastSystemUpdated_Ecomm} =  Catenate	 SEPARATOR=   Website - Designer Scheduler

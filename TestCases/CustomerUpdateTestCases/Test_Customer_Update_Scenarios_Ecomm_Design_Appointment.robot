@@ -125,7 +125,7 @@ Initialize Test Data
         ${Cust_Email_Id_MyProject} =  Catenate	    SEPARATOR=@  testprots${Timestamp}  test.com
         ${Cust_CustType_MyProject} =  Catenate	    SEPARATOR=  Pro
         ${Cust_CompanyName_MyProject} =  Catenate	    SEPARATOR=    Flooring Services Company
-        ${Cust_Pro_SubType_MyProject} =  Set Variable    General Contractor
+        ${Cust_Pro_SubType_MyProject} =  Set Variable    Property Manager
         ${Cust_Marketing_Opt_In_MyProject} =  convert to boolean  True
         ${Cust_PhoneNumber_MyProject} =  Generate Random String    length=7  chars=[NUMBERS]
         ${Cust_Name_MyProject} =  Catenate	    SEPARATOR=${SPACE}  ${Cust_First_Name_MyProject}  ${Cust_Last_Name_MyProject}
@@ -174,7 +174,7 @@ Initialize Test Data
 
         ${Cust_CustType_Updated} =  Catenate	    SEPARATOR=  Pro
         ${Cust_Marketing_Opt_In_Updated} =  convert to boolean  True
-        ${Cust_Pro_SubType_Updated} =  Set Variable    General Contractor
+        ${Cust_Pro_SubType_Updated} =  Set Variable    Property Manager
         ${Cust_CompanyName_Updated} =  Set Variable    Flooring Services Company
 
 
@@ -210,7 +210,7 @@ Initialize Test Data
         ${Cust_Email_Id_MyProject} =  Set Variable  ${EMPTY}
         ${Cust_CustType_MyProject} =  Catenate	    SEPARATOR=  Pro
         ${Cust_CompanyName_MyProject} =  Catenate	    SEPARATOR=    Flooring Services Company
-        ${Cust_Pro_SubType_MyProject} =  Set Variable    General Contractor
+        ${Cust_Pro_SubType_MyProject} =  Set Variable    Property Manager
         ${Cust_Marketing_Opt_In_MyProject} =  convert to boolean  True
         ${Cust_PhoneNumber_MyProject} =  Generate Random String    length=7  chars=[NUMBERS]
         ${Cust_Name_MyProject} =  Catenate	    SEPARATOR=${SPACE}  ${Cust_First_Name_MyProject}  ${Cust_Last_Name_MyProject}
@@ -253,7 +253,7 @@ Initialize Test Data
         ${Cust_Email_Id_MyProject} =   Catenate	    SEPARATOR=@  testprots${Timestamp}  test.com
         ${Cust_CustType_MyProject} =  Catenate	    SEPARATOR=  Pro
         ${Cust_CompanyName_MyProject} =  Catenate	    SEPARATOR=    Flooring Services Company
-        ${Cust_Pro_SubType_MyProject} =  Set Variable    General Contractor
+        ${Cust_Pro_SubType_MyProject} =  Set Variable  Property Manager
         ${Cust_Marketing_Opt_In_MyProject} =  convert to boolean  True
         ${Cust_PhoneNumber_MyProject} =  Set Variable  ${EMPTY}
         ${Cust_Name_MyProject} =  Catenate	    SEPARATOR=${SPACE}  ${Cust_First_Name_MyProject}  ${Cust_Last_Name_MyProject}
@@ -298,7 +298,7 @@ Initialize Test Data
 
         ${Cust_CustType_Updated} =  Catenate	    SEPARATOR=  Pro
         ${Cust_Marketing_Opt_In_Updated} =  convert to boolean  False
-        ${Cust_Pro_SubType_Updated} =  Set Variable    General Contractor
+        ${Cust_Pro_SubType_Updated} =  Set Variable    Property Manager
         ${Cust_CompanyName_Updated} =  Set Variable    Flooring Services Company
         ${Cust_PhoneNumber_Updated} =  Generate Random String    length=7  chars=[NUMBERS]
 
@@ -336,7 +336,7 @@ Initialize Test Data
         ${Cust_Email_Id_MyProject} =  Catenate	    SEPARATOR=@  testprots${Timestamp}  test.com
         ${Cust_CustType_MyProject} =  Catenate	    SEPARATOR=  Pro
         ${Cust_CompanyName_MyProject} =  Catenate	    SEPARATOR=    Flooring Services Company
-        ${Cust_Pro_SubType_MyProject} =  Set Variable    General Contractor
+        ${Cust_Pro_SubType_MyProject} =  Set Variable  Property Manager
         ${Cust_Marketing_Opt_In_MyProject} =  convert to boolean  False
         ${Cust_PhoneNumber_MyProject} =  Generate Random String    length=7  chars=[NUMBERS]
         ${Cust_Name_MyProject} =  Catenate	    SEPARATOR=${SPACE}  ${Cust_First_Name_MyProject}  ${Cust_Last_Name_MyProject}

@@ -294,7 +294,7 @@ Initialize Test Data
                              ...    LastName        ${Cust_Last_Name_MyProject}
                              ...    Email           ${Cust_Email_Id_MyProject}
                              ...    CustomerType    ${Cust_CustType_MyProject}
-                             ...    ProSubType      General Contractor
+                             ...    ProSubType      Property Manager
                              ...    CompanyName     ${Cust_CompanyName_MyProject}
                              ...    EmailOptIn      ${Cust_Marketing_Opt_In_MyProject}
                              ...    PhoneNumber     ${Cust_PhoneNumber_MyProject}
@@ -402,7 +402,7 @@ Initialize Test Data
                              ...    LastName        ${Cust_Last_Name_MyProject}
                              ...    Email           ${Cust_Email_Id_MyProject}
                              ...    CustomerType    ${Cust_CustType_MyProject}
-                             ...    ProSubType      General Contractor
+                             ...    ProSubType      Property Manager
                              ...    CompanyName     ${Cust_CompanyName_MyProject}
                              ...    EmailOptIn      ${Cust_Marketing_Opt_In_MyProject}
                              ...    PhoneNumber     ${Cust_PhoneNumber_MyProject}

@@ -230,7 +230,7 @@ Initialize Test Data
         ${Cust_Email_Id_MyProject} =  Set Variable  ${EMPTY}
         ${Cust_CustType_MyProject} =  Catenate	    SEPARATOR=  Pro
         ${Cust_CompanyName_MyProject} =  Catenate	    SEPARATOR=    Flooring Services Company
-        ${Cust_Pro_SubType_MyProject} =  Set Variable    General Contractor
+        ${Cust_Pro_SubType_MyProject} =  Set Variable    Property Manager
         ${Cust_Marketing_Opt_In_MyProject} =  convert to boolean  True
         ${Cust_PhoneNumber_MyProject} =  Generate Random String    length=10  chars=[NUMBERS]
         ${Cust_Name_MyProject} =  Catenate	    SEPARATOR=${SPACE}  ${Cust_First_Name_MyProject}  ${Cust_Last_Name_MyProject}

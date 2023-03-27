@@ -81,9 +81,9 @@ Initialize Test Data
         ${Cust_CustType_MyProject} =  Catenate	    SEPARATOR=  Pro
         ${Cust_Is_Pro_MyProject} =  convert to boolean  True
         ${Cust_CompanyName_MyProject} =  Catenate	    SEPARATOR=    Flooring Services Company
-        ${Cust_Pro_SubType_MyProject} =  Set Variable    General Contractor
-        ${Cust_Pro_SubType_MyProject_CRM_Expected} =  Set Variable  General Contractor
-        ${Cust_Pro_SubType_MyProject_SF_Expected} =  Set Variable  General Contractor
+        ${Cust_Pro_SubType_MyProject} =  Set Variable    Property Manager
+        ${Cust_Pro_SubType_MyProject_CRM_Expected} =  Set Variable  Property Manager
+        ${Cust_Pro_SubType_MyProject_SF_Expected} =  Set Variable  Property Manager
         ${Cust_Marketing_Opt_In_MyProject} =  convert to boolean  True
         Set Suite Variable    ${Cust_Pro_SubType_MyProject}
     END

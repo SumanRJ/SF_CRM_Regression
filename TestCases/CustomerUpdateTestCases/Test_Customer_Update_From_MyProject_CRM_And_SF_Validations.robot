@@ -77,7 +77,7 @@ Initialize Test Data
         ${Cust_Password} =  Catenate	    SEPARATOR=  TestAutomation123!
         ${Cust_CustType} =  Catenate	    SEPARATOR=  Pro
         ${Cust_CompanyName} =  Catenate	    SEPARATOR=    Flooring Services Company
-        ${Cust_Pro_SubType} =  Set Variable    General Contractor
+        ${Cust_Pro_SubType} =  Set Variable    Property Manager
         ${Cust_Marketing_Opt_In} =  convert to boolean  True
         ${Cust_PhoneNumber} =  Generate Random String    length=7  chars=[NUMBERS]
         ${Cust_Name} =  Catenate	    SEPARATOR=${SPACE}  ${Cust_First_Name}  ${Cust_Last_Name}

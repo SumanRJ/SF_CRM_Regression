@@ -112,6 +112,16 @@ Validate The Contact Role For Contractor On Opportunity For The Design Appointme
     Verify IsPrimary Flag On The Contact Role Matches With The Value  False
     Verify Origin Source On The Contact Role Matches With The Value  Salesforce
 
+Validate Contact Role On The Opportunity For The Contact
+    [Arguments]  ${Contact_Role_Expected_Data_Dict}
+    Get The Contact Role Details On The Opportunity Through Query API  ${Contact_Role_Expected_Data_Dict['Email']}
+    Verify Contact Name On The Contact Role Matches With The Value  ${Contact_Role_Expected_Data_Dict['FirstName']} ${Contact_Role_Expected_Data_Dict['LastName']}
+    Verify Contact Email On The Contact Role Matches With The Value  ${Contact_Role_Expected_Data_Dict['Email']}
+    Verify Contact Phone On The Contact Role Matches With The Value  ${Contact_Role_Expected_Data_Dict['PhoneNumber']}
+    Verify Contact Company On The Contact Role Matches With The Value  ${Contact_Role_Expected_Data_Dict['CompanyName']}
+    Verify Role On The Contact Role Matches With The Value  ${Contact_Role_Expected_Data_Dict['Role']}
+    Verify IsPrimary Flag On The Contact Role Matches With The Value  ${Contact_Role_Expected_Data_Dict['IsPrimaryFlag']}
+    Verify Origin Source On The Contact Role Matches With The Value  ${Contact_Role_Expected_Data_Dict['OriginSource']}
 
 
 Get The Contact Role Details On The Opportunity Through Query API

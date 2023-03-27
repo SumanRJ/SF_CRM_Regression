@@ -282,7 +282,7 @@ Initialize Test Data
                                   ...  lastName          ${Cust_Last_Name} Update
                                   ...  Customer_Type__c  Pro
                                   ...  Email             update${Cust_Email_Id}
-                                  ...  Type_of_Pro__c    General Contractor
+                                  ...  Type_of_Pro__c    Property Manager
 
         Set Test Variable    ${Cust_Update_Body_SF}
 
@@ -298,7 +298,7 @@ Initialize Test Data
                              ...    Email           update${Cust_Email_Id}
                              ...    CustomerType    Pro
                              ...    CompanyName     updated ${Cust_CompanyName}
-                             ...    ProSubType      General Contractor
+                             ...    ProSubType      Property Manager
                              ...    EmailOptIn      ${Cust_Marketing_Opt_In_Updated}
                              ...    PhoneNumber     628${Cust_PhoneNumber}
 
@@ -312,7 +312,7 @@ Initialize Test Data
         ${Cust_Password} =  Catenate	    SEPARATOR=  TestAutomation123!
         ${Cust_CustType} =  Catenate	    SEPARATOR=  Pro
         ${Cust_CompanyName} =  Catenate	    SEPARATOR=    Flooring Services Company
-        ${Cust_Pro_SubType} =  Set Variable    General Contractor
+        ${Cust_Pro_SubType} =  Set Variable    Property Manager
         ${Cust_Marketing_Opt_In} =  convert to boolean  False
         ${Cust_PhoneNumber} =  Generate Random String    length=7  chars=[NUMBERS]
         ${Cust_Name} =  Catenate	    SEPARATOR=${SPACE}  ${Cust_First_Name}  ${Cust_Last_Name}
@@ -442,7 +442,7 @@ Initialize Test Data
         ${Cust_Password} =  Catenate	    SEPARATOR=  TestAutomation123!
         ${Cust_CustType} =  Catenate	    SEPARATOR=  Pro
         ${Cust_CompanyName} =  Catenate	    SEPARATOR=    Flooring Services Company
-        ${Cust_Pro_SubType} =  Set Variable    General Contractor
+        ${Cust_Pro_SubType} =  Set Variable    Property Manager
         ${Cust_Marketing_Opt_In} =  convert to boolean  True
         ${Cust_PhoneNumber} =  Generate Random String    length=7  chars=[NUMBERS]
         ${Cust_Name} =  Catenate	    SEPARATOR=${SPACE}  ${Cust_First_Name}  ${Cust_Last_Name}
@@ -568,7 +568,7 @@ Initialize Test Data
                              ...    Email           update${Cust_Email_Id_Ecomm}
                              ...    CustomerType    ${Cust_CustType_Ecomm}
                              ...    CompanyName     update ${Cust_CompanyName}
-                             ...    ProSubType      General Contractor
+                             ...    ProSubType      Property Manager
                              ...    EmailOptIn      ${Cust_Marketing_Opt_In_Updated}
                              ...    PhoneNumber     469${Cust_PhoneNumber_Ecomm}
 
@@ -580,7 +580,7 @@ Initialize Test Data
                              ...    Email           ${Cust_Email_Id_Ecomm}
                              ...    CustomerType    ${Cust_CustType_Ecomm}
                              ...    CompanyName     update ${Cust_CompanyName}
-                             ...    ProSubType      General Contractor
+                             ...    ProSubType      Property Manager
                              ...    EmailOptIn      ${Cust_Marketing_Opt_In_Updated}
                              ...    PhoneNumber     214${Cust_PhoneNumber_Ecomm}
 
@@ -645,7 +645,7 @@ Initialize Test Data
                              ...    Zipcode         ${Cust_Zipcode_Ecomm}
                              ...    Password        ${Cust_Password_Ecomm}
                              ...    CompanyName     update ${Cust_CompanyName}
-                             ...    ProSubType      General Contractor
+                             ...    ProSubType      Property Manager
 
         Set Test Variable    ${Cust_Data_Update_Dict}
 
@@ -655,7 +655,7 @@ Initialize Test Data
                              ...    Email           update${Cust_Email_Id_Ecomm}
                              ...    CustomerType    ${Cust_CustType_Ecomm}
                              ...    CompanyName     update ${Cust_CompanyName}
-                             ...    ProSubType      General Contractor
+                             ...    ProSubType      Property Manager
                              ...    EmailOptIn      ${Cust_Marketing_Opt_In_Ecomm}
                              ...    PhoneNumber     469${Cust_PhoneNumber_Ecomm}
                              ...    PrimaryStore    104
@@ -693,7 +693,7 @@ Initialize Test Data
         ${Cust_Zipcode} =  Set Variable  75033
 
         ${Cust_CompanyName} =  Catenate	    SEPARATOR=    Flooring Services Company
-        ${Cust_Pro_SubType} =  Set Variable    General Contractor
+        ${Cust_Pro_SubType} =  Set Variable    Property Manager
 
         &{Cust_Data_Update_Dict} =  Create Dictionary
                              ...    FirstName       ${Cust_First_Name} Update
@@ -745,7 +745,7 @@ Initialize Test Data
         ${Cust_Zipcode} =  Set Variable  75033
 
         ${Cust_CompanyName} =  Catenate	    SEPARATOR=    Flooring Services Company
-        ${Cust_Pro_SubType} =  Set Variable    General Contractor
+        ${Cust_Pro_SubType} =  Set Variable    Property Manager
 
         Set Test Variable    ${Cust_Marketing_Opt_In_Updated}
 
@@ -846,7 +846,7 @@ Initialize Test Data
         ${Cust_Email_Id_MyProject} =  Set Variable  ${EMPTY}
         ${Cust_CustType_MyProject} =  Catenate	    SEPARATOR=  Pro
         ${Cust_CompanyName_MyProject} =  Catenate	    SEPARATOR=    Flooring Services Company
-        ${Cust_Pro_SubType_MyProject} =  Set Variable    General Contractor
+        ${Cust_Pro_SubType_MyProject} =  Set Variable    Property Manager
         ${Cust_Marketing_Opt_In_MyProject} =  convert to boolean  True
         ${Cust_PhoneNumber_MyProject} =  Generate Random String    length=7  chars=[NUMBERS]
         ${Cust_Name_MyProject} =  Catenate	    SEPARATOR=${SPACE}  ${Cust_First_Name_MyProject}  ${Cust_Last_Name_MyProject}

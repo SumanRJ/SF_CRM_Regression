@@ -213,7 +213,7 @@ Initialize Test Data
                              ...    CompanyName     Updated ${Cust_CompanyName}
                              ...    EmailOptIn      ${Cust_Marketing_Opt_In_Updated}
                              ...    PhoneNumber     972${Cust_PhoneNumber_Ecomm}
-                             ...    ProSubType      General Contractor
+                             ...    ProSubType      Property Manager
         Set Test Variable    ${Cust_Data_Update_Dict}
 
         &{Cust_Data_Expected_Dict} =  Create Dictionary
@@ -226,7 +226,7 @@ Initialize Test Data
                              ...    PhoneNumber      214${Cust_PhoneNumber_Ecomm}
                              ...    LastUpdatedSystem   Website - Designer Scheduler
                              ...    OriginSystem     Website - Account Creation
-                             ...    ProSubType       General Contractor
+                             ...    ProSubType       Property Manager
 
         Set Test Variable    ${Cust_Data_Expected_Dict}
     END

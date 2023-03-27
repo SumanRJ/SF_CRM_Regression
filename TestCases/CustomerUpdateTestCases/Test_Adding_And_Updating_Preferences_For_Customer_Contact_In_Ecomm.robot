@@ -10,7 +10,7 @@ Resource            ../../Resources/Salesforce/SalesforceDeleteCustomerAPI.robot
 
 
 Suite Setup           Initialize Suite Variables
-#Suite Teardown        Cleanup Resources
+Suite Teardown        Cleanup Resources
 
 *** Variables ***
 

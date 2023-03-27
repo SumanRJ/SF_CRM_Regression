@@ -1,6 +1,7 @@
 *** Settings ***
 Library    BuiltIn
 Library    RequestsLibrary
+Library    String
 Resource   ProjectRoomsAPI.robot
 Resource   ProjectAreasAPI.robot
 
@@ -93,6 +94,14 @@ Get Project Id From The Response
     log    ${Project_Id}
     Set Test Variable  ${Project_Id}
     [Return]  ${Project_Id}
+
+Update Project With Stakeholder Info Through API
+    [Arguments]  ${URL}  ${Stakeholder_Info_Dict}  ${Headers}
+
+    ${Project_Stakeholder_Post_Response}=  POST  ${URL}  json=${Stakeholder_Info_Dict}  headers=${Headers}  expected_status=200
+    Log  ${Project_Stakeholder_Post_Response}
+    Set Test Variable  ${Project_Stakeholder_Post_Response}
+    [Return]  ${Project_Stakeholder_Post_Response}
 
 Post query to get Quote details from SF
      ${headers}=  Create Dictionary  Ocp-Apim-Subscription-Key  ***REMOVED_SUBSCRIPTION_KEY***
