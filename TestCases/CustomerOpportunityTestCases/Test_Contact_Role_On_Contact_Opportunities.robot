@@ -61,10 +61,10 @@ Verify Contact Role Is Created On Opportunity When A New Contact Without Contrat
     Add Customer Data And Schedule Appointment In Ecomm Design Appointment  ${Cust_Data_Create_Dict}
     Validate The Contact Role On Opportunity For The Design Appointment Contact In SF   ${Cust_Data_Expected_Dict_Without_Contractor}
 
-Verify Contact Roles Are Created On Contact Opportunity When A when myproject quote is updated with stakeholder info
+Verify Contact Roles Are Created On HO Contact Opportunity When A when myproject quote is created with stakeholder info
     [Documentation]  Validate contact role on contact opportunity when myproject quote is updated with stakeholder info
     [Tags]  Contact_Role_Opportunity_MyProjectStakeholder
-    Initialize Test Data    MyProject_Quote_Opportunity
+    Initialize Test Data    MyProject_Quote_Opportunity_HO
     Open The MyProject App
     Login Into MyProject    ${MY_Project_Username}    ${MY_Project_Password}    ${MY_Project_Store}
     Register A New Customer Through My Project  ${Cust_Data_Create_Dict}
@@ -88,6 +88,32 @@ Verify Contact Roles Are Created On Contact Opportunity When A when myproject qu
     Validate Contact Role On The Opportunity For The Contact  ${Cust_Contact_Role_Expected_Dict}
     Validate Contact Role On The Opportunity For The Contact  ${Stakeholder_Contact_Role_Expected_Dict}
 
+Verify Contact Roles Are Created On Pro Contact Opportunity When A when myproject quote is created with stakeholder info
+    [Documentation]  Validate contact role on contact opportunity when myproject quote is Created with stakeholder info
+    [Tags]  Contact_Role_Opportunity_MyProjectStakeholder
+    Initialize Test Data    MyProject_Quote_Opportunity_Pro
+    Open The MyProject App
+    Login Into MyProject    ${MY_Project_Username}    ${MY_Project_Password}    ${MY_Project_Store}
+    Register A New Customer Through My Project  ${Cust_Data_Create_Dict}
+    ${Customer_Number_MyProject} =  Get The Customer Number From MyProject
+    Close The MyProject App
+    ${Post_Body_Project} =   Intialize Post Data For Project Creation  ${Customer_Number_MyProject}
+    ${Project_Create_Response} =  Create A Project Through API  ${Project_Create_API}  ${Post_Body_Project}  ${Authorization_Header_MyProject}
+    ${Project_Id} =  Get Project Id From The Response  ${Project_Create_Response}
+    ${Post_Body_ProjectRoom} =   Intialize Post Data For Project Room Creation    ${Project_Id}    ${CreatedBy_User}  KITCHEN  Kitchen Room01
+    ${Project_Room_Response} =    Create Project Room For The Project  ${Project_CreateRoom_API}  ${Post_Body_ProjectRoom}  ${Authorization_Header_MyProject}
+    ${Project_RoomId} =  Get Project Room Id From The Response  ${Project_Room_Response}
+    ${Post_Body_ProjectArea} =  Intialize Post Data For Project Area Creation  ${Project_RoomId}    ${CreatedBy_User}
+    ${Project_Area_Response}=    Create Project Area For The Project  ${Project_CreateArea_API}  ${Post_Body_ProjectArea}  ${Authorization_Header_MyProject}
+    ${Project_Area_Id} =    Get Project Area Id From The Response  ${Project_Area_Response}
+    ${Project_Quote_Body} =  Intialize Post Data For Quote Creation  ${Project_Id}  ${Project_Area_Id}  ${CreatedBy_User}
+    ${Project_Quote_Response} =  Create The Quote For The Project  ${Project_CreateQuote_API}  ${Project_Quote_Body}  ${Authorization_Header_MyProject}
+    ${Project_QuoteId} =  Get Quote Id From The Response  ${Project_Quote_Response}
+    Sleep    45 s
+    Set To Dictionary   ${Stakeholder_Info_Dict}   projectId    ${Project_Id}
+    Update Project With Stakeholder Info Through API  ${Project_StakeholderCreate_API}  ${Stakeholder_Info_Dict}  ${Authorization_Header_MyProject}
+    Validate Contact Role On The Opportunity For The Contact  ${Cust_Contact_Role_Expected_Dict}
+    Validate Contact Role On The Opportunity For The Contact  ${Stakeholder_Contact_Role_Expected_Dict}
 
 
 
@@ -171,7 +197,7 @@ Initialize Test Data
         Set Test Variable    ${Cust_Data_Expected_Dict_With_Contractor}
     END
 
-    IF    '${Scenario}' == 'MyProject_Quote_Opportunity'
+    IF    '${Scenario}' == 'MyProject_Quote_Opportunity_HO'
             ${Authorization_Header_MyProject}=  Create Dictionary  Ocp-Apim-Subscription-Key  ***REMOVED_SUBSCRIPTION_KEY***
             Set Test Variable    ${Authorization_Header_MyProject}
 
@@ -237,7 +263,91 @@ Initialize Test Data
                                                   ...    Email           ${Cust_Email_Id}
                                                   ...    CompanyName     Flooring Inc
                                                   ...    PhoneNumber     214${Cust_PhoneNumber}
-                                                  ...    Role            Homeowner
+                                                  ...    Role            Primary
+                                                  ...    IsPrimaryFlag   True
+                                                  ...    OriginSource    Salesforce
+            Set Test Variable    ${Cust_Contact_Role_Expected_Dict}
+
+            &{Stakeholder_Contact_Role_Expected_Dict} =  Create Dictionary
+                                                  ...    FirstName       testshfn
+                                                  ...    LastName        testshln
+                                                  ...    Email           testshts${Timestamp}@test.com
+                                                  ...    CompanyName     testshln household
+                                                  ...    PhoneNumber     ${Stakeholder_PhoneNumber}
+                                                  ...    Role            INSTALLER
+                                                  ...    IsPrimaryFlag   False
+                                                  ...    OriginSource    MyProject Quote
+            Set Test Variable    ${Stakeholder_Contact_Role_Expected_Dict}
+    END
+
+    IF    '${Scenario}' == 'MyProject_Quote_Opportunity_Pro'
+            ${Authorization_Header_MyProject}=  Create Dictionary  Ocp-Apim-Subscription-Key  ***REMOVED_SUBSCRIPTION_KEY***
+            Set Test Variable    ${Authorization_Header_MyProject}
+
+            ${CreatedBy_User}=       Create Dictionary
+                                 ...   name        System Administrator
+                                 ...   id          102
+                                 ...   type        ASSOCIATE
+                                 ...   system      MY_PROJECT
+            Set Test Variable    ${CreatedBy_User}
+
+            ${Shipping_Address} =  Create Dictionary
+                           ...  addressLine1	1319 Johnson Drive
+                           ...  addressLine2	""
+                           ...  city	        Celina
+                           ...  email	        testhofnts812022412@test.com
+                           ...  firstName	    testhofn
+                           ...  lastName	    testholn
+                           ...  phoneNumber	    9727893451
+                           ...  state	        TX
+                           ...  zipCode	        75009
+
+            Set Test Variable    ${Shipping_Address}
+
+            ${Timestamp} =  Evaluate    '{dt.month}{dt.day}{dt.year}{dt.hour}{dt.minute}{dt.second}'.format(dt=datetime.datetime.now())    modules=datetime
+            log  ${Timestamp}
+
+            ${Cust_First_Name} =  Catenate	SEPARATOR=	testFN
+            ${Cust_Last_Name} =  Catenate	SEPARATOR=  testLN
+            ${Cust_Email_Id} =  Catenate	    SEPARATOR=@  testfnts${Timestamp}  test.com
+            ${Cust_Password} =  Catenate	    SEPARATOR=  TestAutomation123!
+            ${Cust_CustType} =  Catenate	    SEPARATOR=  Pro
+            ${Cust_Marketing_Opt_In} =  convert to boolean  True
+            ${Cust_PhoneNumber} =  Generate Random String    length=7  chars=[NUMBERS]
+
+
+            &{Cust_Data_Create_Dict} =  Create Dictionary
+                                 ...    FirstName       ${Cust_First_Name}
+                                 ...    LastName        ${Cust_Last_Name}
+                                 ...    Email           ${Cust_Email_Id}
+                                 ...    Password        ${Cust_Password}
+                                 ...    CustomerType    ${Cust_CustType}
+                                 ...    EmailOptIn      ${Cust_Marketing_Opt_In}
+                                 ...    PhoneNumber     214${Cust_PhoneNumber}
+                                 ...    CompanyName     Flooring Inc
+                                 ...    ProSubType      Property Manager
+
+            Set Test Variable    ${Cust_Data_Create_Dict}
+
+            ${Permission_List} =  Create List  PICKUP
+            ${Stakeholder_PhoneNumber} =  Generate Random String    length=10  chars=[NUMBERS]
+
+            &{Stakeholder_Info_Dict}=    Create Dictionary
+                                     ...    emailAddress             testshts${Timestamp}@test.com
+                                     ...    firstName                testshfn
+                                     ...    lastName                 testshln
+                                     ...    permissions              ${Permission_List}
+                                     ...    phoneNumber              ${Stakeholder_PhoneNumber}
+                                     ...    role                     INSTALLER
+            Set Test Variable    ${Stakeholder_Info_Dict}
+
+            &{Cust_Contact_Role_Expected_Dict} =  Create Dictionary
+                                                  ...    FirstName       ${Cust_First_Name}
+                                                  ...    LastName        ${Cust_Last_Name}
+                                                  ...    Email           ${Cust_Email_Id}
+                                                  ...    CompanyName     Flooring Inc
+                                                  ...    PhoneNumber     214${Cust_PhoneNumber}
+                                                  ...    Role            Primary
                                                   ...    IsPrimaryFlag   True
                                                   ...    OriginSource    Salesforce
             Set Test Variable    ${Cust_Contact_Role_Expected_Dict}

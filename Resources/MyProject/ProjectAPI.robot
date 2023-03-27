@@ -25,7 +25,6 @@ Intialize Post Data For Project Creation
     ${Initiating_Customer}=  Create Dictionary
                              ...   customerNumber   ${expected_customernumber}
                              ...   name             TestFn TestLn
-                             ...   role             HOMEOWNER
 
     ${Last_Modified_By}=     Create Dictionary
                              ...   name        System Administrator
