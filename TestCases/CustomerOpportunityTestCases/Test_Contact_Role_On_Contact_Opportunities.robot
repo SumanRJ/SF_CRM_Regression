@@ -85,12 +85,13 @@ Verify Contact Roles Are Created On HO Contact Opportunity When A when myproject
     Sleep    45 s
     Set To Dictionary   ${Stakeholder_Info_Dict}   projectId    ${Project_Id}
     Update Project With Stakeholder Info Through API  ${Project_StakeholderCreate_API}  ${Stakeholder_Info_Dict}  ${Authorization_Header_MyProject}
+    Sleep    15 seconds
     Validate Contact Role On The Opportunity For The Contact  ${Cust_Contact_Role_Expected_Dict}
     Validate Contact Role On The Opportunity For The Contact  ${Stakeholder_Contact_Role_Expected_Dict}
 
 Verify Contact Roles Are Created On Pro Contact Opportunity When A when myproject quote is created with stakeholder info
     [Documentation]  Validate contact role on contact opportunity when myproject quote is Created with stakeholder info
-    [Tags]  Contact_Role_Opportunity_MyProjectStakeholder
+    [Tags]  Contact_Role_Opportunity_MyProjectStakeholder_Pro
     Initialize Test Data    MyProject_Quote_Opportunity_Pro
     Open The MyProject App
     Login Into MyProject    ${MY_Project_Username}    ${MY_Project_Password}    ${MY_Project_Store}
@@ -112,6 +113,7 @@ Verify Contact Roles Are Created On Pro Contact Opportunity When A when myprojec
     Sleep    45 s
     Set To Dictionary   ${Stakeholder_Info_Dict}   projectId    ${Project_Id}
     Update Project With Stakeholder Info Through API  ${Project_StakeholderCreate_API}  ${Stakeholder_Info_Dict}  ${Authorization_Header_MyProject}
+    Sleep    15 seconds
     Validate Contact Role On The Opportunity For The Contact  ${Cust_Contact_Role_Expected_Dict}
     Validate Contact Role On The Opportunity For The Contact  ${Stakeholder_Contact_Role_Expected_Dict}
 
