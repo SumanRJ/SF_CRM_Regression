@@ -110,7 +110,7 @@ Validate The Contact Role For Contractor On Opportunity For The Design Appointme
     Verify Contact Company On The Contact Role Matches With The Value  ${Contractor_Data_Dict['CompanyName']}
     Verify Role On The Contact Role Matches With The Value  Installer
     Verify IsPrimary Flag On The Contact Role Matches With The Value  False
-    Verify Origin Source On The Contact Role Matches With The Value  Salesforce
+    Verify Origin Source On The Contact Role Matches With The Value  Design Appointment
 
 Validate Contact Role On The Opportunity For The Contact
     [Arguments]  ${Contact_Role_Expected_Data_Dict}
