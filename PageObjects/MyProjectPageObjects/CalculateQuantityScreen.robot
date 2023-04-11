@@ -1,0 +1,53 @@
+*** Settings ***
+Library    SeleniumLibrary
+
+*** Variables ***
+${sqft}    100
+${width}    5
+${lenght}    5
+${eaches}    10
+
+*** Keywords ***
+Verify Calculate Quantity screen
+    Wait Until Element Is Visible    //ion-label[@id='total-boxes-text']
+    Log    User has navigated to the Calculate Quantity screen
+    Sleep    1
+
+Input square feet
+    Input Text    //input[@name='sqft']    ${sqft}
+    Sleep    1
+
+Input eaches
+    Scroll Element Into View    //ion-label[contains(text(),'fulfillments')]
+    Sleep    1
+    Input Text    //input[@name='eaches']    ${eaches}
+
+Click Add to Quote button
+    Scroll Element Into View    //ion-button[contains(text(),'Add To Quote')]
+    Sleep    1
+    Click Element    //ion-button[contains(text(),'Add To Quote')]
+    Sleep    1
+
+Click Create New Quote button
+    Scroll Element Into View    //ion-button[contains(text(),'Create New Quote')]
+    Sleep    1
+    Click Element    //ion-button[contains(text(),'Create New Quote')]
+    Sleep    1
+
+Verify Transition SKU modal
+    Wait Until Element Is Visible    //h2[contains(text(),'Old SKU still has stock!')]
+    Log    Modal is displayed
+    Sleep    1
+
+Click View Old SKU button
+    Click Element    //span[contains(text(),'VIEW OLD SKU')]
+    Sleep    1
+
+Verify that user is viewing old SKU
+    Wait Until Element Is Visible    //ion-toolbar[@id='new-sku-toolbar']
+    Log    User is viewing the Old SKU
+    Sleep    2
+
+Click View New SKU button
+    Click Element    //ion-button[contains(text(),'VIEW NEW SKU')]
+    Sleep    1
