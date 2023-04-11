@@ -6,7 +6,7 @@ Resource    ../../Resources/Salesforce/SalesforceOpportunityAPI.robot
 
 
 Suite Setup     Intialize Setup
-#Suite Teardown  Close All Browsers
+Suite Teardown  Close All Browsers
 
 *** Variables ***
 
