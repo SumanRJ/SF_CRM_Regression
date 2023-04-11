@@ -278,6 +278,7 @@ Register A Customer In Ecomm Through Catalog Request As Homeowner
    CatalogPage.Enter Customer Zipcode     ${Customer_Data_Dict['Zipcode']}
    CatalogPage.Enter Customer Email       ${Customer_Data_Dict['Email']}
    CatalogPage.Enter Customer PhoneNumber  ${Customer_Data_Dict['PhoneNumber']}
+   CatalogPage.Click On The Homeowner Radio Btn
    IF    '${Customer_Data_Dict['EmailOptIn']}' == 'True'
        CatalogPage.Click Email OptIn For The Customer
    ELSE

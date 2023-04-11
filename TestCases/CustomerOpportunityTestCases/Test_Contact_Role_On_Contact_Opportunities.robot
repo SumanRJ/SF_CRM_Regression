@@ -52,6 +52,7 @@ Verify Contact Role Is Created On Contact Opportunity For A Contact Created Thro
     [Tags]  Contact_Role_Opportunity_TPP
     Initialize Test Data  Test_Web_Guest_Checkout_HO
     Open The Staging Ecomm
+    Register A Customer In Ecomm Through Catalog Request As Homeowner  ${Cust_Data_Create_Dict}
     Register A Customer In Ecomm Website Through Guest Checkout Along With Third Party Pickup Details  ${Cust_Data_GuestCheckout_Dict}  ${Third_Party_Pickup_Dict}
     #Sleep    30 seconds
 
@@ -394,6 +395,20 @@ Initialize Test Data
         ${Cust_City} =  Set Variable  Frisco
         ${Cust_State} =  Set Variable  TX
         ${Cust_Zipcode} =  Set Variable  75033
+
+        &{Cust_Data_Create_Dict} =  Create Dictionary
+                             ...    FirstName       ${Cust_First_Name}
+                             ...    LastName        ${Cust_Last_Name}
+                             ...    Email           ${Cust_Email_Id}
+                             ...    CustomerType    ${Cust_CustType}
+                             ...    EmailOptIn      ${Cust_Marketing_Opt_In}
+                             ...    PhoneNumber     ${Cust_PhoneNumber}
+                             ...    Name            ${Cust_Name}
+                             ...    Address1        ${Cust_Address1}
+                             ...    City            ${Cust_City}
+                             ...    State           ${Cust_State}
+                             ...    Zipcode         ${Cust_Zipcode}
+        Set Test Variable    ${Cust_Data_Create_Dict}
 
         &{Cust_Data_GuestCheckout_Dict} =  Create Dictionary
                              ...    FirstName       ${Cust_First_Name}

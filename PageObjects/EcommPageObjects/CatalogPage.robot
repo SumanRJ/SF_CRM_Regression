@@ -34,9 +34,11 @@ Enter Customer City
 
 Enter Customer State
     [Arguments]  ${Cust_State_Ecomm}
-    #${Select_State_List}    Get WebElement         ${Catalog_Customer_State_ListValue}
-    #Execute Javascript    arguments[0].selectedLabel = '${Cust_State_Ecomm}';     ARGUMENTS    ${Select_State_List}
-    Select From List By Label    ${Catalog_Customer_State_ListValue}  ${Cust_State_Ecomm}
+    Sleep    3 s
+    ${Select_State_List}    Get WebElement         ${Catalog_Customer_State_ListValue}
+    Execute Javascript    arguments[0].value = '${Cust_State_Ecomm}';     ARGUMENTS    ${Select_State_List}
+    #Wait Until Element Is Visible    ${Catalog_Customer_State_ListValue}  timeout=15 s
+    #Select From List By Value    ${Catalog_Customer_State_ListValue}  ${Cust_State_Ecomm}
 
 Enter Customer Zipcode
     [Arguments]  ${Cust_Zipcode_Ecomm}
@@ -50,8 +52,17 @@ Enter Customer PhoneNumber
     [Arguments]  ${Cust_PhoneNumber_Ecomm}
     Input Text    ${Catalog_Customer_PhoneNumber_Text}    ${Cust_PhoneNumber_Ecomm}
 
+Click On The Homeowner Radio Btn
+    #Click Element    id:profile_homeowner
+    ${Request_Catalog_Homeowner}    Get WebElement    id:profile_homeowner
+    Execute Javascript    arguments[0].click();     ARGUMENTS    ${Request_Catalog_Homeowner}
+
+
 Click Email OptIn For The Customer
-    Select Checkbox    ${Catalog_Email_OptIn_Checkbox}
+    #Select Checkbox    ${Catalog_Email_OptIn_Checkbox}
+    ${Request_Catalog_EmailOptIn}    Get WebElement    ${Catalog_Email_OptIn_Checkbox}
+    Execute Javascript    arguments[0].checked=true;     ARGUMENTS    ${Request_Catalog_EmailOptIn}
+
 
 Uncheck Email OptIn For The Customer
     Unselect Checkbox    ${Catalog_Email_OptIn_Checkbox}
@@ -62,7 +73,7 @@ Click Request Catalog Button
     ${Address_Confirm_Popup}=  Get Element Count   ${Invalid_Address_Button}
 
     IF    ${Address_Confirm_Popup} > 0
-            Select Radio Button    group_name=badRadio    value=badAddressText
+            Select Radio Button    group_name=badRadio    value=false
             ${Select_Button}    Get WebElement    ${Invalid_Address_Button}
             Execute Javascript    arguments[0].click();     ARGUMENTS    ${Select_Button}
     END
@@ -70,4 +81,4 @@ Click Request Catalog Button
     #Execute Javascript    arguments[0].click();     ARGUMENTS    ${Request_Catalog}
 
 Verify Registration Successfull
-    Wait Until Page Contains    text=Your request has been submitted   timeout=15 seconds
+    Wait Until Page Contains    text=Request Submitted   timeout=15 seconds

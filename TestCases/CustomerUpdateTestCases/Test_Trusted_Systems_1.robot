@@ -631,13 +631,14 @@ Initialize Test Data
         ${Cust_Marketing_Opt_In_Updated} =  Convert To Boolean    True
         Set Test Variable    ${Cust_Data_Create_Dict}
 
+        ${Cust_PhoneNumber_Ecomm_Updated} =  Generate Random String  length=7  chars=[NUMBERS]
         &{Cust_Data_Update_Dict} =  Create Dictionary
                              ...    FirstName       ${Cust_First_Name_Ecomm} Update
                              ...    LastName        ${Cust_Last_Name_Ecomm} Update
                              ...    Email           update${Cust_Email_Id_Ecomm}
                              ...    CustomerType    ${Cust_CustType_Ecomm}
                              ...    EmailOptIn      ${Cust_Marketing_Opt_In_Ecomm}
-                             ...    PhoneNumber     469${Cust_PhoneNumber_Ecomm}
+                             ...    PhoneNumber     469${Cust_PhoneNumber_Ecomm_Updated}
                              ...    HomeStore    241
                              ...    Address1        ${Cust_Address1_Ecomm}
                              ...    City            ${Cust_City_Ecomm}
@@ -652,12 +653,12 @@ Initialize Test Data
         &{Cust_Data_Expected_Dict} =  Create Dictionary
                              ...    FirstName       ${Cust_First_Name_Ecomm} Update
                              ...    LastName        ${Cust_Last_Name_Ecomm} Update
-                             ...    Email           update${Cust_Email_Id_Ecomm}
+                             ...    Email           ${Cust_Email_Id_Ecomm}
                              ...    CustomerType    ${Cust_CustType_Ecomm}
                              ...    CompanyName     update ${Cust_CompanyName}
                              ...    ProSubType      Property Manager
                              ...    EmailOptIn      ${Cust_Marketing_Opt_In_Ecomm}
-                             ...    PhoneNumber     469${Cust_PhoneNumber_Ecomm}
+                             ...    PhoneNumber     214${Cust_PhoneNumber_Ecomm}
                              ...    PrimaryStore    104
                              ...    PreferredStore  241
 
