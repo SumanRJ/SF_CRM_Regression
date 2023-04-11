@@ -32,10 +32,16 @@ Validate Opportunity For The Customer With MyProject Quote In Salesforce Through
     Get The Opportunity Details For The MyProject Quote Contact  ${Customer_Number}
     Verify Opportunity Stage Name For The Contact Matches With The Value  Purchasing
     Verify Store Name On The Opportunity Matches With The Value  104 - Dallas
-    Get The Opportunity Name For The Design Appointment Contact From The Opportunity API Response
     Verify Customer Number For The Contact On The Opportunity Matches With The Value  ${Customer_Number}
     ${Quote_Opportunity_Name} =  Get The Opportunity Name From The Opportunity API Response
     Verify Quote Is Attached To The Opportunity  ${MyProject_QuoteId}  ${Quote_Opportunity_Name}
+
+Validate Opportunity For The Customer With Quote Created From MyProject App
+    [Arguments]  ${Customer_Number}
+    Get The Opportunity Details For The MyProject Quote Contact  ${Customer_Number}
+    Verify Opportunity Stage Name For The Contact Matches With The Value  Purchasing
+    Verify Store Name On The Opportunity Matches With The Value  104 - Dallas
+    Verify Customer Number For The Contact On The Opportunity Matches With The Value  ${Customer_Number}
 
 Validate Opportunity For The Customer With Sample Sale In Salesforce Through API
     [Arguments]  ${Customer_Number}

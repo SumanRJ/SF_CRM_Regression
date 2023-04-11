@@ -17,3 +17,8 @@ Get The Customer Number From MyProject
 Click Edit Customer
     Click Element   css=h4.customer-profile__name
     sleep  3s
+
+Click on the Create New Project button
+    Click Element    //*[@id="create-new-project-button"]/div/ion-button
+    Log    Create New Project button has been clicked
+    Sleep    1

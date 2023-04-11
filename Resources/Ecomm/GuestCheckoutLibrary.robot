@@ -35,6 +35,28 @@ Register A Customer In Ecomm Website Through Guest Checkout
     Verify Order Is Placed Successfully
     Sleep  45 seconds
 
+Register A Customer In Ecomm Website Through Guest Checkout Along With Third Party Pickup Details
+    [Arguments]  ${Customer_Data_Dict}  ${TPP_Data_Dict}
+    Enter The SKU Number In The Search To Add The Item In the Cart   ${SKU_Number}
+    Click On The Sku Item
+    Add The Item To The Cart
+    Checkout The Item And Continue As Guest
+    Enter The Third Party Pickup Details  ${TPP_Data_Dict}
+    Click Next To Enter Customer Billing Details
+    Enter The Customer Details In The Guest Checkout  ${Customer_Data_Dict}
+    Enter The Customer Billing Details And Place The Order  ${Customer_Data_Dict['FirstName']}
+    Verify Order Is Placed Successfully
+    Sleep  45 seconds
+
+Enter The Third Party Pickup Details
+    [Arguments]  ${Third_Party_Pickup_Dict}
+    Click On Someone Else
+    Enter Third Party FirstName  ${Third_Party_Pickup_Dict['FirstName']}
+    Enter Third Party LastName  ${Third_Party_Pickup_Dict['LastName']}
+    Enter Third Party Email  ${Third_Party_Pickup_Dict['Email']}
+    Enter Third Party Phone  ${Third_Party_Pickup_Dict['PhoneNumber']}
+
+
 Enter The Customer Details And Select Customer Type As
     [Documentation]   Enter The Customer Details In The Checkout Page
     [Arguments]    ${Customer_Type}

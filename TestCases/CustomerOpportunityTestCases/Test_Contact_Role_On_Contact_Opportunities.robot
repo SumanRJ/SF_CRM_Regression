@@ -10,6 +10,7 @@ Resource    ../../Resources/IME/IMEAPI_Customer_Creation.robot
 Resource    ../../Resources/MyProject/MyProjectCommonFunctions.robot
 Resource    ../../Resources/MyProject/ProjectAPI.robot
 Resource    ../../Resources/MyProject/MyprojectQuoteAPI.robot
+Resource    ../../Resources/Ecomm/GuestCheckoutLibrary.robot
 
 
 Suite Setup           Initialize Suite Variables
@@ -31,19 +32,30 @@ ${Project_CreateLineItems_API}                 https://fdazapidev.azure-api.net/
 ${Project_Query_URL}                           https://fdazapidev.azure-api.net/graphql-universal-project-service-qa/v1/query
 ${Project_StakeholderCreate_API}               https://api-dev.flooranddecor.com/universal-project-service-qa/v1/upsert-project-stakeholder
 ${expected_projectname}                        MyProject_Project_18
+${TPP_URL}                                     https://flooranddecor--devint.sandbox.my.salesforce.com/services/apexrest/v1/thirdPartyPickup
+
 
 *** Test Cases ***
 Verify Contact Role On Opportunity For A New Contact Created Through IME
     [Documentation]  Create a contact through IME Contact API, Validate on opportunity contact role is created and data
     ...  on contact role date (name, email, phone number, company name)is matching with contact data.
     ...  Also validate role is set as Primary and primary flag is set as true on contact role object and origin source as Salesforce
-    [Tags]    IContact_Role_Opportunity_IME  Regression_Customer_Opportunity
+    [Tags]    Contact_Role_Opportunity_IME  Regression_Customer_Opportunity
     Initialize Post Data For Customer Creation To Send The Post Request For The IME API
     Make The Post Request To The IME API Endpoint For Customer Creation  ${IME_URL}  ${Post_Body_IME_API}
     ${Customer_Number_IME} =  Get The Customer Number From The IME Post Response
     Sleep    10 s
     Validate The Contact Role On Opportunity For The IME Contact In SF  ${Post_Body_IME_API}
 
+Verify Contact Role Is Created On Contact Opportunity For A Contact Created Through Third Party API
+    [Documentation]  Validate contact role on contact opportunity when contact is created from Third party API
+    [Tags]  Contact_Role_Opportunity_TPP
+    Initialize Test Data  Test_Web_Guest_Checkout_HO
+    Open The Staging Ecomm
+    Register A Customer In Ecomm Website Through Guest Checkout Along With Third Party Pickup Details  ${Cust_Data_GuestCheckout_Dict}  ${Third_Party_Pickup_Dict}
+    #Sleep    30 seconds
+
+    #Validate Contact Role On The Opportunity For The Contact  ${Cust_Contact_Role_Expected_Dict}
 Verify Contact Roles Are Created On Opportunity When A New Contact With Contratcor Info Is Created Through Website Design Appointment
     [Documentation]  Validate contact role on contact opportunity when contact is created from design appointment with contractor info
     [Tags]    Contact_Role_Opportunity_DA
@@ -366,6 +378,47 @@ Initialize Test Data
                                                   ...    IsPrimaryFlag   False
                                                   ...    OriginSource    MyProject Quote
             Set Test Variable    ${Stakeholder_Contact_Role_Expected_Dict}
+    END
+
+    IF  '${Scenario}' == 'Test_Web_Guest_Checkout_HO'
+
+        ${Cust_First_Name} =  Catenate	SEPARATOR=	testFN
+        ${Cust_Last_Name} =  Catenate	SEPARATOR=  testLN
+        ${Cust_Email_Id} =  Catenate	    SEPARATOR=@  testfnts${Timestamp}  test.com
+        ${Cust_CustType} =  Catenate	    SEPARATOR=  Homeowner
+        ${Cust_Marketing_Opt_In} =  convert to boolean  True
+        ${Cust_PhoneNumber} =  Generate Random String    length=10  chars=[NUMBERS]
+        ${Cust_Name} =  Catenate	    SEPARATOR=${SPACE}  ${Cust_First_Name}  ${Cust_Last_Name}
+
+        ${Cust_Address1} =    Set Variable  11900 Research Rd
+        ${Cust_City} =  Set Variable  Frisco
+        ${Cust_State} =  Set Variable  TX
+        ${Cust_Zipcode} =  Set Variable  75033
+
+        &{Cust_Data_GuestCheckout_Dict} =  Create Dictionary
+                             ...    FirstName       ${Cust_First_Name}
+                             ...    LastName        ${Cust_Last_Name}
+                             ...    Email           ${Cust_Email_Id}
+                             ...    CustomerType    ${Cust_CustType}
+                             ...    EmailOptIn      ${Cust_Marketing_Opt_In}
+                             ...    PhoneNumber     ${Cust_PhoneNumber}
+                             ...    Address1        ${Cust_Address1}
+                             ...    City            ${Cust_City}
+                             ...    State           ${Cust_State}
+                             ...    Zipcode         ${Cust_Zipcode}
+                             ...    Name            ${Cust_First_Name}
+
+        Set Test Variable    ${Cust_Data_GuestCheckout_Dict}
+
+        ${Cust_PhoneNumber_TPP} =  Generate Random String    length=10  chars=[NUMBERS]
+
+        &{Third_Party_Pickup_Dict} =  Create Dictionary
+                                ...     FirstName=tpp${Cust_First_Name}
+                                ...     LastName=tpp${Cust_Last_Name}
+                                ...     PhoneNumber=${Cust_PhoneNumber_TPP}
+                                ...     Email=tpp${Cust_Email_Id}
+
+        Set Test Variable    ${Third_Party_Pickup_Dict}
     END
 
 Initialize Suite Variables

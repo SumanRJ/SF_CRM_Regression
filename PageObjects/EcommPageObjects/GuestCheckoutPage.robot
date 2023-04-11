@@ -144,3 +144,24 @@ Verify Order Is Placed Successfully
     Wait Until Page Contains Element    ${Order_Confirmation_Title}     timeout=45 seconds
 
 
+Click On Someone Else
+    ${Someone_else_radiobtn}    Get WebElement    id:dwfrm_checkoutPickUpShipments_shipments_i0_pickupPersonType_1
+    Execute Javascript    arguments[0].click();     ARGUMENTS    ${Someone_else_radiobtn}
+
+    #Click Element    id:dwfrm_checkoutPickUpShipments_shipments_i0_pickupPersonType_1
+
+Enter Third Party FirstName
+    [Arguments]  ${FirstName}
+    Input Text    id:dwfrm_checkoutPickUpShipments_shipments_i0_pickupPersonFirstName    ${FirstName}
+
+Enter Third Party LastName
+    [Arguments]  ${LastName}
+    Input Text    id:dwfrm_checkoutPickUpShipments_shipments_i0_pickupPersonLastName    ${LastName}
+
+Enter Third Party Email
+    [Arguments]  ${Email}
+    Input Text    id:dwfrm_checkoutPickUpShipments_shipments_i0_pickupPersonEmail    ${Email}
+
+Enter Third Party Phone
+    [Arguments]  ${Phone}
+    Input Text    id:dwfrm_checkoutPickUpShipments_shipments_i0_pickupPersonPhone    ${Phone}

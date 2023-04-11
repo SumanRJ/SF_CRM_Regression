@@ -7,6 +7,12 @@ Resource    ../../PageObjects/MyProjectPageObjects/DashboardPage.robot
 Resource    ../../PageObjects/MyProjectPageObjects/AddNewCustomerPage.robot
 Resource    ../../PageObjects/MyProjectPageObjects/CustomersSearchScreenPage.robot
 Resource    ../../PageObjects/MyProjectPageObjects/CustomerOverviewPage.robot
+Resource    ../../PageObjects/MyProjectPageObjects/CreateNewProjectScreen.robot
+Resource    ../../PageObjects/MyProjectPageObjects/ProjectDetailsScreen.robot
+Resource    ../../PageObjects/MyProjectPageObjects/CreateNewQuoteScreen.robot
+Resource    ../../PageObjects/MyProjectPageObjects/QuoteScreen.robot
+Resource    ../../PageObjects/MyProjectPageObjects/BrowseProductsScreen.robot
+Resource    ../../PageObjects/MyProjectPageObjects/CalculateQuantityScreen.robot
 
 *** Variables ***
 ${ROBOT_CI}         False
@@ -161,3 +167,27 @@ Update The Customer On MyProject
     END
     Capture Page Screenshot     MyProject_Customer_Details.png
     Click Save And Submit Button
+
+Create New Project For The Customer
+    Click on the Create New Project button
+    CreateNewProjectScreen.Verify Create New Project Screen
+    CreateNewProjectScreen.Click Add Rooms and Areas button
+    CreateNewProjectScreen.Click the Kitchen Room
+    CreateNewProjectScreen.Click the Floor Area
+    CreateNewProjectScreen.Click Save New Project
+    ProjectDetailsScreen.Verify Project Details screen
+
+Create New Quote For The Customer
+    ProjectDetailsScreen.Click Create New Quote button
+    CreateNewQuoteScreen.Verify Create New Quote screen
+    CreateNewQuoteScreen.Click on the Create Quote button
+    QuoteScreen.Verify Quote Screen
+    QuoteScreen.Click Add Product button
+    BrowseProductsScreen.Verify Browse Products screen
+    BrowseProductsScreen.Search for a product
+    BrowseProductsScreen.Click Search Result
+    CalculateQuantityScreen.Verify Calculate Quantity screen
+    CalculateQuantityScreen.Input eaches
+    CalculateQuantityScreen.Click Add to Quote button
+    QuoteScreen.Verify Quote Screen
+
