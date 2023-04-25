@@ -8,7 +8,7 @@ Resource        ../../PageObjects/EcommPageObjects/LoginPage.robot
 
 
 *** Variables ***
-${ECOMM_URL_WITHOUT_CREDS}      https://staging-web-flooranddecor.demandware.net/on/demandware.store/Sites-floor-decor-Site/default/Home-Show
+${ECOMM_URL_WITHOUT_CREDS}      https://staging-web-flooranddecor.demandware.net
 *** Keywords ***
 Open Cto Connect App
     
@@ -17,6 +17,7 @@ Open Cto Connect App
     
     Open The Ecomm App On The Chrome Browser
     Click Accept Cookies On The Ecomm Site
+    #Delete All Cookies
     go to  ${ECOMM_URL_WITHOUT_CREDS}
     sleep   10s
     #Delete All Cookies

@@ -99,10 +99,14 @@ Verify Adding Preferences In SF And Validating The Contact In Ecomm
     Make A Get Request To ES CRM API TO Get Contact Details By Email    ${Cust_Create_Salesforce_Dict['Email']}
     ${Customer_Number} =  Get The Customer Number Of The Customer From The Response
     Open The Staging Ecomm
-    Register A Customer From Account Registration Page  ${Cust_Data_Ecomm_Create_Dict}
-    Sleep    10 s
-    RegisterCustomerPage.Click On My Account
-    RegisterCustomerPage.Click On Register
+    TRY
+         Register A Customer From Account Registration Page  ${Cust_Data_Ecomm_Create_Dict}
+    EXCEPT
+         Log  Click On My Account to Log into account
+    FINALLY
+        RegisterCustomerPage.Click On My Account
+        RegisterCustomerPage.Click On Register
+    END
     ${Email_Optin_Ecomm} =  Get The EmailOptIn Value From Ecomm Preferences
     Verify Customer EmailMarketingOptIn Value From The Response Matches With The Value    ${Email_Optin_Ecomm}
     Verify Customer Marketing Email Opt In Value From Response And Verify The Value Matches With  ${Customer_Number}  ${Email_Optin_Ecomm}

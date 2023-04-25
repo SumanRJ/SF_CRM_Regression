@@ -12,6 +12,7 @@ Resource    ../../Resources/Salesforce/SalesforceDeleteCustomerAPI.robot
 
 Suite Setup           Initialize Suite Variables
 Suite Teardown        Cleanup Resources
+Library    Collections
 
 *** Variables ***
 
@@ -30,6 +31,7 @@ Verify Customer Registration Flow Through Ecomm With Duplicate Email Id
     Initialize Test Data  Test_Duplicate_Email
     ${Customer_Number} =    Create A New Customer On MyProject   ${Cust_Data_Create_Dict}
     Open The Staging Ecomm
+    Set To Dictionary  ${Cust_Data_Create_Dict}   State=TX
     Register A Customer In Ecomm Through Catalog Request As Homeowner  ${Cust_Data_Create_Dict}
     Make A Get Request To The ES CRM API To Get The Customer Contact Details    ${Customer_Number}
     Validate The Customer Data In ES CRM For The Contact With Duplicate EmailID  ${Cust_Data_Create_Dict}

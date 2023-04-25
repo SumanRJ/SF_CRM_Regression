@@ -48,14 +48,13 @@ Intialize Post Data For Project Creation
     [Return]    ${Post_Body_ProjectCreation}
 
 Intialize Post Data For Remote Buy Project Creation
-    [Arguments]  ${CreatedBy_User}
+    [Arguments]  ${CreatedBy_User}  ${expected_customernumber}
     ${Associate_Details}=    Create Dictionary
                              ...  id         102
 
     ${Initiating_Customer}=  Create Dictionary
                              ...   customerNumber   ${expected_customernumber}
                              ...   name             TestFn TestLn
-                             ...   role             HOMEOWNER
 
     ${Last_Modified_By}=     Create Dictionary
                              ...   name        System Administrator

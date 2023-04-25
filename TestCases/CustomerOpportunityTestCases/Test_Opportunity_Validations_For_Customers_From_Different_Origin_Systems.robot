@@ -22,6 +22,7 @@ Resource            ../../Resources/MyProject/MyProjectCommonFunctions.robot
 
 Suite Setup     Intialize Setup
 Suite Teardown  Close All Browsers
+Library    Collections
 
 *** Variables ***
 
@@ -74,6 +75,7 @@ TC2: Verify Opportunity A For A Customer Created From A Catalog Request
     [Tags]  Opportunity_Catalog  Regression_Customer_Opportunity  Smoke_Suite
     Initialize Test Data  Customer_Data_HO
     Open The Staging Ecomm
+    Set To Dictionary  ${Cust_Data_Create_Dict}  State=TX
     Register A Customer In Ecomm Through Catalog Request As Homeowner  ${Cust_Data_Create_Dict}
     Make A Get Request To ES CRM API TO Get Contact Details By Email    ${Cust_Data_Create_Dict['Email']}
     ${Customer_Number_HO} =  Get The Customer Number Of The Customer From The Response
@@ -182,7 +184,7 @@ TC7 : Verify Opportunity Validation On Sale Creation With Greater Than $100
     ${Project_Quote_Body} =  Intialize Post Data For Quote Creation  ${Project_Id}  ${Project_Area_Id}  ${CreatedBy_User}
     ${Project_Quote_Response} =  Create The Quote For The Project  ${Project_CreateQuote_API}  ${Project_Quote_Body}  ${Authorization_Header_MyProject}
     ${Project_QuoteId} =  Get Quote Id From The Response  ${Project_Quote_Response}
-    Initialize Regular Sale Data  ${Customer_Number_MyProject}  125
+    Initialize Regular Sale Data  ${Customer_Number_MyProject}  125  ${Project_QuoteId}
     Get The Salesforce Authorization Token
     Post The Sale Data Through API  ${Post_Body_Sale_Data}
     Validate Opportunity For The Customer With Regular Sale Greater Than $100 In Salesforce Through API  ${Customer_Number_MyProject}
@@ -209,7 +211,7 @@ TC8 : Verify Opportunity Validation On Sale Creation With Less Than $100
     ${Project_Quote_Body} =  Intialize Post Data For Quote Creation  ${Project_Id}  ${Project_Area_Id}  ${CreatedBy_User}
     ${Project_Quote_Response} =  Create The Quote For The Project  ${Project_CreateQuote_API}  ${Project_Quote_Body}  ${Authorization_Header_MyProject}
     ${Project_QuoteId} =  Get Quote Id From The Response  ${Project_Quote_Response}
-    Initialize Regular Sale Data  ${Customer_Number_MyProject}  12
+    Initialize Regular Sale Data  ${Customer_Number_MyProject}  12  ${Project_QuoteId}
     Get The Salesforce Authorization Token
     Post The Sale Data Through API  ${Post_Body_Sale_Data}
     Validate Opportunity For The Customer With Regular Sale Less Than $100 In Salesforce Through API  ${Customer_Number_MyProject}
@@ -348,7 +350,7 @@ Post The Sale Data Through API
     Sleep  1m
 
 Initialize Regular Sale Data
-    [arguments]  ${expected_customer}  ${expected_amount}
+    [arguments]  ${expected_customer}  ${expected_amount}  ${Quote_Id}
 
     ${Timestamp} =  Evaluate    '{dt.month}{dt.day}{dt.year}{dt.hour}{dt.minute}{dt.second}'.format(dt=datetime.datetime.now())    modules=datetime
     log  ${Timestamp}
@@ -370,7 +372,7 @@ Initialize Regular Sale Data
         ...    transactionLines__c            [{"skuNumber" : "100112689","quantity" : 10,"eachPrice" : 0.85,"originalTransactionNumber" : "8888901591705673","originalTransactionTimestamp" : "","orderNumber" : "RB078901591706894","sample" : false},{"skuNumber" : "100584390","quantity" : 5,"eachPrice" : 5.0,"originalTransactionNumber" : "8888901591705673","originalTransactionTimestamp" : "","orderNumber" : "RB078901591706894","sample" : false}]
         ...    sample__c                      ${False}
         ...    contractor_number__c           0101010802
-
+        ...    moQuoteId__c                   ${Quote_Id}
     set Test variable  ${Post_Body_Sale_Data}
 
 Post Regular Sale Data Through API

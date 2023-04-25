@@ -216,7 +216,7 @@ Initialize Test Data
         ${Cust_Name_MyProject} =  Catenate	    SEPARATOR=${SPACE}  ${Cust_First_Name_MyProject}  ${Cust_Last_Name_MyProject}
 
         ${Cust_Email_Updated} =  Catenate	    SEPARATOR=@  testprots${Timestamp}  test.com
-        ${Cust_Pro_SubType_Updated} =  Set Variable    Flooring Installer
+        ${Cust_Pro_SubType_Updated} =  Set Variable    Installer
         ${Cust_CompanyName_Updated} =  Set Variable    Flooring Installer Company
 
 

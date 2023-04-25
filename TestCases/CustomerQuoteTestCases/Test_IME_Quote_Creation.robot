@@ -1,6 +1,7 @@
 *** Settings ***
 Library               RequestsLibrary
-Resource               ../Resources/IME/IMEAPI_Quote_Creation.robot
+#Resource               ../Resources/IME/IMEAPI_Quote_Creation.robot
+Resource    ../../Resources/IME/IMEAPI_Quote_Creation.robot
 
 *** Variables ***
 ${expected_customerid}=   910004648

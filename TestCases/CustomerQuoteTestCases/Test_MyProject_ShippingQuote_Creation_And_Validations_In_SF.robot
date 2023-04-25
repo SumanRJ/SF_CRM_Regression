@@ -7,6 +7,7 @@ Resource             ../../Resources/MyProject/ProjectRoomsAPI.robot
 Resource             ../../Resources/MyProject/MyprojectQuoteAPI.robot
 Resource             ../../Resources/MyProject/QuoteLineItemsAPI.robot
 Resource             ../../Resources/MyProject/ProjectFulfillmentAPI.robot
+Resource    ../../Resources/MyProject/MyProjectCommonFunctions.robot
 
 Test Setup           Initialize Test Setup
 
@@ -22,9 +23,9 @@ ${Project_Query_URL}                https://fdazapidev.azure-api.net/graphql-uni
 ${expected_projectname}             MyProject_Project_13
 ${expected_customernumber}          910007678
 ${Expected_status}                  PURCHASING
-${expected_initiatingcustomer}      TestFn TestLn
+${expected_initiatingcustomer}      testFN testLN
 ${expected_store}                   104
-${expected_role}                    HOMEOWNER
+${expected_role}                    PRIMARY
 ${expected_roomtype}                KITCHEN
 ${expected_areatype}                FLOOR
 ${expected_lengthFt}                ${15}
@@ -35,14 +36,23 @@ ${expected_rb_projectname}          MyProject_RB_Project_13
 ${Project_MultiRooms_API}           https://fdazapidev.azure-api.net/universal-project-service/v1/create-project-multi-rooms
 ${ECOMM_URL}                        https://storefront:***REMOVED_ECOMM_PASSWORD***@staging-web-flooranddecor.demandware.net/s/floor-decor/account
 ${BROWSER}                          Chrome
-
+${My_Project_URL}                   https://myproject-qa.app-dev.floordecor.com/login
+${MY_Project_Username}              102
+${MY_Project_Password}              102
+${MY_Project_Store}                 104
 *** Test Cases ***
 
 Verify MyProject Shipping Quote Creation
     [Documentation]  This Test Validates MyProject Shipping Quote Creation And The Quote Fulfillment Details In SF
     [Tags]    MyProject_Shipping_Quote  Regression_Customer_Quote
 
-    ${Post_Body_Project} =   Intialize Post Data For Project Creation  ${expected_customernumber}
+    Initialize Test Data    MyProject_Quote
+    Open The MyProject App
+    Login Into MyProject    ${MY_Project_Username}    ${MY_Project_Password}    ${MY_Project_Store}
+    Register A New Customer Through My Project  ${Cust_Data_Create_Dict}
+    ${Customer_Number_MyProject} =  Get The Customer Number From MyProject
+    Close The MyProject App
+    ${Post_Body_Project} =   Intialize Post Data For Project Creation  ${Customer_Number_MyProject}
     ${Project_Create_Response} =  Create A Project Through API  ${Project_Create_API}  ${Post_Body_Project}  ${Authorization_Header_MyProject}
     ${Project_Id} =  Get Project Id From The Response  ${Project_Create_Response}
     ${Post_Body_ProjectRoom} =   Intialize Post Data For Project Room Creation    ${Project_Id}    ${CreatedBy_User}  KITCHEN  Kitchen Room01
@@ -77,7 +87,13 @@ Verify MyProject Remote Buy Quote Creation
     [Documentation]  This Test Validates MyProject Remote Buy Quote Creation And The Quote Fulfillment Details In SF
     [Tags]    MyProject_Remote_Quote  Regression_Customer_Quote
 
-    ${Post_Body_Shipping_Project} =   Intialize Post Data For Remote Buy Project Creation  ${CreatedBy_User}
+    Initialize Test Data    MyProject_Quote
+    Open The MyProject App
+    Login Into MyProject    ${MY_Project_Username}    ${MY_Project_Password}    ${MY_Project_Store}
+    Register A New Customer Through My Project  ${Cust_Data_Create_Dict}
+    ${Customer_Number_MyProject} =  Get The Customer Number From MyProject
+    Close The MyProject App
+    ${Post_Body_Shipping_Project} =   Intialize Post Data For Remote Buy Project Creation  ${CreatedBy_User}  ${Customer_Number_MyProject}
     ${Project_Create_Response} =  Create A Project Through API  ${Project_Create_API}  ${Post_Body_Shipping_Project}  ${Authorization_Header_MyProject}
     ${Project_Id} =  Get Project Id From The Response  ${Project_Create_Response}
     ${Post_Body_ProjectRoom} =   Intialize Post Data For Project Room Creation    ${Project_Id}  ${CreatedBy_User}  LIVING_ROOM  Living1
@@ -159,3 +175,33 @@ Initialize Test Setup
                                     ...  Expected_SKU1             ${expected_SKU1}
 
     Set Test Variable    ${Project_RB_Validations_Dict}
+
+Initialize Test Data
+    [Documentation]  Create Test Data For All Customer Scenarios In WebSite Design Appointment
+    [Arguments]     ${Scenario}
+
+    ${Timestamp} =  Evaluate    '{dt.month}{dt.day}{dt.year}{dt.hour}{dt.minute}{dt.second}'.format(dt=datetime.datetime.now())    modules=datetime
+    log  ${Timestamp}
+
+    IF    '${Scenario}' == 'MyProject_Quote'
+            ${Cust_First_Name} =  Catenate	SEPARATOR=	testFN
+            ${Cust_Last_Name} =  Catenate	SEPARATOR=  testLN
+            ${Cust_Email_Id} =  Catenate	    SEPARATOR=@  testfnts${Timestamp}  test.com
+            ${Cust_Password} =  Catenate	    SEPARATOR=  TestAutomation123!
+            ${Cust_CustType} =  Catenate	    SEPARATOR=  Homeowner
+            ${Cust_Marketing_Opt_In} =  convert to boolean  True
+            ${Cust_PhoneNumber} =  Generate Random String    length=7  chars=[NUMBERS]
+
+
+            &{Cust_Data_Create_Dict} =  Create Dictionary
+                                 ...    FirstName       ${Cust_First_Name}
+                                 ...    LastName        ${Cust_Last_Name}
+                                 ...    Email           ${Cust_Email_Id}
+                                 ...    Password        ${Cust_Password}
+                                 ...    CustomerType    ${Cust_CustType}
+                                 ...    EmailOptIn      ${Cust_Marketing_Opt_In}
+                                 ...    PhoneNumber     214${Cust_PhoneNumber}
+                                 ...    CompanyName     Flooring
+
+            Set Test Variable    ${Cust_Data_Create_Dict}
+    END

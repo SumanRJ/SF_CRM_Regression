@@ -24,8 +24,7 @@ ${BROWSER}                                     Chrome
 # When username and password passed in the url for authentication pop up, C to Connect account creation is not working,
 # need to implement solution to enter username and password on authentication pop up
 ${ECOMM_URL}                                   https://storefront:***REMOVED_ECOMM_PASSWORD***@staging-web-flooranddecor.demandware.net/s/floor-decor/account
-${ECOMM_URL_WITHOUT_CREDS}                     https://staging-web-flooranddecor.demandware.net/on/demandware.store/Sites-floor-decor-Site/default/Home-Show
-
+${ECOMM_URL_WITHOUT_CREDS}                     https://staging-web-flooranddecor.demandware.net
 
 
 *** Test Cases ***

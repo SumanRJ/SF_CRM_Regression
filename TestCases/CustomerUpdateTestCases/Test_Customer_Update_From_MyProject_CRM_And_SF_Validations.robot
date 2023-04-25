@@ -21,9 +21,9 @@ Suite Teardown        Cleanup Resources
 ${BROWSER}                                     Chrome
 ${ECOMM_URL}                                   https://storefront:***REMOVED_ECOMM_PASSWORD***@staging-web-flooranddecor.demandware.net/s/floor-decor/account
 ${My_Project_URL}                              https://myproject-qa.app-dev.floordecor.com/login
-${MY_Project_Username}      102
-${MY_Project_Password}      102
-${MY_Project_Store}         104
+${MY_Project_Username}                         102
+${MY_Project_Password}                         102
+${MY_Project_Store}                            104
 
 *** Test Cases ***
 
@@ -63,6 +63,7 @@ Verify Customer Update For Pro Customer In MyProject
     Delete The Customer From CRM Through Through API    ${Customer_Number_Pro}
 
 *** Keywords ***
+
 Initialize Test Data
     [Documentation]  Create Test Data For All Customer Update Scenarios In WebSite Design Appointment
     [Arguments]     ${Customer_Type}
@@ -147,6 +148,7 @@ Initialize Test Data
                              ...    EmailOptIn      ${Cust_Marketing_Opt_In_Updated}
                              ...    PhoneNumber     972${Cust_PhoneNumber}
                              ...    Name            ${Cust_Name}
+                             ...    ProSubType      none
 
         Set Test Variable    ${Cust_Data_Update_Dict}
     END
