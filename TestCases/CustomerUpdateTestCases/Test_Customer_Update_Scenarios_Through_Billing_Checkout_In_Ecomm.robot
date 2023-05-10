@@ -39,10 +39,10 @@ Verify Customer Update For Homeowner Customer With Email Optout
     ${Customer_Number_HO} =  Get The Customer Number Of The Customer From The Response
     Update The Customer On Ecomm Through Billing Checkout Page  ${Cust_Data_Update_Dict}
     Make A Get Request To The ES CRM API To Get The Customer Contact Details    ${Customer_Number_HO}
-    Validate The Customer Data In CRM After The Customer Is Updated In Ecomm Billing Checkout Page  ${Cust_Data_Create_Dict}
-    Validate The Customer Data In SF After The Customer Is Updated In Ecomm Billing Checkout Page  ${Customer_Number_HO}  ${Cust_Data_Create_Dict}
-    Delete The Customer From Salesforce Through API    ${Customer_Number_HO}
-    Delete The Customer From CRM Through Through API  ${Customer_Number_HO}
+    Validate The Customer Data In CRM After The Customer Is Updated In Ecomm Billing Checkout Page  ${Cust_Data_Expected_Dict}
+    Validate The Customer Data In SF After The Customer Is Updated In Ecomm Billing Checkout Page  ${Customer_Number_HO}  ${Cust_Data_Expected_Dict}
+    #Delete The Customer From Salesforce Through API    ${Customer_Number_HO}
+    #Delete The Customer From CRM Through Through API  ${Customer_Number_HO}
 
 Verify Customer Update For Pro Customer With Email Optin
     [Documentation]  Login with existing customer in ecomm with type as Pro and email flag as optin.
@@ -81,10 +81,10 @@ Verify Customer Update For Pro Customer With Email Optout And Blank Phone Number
     Update The Customer Contact Details In SF  ${Customer_Number_Pro}  ${Cust_Update_Body_SF}
     Update The Customer On Ecomm Through Billing Checkout Page  ${Cust_Data_Update_Dict}
     Make A Get Request To The ES CRM API To Get The Customer Contact Details    ${Customer_Number_Pro}
-    Validate The Customer Data In CRM After The Customer Is Updated In Ecomm Billing Checkout Page  ${Cust_Data_Create_Dict}
-    Validate The Customer Data In SF After The Customer Is Updated In Ecomm Billing Checkout Page  ${Customer_Number_Pro}  ${Cust_Data_Create_Dict}
-    Delete The Customer From Salesforce Through API    ${Customer_Number_Pro}
-    Delete The Customer From CRM Through Through API  ${Customer_Number_Pro}
+    Validate The Customer Data In CRM After The Customer Is Updated In Ecomm Billing Checkout Page  ${Cust_Data_Expected_Dict}
+    Validate The Customer Data In SF After The Customer Is Updated In Ecomm Billing Checkout Page  ${Customer_Number_Pro}  ${Cust_Data_Expected_Dict}
+    #Delete The Customer From Salesforce Through API    ${Customer_Number_Pro}
+    #Delete The Customer From CRM Through Through API  ${Customer_Number_Pro}
 
 *** Keywords ***
 Initialize Test Data
@@ -140,6 +140,21 @@ Initialize Test Data
                              ...    City            ${Cust_City}
                              ...    Zipcode         ${Cust_Zipcode}
 
+        &{Cust_Data_Expected_Dict} =  Create Dictionary
+                             ...    FirstName       ${Cust_First_Name}
+                             ...    LastName        ${Cust_Last_Name}
+                             ...    Email           ${Cust_Email_Id}
+                             ...    Password        ${Cust_Password}
+                             ...    CustomerType    ${Cust_CustType}
+                             ...    CompanyName     ${Cust_CompanyName}
+                             ...    EmailOptIn      ${Cust_Marketing_Opt_In_Updated}
+                             ...    PhoneNumber     214${Cust_PhoneNumber}
+                             ...    Name            ${Cust_Name}
+                             ...    Address1        ${Cust_Address1}
+                             ...    OriginSystem    Website - Account Creation
+
+
+        Set Test Variable    ${Cust_Data_Expected_Dict}
         Set Test Variable    ${Cust_Data_Create_Dict}
         Set Test Variable    ${Cust_Update_Body_SF}
         Set Test Variable    ${Cust_Data_Update_Dict}
@@ -237,6 +252,19 @@ Initialize Test Data
                              ...    City            ${Cust_City}
                              ...    Zipcode         ${Cust_Zipcode}
 
+        &{Cust_Data_Expected_Dict} =  Create Dictionary
+                             ...    FirstName       ${Cust_First_Name}
+                             ...    LastName        ${Cust_Last_Name}
+                             ...    Email           ${Cust_Email_Id}
+                             ...    Password        ${Cust_Password}
+                             ...    CustomerType    ${Cust_CustType}
+                             ...    EmailOptIn      ${Cust_Marketing_Opt_In_Updated}
+                             ...    PhoneNumber     214${Cust_PhoneNumber}
+                             ...    Name            ${Cust_Name}
+                             ...    Address1        ${Cust_Address1}
+                             ...    OriginSystem    Website - Account Creation
+
+        Set Test Variable    ${Cust_Data_Expected_Dict}
         Set Test Variable    ${Cust_Data_Create_Dict}
         Set Test Variable    ${Cust_Data_Update_Dict}
         Set Test Variable    ${Cust_Marketing_Opt_In_Updated}

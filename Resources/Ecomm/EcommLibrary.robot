@@ -287,3 +287,8 @@ Register A Customer In Ecomm Through Catalog Request As Homeowner
    CatalogPage.Click Request Catalog Button
    CatalogPage.Verify Registration Successfull
    Sleep    15 seconds
+
+Validate The Checkout Page In Ecomm
+    [Arguments]  ${Checkout_URL}
+    Open The Staging Ecomm
+    Go To    ${Checkout_URL}

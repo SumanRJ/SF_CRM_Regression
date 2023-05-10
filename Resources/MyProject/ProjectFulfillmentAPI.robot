@@ -65,9 +65,9 @@ Initialize Data For Remote Buy Fulfillment
                         ...   fulfillmentStoreName   Kennesaw
 
 
-    ${Fulfillments_List}=  Create List  ${Fulfillments}
+   ${Fulfillments_List}=  Create List  ${Fulfillments}
 
-    ${Fulfillment_Body}=  Create Dictionary
+   ${Fulfillment_Body}=  Create Dictionary
                           ...  createdBy        ${Created_By}
                           ...  fulfillments    ${Fulfillments_List}
                           ...  quoteId         ${Quote_Id}

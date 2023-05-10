@@ -1,0 +1,30 @@
+*** Settings ***
+Library    SeleniumLibrary
+
+*** Keywords ***
+Verify Fulfillment Screen
+    Wait Until Element Is Visible    //ion-title[contains(text(),'Fulfillment')]
+    Log    User has navigated to the Quote Overview screen
+    Sleep    2
+
+Click Select All link
+    Click Element    //ion-router-link[contains(text(),'Select All')]
+    Sleep    1
+
+Click Choose Fulfillment for Selected Items dropdown
+    #Execute javascript       document.body.style.zoom="80%"
+    Wait Until Element Is Visible  //*[@id="quote-fulfillment-select"]
+    Execute javascript    document.getElementById('quote-fulfillment-select').click()
+    Sleep    5
+
+Click Storage Buy Fulfillment type
+    Set Focus To Element    //button[contains(@class,'action-sheet-button') and contains(.//span,'Storage Buy')]
+    ${ele}    Get WebElement    //button[contains(@class,'action-sheet-button') and contains(.//span,'Storage Buy')]
+    Execute Javascript    arguments[0].click();     ARGUMENTS    ${ele}
+    Sleep  2
+    Press Keys  None  ESC
+    Sleep    5
+
+Click Save and Update
+    Click Element    //ion-button[@id='quote-fulfillment-save-button']
+    Sleep    1

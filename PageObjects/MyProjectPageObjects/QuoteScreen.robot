@@ -62,3 +62,36 @@ Click on Copy Quote Button
 Verify that new quote title contains copy
     Wait Until Page Contains Element    //span[contains(text(),'Copy')]
     Sleep    2
+
+Click Estimate Total And Taxes
+    #Click Link    partial link:Estimate
+    #Click Element    //*[@id="main"]/div/ion-content/ion-grid/ion-row[8]/ion-col/a
+    Sleep    4 s
+    ${Estimate_Taxes}    Get WebElement    //*[@id="main"]/div/ion-content/ion-grid/ion-row[8]/ion-col/a
+    Execute Javascript    arguments[0].click();     ARGUMENTS    ${Estimate_Taxes}
+
+Get The OrderId From The Quote Screen
+    ${Quote_OrderID} =  Get Text    //*[@id="quote-reference-id"]
+    [Return]  ${Quote_OrderID}
+
+Get The SKU Number From The Quote Screen
+    ${SKU_Number} =  Get Text    //*[@id="sku-number"]
+    [Return]  ${SKU_Number}
+
+Get The Total Price For The SKU On The Quote
+    ${Total_Price_SKU} =  Get Text    //*[@id="lineitem-total-price"]
+    [Return]  ${Total_Price_SKU}
+
+Get The Price On One Each
+    ${Each_Price} =  Get Text    //*[@id="product-price"]
+    [Return]  ${Each_Price}
+
+Get The Tax On The Order For the Quote
+
+    #Execute JavaScript    window.document.evaluate("//*[@id="quote-taxes"]", document, null, XPathResult.FIRST_ORDERED_NODE_TYPE, null).singleNodeValue.scrollIntoView(true);
+    ${Tax_Total} =  Get Text    //*[@id="quote-taxes"][1]
+    [Return]  ${Tax_Total}
+
+Get The Total Price With Tax
+    ${Total_With_Tax} =  Get Text    //*[@id="quote-total"][1]
+    [Return]  ${Total_With_Tax}

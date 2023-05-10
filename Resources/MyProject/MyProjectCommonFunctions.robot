@@ -13,6 +13,7 @@ Resource    ../../PageObjects/MyProjectPageObjects/CreateNewQuoteScreen.robot
 Resource    ../../PageObjects/MyProjectPageObjects/QuoteScreen.robot
 Resource    ../../PageObjects/MyProjectPageObjects/BrowseProductsScreen.robot
 Resource    ../../PageObjects/MyProjectPageObjects/CalculateQuantityScreen.robot
+Resource    ../../PageObjects/MyProjectPageObjects/FulfillmentScreen.robot
 
 *** Variables ***
 ${ROBOT_CI}         False
@@ -190,4 +191,23 @@ Create New Quote For The Customer
     CalculateQuantityScreen.Input eaches
     CalculateQuantityScreen.Click Add to Quote button
     QuoteScreen.Verify Quote Screen
+
+Create SB Fulfillment Type For The Quote
+    QuoteScreen.Click Edit Fulfillment button
+    FulfillmentScreen.Verify Fulfillment Screen
+    FulfillmentScreen.Click Select All link
+    FulfillmentScreen.Click Choose Fulfillment for Selected Items dropdown
+    FulfillmentScreen.Click Storage Buy Fulfillment type
+    FulfillmentScreen.Click Save and Update
+    QuoteScreen.Verify Quote Screen
+    QuoteScreen.Click Estimate Total And Taxes
+
+Get The Quote Details From MyProject APP
+    ${MyProject_OrderID} =  Get The OrderId From The Quote Screen
+    ${SKU_Number} =  Get The SKU Number From The Quote Screen
+
+    ${Total_Price} =  Get The Total Price For The SKU On The Quote
+    ${Each_Price} =  Get The Price On One Each
+    ${Tax} =  Get The Tax On The Order For the Quote
+    ${Total_With_Tax} =  Get The Total Price With Tax
 
