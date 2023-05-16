@@ -5,6 +5,7 @@ Resource        ../../PageObjects/EcommPageObjects/RegisterCustomerPage.robot
 Resource        ../../PageObjects/EcommPageObjects/AccountOverviewPage.robot
 Resource        ../../PageObjects/EcommPageObjects/LoginPage.robot
 Resource        ../../PageObjects/EcommPageObjects/CatalogPage.robot
+Resource        ../../PageObjects/EcommPageObjects/GuestCheckoutPage.robot
 
 *** Variables ***
 ${ECOMM_URL_WITHOUT_CREDS}                      https://staging-web-flooranddecor.demandware.net/on/demandware.store/Sites-floor-decor-Site/default/Home-Show
@@ -292,3 +293,13 @@ Validate The Checkout Page In Ecomm
     [Arguments]  ${Checkout_URL}
     Open The Staging Ecomm
     Go To    ${Checkout_URL}
+    Get The QuoteID From The Checkout Page
+    Get The Quote Associate From The Checkout Page
+    Get The SKU Number From The Checkout Page
+    Get The SKU Desc From The Checkout Page
+    Get The SKU Quantity From The Checkout Page
+    Get The SKU Each Price From The Checkout Page
+    Get The SKU Total Price From The Checkout Page
+    Get The Quote SubTotal From The Checkout Page
+    Get The Quote Tax From The Checkout Page
+    Get The Quote Grand Total From The Checkout Page

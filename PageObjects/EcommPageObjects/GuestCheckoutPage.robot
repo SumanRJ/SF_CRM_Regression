@@ -31,6 +31,10 @@ ${Expiry_Year_ListValue}            name=dwfrm_creditCard_creditCardFields_expir
 ${Security_Code_Text}               id=dwfrm_creditCard_creditCardFields_securityCode
 ${Place_Order_Button}               id=dwfrm_billingAddressOptions_next
 ${Order_Confirmation_Title}         css=.b-checkout_confirmation-title
+${Quote_Id_Label_Text}              /html/body/div[1]/div[9]/div[1]/main/div[1]/div/div[2]/div/section[1]/div/div[1]/p[1]/span
+${Quote_Associate_Label_Text}       /html/body/div[1]/div[9]/div[1]/main/div[1]/div/div[2]/div/section[1]/div/div[2]/p[2]/span
+${SKU_Number_Label_Text}            /html/body/div[1]/div[9]/div[1]/main/div[1]/div/div[2]/div/section[2]/article/div/div[7]/div/div[2]/text()
+${SKU_Desc_Label_Text}              /html/body/div[1]/div[9]/div[1]/main/div[1]/div/div[2]/div/section[2]/article/div/div[6]/h3/a
 
 *** Keywords ***
 Add The Item To The Cart
@@ -165,3 +169,43 @@ Enter Third Party Email
 Enter Third Party Phone
     [Arguments]  ${Phone}
     Input Text    id:dwfrm_checkoutPickUpShipments_shipments_i0_pickupPersonPhone    ${Phone}
+
+Get The QuoteID From The Checkout Page
+    ${Quote_Id} =  Get Text  ${Quote_Id_Label_Text}
+    [Return]  ${Quote_Id}
+
+Get The Quote Associate From The Checkout Page
+    ${Quote_Associate} =  Get Text  ${Quote_Associate_Label_Text}
+    [Return]  ${Quote_Associate}
+
+Get The SKU Number From The Checkout Page
+    ${SKU_Number} =  Get Text  ${SKU_Number_Label_Text}
+    [Return]  ${SKU_Number}
+
+Get The SKU Desc From The Checkout Page
+    ${SKU_Desc} =  Get Text  ${SKU_Desc_Label_Text}
+    [Return]  ${SKU_Desc}
+
+Get The SKU Quantity From The Checkout Page
+    ${SKU_Qty} =  Get Text  ${SKU_Qty_Label_Text}
+    [Return]  ${SKU_Qty}
+
+Get The SKU Each Price From The Checkout Page
+    ${SKU_Each_Price} =  Get Text  ${SKU_Each_Price_Label_Text}
+    [Return]  ${SKU_Each_Price}
+
+Get The SKU Total Price From The Checkout Page
+    ${SKU_TotalPrice} =  Get Text  ${SKU_TotalPrice_Label_Text}
+    [Return]  ${SKU_TotalPrice}
+
+Get The Quote SubTotal From The Checkout Page
+    ${Quote_SubTotal} =  Get Text  ${Quote_SubTotal_Label_Text}
+    [Return]  ${Quote_SubTotal}
+
+Get The Quote Tax From The Checkout Page
+    ${Quote_Tax} =  Get Text  ${Quote_Tax_Label_Text}
+    [Return]  ${Quote_Tax}
+
+Get The Quote Grand Total From The Checkout Page
+    ${Quote_GrandTotal} =  Get Text  ${Quote_GrandTotal_Label_Text}
+    [Return]  ${Quote_GrandTotal}

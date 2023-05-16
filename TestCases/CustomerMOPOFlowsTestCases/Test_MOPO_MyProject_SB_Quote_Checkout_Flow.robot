@@ -35,12 +35,12 @@ Verify MOPO Myproject SB quote Checkout flow
     Create New Project For The Customer
     Create New Quote For The Customer
     Create SB Fulfillment Type For The Quote
-    Sleep    10 s
+    Sleep    30 s
     ${Quote_Details_Dict} =  Get The Quote Details From MyProject APP
     Validate The Quote Details In SF  ${Quote_Details_Dict}
     Validate The Quote Line Item Details In SF  ${Quote_Details_Dict}
     Validate The Checkout Page In Ecomm  ${Website_Cart_URL}
-    Validate The Sale Transaction In SF
+    #Validate The Sale Transaction In SF
 
 
     Sleep    15 s

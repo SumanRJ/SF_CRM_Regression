@@ -1,5 +1,6 @@
 *** Settings ***
 Library    SeleniumLibrary
+Library    String
 
 *** Variables ***
 ${addJobName}   //ion-router-link[@class='quote-project-banner__job-name-link md ion-activatable hydrated']
@@ -72,19 +73,24 @@ Click Estimate Total And Taxes
 
 Get The OrderId From The Quote Screen
     ${Quote_OrderID} =  Get Text    //*[@id="quote-reference-id"]
+    ${Quote_OrderID} =  Strip String  ${Quote_OrderID}
     [Return]  ${Quote_OrderID}
 
 Get The SKU Number From The Quote Screen
-    ${SKU_Number} =  Get Text    //*[@id="sku-number"]
+    ${SKU_Number_Text} =  Get Text    //*[@id="sku-number"]
+    ${SKU_Number_List} =  Split String    ${SKU_Number_Text}  :
+    ${SKU_Number} =  Strip String    ${SKU_Number_List}[1]
     [Return]  ${SKU_Number}
 
 Get The Total Price For The SKU On The Quote
     ${Total_Price_SKU} =  Get Text    //*[@id="lineitem-total-price"]
+    ${Total_Price_SKU} =  Strip String    ${Total_Price_SKU}
     [Return]  ${Total_Price_SKU}
 
 Get The Price On One Each
     ${Each_Price} =  Get Text    //*[@id="product-price"]
-    [Return]  ${Each_Price}
+    ${Each_Price} =  Split String    ${Each_Price}  Each
+    [Return]  ${Each_Price}[0]
 
 Get The Tax On The Order For the Quote
 

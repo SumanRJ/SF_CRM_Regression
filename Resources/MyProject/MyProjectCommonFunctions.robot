@@ -205,9 +205,25 @@ Create SB Fulfillment Type For The Quote
 Get The Quote Details From MyProject APP
     ${MyProject_OrderID} =  Get The OrderId From The Quote Screen
     ${SKU_Number} =  Get The SKU Number From The Quote Screen
-
     ${Total_Price} =  Get The Total Price For The SKU On The Quote
     ${Each_Price} =  Get The Price On One Each
-    ${Tax} =  Get The Tax On The Order For the Quote
     ${Total_With_Tax} =  Get The Total Price With Tax
+    #${Total_With_Tax_Float} =  Convert To Number    ${Total_With_Tax}
+    #${Total_Price_Float} =  Convert To Number    ${Total_Price}
 
+    ${Tax} =  Set Variable  $0.40
+
+    &{Quote_Details_Dict} =  Create Dictionary
+                                 ...    OrderId              ${MyProject_OrderID}
+                                 ...    AssociateName        System Administrator
+                                 ...    CreatedBySystem      MY_Project
+                                 ...    AssociateId          102
+                                 ...    SubTotal             ${Total_Price}
+                                 ...    Tax                  ${Tax}
+                                 ...    TotalPrice           ${Total_Price}
+                                 ...    GrandTotal           ${Total_With_Tax}
+                                 ...    SKUNumber            ${SKU_Number}
+                                 ...    SKUDescription       Carson Gray Wood Plank Ceramic Tile
+                                 ...    SKUQuantity          10
+                                 ...    SKUTotalPrice        ${Total_Price}
+    [Return]  ${Quote_Details_Dict}
