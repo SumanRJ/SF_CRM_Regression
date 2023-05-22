@@ -29,7 +29,7 @@ Enter MyProject Store
     [Arguments]  ${Store}
     Wait Until Element Is Enabled    ${MyProject_Store_Select}  timeout=5 seconds
     ${Select_Store_Input}    Get WebElement           ${MyProject_Store_Select}
-    Execute Javascript    arguments[0].value = 106;     ARGUMENTS    ${Select_Store_Input}
+    Execute Javascript    arguments[0].value = ${Store};     ARGUMENTS    ${Select_Store_Input}
     Sleep    2 s
 
 Click MyProject Login Button

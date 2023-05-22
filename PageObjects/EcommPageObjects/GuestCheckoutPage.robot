@@ -1,6 +1,7 @@
 *** Settings ***
 Documentation    All Objects Related To The Guest Checkout Page Are Located Here
 Library               SeleniumLibrary
+Library    String
 
 *** Variables ***
 ${AddTo_Cart_Button}                xpath=//button[@name='dwfrm_addToCart_add']
@@ -31,10 +32,16 @@ ${Expiry_Year_ListValue}            name=dwfrm_creditCard_creditCardFields_expir
 ${Security_Code_Text}               id=dwfrm_creditCard_creditCardFields_securityCode
 ${Place_Order_Button}               id=dwfrm_billingAddressOptions_next
 ${Order_Confirmation_Title}         css=.b-checkout_confirmation-title
-${Quote_Id_Label_Text}              /html/body/div[1]/div[9]/div[1]/main/div[1]/div/div[2]/div/section[1]/div/div[1]/p[1]/span
-${Quote_Associate_Label_Text}       /html/body/div[1]/div[9]/div[1]/main/div[1]/div/div[2]/div/section[1]/div/div[2]/p[2]/span
-${SKU_Number_Label_Text}            /html/body/div[1]/div[9]/div[1]/main/div[1]/div/div[2]/div/section[2]/article/div/div[7]/div/div[2]/text()
-${SKU_Desc_Label_Text}              /html/body/div[1]/div[9]/div[1]/main/div[1]/div/div[2]/div/section[2]/article/div/div[6]/h3/a
+${Quote_Id_Label_Text}              css=.b-scs_quotes-block_1 > .b-scs_quotes-block_prh:nth-child(1) > .b-scs_quotes-value
+${Quote_Associate_Label_Text}       xpath=//div[2]/p[2]/span
+${SKU_Number_Label_Text}            css=.m-sku
+${SKU_Desc_Label_Text}              css=.b-store_item-title_link
+${SKU_Qty_Label_Text}               xpath=//div/input
+${SKU_Each_Price_Label_Text}        css=.m-price
+${SKU_TotalPrice_Label_Text}        css=.b-store_item-subtotal_price
+${Quote_SubTotal_Label_Text}        css=.m-subtotal > .b-scs_sidebar-value
+${Quote_Tax_Label_Text}             css=.b-scs_sidebar-item:nth-child(3) > .b-scs_sidebar-value
+${Quote_GrandTotal_Label_Text}      css=.b-scs_sidebar-total_price
 
 *** Keywords ***
 Add The Item To The Cart
@@ -172,40 +179,53 @@ Enter Third Party Phone
 
 Get The QuoteID From The Checkout Page
     ${Quote_Id} =  Get Text  ${Quote_Id_Label_Text}
+    ${Quote_Id} =  Strip String  ${Quote_Id}
     [Return]  ${Quote_Id}
+
 
 Get The Quote Associate From The Checkout Page
     ${Quote_Associate} =  Get Text  ${Quote_Associate_Label_Text}
+    ${Quote_Associate} =  Strip String  ${Quote_Associate}
     [Return]  ${Quote_Associate}
 
 Get The SKU Number From The Checkout Page
-    ${SKU_Number} =  Get Text  ${SKU_Number_Label_Text}
+    ${SKU_Number_Text} =  Get Text  ${SKU_Number_Label_Text}
+    ${SKU_Number_List} =  Split String    ${SKU_Number_Text}  :
+    ${SKU_Number} =  Strip String    ${SKU_Number_List}[1]
     [Return]  ${SKU_Number}
 
 Get The SKU Desc From The Checkout Page
     ${SKU_Desc} =  Get Text  ${SKU_Desc_Label_Text}
+    ${SKU_Desc} =  Strip String  ${SKU_Desc}
     [Return]  ${SKU_Desc}
 
 Get The SKU Quantity From The Checkout Page
-    ${SKU_Qty} =  Get Text  ${SKU_Qty_Label_Text}
+    ${SKU_Qty} =  Get Value  ${SKU_Qty_Label_Text}
     [Return]  ${SKU_Qty}
 
 Get The SKU Each Price From The Checkout Page
-    ${SKU_Each_Price} =  Get Text  ${SKU_Each_Price_Label_Text}
-    [Return]  ${SKU_Each_Price}
+    ${SKU_Each_Price_Text} =  Get Text  ${SKU_Each_Price_Label_Text}
+    ${SKU_Each_List} =  Split String    ${SKU_Each_Price_Text}  /
+    ${SKU_Each_Price} =  Strip String    ${SKU_Each_List}[0]
+    ${SKU_Each_Price_Value} =  Fetch From Right  ${SKU_Each_Price}  $
+    [Return]  ${SKU_Each_Price_Value}
 
 Get The SKU Total Price From The Checkout Page
     ${SKU_TotalPrice} =  Get Text  ${SKU_TotalPrice_Label_Text}
-    [Return]  ${SKU_TotalPrice}
+    ${SKU_TotalPrice_Value} =  Fetch From Right  ${SKU_TotalPrice}  $
+    [Return]  ${SKU_TotalPrice_Value}
 
 Get The Quote SubTotal From The Checkout Page
     ${Quote_SubTotal} =  Get Text  ${Quote_SubTotal_Label_Text}
-    [Return]  ${Quote_SubTotal}
+    ${Quote_SubTotal_Value} =  Fetch From Right  ${Quote_SubTotal}  $
+    [Return]  ${Quote_SubTotal_Value}
 
 Get The Quote Tax From The Checkout Page
     ${Quote_Tax} =  Get Text  ${Quote_Tax_Label_Text}
-    [Return]  ${Quote_Tax}
+    ${Quote_Tax_Value} =  Fetch From Right  ${Quote_Tax}  $
+    [Return]  ${Quote_Tax_Value}
 
 Get The Quote Grand Total From The Checkout Page
     ${Quote_GrandTotal} =  Get Text  ${Quote_GrandTotal_Label_Text}
-    [Return]  ${Quote_GrandTotal}
+    ${Quote_GrandTotal_Value} =  Fetch From Right  ${Quote_GrandTotal}  $
+    [Return]  ${Quote_GrandTotal_Value}

@@ -85,19 +85,41 @@ Get The SKU Number From The Quote Screen
 Get The Total Price For The SKU On The Quote
     ${Total_Price_SKU} =  Get Text    //*[@id="lineitem-total-price"]
     ${Total_Price_SKU} =  Strip String    ${Total_Price_SKU}
-    [Return]  ${Total_Price_SKU}
+    ${Total_Price_SKU_Value} =  Fetch From Right  ${Total_Price_SKU}  $
+    [Return]  ${Total_Price_SKU_Value}
 
-Get The Price On One Each
+Get The SKU Price On One Each
     ${Each_Price} =  Get Text    //*[@id="product-price"]
     ${Each_Price} =  Split String    ${Each_Price}  Each
-    [Return]  ${Each_Price}[0]
+    ${Each_Price_Value} =  Fetch From Right  ${Each_Price}[0]  $
+    [Return]  ${Each_Price_Value}
+
+    #[Return]  ${Each_Price}[0]
 
 Get The Tax On The Order For the Quote
 
     #Execute JavaScript    window.document.evaluate("//*[@id="quote-taxes"]", document, null, XPathResult.FIRST_ORDERED_NODE_TYPE, null).singleNodeValue.scrollIntoView(true);
-    ${Tax_Total} =  Get Text    //*[@id="quote-taxes"][1]
-    [Return]  ${Tax_Total}
+    ${Quote_Tax} =  Get Element Attribute    xpath=//span[@id='quote-taxes']  innerHTML
+    ${Quote_Tax_Value} =  Fetch From Right  ${Quote_Tax}  $
+    [Return]  ${Quote_Tax_Value}
 
-Get The Total Price With Tax
+Get The Total Price With Tax For The Quote
     ${Total_With_Tax} =  Get Text    //*[@id="quote-total"][1]
-    [Return]  ${Total_With_Tax}
+    ${Total_With_Tax_Value} =  Fetch From Right  ${Total_With_Tax}  $
+    [Return]  ${Total_With_Tax_Value}
+
+Get The SubTotal On The Order For the Quote
+    ${Quote_SubTotal_String} =  Get Element Attribute  //*[@id="main"]/div/ion-content/ion-grid/ion-row[5]/ion-col/div[4]/span  innerHTML
+    ${Quote_SubTotal_List} =  Split String    ${Quote_SubTotal_String}  :
+    ${Quote_SubTotal} =  Strip String    ${Quote_SubTotal_List}[1]
+    ${Quote_SubTotal_Value} =  Fetch From Right  ${Quote_SubTotal}  $
+    [Return]  ${Quote_SubTotal_Value}
+
+Get The Creation Date For the Quote
+    ${Quote_CreationDate} =  Get Text  //*[@id="quote-created-date"]
+    [Return]  ${Quote_CreationDate}
+
+Get The SKU Desc From The Quote Screen
+    ${SKU_Description} =  Get Text  //*[@id="product-title"]
+    ${SKU_Description} =  Strip String    ${SKU_Description}
+    [Return]  ${SKU_Description}

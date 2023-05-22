@@ -205,25 +205,27 @@ Create SB Fulfillment Type For The Quote
 Get The Quote Details From MyProject APP
     ${MyProject_OrderID} =  Get The OrderId From The Quote Screen
     ${SKU_Number} =  Get The SKU Number From The Quote Screen
-    ${Total_Price} =  Get The Total Price For The SKU On The Quote
-    ${Each_Price} =  Get The Price On One Each
-    ${Total_With_Tax} =  Get The Total Price With Tax
-    #${Total_With_Tax_Float} =  Convert To Number    ${Total_With_Tax}
-    #${Total_Price_Float} =  Convert To Number    ${Total_Price}
+    ${SKU_Description} =  Get The SKU Desc From The Quote Screen
+    ${SKU_Total_Price} =  Get The Total Price For The SKU On The Quote
+    ${SKU_Each_Price} =  Get The SKU Price On One Each
 
-    ${Tax} =  Set Variable  $0.40
+    ${Quote_SubTotal} =  Get The SubTotal On The Order For the Quote
+    ${Quote_Tax} =  Get The Tax On The Order For the Quote
+    ${Quote_Total_With_Tax} =  Get The Total Price With Tax For The Quote
+    ${Quote_Creation_Date} =  Get The Creation Date For the Quote
 
     &{Quote_Details_Dict} =  Create Dictionary
-                                 ...    OrderId              ${MyProject_OrderID}
-                                 ...    AssociateName        System Administrator
-                                 ...    CreatedBySystem      MY_Project
-                                 ...    AssociateId          102
-                                 ...    SubTotal             ${Total_Price}
-                                 ...    Tax                  ${Tax}
-                                 ...    TotalPrice           ${Total_Price}
-                                 ...    GrandTotal           ${Total_With_Tax}
-                                 ...    SKUNumber            ${SKU_Number}
-                                 ...    SKUDescription       Carson Gray Wood Plank Ceramic Tile
-                                 ...    SKUQuantity          10
-                                 ...    SKUTotalPrice        ${Total_Price}
+                                 ...    OrderId                 ${MyProject_OrderID}
+                                 ...    AssociateName           System Administrator
+                                 ...    CreatedBySystem         MY_Project
+                                 ...    AssociateId             102
+                                 ...    QuoteSubTotal           ${Quote_SubTotal}
+                                 ...    QuoteTax                ${Quote_Tax}
+                                 ...    QuoteTotalPrice         ${Quote_SubTotal}
+                                 ...    QuoteGrandTotal         ${Quote_Total_With_Tax}
+                                 ...    SKUNumber               ${SKU_Number}
+                                 ...    SKUDescription          ${SKU_Description}
+                                 ...    SKUQuantity             10
+                                 ...    SKUTotalPrice           ${SKU_Total_Price}
+                                 ...    SKUEachPrice            ${SKU_Each_Price}
     [Return]  ${Quote_Details_Dict}

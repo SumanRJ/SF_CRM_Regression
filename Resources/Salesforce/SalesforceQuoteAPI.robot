@@ -14,10 +14,10 @@ Validate The Quote Details In SF
     Verify Associate Name Matches With The Value  ${Quote_Details_Expected_Dict['AssociateName']}
     Verify Created By System Matches With The Value  ${Quote_Details_Expected_Dict['CreatedBySystem']}
     Verify Associate Id Matches With The Value  ${Quote_Details_Expected_Dict['AssociateId']}
-    Verify SubTotal Matches With The Value  ${Quote_Details_Expected_Dict['SubTotal']}
-    Verify Tax Matches With The Value  ${Quote_Details_Expected_Dict['Tax']}
-    Verify Total Price Matches With The Value  ${Quote_Details_Expected_Dict['TotalPrice']}
-    Verify Grand Total Matches With The Value  ${Quote_Details_Expected_Dict['GrandTotal']}
+    Verify SubTotal Matches With The Value  ${Quote_Details_Expected_Dict['QuoteSubTotal']}
+    Verify Tax Matches With The Value  ${Quote_Details_Expected_Dict['QuoteTax']}
+    Verify Total Price Matches With The Value  ${Quote_Details_Expected_Dict['QuoteTotalPrice']}
+    Verify Grand Total Matches With The Value  ${Quote_Details_Expected_Dict['QuoteGrandTotal']}
     ${Website_Cart_URL} =  Get Checkout URL From The Website
     Set Test Variable    ${Website_Cart_URL}
 
@@ -30,6 +30,22 @@ Validate The Quote Line Item Details In SF
     Verify SKU Quantity Matches With The Value  ${Quote_Details_Expected_Dict['SKUQuantity']}
     Verify SKU Total Price Matches With The Value  ${Quote_Details_Expected_Dict['SKUTotalPrice']}
 
+Validate Sale Transaction In SF For The Quote
+    [Arguments]  ${Sale_Line_Expected_Dict}  ${Quote_ID}
+    Get The Sale Transaction Line Details For The Contact In SF  ${Quote_ID}
+    Verify Sale Line SKU Number Matches With The Value  ${Sale_Line_Expected_Dict['SKUNumber']}
+    Verify Sale Line SKU Quantity Matches With The Value  ${Sale_Line_Expected_Dict['SKUQuantity']}
+    Verify Sale Line SKU Total Price Matches With The Value  ${Sale_Line_Expected_Dict['SKUTotalPrice']}
+    Verify Sale Line SKU Each Price Matches With The Value  ${Sale_Line_Expected_Dict['SKUEachPrice']}
+    Verify Sale Is Attached To The Quote  ${Quote_ID}
+
+Get The Sale Transaction Line Details For The Contact In SF
+    [Arguments]  ${Quote_ID}
+    ${SF_Authorization_Header} =  Get The Salesforce Authorization Token
+    ${SF_Sales_LineQuery} =  CATENATE  SEPARATOR=+  q=SELECT  SKU__c,  Quantity__c,  Unit_Price__c,  Total__c,  Sale__r.MyOrder_Quote__r.myOrderId__c  FROM  JDA_Line__c  WHERE  Sale__r.MyOrder_Quote__r.myOrderId__c='${Quote_ID}'
+    ${GET_SF_Sales_Line_Response} =  Get  url=${SF_Query_URL}  params=${SF_Sales_LineQuery}  headers=${SF_Authorization_Header}  expected_status=any
+    Status Should Be    200    ${GET_SF_Sales_Line_Response}
+    Set Test Variable    ${GET_SF_Sales_Line_Response}
 
 Get The Quote Details For The Contact In SF
     [Arguments]  ${Order_Id}
@@ -72,28 +88,28 @@ Verify SubTotal Matches With The Value
     ${Quote_SubTotal_SF} =  set variable  ${GET_SF_Quote_Response.json()['records'][0]["Subtotal"]}
     log  ${Quote_SubTotal_SF}
     #run keyword and continue on failure  SHOULD BE TRUE  ${Contact_LeadSource_SF} == ${Lead_Flag}
-    Run Keyword And Continue On Failure  Should Be Equal As Strings  ${Quote_SubTotal_SF}  ${SubTotal_Value}  ignore_case=True  msg=The Quote SubTotal Value In SF Should Be ${SubTotal_Value} But The Actual Value Is ${Quote_SubTotal_SF}
+    Run Keyword And Continue On Failure  Should Be Equal As Numbers  ${Quote_SubTotal_SF}  ${SubTotal_Value}  msg=The Quote SubTotal Value In SF Should Be ${SubTotal_Value} But The Actual Value Is ${Quote_SubTotal_SF}
 
 Verify Tax Matches With The Value
     [Arguments]  ${Tax}
     ${Quote_Tax_SF} =  set variable  ${GET_SF_Quote_Response.json()['records'][0]["Tax"]}
     log  ${Quote_Tax_SF}
     #run keyword and continue on failure  SHOULD BE TRUE  ${Contact_LeadSource_SF} == ${Lead_Flag}
-    Run Keyword And Continue On Failure  Should Be Equal As Strings  ${Quote_Tax_SF}  ${Tax}  ignore_case=True  msg=The Quote Tax In SF Should Be ${Tax} But The Actual Value Is ${Quote_Tax_SF}
+    Run Keyword And Continue On Failure  Should Be Equal As Numbers  ${Quote_Tax_SF}  ${Tax}   msg=The Quote Tax In SF Should Be ${Tax} But The Actual Value Is ${Quote_Tax_SF}
 
 Verify Total Price Matches With The Value
     [Arguments]  ${Total_Price}
     ${Quote_TotalPrice_SF} =  set variable  ${GET_SF_Quote_Response.json()['records'][0]["TotalPrice"]}
     log  ${Quote_TotalPrice_SF}
     #run keyword and continue on failure  SHOULD BE TRUE  ${Contact_LeadSource_SF} == ${Lead_Flag}
-    Run Keyword And Continue On Failure  Should Be Equal As Strings  ${Quote_TotalPrice_SF}  ${Total_Price}  ignore_case=True  msg=The Total Price For Quote In SF Should Be ${Total_Price} But The Actual Value Is ${Quote_TotalPrice_SF}
+    Run Keyword And Continue On Failure  Should Be Equal As Numbers  ${Quote_TotalPrice_SF}  ${Total_Price}   msg=The Total Price For Quote In SF Should Be ${Total_Price} But The Actual Value Is ${Quote_TotalPrice_SF}
 
 Verify Grand Total Matches With The Value
     [Arguments]  ${Grand_Total}
     ${Quote_Grand_Total_SF} =  set variable  ${GET_SF_Quote_Response.json()['records'][0]["GrandTotal"]}
     log  ${Quote_Grand_Total_SF}
     #run keyword and continue on failure  SHOULD BE TRUE  ${Contact_LeadSource_SF} == ${Lead_Flag}
-    Run Keyword And Continue On Failure  Should Be Equal As Strings  ${Quote_Grand_Total_SF}  ${Grand_Total}  ignore_case=True  msg=The Grand Total For Quote In SF Should Be ${Grand_Total} But The Actual Value Is ${Quote_Grand_Total_SF}
+    Run Keyword And Continue On Failure  Should Be Equal As Numbers  ${Quote_Grand_Total_SF}  ${Grand_Total}   msg=The Grand Total For Quote In SF Should Be ${Grand_Total} But The Actual Value Is ${Quote_Grand_Total_SF}
 
 Get Checkout URL From The Website
     ${Checkout_URL} =  set variable  ${GET_SF_Quote_Response.json()['records'][0]["MyOrder_Cart_URL__c"]}
@@ -132,10 +148,42 @@ Verify SKU Quantity Matches With The Value
     [Arguments]  ${SKUQuantity}
     ${Quote_LineItem_Sku_Qty_SF} =  set variable  ${GET_SF_Quote_LineItem_Response.json()['records'][0]["Quantity"]}
     log  ${Quote_LineItem_Sku_Qty_SF}
-    Run Keyword And Continue On Failure  Should Be Equal As Strings  ${Quote_LineItem_Sku_Qty_SF}  ${SKUQuantity}  ignore_case=True  msg=The Sku Qty In SF Should Be ${SKUQuantity} But The Actual Value Is ${Quote_LineItem_Sku_Qty_SF}
+    Run Keyword And Continue On Failure  Should Be Equal As Numbers  ${Quote_LineItem_Sku_Qty_SF}  ${SKUQuantity}   msg=The Sku Qty In SF Should Be ${SKUQuantity} But The Actual Value Is ${Quote_LineItem_Sku_Qty_SF}
 
 Verify SKU Total Price Matches With The Value
     [Arguments]  ${SKUTotalPrice}
     ${Quote_LineItem_Sku_TotalPrice_SF} =  set variable  ${GET_SF_Quote_LineItem_Response.json()['records'][0]["TotalPrice"]}
     log  ${Quote_LineItem_Sku_TotalPrice_SF}
-    Run Keyword And Continue On Failure  Should Be Equal As Strings  ${Quote_LineItem_Sku_TotalPrice_SF}  ${SKUTotalPrice}  ignore_case=True  msg=The Sku Total Price In SF Should Be ${SKUTotalPrice} But The Actual Value Is ${Quote_LineItem_Sku_TotalPrice_SF}
+    Run Keyword And Continue On Failure  Should Be Equal As Numbers  ${Quote_LineItem_Sku_TotalPrice_SF}  ${SKUTotalPrice}   msg=The Sku Total Price In SF Should Be ${SKUTotalPrice} But The Actual Value Is ${Quote_LineItem_Sku_TotalPrice_SF}
+
+Verify Sale Line SKU Number Matches With The Value
+    [Arguments]  ${SKU_Number}
+    ${Sale_LineItem_Sku_SF} =  set variable  ${GET_SF_Sales_Line_Response.json()['records'][0]["SKU__c"]}
+    log  ${Sale_LineItem_Sku_SF}
+    Run Keyword And Continue On Failure  Should Be Equal As Strings  ${Sale_LineItem_Sku_SF}  ${SKU_Number}  ignore_case=True  msg=The Sale Line Sku In SF Should Be ${SKU_Number} But The Actual Value Is ${Sale_LineItem_Sku_SF}
+
+
+Verify Sale Line SKU Quantity Matches With The Value
+    [Arguments]  ${SKU_Quantity}
+    ${Sale_LineItem_Sku_QTY_SF} =  set variable  ${GET_SF_Sales_Line_Response.json()['records'][0]["Quantity__c"]}
+    log  ${Sale_LineItem_Sku_QTY_SF}
+    Run Keyword And Continue On Failure  Should Be Equal As Numbers  ${Sale_LineItem_Sku_QTY_SF}  ${SKU_Quantity}   msg=The Sale Line Sku Qty In SF Should Be ${SKU_Quantity} But The Actual Value Is ${Sale_LineItem_Sku_QTY_SF}
+
+Verify Sale Line SKU Total Price Matches With The Value
+    [Arguments]  ${SKU_Total_Price}
+    ${Sale_LineItem_Sku_TotalPrice_SF} =  set variable  ${GET_SF_Sales_Line_Response.json()['records'][0]["Total__c"]}
+    log  ${Sale_LineItem_Sku_TotalPrice_SF}
+    Run Keyword And Continue On Failure  Should Be Equal As Numbers  ${Sale_LineItem_Sku_TotalPrice_SF}  ${SKU_Total_Price}  msg=The Sale Line Sku Total Price In SF Should Be ${SKU_Total_Price} But The Actual Value Is ${Sale_LineItem_Sku_TotalPrice_SF}
+
+Verify Sale Line SKU Each Price Matches With The Value
+    [Arguments]  ${SKU_Each_Price}
+    ${Sale_LineItem_Sku_EachPrice_SF} =  set variable  ${GET_SF_Sales_Line_Response.json()['records'][0]["Unit_Price__c"]}
+    log  ${Sale_LineItem_Sku_EachPrice_SF}
+    Run Keyword And Continue On Failure  Should Be Equal As Numbers  ${Sale_LineItem_Sku_EachPrice_SF}  ${SKU_Each_Price}   msg=The Sale Line Sku Each Price In SF Should Be ${SKU_Each_Price} But The Actual Value Is ${Sale_LineItem_Sku_EachPrice_SF}
+
+
+Verify Sale Is Attached To The Quote
+    [Arguments]  ${Quote_ID}
+    ${Sale_LineItem_Quote_SF} =  set variable  ${GET_SF_Sales_Line_Response.json()['records'][0]["Sale__r"]["MyOrder_Quote__r"]["myOrderId__c"]}
+    log  ${Sale_LineItem_Quote_SF}
+    Run Keyword And Continue On Failure  Should Be Equal As Strings  ${Sale_LineItem_Quote_SF}  ${Quote_ID}  ignore_case=True  msg=The Sale Line Quote In SF Should Be ${Quote_ID} But The Actual Value Is ${Sale_LineItem_Quote_SF}

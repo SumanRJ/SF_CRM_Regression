@@ -5,10 +5,11 @@ Resource    ../../Resources/MyProject/MyProjectCommonFunctions.robot
 Resource    ../../Resources/Salesforce/SalesforceOpportunityAPI.robot
 Resource    ../../Resources/Salesforce/SalesforceQuoteAPI.robot
 Resource    ../../Resources/Ecomm/EcommLibrary.robot
+Resource    ../../Resources/Ecomm/GuestCheckoutLibrary.robot
 
 
 Suite Setup     Intialize Setup
-#Suite Teardown  Close All Browsers
+Suite Teardown  Close All Browsers
 
 *** Variables ***
 
@@ -39,11 +40,10 @@ Verify MOPO Myproject SB quote Checkout flow
     ${Quote_Details_Dict} =  Get The Quote Details From MyProject APP
     Validate The Quote Details In SF  ${Quote_Details_Dict}
     Validate The Quote Line Item Details In SF  ${Quote_Details_Dict}
-    Validate The Checkout Page In Ecomm  ${Website_Cart_URL}
-    #Validate The Sale Transaction In SF
-
-
-    Sleep    15 s
+    Validate The Checkout Page In Ecomm  ${Website_Cart_URL}  ${Quote_Details_Dict}
+    Place The Order From The Checkout Page  ${Cust_Data_Create_Dict}
+    Sleep    60 s
+    Validate Sale Transaction In SF For The Quote  ${Quote_Details_Dict}   ${Quote_Details_Dict['OrderId']}
     #Validate Opportunity For The Customer With Quote Created From MyProject App  ${Customer_Number_MyProject}
 
 
@@ -67,20 +67,8 @@ Initialize Test Data
                                  ...   id          102
                                  ...   type        ASSOCIATE
                                  ...   system      MY_PROJECT
+
             Set Test Variable    ${CreatedBy_User}
-
-            ${Shipping_Address} =  Create Dictionary
-                           ...  addressLine1	1319 Johnson Drive
-                           ...  addressLine2	""
-                           ...  city	        Celina
-                           ...  email	        testhofnts812022412@test.com
-                           ...  firstName	    testhofn
-                           ...  lastName	    testholn
-                           ...  phoneNumber	    9727893451
-                           ...  state	        TX
-                           ...  zipCode	        75009
-
-            Set Test Variable    ${Shipping_Address}
 
             ${Timestamp} =  Evaluate    '{dt.month}{dt.day}{dt.year}{dt.hour}{dt.minute}{dt.second}'.format(dt=datetime.datetime.now())    modules=datetime
             log  ${Timestamp}
@@ -103,6 +91,10 @@ Initialize Test Data
                                  ...    EmailOptIn      ${Cust_Marketing_Opt_In}
                                  ...    PhoneNumber     214${Cust_PhoneNumber}
                                  ...    CompanyName     Flooring
+                                 ...    Address1        1326 Johnson Dr
+                                 ...    City            Celina
+                                 ...    State           Texas
+                                 ...    Zipcode         75009
 
             Set Test Variable    ${Cust_Data_Create_Dict}
     END
