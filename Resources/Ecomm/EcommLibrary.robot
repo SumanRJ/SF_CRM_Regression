@@ -293,8 +293,10 @@ Validate The Checkout Page In Ecomm
     [Arguments]  ${Checkout_URL}  ${Quote_Details_Dict}
     Open The Staging Ecomm
     Go To    ${Checkout_URL}
+    Sleep    5 s
+    Capture Page Screenshot   ECOMM_CHECOUT_Page.png
     ${Quote_Id_Ecomm_Checkout} =  Get The QuoteID From The Checkout Page
-    Run Keyword And Continue On Failure    Should Be Equal As Strings    ${Quote_Id_Ecomm_Checkout}   ${Quote_Details_Dict['OrderId']}  ignore_case=True
+    Run Keyword And Continue On Failure    Should Be Equal As Strings    ${Quote_Id_Ecomm_Checkout}   ${Quote_Details_Dict['QuoteId']}  ignore_case=True
 
     ${Quote_Associate_Ecomm_Checkout} =  Get The Quote Associate From The Checkout Page
     Run Keyword And Continue On Failure    Should Be Equal As Strings    ${Quote_Associate_Ecomm_Checkout}   ${Quote_Details_Dict['AssociateName']}  ignore_case=True

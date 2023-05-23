@@ -202,7 +202,18 @@ Create SB Fulfillment Type For The Quote
     QuoteScreen.Verify Quote Screen
     QuoteScreen.Click Estimate Total And Taxes
 
+Create TakeWith Fulfillment Type For The Quote
+    QuoteScreen.Click Edit Fulfillment button
+    FulfillmentScreen.Verify Fulfillment Screen
+    FulfillmentScreen.Click Select All link
+    FulfillmentScreen.Click Choose Fulfillment for Selected Items dropdown
+    FulfillmentScreen.Click Take With Fulfillment type
+    FulfillmentScreen.Click Save and Update
+    QuoteScreen.Verify Quote Screen
+    QuoteScreen.Click Estimate Total And Taxes
+
 Get The Quote Details From MyProject APP
+    Capture Page Screenshot   Quote_Details_MyProject.png
     ${MyProject_OrderID} =  Get The OrderId From The Quote Screen
     ${SKU_Number} =  Get The SKU Number From The Quote Screen
     ${SKU_Description} =  Get The SKU Desc From The Quote Screen
@@ -215,10 +226,11 @@ Get The Quote Details From MyProject APP
     ${Quote_Creation_Date} =  Get The Creation Date For the Quote
 
     &{Quote_Details_Dict} =  Create Dictionary
-                                 ...    OrderId                 ${MyProject_OrderID}
+                                 ...    QuoteId                 ${MyProject_OrderID}
                                  ...    AssociateName           System Administrator
                                  ...    CreatedBySystem         MY_Project
                                  ...    AssociateId             102
+                                 ...    QuoteCreationDate       ${Quote_Creation_Date}
                                  ...    QuoteSubTotal           ${Quote_SubTotal}
                                  ...    QuoteTax                ${Quote_Tax}
                                  ...    QuoteTotalPrice         ${Quote_SubTotal}
@@ -228,4 +240,5 @@ Get The Quote Details From MyProject APP
                                  ...    SKUQuantity             10
                                  ...    SKUTotalPrice           ${SKU_Total_Price}
                                  ...    SKUEachPrice            ${SKU_Each_Price}
+
     [Return]  ${Quote_Details_Dict}

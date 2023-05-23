@@ -9,8 +9,8 @@ Resource    SalesforceContactAPI.robot
 *** Keywords ***
 Validate The Quote Details In SF
     [Arguments]  ${Quote_Details_Expected_Dict}
-    Get The Quote Details For The Contact In SF  ${Quote_Details_Expected_Dict['OrderId']}
-    Verify OrderId Matches With The Value  ${Quote_Details_Expected_Dict['OrderId']}
+    Get The Quote Details For The Contact In SF  ${Quote_Details_Expected_Dict['QuoteId']}
+    Verify OrderId Matches With The Value  ${Quote_Details_Expected_Dict['QuoteId']}
     Verify Associate Name Matches With The Value  ${Quote_Details_Expected_Dict['AssociateName']}
     Verify Created By System Matches With The Value  ${Quote_Details_Expected_Dict['CreatedBySystem']}
     Verify Associate Id Matches With The Value  ${Quote_Details_Expected_Dict['AssociateId']}
@@ -18,12 +18,14 @@ Validate The Quote Details In SF
     Verify Tax Matches With The Value  ${Quote_Details_Expected_Dict['QuoteTax']}
     Verify Total Price Matches With The Value  ${Quote_Details_Expected_Dict['QuoteTotalPrice']}
     Verify Grand Total Matches With The Value  ${Quote_Details_Expected_Dict['QuoteGrandTotal']}
+    ${Fullfillment_Name} =  Get Quote Fullfillment Name From The Quote Fullfillment In SF  ${Quote_Details_Expected_Dict['QuoteId']}  ${Quote_Details_Expected_Dict['FullfillmentName']}
+    Run Keyword And Continue On Failure    Should Be Equal As Strings    ${Fullfillment_Name}    ${Quote_Details_Expected_Dict['FullfillmentName']}  ignore_case=True
     ${Website_Cart_URL} =  Get Checkout URL From The Website
     Set Test Variable    ${Website_Cart_URL}
 
 Validate The Quote Line Item Details In SF
     [Arguments]  ${Quote_Details_Expected_Dict}
-    ${Fulfillment_Id} =  Get The Fullfillment Id For The Quote Line Item  ${Quote_Details_Expected_Dict['OrderId']}
+    ${Fulfillment_Id} =  Get The Fullfillment Id For The Quote Line Item  ${Quote_Details_Expected_Dict['QuoteId']}  ${Quote_Details_Expected_Dict['FullfillmentName']}
     Get The Quote Line Item Details For The Contact In SF  ${Fulfillment_Id}
     Verify SKU Number Matches With The Value  ${Quote_Details_Expected_Dict['SKUNumber']}
     Verify SKU Description Matches With The Value  ${Quote_Details_Expected_Dict['SKUDescription']}
@@ -31,13 +33,13 @@ Validate The Quote Line Item Details In SF
     Verify SKU Total Price Matches With The Value  ${Quote_Details_Expected_Dict['SKUTotalPrice']}
 
 Validate Sale Transaction In SF For The Quote
-    [Arguments]  ${Sale_Line_Expected_Dict}  ${Quote_ID}
-    Get The Sale Transaction Line Details For The Contact In SF  ${Quote_ID}
+    [Arguments]  ${Sale_Line_Expected_Dict}
+    Get The Sale Transaction Line Details For The Contact In SF  ${Sale_Line_Expected_Dict['QuoteId']}
     Verify Sale Line SKU Number Matches With The Value  ${Sale_Line_Expected_Dict['SKUNumber']}
     Verify Sale Line SKU Quantity Matches With The Value  ${Sale_Line_Expected_Dict['SKUQuantity']}
     Verify Sale Line SKU Total Price Matches With The Value  ${Sale_Line_Expected_Dict['SKUTotalPrice']}
     Verify Sale Line SKU Each Price Matches With The Value  ${Sale_Line_Expected_Dict['SKUEachPrice']}
-    Verify Sale Is Attached To The Quote  ${Quote_ID}
+    Verify Sale Is Attached To The Quote  ${Sale_Line_Expected_Dict['QuoteId']}
 
 Get The Sale Transaction Line Details For The Contact In SF
     [Arguments]  ${Quote_ID}
@@ -50,7 +52,7 @@ Get The Sale Transaction Line Details For The Contact In SF
 Get The Quote Details For The Contact In SF
     [Arguments]  ${Order_Id}
     ${SF_Authorization_Header} =  Get The Salesforce Authorization Token
-    ${SF_Quote_Query} =  CATENATE  SEPARATOR=+  q=SELECT  myOrderId__c,  Created_By_System__c,  Associate_ID__c,  Associate_Name__c,  Subtotal,  Tax,  TotalPrice,  GrandTotal,  Store_No__c,  MyOrder_Cart_URL__c  FROM  Quote  WHERE  myOrderId__c='${Order_Id}'
+    ${SF_Quote_Query} =  CATENATE  SEPARATOR=+  q=SELECT  myOrderId__c,  Created_By_System__c,  myoCreatedDate__c,  Associate_ID__c,  Associate_Name__c,  Subtotal,  Tax,  TotalPrice,  GrandTotal,  Store_No__c,  MyOrder_Cart_URL__c  FROM  Quote  WHERE  myOrderId__c='${Order_Id}'
     ${GET_SF_Quote_Response} =  Get  url=${SF_Query_URL}  params=${SF_Quote_Query}  headers=${SF_Authorization_Header}  expected_status=any
     Status Should Be    200    ${GET_SF_Quote_Response}
     Set Test Variable    ${GET_SF_Quote_Response}
@@ -116,13 +118,22 @@ Get Checkout URL From The Website
     [Return]  ${Checkout_URL}
 
 Get The Fullfillment Id For The Quote Line Item
-    [Arguments]  ${Order_Id}
+    [Arguments]  ${Order_Id}  ${Fullfillment_Type}
     ${SF_Authorization_Header} =  Get The Salesforce Authorization Token
-    ${SF_Fulfillment_Query} =  CATENATE  SEPARATOR=+  q=SELECT  External_Id__c  FROM  Fulfillment__c  WHERE  Quote__r.myOrderId__c='${Order_Id}'  AND  Name='Storage Buy'
+    ${SF_Fulfillment_Query} =  CATENATE  SEPARATOR=+  q=SELECT  External_Id__c  FROM  Fulfillment__c  WHERE  Quote__r.myOrderId__c='${Order_Id}'  AND  Name='${Fullfillment_Type}'
     ${GET_SF_Fulfillment_Response} =  Get  url=${SF_Query_URL}  params=${SF_Fulfillment_Query}  headers=${SF_Authorization_Header}  expected_status=any
     Status Should Be    200    ${GET_SF_Quote_Response}
     ${Fullfillment_Id} =  set variable  ${GET_SF_Fulfillment_Response.json()['records'][0]["External_Id__c"]}
     [Return]  ${Fullfillment_Id}
+
+Get Quote Fullfillment Name From The Quote Fullfillment In SF
+    [Arguments]  ${Order_Id}  ${Fullfillment_Type}
+    ${SF_Authorization_Header} =  Get The Salesforce Authorization Token
+    ${SF_Fulfillment_Query} =  CATENATE  SEPARATOR=+  q=SELECT  Name,  External_Id__c  FROM  Fulfillment__c  WHERE  Quote__r.myOrderId__c='${Order_Id}'  AND  Name='${Fullfillment_Type}'
+    ${GET_SF_Fulfillment_Response} =  Get  url=${SF_Query_URL}  params=${SF_Fulfillment_Query}  headers=${SF_Authorization_Header}  expected_status=any
+    Status Should Be    200    ${GET_SF_Quote_Response}
+    ${Fullfillment_Name} =  set variable  ${GET_SF_Fulfillment_Response.json()['records'][0]["Name"]}
+    [Return]  ${Fullfillment_Name}
 
 Get The Quote Line Item Details For The Contact In SF
     [Arguments]  ${Fulfillment_Id}
@@ -187,3 +198,6 @@ Verify Sale Is Attached To The Quote
     ${Sale_LineItem_Quote_SF} =  set variable  ${GET_SF_Sales_Line_Response.json()['records'][0]["Sale__r"]["MyOrder_Quote__r"]["myOrderId__c"]}
     log  ${Sale_LineItem_Quote_SF}
     Run Keyword And Continue On Failure  Should Be Equal As Strings  ${Sale_LineItem_Quote_SF}  ${Quote_ID}  ignore_case=True  msg=The Sale Line Quote In SF Should Be ${Quote_ID} But The Actual Value Is ${Sale_LineItem_Quote_SF}
+
+Verify Quote Fullfillment Name Matches With The Value
+    [Arguments]  ${FullfillmentName}

@@ -1,6 +1,7 @@
 *** Settings ***
 Documentation  ALl The Tests Related To The Myproject MOPO Flow Are Located Here
 Library     SeleniumLibrary
+Library    Collections
 Resource    ../../Resources/MyProject/MyProjectCommonFunctions.robot
 Resource    ../../Resources/Salesforce/SalesforceOpportunityAPI.robot
 Resource    ../../Resources/Salesforce/SalesforceQuoteAPI.robot
@@ -27,7 +28,7 @@ ${ECOMM_URL}                        https://storefront:***REMOVED_ECOMM_PASSWORD
 Verify MOPO Myproject SB quote Checkout flow
     [Documentation]  Create an Contact,project, and quote with Fulfillment as Pickup later from myproject app.
     ...  Checkout quote on website.Validate quote details and transaction details in SF .Validate quote details on checkout page.
-    [Tags]  MyProject_MOPO_Quote
+    [Tags]  MyProject_MOPO_SB_Quote
     Initialize Test Data    MyProject_Quote_Opportunity
     Open The MyProject App
     Login Into MyProject    ${MY_Project_Username}    ${MY_Project_Password}    ${MY_Project_Store}
@@ -38,14 +39,38 @@ Verify MOPO Myproject SB quote Checkout flow
     Create SB Fulfillment Type For The Quote
     Sleep    30 s
     ${Quote_Details_Dict} =  Get The Quote Details From MyProject APP
+    Set To Dictionary  ${Quote_Details_Dict}   FullfillmentName=Storage Buy
     Validate The Quote Details In SF  ${Quote_Details_Dict}
     Validate The Quote Line Item Details In SF  ${Quote_Details_Dict}
     Validate The Checkout Page In Ecomm  ${Website_Cart_URL}  ${Quote_Details_Dict}
     Place The Order From The Checkout Page  ${Cust_Data_Create_Dict}
     Sleep    60 s
-    Validate Sale Transaction In SF For The Quote  ${Quote_Details_Dict}   ${Quote_Details_Dict['OrderId']}
+    Validate Sale Transaction In SF For The Quote  ${Quote_Details_Dict}
     #Validate Opportunity For The Customer With Quote Created From MyProject App  ${Customer_Number_MyProject}
 
+
+Verify MOPO Myproject TakeWith quote Checkout flow
+    [Documentation]  Create an Contact,project, and quote with Fulfillment as TakeWith from myproject app.
+    ...  Checkout quote on website.Validate quote details and transaction details in SF .Validate quote details on checkout page.
+    [Tags]  MyProject_MOPO_TakeWith_Quote
+    Initialize Test Data    MyProject_Quote_Opportunity
+    Open The MyProject App
+    Login Into MyProject    ${MY_Project_Username}    ${MY_Project_Password}    ${MY_Project_Store}
+    Register A New Customer Through My Project  ${Cust_Data_Create_Dict}
+    ${Customer_Number_MyProject} =  Get The Customer Number From MyProject
+    Create New Project For The Customer
+    Create New Quote For The Customer
+    Create TakeWith Fulfillment Type For The Quote
+    Sleep    30 s
+    ${Quote_Details_Dict} =  Get The Quote Details From MyProject APP
+    Set To Dictionary  ${Quote_Details_Dict}   FullfillmentName=Take With
+    Validate The Quote Details In SF  ${Quote_Details_Dict}
+    Validate The Quote Line Item Details In SF  ${Quote_Details_Dict}
+    Validate The Checkout Page In Ecomm  ${Website_Cart_URL}  ${Quote_Details_Dict}
+    Place The Order From The Checkout Page  ${Cust_Data_Create_Dict}
+    Sleep    60 s
+    Validate Sale Transaction In SF For The Quote  ${Quote_Details_Dict}
+    #Validate Opportunity For The Customer With Quote Created From MyProject App  ${Customer_Number_MyProject}
 
 
 

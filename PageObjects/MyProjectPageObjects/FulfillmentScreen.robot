@@ -25,6 +25,14 @@ Click Storage Buy Fulfillment type
     Press Keys  None  ESC
     Sleep    5
 
+Click Take With Fulfillment type
+    Set Focus To Element    //button[contains(@class,'action-sheet-button') and contains(.//span,'Take With')]
+    ${ele}    Get WebElement    //button[contains(@class,'action-sheet-button') and contains(.//span,'Take With')]
+    Execute Javascript    arguments[0].click();     ARGUMENTS    ${ele}
+    Sleep  2
+    Press Keys  None  ESC
+    Sleep    5
+
 Click Save and Update
     Click Element    //ion-button[@id='quote-fulfillment-save-button']
     Sleep    1
