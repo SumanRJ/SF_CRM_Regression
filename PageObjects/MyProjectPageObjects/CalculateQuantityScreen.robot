@@ -23,9 +23,14 @@ Input eaches
     Input Text    //input[@name='eaches']    ${eaches}
 
 Click Add to Quote button
+
     Scroll Element Into View    //ion-button[contains(text(),'Add To Quote')]
-    Sleep    1
-    Click Element    //ion-button[contains(text(),'Add To Quote')]
+    Sleep    3
+
+    ${Add_To_Quote}    Get WebElement    //ion-button[contains(text(),'Add To Quote')]
+    Execute Javascript    arguments[0].click();     ARGUMENTS    ${Add_To_Quote}
+
+    #Click Element    //ion-button[contains(text(),'Add To Quote')]
     Sleep    1
 
 Click Create New Quote button
