@@ -192,6 +192,26 @@ Create New Quote For The Customer
     CalculateQuantityScreen.Click Add to Quote button
     QuoteScreen.Verify Quote Screen
 
+Create A New Quote For The Customer
+    [Arguments]  ${Quote_Type}
+     ProjectDetailsScreen.Click Create New Quote button
+    CreateNewQuoteScreen.Verify Create New Quote screen
+    CreateNewQuoteScreen.Click on the Create Quote button
+    QuoteScreen.Verify Quote Screen
+    QuoteScreen.Click Add Product button
+    BrowseProductsScreen.Verify Browse Products screen
+    BrowseProductsScreen.Search for a product
+    BrowseProductsScreen.Click Search Result
+    CalculateQuantityScreen.Verify Calculate Quantity screen
+    CalculateQuantityScreen.Input eaches
+    IF    '${Quote_Type}' == 'Remote Buy'
+        CalculateQuantityScreen.Select Fulfillment Type As Instore Pickup And Select A Different Store
+    END
+    CalculateQuantityScreen.Click Add to Quote button
+    QuoteScreen.Verify Quote Screen
+    Sleep    5 s
+    QuoteScreen.Click Estimate Total And Taxes
+
 Create SB Fulfillment Type For The Quote
     QuoteScreen.Click Edit Fulfillment button
     FulfillmentScreen.Verify Fulfillment Screen
@@ -212,6 +232,29 @@ Create TakeWith Fulfillment Type For The Quote
     QuoteScreen.Verify Quote Screen
     QuoteScreen.Click Estimate Total And Taxes
 
+Create Remote Buy Fulfillment Type For The Quote
+    QuoteScreen.Click Edit Fulfillment button
+    FulfillmentScreen.Verify Fulfillment Screen
+    FulfillmentScreen.Click Select All link
+    FulfillmentScreen.Click Choose Fulfillment for Selected Items dropdown
+    FulfillmentScreen.Click Remote Buy Fulfillment type
+    FulfillmentScreen.Click Save and Update
+    QuoteScreen.Verify Quote Screen
+    QuoteScreen.Click Estimate Total And Taxes
+
+Create Shipping Fulfillment Type For The Quote
+    [Arguments]  ${Shipping_Data_Dict}
+    QuoteScreen.Click Edit Fulfillment button
+    FulfillmentScreen.Verify Fulfillment Screen
+    FulfillmentScreen.Click Select All link
+    FulfillmentScreen.Click Choose Fulfillment for Selected Items dropdown
+    FulfillmentScreen.Click Shipping Fulfillment Type
+    FulfillmentScreen.Click Save and Update
+    QuoteScreen.Verify Quote Screen
+    QuoteScreen.Add Shipping Address For The Quote  ${Shipping_Data_Dict}
+    QuoteScreen.Click Estimate Shipping And Taxes
+
+
 Get The Quote Details From MyProject APP
     Capture Page Screenshot   Quote_Details_MyProject.png
     ${MyProject_OrderID} =  Get The OrderId From The Quote Screen
@@ -224,6 +267,7 @@ Get The Quote Details From MyProject APP
     ${Quote_Tax} =  Get The Tax On The Order For the Quote
     ${Quote_Total_With_Tax} =  Get The Total Price With Tax For The Quote
     ${Quote_Creation_Date} =  Get The Creation Date For the Quote
+    ${Quote_Fullfillment_Store_Num} =  Get The Fulfillment Store For The Quote
 
     &{Quote_Details_Dict} =  Create Dictionary
                                  ...    QuoteId                 ${MyProject_OrderID}
@@ -235,6 +279,7 @@ Get The Quote Details From MyProject APP
                                  ...    QuoteTax                ${Quote_Tax}
                                  ...    QuoteTotalPrice         ${Quote_SubTotal}
                                  ...    QuoteGrandTotal         ${Quote_Total_With_Tax}
+                                 ...    QuoteFullfillmentStore  ${Quote_Fullfillment_Store_Num}
                                  ...    SKUNumber               ${SKU_Number}
                                  ...    SKUDescription          ${SKU_Description}
                                  ...    SKUQuantity             10

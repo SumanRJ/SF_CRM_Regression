@@ -8,7 +8,7 @@ ${Catalog_Customer_LastName_Text}                    id=dwfrm_catalogrequest_las
 ${Catalog_Customer_Address1_Text}                    id=dwfrm_catalogrequest_address1
 ${Catalog_Customer_City_Text}                        id=dwfrm_catalogrequest_city
 ${Catalog_Customer_State_ListValue}                  id=dwfrm_catalogrequest_states_state
-${Catalog_Customer_Zipcode_Text}                     id=dwfrm_catalogrequest_zip
+${Catalog_Customer_Zipcode_Text}                     id=dwfrm_catalogrequest_postalCode
 ${Catalog_Customer_PhoneNumber_Text}                 id=dwfrm_catalogrequest_phone
 ${Catalog_Customer_Email_Text}                       id=dwfrm_catalogrequest_email
 ${Catalog_Email_OptIn_Checkbox}                      id=dwfrm_catalogrequest_addToEmailList
@@ -54,7 +54,7 @@ Enter Customer PhoneNumber
 
 Click On The Homeowner Radio Btn
     #Click Element    id:profile_homeowner
-    ${Request_Catalog_Homeowner}    Get WebElement    id:profile_homeowner
+    ${Request_Catalog_Homeowner}    Get WebElement    id:dwfrm_catalogrequest_userType_Homeowner
     Execute Javascript    arguments[0].click();     ARGUMENTS    ${Request_Catalog_Homeowner}
 
 

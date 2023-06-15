@@ -71,6 +71,11 @@ Click Estimate Total And Taxes
     ${Estimate_Taxes}    Get WebElement    //*[@id="main"]/div/ion-content/ion-grid/ion-row[8]/ion-col/a
     Execute Javascript    arguments[0].click();     ARGUMENTS    ${Estimate_Taxes}
 
+Click Estimate Shipping And Taxes
+    Sleep    4 s
+    ${Estimate_Shipping_Taxes}    Get WebElement    //*[@id="main"]/div/ion-content/ion-grid/ion-row[8]/ion-col/a
+    Execute Javascript    arguments[0].click();     ARGUMENTS    ${Estimate_Shipping_Taxes}
+
 Get The OrderId From The Quote Screen
     ${Quote_OrderID} =  Get Text    //*[@id="quote-reference-id"]
     ${Quote_OrderID} =  Strip String  ${Quote_OrderID}
@@ -119,7 +124,58 @@ Get The Creation Date For the Quote
     ${Quote_CreationDate} =  Get Text  //*[@id="quote-created-date"]
     [Return]  ${Quote_CreationDate}
 
+Get The Fulfillment Store For The Quote
+    ${Quote_Fulfillment_Store_Text} =  Get Element Attribute  xpath=//ion-row[2]/ion-col/div/p  innerHTML
+    ${Quote_Fulfillment_Store_Split} =  Split String    ${Quote_Fulfillment_Store_Text}
+    [Return]  ${Quote_Fulfillment_Store_Split}[2]
+
 Get The SKU Desc From The Quote Screen
     ${SKU_Description} =  Get Text  //*[@id="product-title"]
     ${SKU_Description} =  Strip String    ${SKU_Description}
     [Return]  ${SKU_Description}
+
+Add Shipping Address For The Quote
+    [Arguments]  ${Shipping_Data_Dict}
+    Sleep    5 s
+    Click On Add Shipping Address Button
+    Click Next To Enter Shipping Details
+    Enter Shipping Address1  ${Shipping_Data_Dict["Address1"]}
+    Enter Shipping City  ${Shipping_Data_Dict["City"]}
+    Enter Shipping State  ${Shipping_Data_Dict["State"]}
+    Enter Shipping Zipcode  ${Shipping_Data_Dict["Zipcode"]}
+    Click Next To Enter Shipping Details
+    Click On Save Button To Confirm The Shipping
+
+Click On Add Shipping Address Button
+    Sleep    2 s
+    #Click Element    //*[@id="fulfillment-address-error"]
+    ${Add_Shipping_Address_Button}    Get WebElement    //*[@id="fulfillment-address-error"]
+    Execute Javascript    arguments[0].click();     ARGUMENTS    ${Add_Shipping_Address_Button}
+
+Click Next To Enter Shipping Details
+    Sleep    2 s
+    Click Element    //*[@id="address-modal-next"]
+
+Enter Shipping Address1
+    [Arguments]  ${Address1}
+    Sleep    2 s
+    Input Text    css=#shipping-address-address1 > .native-input    ${Address1}
+
+Enter Shipping City
+    [Arguments]  ${City}
+    Sleep    2 s
+    Input Text    css=#shipping-address-city > .native-input    ${City}
+
+Enter Shipping State
+    [Arguments]  ${State}
+    Sleep    2 s
+    Input Text    css=#shipping-address-state > .native-input    ${State}
+
+Enter Shipping Zipcode
+    [Arguments]  ${Zipcode}
+    Sleep    2 s
+    Input Text    css=#shipping-address-zip > .native-input    ${Zipcode}
+    
+Click On Save Button To Confirm The Shipping
+    Sleep    2 s
+    Click Element    //*[@id="address-modal-save"]

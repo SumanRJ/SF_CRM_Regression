@@ -28,28 +28,28 @@ Open Cto Connect App
 Register A Customer On Cto Connect As
     [Documentation]    Register A Customer As Either Homeowner/Pro In Cto C
     [Arguments]  ${CustType}
-    Enter FirstName
-    Enter LastName
-    Enter Email
+    CtoConnectPage.Enter FirstName
+    CtoConnectPage.Enter LastName
+    CtoConnectPage.Enter Email
     Run Keyword If  '${Cust_CustType_CtoConnect}' == 'Homeowner'
-                    ...  Select Customer Type As Homeowner  
+                    ...  CtoConnectPage.Select Customer Type As Homeowner
     
     Run Keyword If  '${Cust_CustType_CtoConnect}' == 'Pro'
-                    ...  Select Customer Type As Pro   
+                    ...  CtoConnectPage.Select Customer Type As Pro
     
     Run Keyword If  ${Cust_Marketing_Opt_In_CtoConnect} == False
-                    ...  ClickEmailOptIn
+                    ...  CtoConnectPage.ClickEmailOptIn
     
     Run Keyword If  ${Cust_Marketing_Opt_In_CtoConnect} == True
                     ...  Log    Marketing Email OptIn Is Already Selected    
     
-    Click Next To Enter Customer Phone Details
+    CtoConnectPage.Click Next To Enter Customer Phone Details
     sleep   10s
-    Verify Contact Phone Details Page Is Displayed
-    Enter Phone
-    Enter Password    
-    Enter Confirm Password
-    Click Submit Button
+    CtoConnectPage.Verify Contact Phone Details Page Is Displayed
+    CtoConnectPage.Enter Phone
+    CtoConnectPage.Enter Password
+    CtoConnectPage.Enter Confirm Password
+    CtoConnectPage.Click Submit Button
     Sleep    30 s
     #Verify Login Page Is Displayed
     #Close The Catalog Popup
@@ -61,24 +61,24 @@ Register Or Update A Customer On Cto Connect
     Enter LastName In CtoConnect    ${Cust_Data_Dict['LastName']}
     Enter Email In CtoConnect   ${Cust_Data_Dict['Email']}
     Run Keyword If  '${Cust_Data_Dict['CustomerType']}' == 'Homeowner'
-                    ...  Select Customer Type As Homeowner
+                    ...  CtoConnectPage.Select Customer Type As Homeowner
 
     Run Keyword If  '${Cust_Data_Dict['CustomerType']}' == 'Pro'
-                    ...  Select Customer Type As Pro
+                    ...  CtoConnectPage.Select Customer Type As Pro
 
     Run Keyword If  ${Cust_Data_Dict['EmailOptIn']} == False
-                    ...  ClickEmailOptIn
+                    ...  CtoConnectPage.ClickEmailOptIn
 
     Run Keyword If  ${Cust_Data_Dict['EmailOptIn']} == True
                     ...  Log    Marketing Email OptIn Is Already Selected
 
-    Click Next To Enter Customer Phone Details
+    CtoConnectPage.Click Next To Enter Customer Phone Details
     Sleep    10 seconds
-    Verify Contact Phone Details Page Is Displayed
-    Enter Phone In CtoConnect   ${Cust_Data_Dict['PhoneNumber']}
-    Enter Password In CtoConnect    ${Cust_Data_Dict['Password']}
-    Enter Confirm Password In CtoConnect    ${Cust_Data_Dict['Password']}
-    Click Submit Button
+    CtoConnectPage.Verify Contact Phone Details Page Is Displayed
+    CtoConnectPage.Enter Phone In CtoConnect   ${Cust_Data_Dict['PhoneNumber']}
+    CtoConnectPage.Enter Password In CtoConnect    ${Cust_Data_Dict['Password']}
+    CtoConnectPage.Enter Confirm Password In CtoConnect    ${Cust_Data_Dict['Password']}
+    CtoConnectPage.Click Submit Button
     Sleep    30 s
     #Verify Login Page Is Displayed
 

@@ -8,7 +8,7 @@ ${AddTo_Cart_Button}                xpath=//button[@name='dwfrm_addToCart_add']
 ${View_Cart_Link}                   css=.b-pdp_added-btns_view
 ${Checkout_Link}                    xpath=(//a[contains(text(),'Checkout')])[2]
 ${Continue_As_Guest_Button}         xpath=//*[@id="dwfrm_loginGuest_guest"]
-${Billing_Details_Button}           name=dwfrm_checkoutPickUpShipments_next
+${Billing_Details_Button}           xpath=(//button[contains(text(),'next: billing')])[1]
 ${FirstName_Text}                   id=dwfrm_billingAddressForm_firstName
 ${LastName_Text}                    id=dwfrm_billingAddressForm_lastName
 ${Customer_Address1_Text}           id=dwfrm_billingAddressForm_address1
@@ -16,10 +16,10 @@ ${Customer_City_Text}               id=dwfrm_billingAddressForm_city
 ${Customer_State_ListValue}         name=dwfrm_billingAddressForm_states_stateBilling
 ${Customer_Zipcode_Text}            id=dwfrm_billingAddressForm_postalCode
 ${Customer_PhoneNumber_Checkout_Text}        id=dwfrm_billingAddressForm_phone
-${CheckOut_Customer_Email_Text}     xpath://*[@id="dwfrm_billingEmailForm_emailAddress"]
+${CheckOut_Customer_Email_Text}     xpath://*[@id="dwfrm_billingEmailForm_email"]
 ${Email_OptIn_Checkbox_Checkout}             id=dwfrm_billingEmailForm_addToEmailList
-${Ho_Radio_Btn}                     id=dwfrm_billingEmailForm_fieldUserType_0
-${P_Radio_Btn}                      id=dwfrm_billingEmailForm_fieldUserType_1
+${Ho_Radio_Btn}                     id=dwfrm_billingEmailForm_fieldUserType_Homeowner
+${P_Radio_Btn}                      id=dwfrm_billingEmailForm_fieldUserType_Professional
 ${Credit_Card_Number}               4012000033330026
 ${Credit_Card_ExpiryMonth}          4
 ${Credit_Card_ExpiryYear}           2025

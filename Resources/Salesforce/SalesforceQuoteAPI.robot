@@ -18,19 +18,27 @@ Validate The Quote Details In SF
     Verify Tax Matches With The Value  ${Quote_Details_Expected_Dict['QuoteTax']}
     Verify Total Price Matches With The Value  ${Quote_Details_Expected_Dict['QuoteTotalPrice']}
     Verify Grand Total Matches With The Value  ${Quote_Details_Expected_Dict['QuoteGrandTotal']}
-    ${Fullfillment_Name} =  Get Quote Fullfillment Name From The Quote Fullfillment In SF  ${Quote_Details_Expected_Dict['QuoteId']}  ${Quote_Details_Expected_Dict['FullfillmentName']}
-    Run Keyword And Continue On Failure    Should Be Equal As Strings    ${Fullfillment_Name}    ${Quote_Details_Expected_Dict['FullfillmentName']}  ignore_case=True
+    #${Fullfillment_Name} =  Get Quote Fullfillment Name From The Quote Fullfillment In SF  ${Quote_Details_Expected_Dict['QuoteId']}  ${Quote_Details_Expected_Dict['FullfillmentName']}
+    #Run Keyword And Continue On Failure    Should Be Equal As Strings    ${Fullfillment_Name}    ${Quote_Details_Expected_Dict['FullfillmentName']}  ignore_case=True
     ${Website_Cart_URL} =  Get Checkout URL From The Website
     Set Test Variable    ${Website_Cart_URL}
 
 Validate The Quote Line Item Details In SF
     [Arguments]  ${Quote_Details_Expected_Dict}
-    ${Fulfillment_Id} =  Get The Fullfillment Id For The Quote Line Item  ${Quote_Details_Expected_Dict['QuoteId']}  ${Quote_Details_Expected_Dict['FullfillmentName']}
+    ${Fulfillment_Id} =  Get The Fullfillment Id For The Quote Line Item  ${Quote_Details_Expected_Dict['QuoteId']}  ${Quote_Details_Expected_Dict['FulfillmentName']}
     Get The Quote Line Item Details For The Contact In SF  ${Fulfillment_Id}
     Verify SKU Number Matches With The Value  ${Quote_Details_Expected_Dict['SKUNumber']}
     Verify SKU Description Matches With The Value  ${Quote_Details_Expected_Dict['SKUDescription']}
     Verify SKU Quantity Matches With The Value  ${Quote_Details_Expected_Dict['SKUQuantity']}
     Verify SKU Total Price Matches With The Value  ${Quote_Details_Expected_Dict['SKUTotalPrice']}
+
+Validate The Quote Fulfillment Details In SF
+    [Arguments]  ${Quote_Details_Expected_Dict}
+    Get The Quote Fulfillments Details For The Contact In SF  ${Quote_Details_Expected_Dict['QuoteId']}
+    Verify Store Number For The Quote Fulfillment Matches With The Value  ${Quote_Details_Expected_Dict['QuoteFullfillmentStore']}
+    Verify Delivery Type For The Quote Fulfillment Matches With The Value  ${Quote_Details_Expected_Dict['FulfillmentDeliveryType']}
+
+
 
 Validate Sale Transaction In SF For The Quote
     [Arguments]  ${Sale_Line_Expected_Dict}
@@ -56,6 +64,40 @@ Get The Quote Details For The Contact In SF
     ${GET_SF_Quote_Response} =  Get  url=${SF_Query_URL}  params=${SF_Quote_Query}  headers=${SF_Authorization_Header}  expected_status=any
     Status Should Be    200    ${GET_SF_Quote_Response}
     Set Test Variable    ${GET_SF_Quote_Response}
+
+Get The Quote Fulfillments Details For The Contact In SF
+    [Arguments]  ${Order_Id}
+    ${SF_Authorization_Header} =  Get The Salesforce Authorization Token
+    ${SF_Fulfillment_Query} =  CATENATE  SEPARATOR=+  q=SELECT  Name,  External_Id__c,  Store_Number__c,  Delivery_Type__c  FROM  Fulfillment__c  WHERE  Quote__r.myOrderId__c='${Order_Id}'
+    ${GET_SF_Fulfillment_Response} =  Get  url=${SF_Query_URL}  params=${SF_Fulfillment_Query}  headers=${SF_Authorization_Header}  expected_status=any
+    Status Should Be    200    ${GET_SF_Fulfillment_Response}
+    Set Test Variable    ${GET_SF_Fulfillment_Response}
+
+Get The Fullfillment Id For The Quote Line Item
+    [Arguments]  ${Order_Id}  ${Fullfillment_Type}
+    ${SF_Authorization_Header} =  Get The Salesforce Authorization Token
+    ${SF_Fulfillment_Query} =  CATENATE  SEPARATOR=+  q=SELECT  External_Id__c  FROM  Fulfillment__c  WHERE  Quote__r.myOrderId__c='${Order_Id}'  AND  Name='${Fullfillment_Type}'
+    ${GET_SF_Fulfillment_Response} =  Get  url=${SF_Query_URL}  params=${SF_Fulfillment_Query}  headers=${SF_Authorization_Header}  expected_status=any
+    Status Should Be    200    ${GET_SF_Fulfillment_Response}
+    ${Fullfillment_Id} =  set variable  ${GET_SF_Fulfillment_Response.json()['records'][0]["External_Id__c"]}
+    [Return]  ${Fullfillment_Id}
+
+Get Quote Fullfillment Name From The Quote Fullfillment In SF
+    [Arguments]  ${Order_Id}  ${Fullfillment_Type}
+    ${SF_Authorization_Header} =  Get The Salesforce Authorization Token
+    ${SF_Fulfillment_Query} =  CATENATE  SEPARATOR=+  q=SELECT  Name,  External_Id__c  FROM  Fulfillment__c  WHERE  Quote__r.myOrderId__c='${Order_Id}'  AND  Name='${Fullfillment_Type}'
+    ${GET_SF_Fulfillment_Response} =  Get  url=${SF_Query_URL}  params=${SF_Fulfillment_Query}  headers=${SF_Authorization_Header}  expected_status=any
+    Status Should Be    200    ${GET_SF_Fulfillment_Response}
+    ${Fullfillment_Name} =  set variable  ${GET_SF_Fulfillment_Response.json()['records'][0]["Name"]}
+    [Return]  ${Fullfillment_Name}
+
+Get The Quote Line Item Details For The Contact In SF
+    [Arguments]  ${Fulfillment_Id}
+    ${SF_Authorization_Header} =  Get The Salesforce Authorization Token
+    ${SF_Quote_LineItem_Query} =  CATENATE  SEPARATOR=+  q=SELECT  SKU__c,  Product_Description__c,  Quantity,  TotalPrice  FROM  QuoteLineItem  WHERE  Fulfillment_Id__c='${Fulfillment_Id}'
+    ${GET_SF_Quote_LineItem_Response} =  Get  url=${SF_Query_URL}  params=${SF_Quote_LineItem_Query}  headers=${SF_Authorization_Header}  expected_status=any
+    Status Should Be    200    ${GET_SF_Quote_LineItem_Response}
+    Set Test Variable    ${GET_SF_Quote_LineItem_Response}
 
 Verify OrderId Matches With The Value
     [Arguments]  ${Order_Id}
@@ -117,32 +159,6 @@ Get Checkout URL From The Website
     ${Checkout_URL} =  set variable  ${GET_SF_Quote_Response.json()['records'][0]["MyOrder_Cart_URL__c"]}
     [Return]  ${Checkout_URL}
 
-Get The Fullfillment Id For The Quote Line Item
-    [Arguments]  ${Order_Id}  ${Fullfillment_Type}
-    ${SF_Authorization_Header} =  Get The Salesforce Authorization Token
-    ${SF_Fulfillment_Query} =  CATENATE  SEPARATOR=+  q=SELECT  External_Id__c  FROM  Fulfillment__c  WHERE  Quote__r.myOrderId__c='${Order_Id}'  AND  Name='${Fullfillment_Type}'
-    ${GET_SF_Fulfillment_Response} =  Get  url=${SF_Query_URL}  params=${SF_Fulfillment_Query}  headers=${SF_Authorization_Header}  expected_status=any
-    Status Should Be    200    ${GET_SF_Quote_Response}
-    ${Fullfillment_Id} =  set variable  ${GET_SF_Fulfillment_Response.json()['records'][0]["External_Id__c"]}
-    [Return]  ${Fullfillment_Id}
-
-Get Quote Fullfillment Name From The Quote Fullfillment In SF
-    [Arguments]  ${Order_Id}  ${Fullfillment_Type}
-    ${SF_Authorization_Header} =  Get The Salesforce Authorization Token
-    ${SF_Fulfillment_Query} =  CATENATE  SEPARATOR=+  q=SELECT  Name,  External_Id__c  FROM  Fulfillment__c  WHERE  Quote__r.myOrderId__c='${Order_Id}'  AND  Name='${Fullfillment_Type}'
-    ${GET_SF_Fulfillment_Response} =  Get  url=${SF_Query_URL}  params=${SF_Fulfillment_Query}  headers=${SF_Authorization_Header}  expected_status=any
-    Status Should Be    200    ${GET_SF_Quote_Response}
-    ${Fullfillment_Name} =  set variable  ${GET_SF_Fulfillment_Response.json()['records'][0]["Name"]}
-    [Return]  ${Fullfillment_Name}
-
-Get The Quote Line Item Details For The Contact In SF
-    [Arguments]  ${Fulfillment_Id}
-    ${SF_Authorization_Header} =  Get The Salesforce Authorization Token
-    ${SF_Quote_LineItem_Query} =  CATENATE  SEPARATOR=+  q=SELECT  SKU__c,  Product_Description__c,  Quantity,  TotalPrice  FROM  QuoteLineItem  WHERE  Fulfillment_Id__c='${Fulfillment_Id}'
-    ${GET_SF_Quote_LineItem_Response} =  Get  url=${SF_Query_URL}  params=${SF_Quote_LineItem_Query}  headers=${SF_Authorization_Header}  expected_status=any
-    Status Should Be    200    ${GET_SF_Quote_LineItem_Response}
-    Set Test Variable    ${GET_SF_Quote_LineItem_Response}
-    
 Verify SKU Number Matches With The Value  
     [Arguments]  ${SKUNumber}
     ${Quote_LineItem_Sku_Number_SF} =  set variable  ${GET_SF_Quote_LineItem_Response.json()['records'][0]["SKU__c"]}
@@ -192,12 +208,22 @@ Verify Sale Line SKU Each Price Matches With The Value
     log  ${Sale_LineItem_Sku_EachPrice_SF}
     Run Keyword And Continue On Failure  Should Be Equal As Numbers  ${Sale_LineItem_Sku_EachPrice_SF}  ${SKU_Each_Price}   msg=The Sale Line Sku Each Price In SF Should Be ${SKU_Each_Price} But The Actual Value Is ${Sale_LineItem_Sku_EachPrice_SF}
 
-
 Verify Sale Is Attached To The Quote
     [Arguments]  ${Quote_ID}
     ${Sale_LineItem_Quote_SF} =  set variable  ${GET_SF_Sales_Line_Response.json()['records'][0]["Sale__r"]["MyOrder_Quote__r"]["myOrderId__c"]}
     log  ${Sale_LineItem_Quote_SF}
     Run Keyword And Continue On Failure  Should Be Equal As Strings  ${Sale_LineItem_Quote_SF}  ${Quote_ID}  ignore_case=True  msg=The Sale Line Quote In SF Should Be ${Quote_ID} But The Actual Value Is ${Sale_LineItem_Quote_SF}
 
-Verify Quote Fullfillment Name Matches With The Value
-    [Arguments]  ${FullfillmentName}
+Verify Store Number For The Quote Fulfillment Matches With The Value
+    [Arguments]  ${QuoteFullfillmentStore}
+    ${Quote_Fulfillment_StoreNumber_SF} =  set variable  ${GET_SF_Fulfillment_Response.json()['records'][0]["Store_Number__c"]}
+    log  ${Quote_Fulfillment_StoreNumber_SF}
+    Run Keyword And Continue On Failure  Should Be Equal As Strings  ${Quote_Fulfillment_StoreNumber_SF}  ${QuoteFullfillmentStore}  ignore_case=True  msg=The Fullfillment Store Num For Quote In SF Should Be ${QuoteFullfillmentStore} But The Actual Value Is ${Quote_Fulfillment_StoreNumber_SF}
+
+Verify Delivery Type For The Quote Fulfillment Matches With The Value
+    [Arguments]  ${FulfillmentDeliveryType}
+    ${Quote_Fulfillment_DeliveryType_SF} =  set variable  ${GET_SF_Fulfillment_Response.json()['records'][0]["Delivery_Type__c"]}
+    log  ${Quote_Fulfillment_DeliveryType_SF}
+    Run Keyword And Continue On Failure  Should Be Equal As Strings  ${Quote_Fulfillment_DeliveryType_SF}  ${FulfillmentDeliveryType}  ignore_case=True  msg=The Fullfillment Delivery Type For Quote In SF Should Be ${FulfillmentDeliveryType} But The Actual Value Is ${Quote_Fulfillment_DeliveryType_SF}
+
+

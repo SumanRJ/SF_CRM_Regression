@@ -51,3 +51,19 @@ Verify that user is viewing old SKU
 Click View New SKU button
     Click Element    //ion-button[contains(text(),'VIEW NEW SKU')]
     Sleep    1
+
+Select Fulfillment Type As Instore Pickup And Select A Different Store
+    Sleep    3 s
+    #Click Element    (//ion-radio[@id='undefined'])[3]
+    ${Instore_pickup}    Get WebElement    (//ion-radio[@id='undefined'])[3]
+    Execute Javascript    arguments[0].click();     ARGUMENTS    ${Instore_pickup}
+
+    Sleep    3 s
+    #Click Element    xpath=//ion-card-content
+    ${Select_first_store}    Get WebElement    xpath=//ion-card[3]/ion-card-content/div/div/p[2]
+    Execute Javascript    arguments[0].click();     ARGUMENTS    ${Select_first_store}
+    
+    Sleep    3 s
+    ${confirm_button}    Get WebElement    xpath=//*[@id="modal-action-button"]
+    Execute Javascript    arguments[0].click();     ARGUMENTS    ${confirm_button}
+

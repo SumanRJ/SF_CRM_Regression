@@ -72,7 +72,27 @@ Verify MOPO Myproject TakeWith quote Checkout flow
     Validate Sale Transaction In SF For The Quote  ${Quote_Details_Dict}
     #Validate Opportunity For The Customer With Quote Created From MyProject App  ${Customer_Number_MyProject}
 
-
+Verify MOPO Myproject Remote Buy quote Checkout flow
+    [Documentation]  Create an Contact,project, and quote with Fulfillment as Remote Buy from myproject app.
+    ...  Checkout quote on website.Validate quote details and transaction details in SF .Validate quote details on checkout page.
+    [Tags]  RemoteBuy
+    Initialize Test Data    MyProject_Quote_Opportunity
+    Open The MyProject App
+    Login Into MyProject    ${MY_Project_Username}    ${MY_Project_Password}    ${MY_Project_Store}
+    Register A New Customer Through My Project  ${Cust_Data_Create_Dict}
+    ${Customer_Number_MyProject} =  Get The Customer Number From MyProject
+    Create New Project For The Customer
+    Create A New Quote For The Customer  Remote Buy
+    #Create TakeWith Fulfillment Type For The Quote
+    Sleep    30 s
+    ${Quote_Details_Dict} =  Get The Quote Details From MyProject APP
+    Set To Dictionary  ${Quote_Details_Dict}   FulfillmentName=Pickup at: 130 Roswell   FulfillmentDeliveryType=Delivery Type
+    Validate The Quote Details In SF  ${Quote_Details_Dict}
+    Validate The Quote Line Item Details In SF  ${Quote_Details_Dict}
+    Validate The Checkout Page In Ecomm  ${Website_Cart_URL}  ${Quote_Details_Dict}
+    Place The Order From The Checkout Page  ${Cust_Data_Create_Dict}
+    Sleep    60 s
+    Validate Sale Transaction In SF For The Quote  ${Quote_Details_Dict}
 
 *** Keywords ***
 
