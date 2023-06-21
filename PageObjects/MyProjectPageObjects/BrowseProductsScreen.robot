@@ -16,6 +16,12 @@ Search for a product
     Log    User searched for product
     Sleep    1
 
+Search for a product With SKU
+    [Arguments]  ${Sku_Number}
+    Input Text    //ion-title[contains(text(),'Browse Products')]//following::input[@type='search']    ${Sku_Number}
+    Log    User searched for product
+    Sleep    1
+
 Click Search Result
     Wait Until Element Is Visible    //ion-col[@id='products-column-0']
     Sleep    1

@@ -7,6 +7,10 @@ Library         String
 Resource    ../PageObjects/MyProjectPageObjects/QuoteScreen.robot
 Resource    ../Resources/MyProject/MyProjectCommonFunctions.robot
 Resource    ../Resources/Salesforce/SalesforceDeleteCustomerAPI.robot
+Resource    ../Resources/Ecomm/GuestCheckoutLibrary.robot
+Resource    ../Resources/Ecomm/EcommLibrary.robot
+
+Suite Setup   Set Selenium Implicit Wait    18 s
 
 *** Variables ***
 ${Quote_Total_Price}                   $6.60
@@ -18,9 +22,32 @@ ${MY_Project_Password}              102
 ${MY_Project_Store}                 106
 ${My_Project_Quote_URL}             https://myproject-qa.app-dev.floordecor.com/quote/64798e6838d0230b7268faab/overview
 ${My_Project_New_Quote_URL}         https://myproject-qa.app-dev.floordecor.com/project/648027b7a3b3f655a8d347aa/overview
+${Checkout_URL}                     https://staging-web-flooranddecor.demandware.net/on/demandware.store/Sites-floor-decor-Site/default/MyOrder-Request?quoteId=0Q0Dg0000003YFw
+${ECOMM_URL}                        https://storefront:***REMOVED_ECOMM_PASSWORD***@staging-web-flooranddecor.demandware.net/s/floor-decor/account
 
 *** Test Cases ***
 
+Place Order On WebSite
+    [Tags]  Order
+    Open The Staging Ecomm
+    Go To    ${Checkout_URL}
+    Sleep    5 s
+     &{Cust_Data_Create_Dict} =  Create Dictionary
+                                 ...    FirstName       test FN
+                                 ...    LastName        testLN
+                                 ...    Email           testfnts619202312338@test.com
+                                 ...    Password        TestAutomation123!
+                                 ...    CustomerType    Homeowner
+                                 ...    EmailOptIn      True
+                                 ...    PhoneNumber     2141392969
+                                 ...    CompanyName     Flooring
+                                 ...    Address1        1326 Johnson Dr
+                                 ...    City            Celina
+                                 ...    State           Texas
+                                 ...    Zipcode         75009
+
+    Place The Order From The Checkout Page  ${Cust_Data_Create_Dict}
+    Sleep    90 s
 Delete Contact In SF
     [Tags]  Delete
     Delete The Customer From Salesforce Through API    910015094

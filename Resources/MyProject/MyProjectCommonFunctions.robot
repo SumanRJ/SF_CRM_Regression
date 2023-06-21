@@ -194,7 +194,30 @@ Create New Quote For The Customer
 
 Create A New Quote For The Customer
     [Arguments]  ${Quote_Type}
-     ProjectDetailsScreen.Click Create New Quote button
+    ProjectDetailsScreen.Click Create New Quote button
+    CreateNewQuoteScreen.Verify Create New Quote screen
+    CreateNewQuoteScreen.Click on the Create Quote button
+    QuoteScreen.Verify Quote Screen
+    QuoteScreen.Click Add Product button
+    BrowseProductsScreen.Verify Browse Products screen
+    BrowseProductsScreen.Search for a product
+    BrowseProductsScreen.Click Search Result
+    CalculateQuantityScreen.Verify Calculate Quantity screen
+    CalculateQuantityScreen.Input eaches
+    IF    '${Quote_Type}' == 'Remote Buy'
+        CalculateQuantityScreen.Select Fulfillment Type As Remote Buy And Select A Different Store
+    END
+    IF    '${Quote_Type}' == 'Storage Buy'
+        CalculateQuantityScreen.Select Fulfillment Type As Storage Buy
+    END
+    CalculateQuantityScreen.Click Add to Quote button
+    QuoteScreen.Verify Quote Screen
+    Sleep    5 s
+    QuoteScreen.Click Estimate Total And Taxes
+
+Create A New Quote With Multi SKU For The Customer
+    [Arguments]  ${Quote_Type}  ${SKU_Number}
+    ProjectDetailsScreen.Click Create New Quote button
     CreateNewQuoteScreen.Verify Create New Quote screen
     CreateNewQuoteScreen.Click on the Create Quote button
     QuoteScreen.Verify Quote Screen
@@ -206,6 +229,24 @@ Create A New Quote For The Customer
     CalculateQuantityScreen.Input eaches
     IF    '${Quote_Type}' == 'Remote Buy'
         CalculateQuantityScreen.Select Fulfillment Type As Instore Pickup And Select A Different Store
+    END
+    IF    '${Quote_Type}' == 'Storage Buy'
+        CalculateQuantityScreen.Select Fulfillment Type As Instore Pickup And Select The Same Store
+    END
+    CalculateQuantityScreen.Click Add to Quote button
+    QuoteScreen.Verify Quote Screen
+    QuoteScreen.Click Add Product button
+    BrowseProductsScreen.Verify Browse Products screen
+    BrowseProductsScreen.Verify Browse Products screen
+    BrowseProductsScreen.Search for a product With SKU  ${SKU_Number}
+    BrowseProductsScreen.Click Search Result
+    CalculateQuantityScreen.Verify Calculate Quantity screen
+    CalculateQuantityScreen.Input eaches
+    IF    '${Quote_Type}' == 'Remote Buy'
+        CalculateQuantityScreen.Select Fulfillment Type As Instore Pickup And Select A Different Store
+    END
+    IF    '${Quote_Type}' == 'Storage Buy'
+        CalculateQuantityScreen.Select Fulfillment Type As Instore Pickup And Select The Same Store
     END
     CalculateQuantityScreen.Click Add to Quote button
     QuoteScreen.Verify Quote Screen

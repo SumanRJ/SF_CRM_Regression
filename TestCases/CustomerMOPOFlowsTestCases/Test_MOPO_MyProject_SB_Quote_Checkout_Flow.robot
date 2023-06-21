@@ -10,7 +10,7 @@ Resource    ../../Resources/Ecomm/GuestCheckoutLibrary.robot
 
 
 Suite Setup     Intialize Setup
-Suite Teardown  Close All Browsers
+#Suite Teardown  Close All Browsers
 
 *** Variables ***
 
@@ -35,16 +35,18 @@ Verify MOPO Myproject SB quote Checkout flow
     Register A New Customer Through My Project  ${Cust_Data_Create_Dict}
     ${Customer_Number_MyProject} =  Get The Customer Number From MyProject
     Create New Project For The Customer
-    Create New Quote For The Customer
-    Create SB Fulfillment Type For The Quote
+    Create A New Quote For The Customer  Storage Buy
+    #Create New Quote For The Customer
+    #Create SB Fulfillment Type For The Quote
     Sleep    30 s
     ${Quote_Details_Dict} =  Get The Quote Details From MyProject APP
-    Set To Dictionary  ${Quote_Details_Dict}   FullfillmentName=Storage Buy
+    Set To Dictionary  ${Quote_Details_Dict}   FulfillmentName=Pickup at: 106 Kennesaw  FulfillmentDeliveryType=PICKUP_LATER
     Validate The Quote Details In SF  ${Quote_Details_Dict}
     Validate The Quote Line Item Details In SF  ${Quote_Details_Dict}
+    Validate The Quote Fulfillment Details In SF  ${Quote_Details_Dict}
     Validate The Checkout Page In Ecomm  ${Website_Cart_URL}  ${Quote_Details_Dict}
     Place The Order From The Checkout Page  ${Cust_Data_Create_Dict}
-    Sleep    60 s
+    Sleep    90 s
     Validate Sale Transaction In SF For The Quote  ${Quote_Details_Dict}
     #Validate Opportunity For The Customer With Quote Created From MyProject App  ${Customer_Number_MyProject}
 
@@ -63,7 +65,7 @@ Verify MOPO Myproject TakeWith quote Checkout flow
     Create TakeWith Fulfillment Type For The Quote
     Sleep    30 s
     ${Quote_Details_Dict} =  Get The Quote Details From MyProject APP
-    Set To Dictionary  ${Quote_Details_Dict}   FullfillmentName=Take With
+    Set To Dictionary  ${Quote_Details_Dict}   FulfillmentName=Take With
     Validate The Quote Details In SF  ${Quote_Details_Dict}
     Validate The Quote Line Item Details In SF  ${Quote_Details_Dict}
     Validate The Checkout Page In Ecomm  ${Website_Cart_URL}  ${Quote_Details_Dict}
@@ -86,13 +88,31 @@ Verify MOPO Myproject Remote Buy quote Checkout flow
     #Create TakeWith Fulfillment Type For The Quote
     Sleep    30 s
     ${Quote_Details_Dict} =  Get The Quote Details From MyProject APP
-    Set To Dictionary  ${Quote_Details_Dict}   FulfillmentName=Pickup at: 130 Roswell   FulfillmentDeliveryType=Delivery Type
+    Set To Dictionary  ${Quote_Details_Dict}   FulfillmentName=Pickup at: 130 Roswell   FulfillmentDeliveryType=PICKUP_LATER
     Validate The Quote Details In SF  ${Quote_Details_Dict}
     Validate The Quote Line Item Details In SF  ${Quote_Details_Dict}
+    Validate The Quote Fulfillment Details In SF  ${Quote_Details_Dict}
     Validate The Checkout Page In Ecomm  ${Website_Cart_URL}  ${Quote_Details_Dict}
     Place The Order From The Checkout Page  ${Cust_Data_Create_Dict}
     Sleep    90 s
     Validate Sale Transaction In SF For The Quote  ${Quote_Details_Dict}
+
+
+Verify MOPO Myproject SB Multi SKU Quote Checkout flow
+    [Documentation]  Create an Contact,project, and Multi SKUquote with Fulfillment as Pickup later from myproject app.
+    ...  Checkout quote on website.Validate quote details and transaction details in SF .Validate quote details on checkout page.
+    [Tags]  MyProject_MOPO_MultiSB_Quote
+    Initialize Test Data    MyProject_Quote_Opportunity
+    Open The MyProject App
+    Login Into MyProject    ${MY_Project_Username}    ${MY_Project_Password}    ${MY_Project_Store}
+    Register A New Customer Through My Project  ${Cust_Data_Create_Dict}
+    ${Customer_Number_MyProject} =  Get The Customer Number From MyProject
+    Create New Project For The Customer
+    #Create A New Quote For The Customer  Storage Buy
+    Create A New Quote With Multi SKU For The Customer  Storage Buy  100268952
+    #Create New Quote For The Customer
+    #Create SB Fulfillment Type For The Quote
+    Sleep    30 s
 
 *** Keywords ***
 

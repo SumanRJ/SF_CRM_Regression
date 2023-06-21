@@ -57,11 +57,15 @@ Click View New SKU button
     Click Element    //ion-button[contains(text(),'VIEW NEW SKU')]
     Sleep    1
 
-Select Fulfillment Type As Instore Pickup And Select A Different Store
+Select Fulfillment Type As Remote Buy And Select A Different Store
     Sleep    3 s
     #Click Element    (//ion-radio[@id='undefined'])[3]
-    ${Instore_pickup}    Get WebElement    (//ion-radio[@id='undefined'])[3]
-    Execute Javascript    arguments[0].click();     ARGUMENTS    ${Instore_pickup}
+    ${Remote_Buy}    Get WebElement    (//ion-radio[@id='undefined'])[4]
+    Execute Javascript    arguments[0].click();     ARGUMENTS    ${Remote_Buy}
+    
+    Sleep    3 s
+    ${Remote_Buy_Link}    Get WebElement    xpath=//*[@id="add-remotebuy-link"]
+    Execute Javascript    arguments[0].click();     ARGUMENTS    ${Remote_Buy_Link}
 
     Sleep    3 s
     #Click Element    xpath=//ion-card-content
@@ -72,3 +76,18 @@ Select Fulfillment Type As Instore Pickup And Select A Different Store
     ${confirm_button}    Get WebElement    xpath=//*[@id="modal-action-button"]
     Execute Javascript    arguments[0].click();     ARGUMENTS    ${confirm_button}
 
+Select Fulfillment Type As Storage Buy
+
+    Sleep    3 s
+    #Click Element    (//ion-radio[@id='undefined'])[3]
+    ${Storage_Buy}    Get WebElement    (//ion-radio[@id='undefined'])[2]
+    Execute Javascript    arguments[0].click();     ARGUMENTS    ${Storage_Buy}
+
+    Sleep    3 s
+    #Click Element    xpath=//ion-card-content
+    #${Select_Same_store}    Get WebElement    xpath=//ion-card[2]/ion-card-content/div/div/p[2]
+    #Execute Javascript    arguments[0].click();     ARGUMENTS    ${Select_Same_store}
+
+    Sleep    3 s
+    #${confirm_button}    Get WebElement    xpath=//*[@id="modal-action-button"]
+    #Execute Javascript    arguments[0].click();     ARGUMENTS    ${confirm_button}
