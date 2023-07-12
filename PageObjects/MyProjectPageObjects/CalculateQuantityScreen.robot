@@ -60,7 +60,7 @@ Click View New SKU button
 Select Fulfillment Type As Remote Buy And Select A Different Store
     Sleep    3 s
     #Click Element    (//ion-radio[@id='undefined'])[3]
-    ${Remote_Buy}    Get WebElement    (//ion-radio[@id='undefined'])[4]
+    ${Remote_Buy}    Get WebElement    (//ion-radio[@id='undefined'])[3]
     Execute Javascript    arguments[0].click();     ARGUMENTS    ${Remote_Buy}
     
     Sleep    3 s
@@ -80,14 +80,29 @@ Select Fulfillment Type As Storage Buy
 
     Sleep    3 s
     #Click Element    (//ion-radio[@id='undefined'])[3]
-    ${Storage_Buy}    Get WebElement    (//ion-radio[@id='undefined'])[2]
+    ${Storage_Buy}    Get WebElement    (//ion-radio[@id='undefined'])[3]
     Execute Javascript    arguments[0].click();     ARGUMENTS    ${Storage_Buy}
 
     Sleep    3 s
-    #Click Element    xpath=//ion-card-content
-    #${Select_Same_store}    Get WebElement    xpath=//ion-card[2]/ion-card-content/div/div/p[2]
-    #Execute Javascript    arguments[0].click();     ARGUMENTS    ${Select_Same_store}
+    Click Element    xpath=//ion-card-content
+    ${Select_Same_store}    Get WebElement    xpath=//ion-card[2]/ion-card-content/div/div/p[2]
+    Execute Javascript    arguments[0].click();     ARGUMENTS    ${Select_Same_store}
 
     Sleep    3 s
-    #${confirm_button}    Get WebElement    xpath=//*[@id="modal-action-button"]
-    #Execute Javascript    arguments[0].click();     ARGUMENTS    ${confirm_button}
+    ${confirm_button}    Get WebElement    xpath=//*[@id="modal-action-button"]
+    Execute Javascript    arguments[0].click();     ARGUMENTS    ${confirm_button}
+
+
+Select Fulfillment Type As Storage Buy For The Second SKU
+
+    Sleep    3 s
+    #Click Element    (//ion-radio[@id='undefined'])[3]
+    ${Storage_Buy}    Get WebElement    (//ion-radio[@id='undefined'])[3]
+    Execute Javascript    arguments[0].click();     ARGUMENTS    ${Storage_Buy}
+
+    Sleep    3 s
+
+    ${Storage_Buy_Same_Store}    Get WebElement    xpath=//div/ion-list/ion-radio-group/div/ion-item/ion-radio
+    Execute Javascript    arguments[0].click();     ARGUMENTS    ${Storage_Buy_Same_Store}
+
+    #Click Element    //ion-label[contains(text(),'In-Store Pickup -')]

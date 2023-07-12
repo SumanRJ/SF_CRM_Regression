@@ -42,6 +42,11 @@ ${SKU_TotalPrice_Label_Text}        css=.b-store_item-subtotal_price
 ${Quote_SubTotal_Label_Text}        css=.m-subtotal > .b-scs_sidebar-value
 ${Quote_Tax_Label_Text}             css=.b-scs_sidebar-item:nth-child(3) > .b-scs_sidebar-value
 ${Quote_GrandTotal_Label_Text}      css=.b-scs_sidebar-total_price
+${SKU_2_Number_Label_Text}          css=.b-store_item:nth-child(4) .m-sku
+${SKU_2_Desc_Label_Text}            css=.b-store_item:nth-child(4) .b-store_item-title_text
+${SKU_2_Qty_Label_Text}             css=.b-store_item:nth-child(4) .b-qty_selector-value
+${SKU_2_Each_Price_Label_Text}      css=.b-store_item:nth-child(4) .m-price
+${SKU_2_TotalPrice_Label_Text}      css=.b-store_item:nth-child(4) .b-store_item-subtotal_price
 
 *** Keywords ***
 Add The Item To The Cart
@@ -229,3 +234,30 @@ Get The Quote Grand Total From The Checkout Page
     ${Quote_GrandTotal} =  Get Text  ${Quote_GrandTotal_Label_Text}
     ${Quote_GrandTotal_Value} =  Fetch From Right  ${Quote_GrandTotal}  $
     [Return]  ${Quote_GrandTotal_Value}
+
+Get The Second SKU Number From The Checkout Page
+    ${SKU_Number_Text} =  Get Text  ${SKU_2_Number_Label_Text}
+    ${SKU_Number_List} =  Split String    ${SKU_Number_Text}  :
+    ${SKU_Number} =  Strip String    ${SKU_Number_List}[1]
+    [Return]  ${SKU_Number}
+
+Get The Second SKU Desc From The Checkout Page
+    ${SKU_Desc} =  Get Text  ${SKU_2_Desc_Label_Text}
+    ${SKU_Desc} =  Strip String  ${SKU_Desc}
+    [Return]  ${SKU_Desc}
+
+Get The Second SKU Quantity From The Checkout Page
+    ${SKU_Qty} =  Get Value  ${SKU_2_Qty_Label_Text}
+    [Return]  ${SKU_Qty}
+
+Get The Second SKU Each Price From The Checkout Page
+    ${SKU_Each_Price_Text} =  Get Text  ${SKU_2_Each_Price_Label_Text}
+    ${SKU_Each_List} =  Split String    ${SKU_Each_Price_Text}  /
+    ${SKU_Each_Price} =  Strip String    ${SKU_Each_List}[0]
+    ${SKU_Each_Price_Value} =  Fetch From Right  ${SKU_Each_Price}  $
+    [Return]  ${SKU_Each_Price_Value}
+
+Get The Second SKU Total Price From The Checkout Page
+    ${SKU_TotalPrice} =  Get Text  ${SKU_2_TotalPrice_Label_Text}
+    ${SKU_TotalPrice_Value} =  Fetch From Right  ${SKU_TotalPrice}  $
+    [Return]  ${SKU_TotalPrice_Value}

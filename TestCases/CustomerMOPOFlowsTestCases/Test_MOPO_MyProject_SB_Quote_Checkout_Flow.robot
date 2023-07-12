@@ -86,7 +86,7 @@ Verify MOPO Myproject Remote Buy quote Checkout flow
     Create New Project For The Customer
     Create A New Quote For The Customer  Remote Buy
     #Create TakeWith Fulfillment Type For The Quote
-    Sleep    30 s
+    Sleep    36 s
     ${Quote_Details_Dict} =  Get The Quote Details From MyProject APP
     Set To Dictionary  ${Quote_Details_Dict}   FulfillmentName=Pickup at: 130 Roswell   FulfillmentDeliveryType=PICKUP_LATER
     Validate The Quote Details In SF  ${Quote_Details_Dict}
@@ -109,10 +109,20 @@ Verify MOPO Myproject SB Multi SKU Quote Checkout flow
     ${Customer_Number_MyProject} =  Get The Customer Number From MyProject
     Create New Project For The Customer
     #Create A New Quote For The Customer  Storage Buy
-    Create A New Quote With Multi SKU For The Customer  Storage Buy  100268952
-    #Create New Quote For The Customer
-    #Create SB Fulfillment Type For The Quote
-    Sleep    30 s
+    Create A New Quote With Multi SKU For The Customer  Storage Buy  100512250  100268952
+    Sleep    36 s
+    ${Quote_Details_Dict} =  Get The Multi SKU Quote Details From MyProject APP
+    Set To Dictionary  ${Quote_Details_Dict}   FulfillmentName=Pickup at: 106 Kennesaw  FulfillmentDeliveryType=PICKUP_LATER
+    Validate The Quote Details In SF  ${Quote_Details_Dict}
+    Validate The First Quote Line Item Details In SF  ${Quote_Details_Dict}
+    Validate The Second Quote Line Item Details In SF  ${Quote_Details_Dict}
+    Validate The Quote Fulfillment Details In SF  ${Quote_Details_Dict}
+    Validate The Multi Sku Checkout Page In Ecomm  ${Website_Cart_URL}  ${Quote_Details_Dict}
+    Place The Order From The Checkout Page  ${Cust_Data_Create_Dict}
+    Sleep    90 s
+    Validate Sale Transaction In SF For The Quote  ${Quote_Details_Dict}
+    Validate The Second Sale Line Item Transaction In SF For The Quote  ${Quote_Details_Dict}
+
 
 *** Keywords ***
 

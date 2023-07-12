@@ -15,14 +15,14 @@ Suite Setup   Set Selenium Implicit Wait    18 s
 *** Variables ***
 ${Quote_Total_Price}                   $6.60
 ${My_Project_URL}                      https://myproject-qa.app-dev.floordecor.com/login
-${My_Project_Redirect_URL}             https://myproject-qa.app-dev.floordecor.com/quote/64802ee5a3b3f655a8d347b1/overview
+${My_Project_Redirect_URL}             https://myproject-qa.app-dev.floordecor.com/quote/649f2f41ff5ddd1f914f1498/overview
 ${BROWSER}                          Chrome
 ${MY_Project_Username}              102
 ${MY_Project_Password}              102
 ${MY_Project_Store}                 106
 ${My_Project_Quote_URL}             https://myproject-qa.app-dev.floordecor.com/quote/64798e6838d0230b7268faab/overview
 ${My_Project_New_Quote_URL}         https://myproject-qa.app-dev.floordecor.com/project/648027b7a3b3f655a8d347aa/overview
-${Checkout_URL}                     https://staging-web-flooranddecor.demandware.net/on/demandware.store/Sites-floor-decor-Site/default/MyOrder-Request?quoteId=0Q0Dg0000003YFw
+${Checkout_URL}                     https://staging-web-flooranddecor.demandware.net/on/demandware.store/Sites-floor-decor-Site/default/MyOrder-Request?quoteId=0Q0Dg0000003hzn
 ${ECOMM_URL}                        https://storefront:***REMOVED_ECOMM_PASSWORD***@staging-web-flooranddecor.demandware.net/s/floor-decor/account
 
 *** Test Cases ***
@@ -32,7 +32,7 @@ Place Order On WebSite
     Open The Staging Ecomm
     Go To    ${Checkout_URL}
     Sleep    5 s
-     &{Cust_Data_Create_Dict} =  Create Dictionary
+    &{Cust_Data_Create_Dict} =  Create Dictionary
                                  ...    FirstName       test FN
                                  ...    LastName        testLN
                                  ...    Email           testfnts619202312338@test.com
@@ -55,8 +55,38 @@ Delete Contact In SF
 Get Ecomm Checkout Values
     [Documentation]    This is some basic info about test
     [Tags]  Smoke
-    ${Quote_Float_Price} =  Convert To Number    6.6
-    Compare Float And String Values  ${Quote_Total_Price}  ${Quote_Float_Price}
+    Open The Staging Ecomm
+    Go To    ${Checkout_URL}
+    Sleep    5 s
+    ${Quote_Id_Ecomm_Checkout} =  Get The QuoteID From The Checkout Page
+
+    ${Quote_Associate_Ecomm_Checkout} =  Get The Quote Associate From The Checkout Page
+
+    ${Quote_SKUNumber_Ecomm_Checkout} =  Get The SKU Number From The Checkout Page
+
+    ${Quote_SKUDesc_Ecomm_Checkout} =  Get The SKU Desc From The Checkout Page
+
+    ${Quote_SKUQty_Ecomm_Checkout} =  Get The SKU Quantity From The Checkout Page
+
+    ${Quote_SKUEachPrice_Ecomm_Checkout} =  Get The SKU Each Price From The Checkout Page
+
+    ${Quote_SKUTotalPrice_Ecomm_Checkout} =  Get The SKU Total Price From The Checkout Page
+
+    ${Quote_SubTotal_Ecomm_Checkout} =  Get The Quote SubTotal From The Checkout Page
+
+    ${Quote_Tax_Ecomm_Checkout} =  Get The Quote Tax From The Checkout Page
+
+    ${Quote_GrandTotal_Ecomm_Checkout} =  Get The Quote Grand Total From The Checkout Page
+
+    ${Quote_SKUNumber2_Ecomm_Checkout} =  Get The Second SKU Number From The Checkout Page
+
+    ${Quote_SKUDesc2_Ecomm_Checkout} =  Get The Second SKU Desc From The Checkout Page
+
+    ${Quote_SKUQty2_Ecomm_Checkout} =  Get The Second SKU Quantity From The Checkout Page
+
+    ${Quote_SKUEachPrice2_Ecomm_Checkout} =  Get The Second SKU Each Price From The Checkout Page
+
+    ${Quote_SKUTotalPrice2_Ecomm_Checkout} =  Get The Second SKU Total Price From The Checkout Page
 
 Create New Quote
     [Tags]  newquote

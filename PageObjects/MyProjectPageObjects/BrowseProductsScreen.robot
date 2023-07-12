@@ -23,6 +23,12 @@ Search for a product With SKU
     Sleep    1
 
 Click Search Result
+    Sleep    3 s
+    ${Search_Button_Icon}    Get WebElement    //*[@id="search-bar"]/div/ion-icon
+    Execute Javascript    arguments[0].click();     ARGUMENTS    ${Search_Button_Icon}
+
+    #Click Element    //*[@id="search-bar"]/div/ion-icon
+
     Wait Until Element Is Visible    //ion-col[@id='products-column-0']
     Sleep    1
     Click Element    //ion-col[@id='products-column-0']

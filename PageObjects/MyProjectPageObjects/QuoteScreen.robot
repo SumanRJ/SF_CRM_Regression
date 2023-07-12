@@ -77,12 +77,18 @@ Click Estimate Shipping And Taxes
     Execute Javascript    arguments[0].click();     ARGUMENTS    ${Estimate_Shipping_Taxes}
 
 Get The OrderId From The Quote Screen
-    ${Quote_OrderID} =  Get Text    //*[@id="quote-reference-id"]
+    ${Quote_OrderID} =  Get Element Attribute    //*[@id="quote-reference-id"]  innerHTML
     ${Quote_OrderID} =  Strip String  ${Quote_OrderID}
     [Return]  ${Quote_OrderID}
 
 Get The SKU Number From The Quote Screen
     ${SKU_Number_Text} =  Get Text    //*[@id="sku-number"]
+    ${SKU_Number_List} =  Split String    ${SKU_Number_Text}  :
+    ${SKU_Number} =  Strip String    ${SKU_Number_List}[1]
+    [Return]  ${SKU_Number}
+
+Get The Second SKU Number From The Quote Screen
+    ${SKU_Number_Text} =  Get Text    (//*[@id="sku-number"])[2]
     ${SKU_Number_List} =  Split String    ${SKU_Number_Text}  :
     ${SKU_Number} =  Strip String    ${SKU_Number_List}[1]
     [Return]  ${SKU_Number}
@@ -93,12 +99,23 @@ Get The Total Price For The SKU On The Quote
     ${Total_Price_SKU_Value} =  Fetch From Right  ${Total_Price_SKU}  $
     [Return]  ${Total_Price_SKU_Value}
 
+Get The Total Price For The Second SKU On The Quote
+    ${Total_Price_SKU} =  Get Text    (//*[@id="lineitem-total-price"])[2]
+    ${Total_Price_SKU} =  Strip String    ${Total_Price_SKU}
+    ${Total_Price_SKU_Value} =  Fetch From Right  ${Total_Price_SKU}  $
+    [Return]  ${Total_Price_SKU_Value}
+
 Get The SKU Price On One Each
     ${Each_Price} =  Get Text    //*[@id="product-price"]
     ${Each_Price} =  Split String    ${Each_Price}  Each
     ${Each_Price_Value} =  Fetch From Right  ${Each_Price}[0]  $
     [Return]  ${Each_Price_Value}
 
+Get The Second SKU Price On One Each
+    ${Each_Price} =  Get Text    (//*[@id="product-price"])[2]
+    ${Each_Price} =  Split String    ${Each_Price}  Each
+    ${Each_Price_Value} =  Fetch From Right  ${Each_Price}[0]  $
+    [Return]  ${Each_Price_Value}
     #[Return]  ${Each_Price}[0]
 
 Get The Tax On The Order For the Quote
@@ -109,7 +126,7 @@ Get The Tax On The Order For the Quote
     [Return]  ${Quote_Tax_Value}
 
 Get The Total Price With Tax For The Quote
-    ${Total_With_Tax} =  Get Text    //*[@id="quote-total"][1]
+    ${Total_With_Tax} =  Get Element Attribute    //*[@id="quote-total"][1]  innerHTML
     ${Total_With_Tax_Value} =  Fetch From Right  ${Total_With_Tax}  $
     [Return]  ${Total_With_Tax_Value}
 
@@ -121,7 +138,7 @@ Get The SubTotal On The Order For the Quote
     [Return]  ${Quote_SubTotal_Value}
 
 Get The Creation Date For the Quote
-    ${Quote_CreationDate} =  Get Text  //*[@id="quote-created-date"]
+    ${Quote_CreationDate} =  Get Element Attribute  //*[@id="quote-created-date"]  innerHTML
     [Return]  ${Quote_CreationDate}
 
 Get The Fulfillment Store For The Quote
@@ -131,6 +148,11 @@ Get The Fulfillment Store For The Quote
 
 Get The SKU Desc From The Quote Screen
     ${SKU_Description} =  Get Text  //*[@id="product-title"]
+    ${SKU_Description} =  Strip String    ${SKU_Description}
+    [Return]  ${SKU_Description}
+
+Get The Second SKU Desc From The Quote Screen
+    ${SKU_Description} =  Get Text  (//*[@id="product-title"])[2]
     ${SKU_Description} =  Strip String    ${SKU_Description}
     [Return]  ${SKU_Description}
 

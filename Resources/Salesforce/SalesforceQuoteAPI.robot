@@ -32,6 +32,24 @@ Validate The Quote Line Item Details In SF
     Verify SKU Quantity Matches With The Value  ${Quote_Details_Expected_Dict['SKUQuantity']}
     Verify SKU Total Price Matches With The Value  ${Quote_Details_Expected_Dict['SKUTotalPrice']}
 
+Validate The First Quote Line Item Details In SF
+    [Arguments]  ${Quote_Details_Expected_Dict}
+    ${Fulfillment_Id} =  Get The Fullfillment Id For The Quote Line Item  ${Quote_Details_Expected_Dict['QuoteId']}  ${Quote_Details_Expected_Dict['FulfillmentName']}
+    Get The First Quote Line Item Details For The Contact In SF  ${Fulfillment_Id}  ${Quote_Details_Expected_Dict['SKUNumber']}
+    Verify SKU Number Matches With The Value  ${Quote_Details_Expected_Dict['SKUNumber']}
+    Verify SKU Description Matches With The Value  ${Quote_Details_Expected_Dict['SKUDescription']}
+    Verify SKU Quantity Matches With The Value  ${Quote_Details_Expected_Dict['SKUQuantity']}
+    Verify SKU Total Price Matches With The Value  ${Quote_Details_Expected_Dict['SKUTotalPrice']}
+
+Validate The Second Quote Line Item Details In SF
+    [Arguments]  ${Quote_Details_Expected_Dict}
+    ${Fulfillment_Id} =  Get The Fullfillment Id For The Quote Line Item  ${Quote_Details_Expected_Dict['QuoteId']}  ${Quote_Details_Expected_Dict['FulfillmentName']}
+    Get The First Quote Line Item Details For The Contact In SF  ${Fulfillment_Id}  ${Quote_Details_Expected_Dict['SKUNumber2']}
+    Verify SKU Number Matches With The Value  ${Quote_Details_Expected_Dict['SKUNumber2']}
+    Verify SKU Description Matches With The Value  ${Quote_Details_Expected_Dict['SKUDescription2']}
+    Verify SKU Quantity Matches With The Value  ${Quote_Details_Expected_Dict['SKUQuantity2']}
+    Verify SKU Total Price Matches With The Value  ${Quote_Details_Expected_Dict['SKUTotalPrice2']}
+
 Validate The Quote Fulfillment Details In SF
     [Arguments]  ${Quote_Details_Expected_Dict}
     Get The Quote Fulfillments Details For The Contact In SF  ${Quote_Details_Expected_Dict['QuoteId']}
@@ -49,10 +67,27 @@ Validate Sale Transaction In SF For The Quote
     Verify Sale Line SKU Each Price Matches With The Value  ${Sale_Line_Expected_Dict['SKUEachPrice']}
     Verify Sale Is Attached To The Quote  ${Sale_Line_Expected_Dict['QuoteId']}
 
+Validate The Second Sale Line Item Transaction In SF For The Quote
+    [Arguments]  ${Sale_Line_Expected_Dict}
+    Get The Sale Transaction Line Item Details For The Contact In SF  ${Sale_Line_Expected_Dict['QuoteId']}  ${Sale_Line_Expected_Dict['SKUNumber2']}
+    Verify Sale Line SKU Number Matches With The Value  ${Sale_Line_Expected_Dict['SKUNumber2']}
+    Verify Sale Line SKU Quantity Matches With The Value  ${Sale_Line_Expected_Dict['SKUQuantity2']}
+    Verify Sale Line SKU Total Price Matches With The Value  ${Sale_Line_Expected_Dict['SKUTotalPrice2']}
+    Verify Sale Line SKU Each Price Matches With The Value  ${Sale_Line_Expected_Dict['SKUEachPrice2']}
+    Verify Sale Is Attached To The Quote  ${Sale_Line_Expected_Dict['QuoteId']}
+
 Get The Sale Transaction Line Details For The Contact In SF
     [Arguments]  ${Quote_ID}
     ${SF_Authorization_Header} =  Get The Salesforce Authorization Token
     ${SF_Sales_LineQuery} =  CATENATE  SEPARATOR=+  q=SELECT  SKU__c,  Quantity__c,  Unit_Price__c,  Total__c,  Sale__r.MyOrder_Quote__r.myOrderId__c  FROM  JDA_Line__c  WHERE  Sale__r.MyOrder_Quote__r.myOrderId__c='${Quote_ID}'
+    ${GET_SF_Sales_Line_Response} =  Get  url=${SF_Query_URL}  params=${SF_Sales_LineQuery}  headers=${SF_Authorization_Header}  expected_status=any
+    Status Should Be    200    ${GET_SF_Sales_Line_Response}
+    Set Test Variable    ${GET_SF_Sales_Line_Response}
+
+Get The Sale Transaction Line Item Details For The Contact In SF
+    [Arguments]  ${QuoteId}  ${SKUNumber}
+    ${SF_Authorization_Header} =  Get The Salesforce Authorization Token
+    ${SF_Sales_LineQuery} =  CATENATE  SEPARATOR=+  q=SELECT  SKU__c,  Quantity__c,  Unit_Price__c,  Total__c,  Sale__r.MyOrder_Quote__r.myOrderId__c  FROM  JDA_Line__c  WHERE  Sale__r.MyOrder_Quote__r.myOrderId__c='${Quote_ID}'  AND  SKU__c='${SKUNumber}'
     ${GET_SF_Sales_Line_Response} =  Get  url=${SF_Query_URL}  params=${SF_Sales_LineQuery}  headers=${SF_Authorization_Header}  expected_status=any
     Status Should Be    200    ${GET_SF_Sales_Line_Response}
     Set Test Variable    ${GET_SF_Sales_Line_Response}
@@ -95,6 +130,22 @@ Get The Quote Line Item Details For The Contact In SF
     [Arguments]  ${Fulfillment_Id}
     ${SF_Authorization_Header} =  Get The Salesforce Authorization Token
     ${SF_Quote_LineItem_Query} =  CATENATE  SEPARATOR=+  q=SELECT  SKU__c,  Product_Description__c,  Quantity,  TotalPrice  FROM  QuoteLineItem  WHERE  Fulfillment_Id__c='${Fulfillment_Id}'
+    ${GET_SF_Quote_LineItem_Response} =  Get  url=${SF_Query_URL}  params=${SF_Quote_LineItem_Query}  headers=${SF_Authorization_Header}  expected_status=any
+    Status Should Be    200    ${GET_SF_Quote_LineItem_Response}
+    Set Test Variable    ${GET_SF_Quote_LineItem_Response}
+
+Get The First Quote Line Item Details For The Contact In SF
+    [Arguments]  ${Fulfillment_Id}  ${SKU_Number}
+    ${SF_Authorization_Header} =  Get The Salesforce Authorization Token
+    ${SF_Quote_LineItem_Query} =  CATENATE  SEPARATOR=+  q=SELECT  SKU__c,  Product_Description__c,  Quantity,  TotalPrice  FROM  QuoteLineItem  WHERE  Fulfillment_Id__c='${Fulfillment_Id}'  AND  SKU__c='${SKU_Number}'
+    ${GET_SF_Quote_LineItem_Response} =  Get  url=${SF_Query_URL}  params=${SF_Quote_LineItem_Query}  headers=${SF_Authorization_Header}  expected_status=any
+    Status Should Be    200    ${GET_SF_Quote_LineItem_Response}
+    Set Test Variable    ${GET_SF_Quote_LineItem_Response}
+
+Get The Second Quote Line Item Details For The Contact In SF
+    [Arguments]  ${Fulfillment_Id}  ${SKU_Number}
+    ${SF_Authorization_Header} =  Get The Salesforce Authorization Token
+    ${SF_Quote_LineItem_Query} =  CATENATE  SEPARATOR=+  q=SELECT  SKU__c,  Product_Description__c,  Quantity,  TotalPrice  FROM  QuoteLineItem  WHERE  Fulfillment_Id__c='${Fulfillment_Id}'  AND  SKU__c='${SKU_Number}'
     ${GET_SF_Quote_LineItem_Response} =  Get  url=${SF_Query_URL}  params=${SF_Quote_LineItem_Query}  headers=${SF_Authorization_Header}  expected_status=any
     Status Should Be    200    ${GET_SF_Quote_LineItem_Response}
     Set Test Variable    ${GET_SF_Quote_LineItem_Response}
