@@ -61,7 +61,7 @@ Verify Enrolling Pro In PPR On Ecomm
     Open The Staging Ecomm
     Register A Pro Customer And Enroll In PPR From Account Registration Page  ${Cust_Data_Create_Dict}
     #${Customer_Number} =    Get The Customer Number From Account Overview Page
-    Logout From Ecomm
+    #Logout From Ecomm
     Sleep    30 s
     Make A Get Request To ES CRM API TO Get Contact Details By Email    ${Cust_Data_Create_Dict['Email']}
     Validate The Customer Contact Details In CRM For The Customer Created In Ecomm And Enrolled In PPR  ${Cust_Data_Create_Dict}
@@ -163,7 +163,7 @@ Initialize Test Data
         ${Cust_HomeStore_Zipcode_Ecomm} =  Set Variable  75234
         ${Cust_Address1_Ecomm} =    Set Variable  11900 Research Rd
         ${Cust_City_Ecomm} =  Set Variable  Frisco
-        ${Cust_State_Ecomm} =  Set Variable  Texas
+        ${Cust_State_Ecomm} =  Set Variable  TX
         ${Cust_Zipcode_Ecomm} =  Set Variable  75033
 
         &{Cust_Data_Create_Dict} =  Create Dictionary

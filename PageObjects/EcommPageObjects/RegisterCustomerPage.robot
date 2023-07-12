@@ -18,18 +18,18 @@ ${Customer_Type_Radio}                  name=customerType
 ${Customer_EmailOptIn_CheckBox}         name=newsletterOptIn    #id:dwfrm_profile_customer_addtoemaillist
 ${Customer_Submit_Button}               (//button[contains(text(),'CREATE ACCOUNT')])[1]   #xpath://*[@id="sendBtn"]
 ${Customer_ProPPROptIn_CheckBox}        name=pprOptIn  #id:dwfrm_profile_customer_enrollPpr
-${Ecomm_RegisterPage_CompanyName_Text}  name=company    #id:dwfrm_profile_customer_companyNameMandatory
+${Ecomm_RegisterPage_CompanyName_Text}  id:dwfrm_pprenroll_companyName    #id:dwfrm_profile_customer_companyNameMandatory
 ${Customer_HomeStore_Select}            name=store      #xpath://*[@id="pprStorePicker"]/h3
 ${Customer_HomeStore_Zipcode_Text}      xpath://*[@id="pprStorePicker"]/div[2]/input
 ${Customer_HomeStore_Search_Button}     xpath://*[@id="pprStorePicker"]/div[2]/div[2]/button
 ${First_HomeStore_Link}                 xpath://*[@id="pprStorePicker"]/div[2]/div[3]/div/div[2]/div[1]/h4
 ${Ecomm_RegisterPage_PhoneNumber_Text}  id:dwfrm_profile_customer_phone
-${Ecomm_RegisterPage_State_Select}      name=usStates       #id:dwfrm_profile_address_states_stateUS
-${Ecomm_RegisterPage_PPRTerms_Checkbox}  name=pprTerms      #name:dwfrm_profile_customer_acceptPprTerms
+${Ecomm_RegisterPage_State_Select}      id:dwfrm_pprenroll_states_stateUS       #id:dwfrm_profile_address_states_stateUS
+${Ecomm_RegisterPage_PPRTerms_Checkbox}  id:dwfrm_pprenroll_pprTerms      #name:dwfrm_profile_customer_acceptPprTerms
 ${Customer_PPR_Submit_Button}            (//button[contains(text(),'ENROLL')])[1]   #xpath://*[@id="PprEnrollForm"]/div/button
-${Ecomm_RegisterPage_Address1_Text}      name=address1      #id:dwfrm_profile_address_address1
-${Ecomm_RegisterPage_City_Text}          name=city      #id:dwfrm_profile_address_city
-${Ecomm_RegisterPage_Zipcode_Text}       name=zipCode   #id:dwfrm_profile_address_zip
+${Ecomm_RegisterPage_Address1_Text}      id:dwfrm_pprenroll_address1      #id:dwfrm_profile_address_address1
+${Ecomm_RegisterPage_City_Text}          id:dwfrm_pprenroll_city      #id:dwfrm_profile_address_city
+${Ecomm_RegisterPage_Zipcode_Text}       id:dwfrm_pprenroll_postalCode   #id:dwfrm_profile_address_zip
 ${Ecomm_RegisterPage_Enroll_Button}      (//button[contains(text(),'ENROLL NEW ACCOUNT')])[1]
 
 *** Keywords ***

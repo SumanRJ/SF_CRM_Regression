@@ -41,7 +41,7 @@ Click On Design Appointment
     #Click Link    ${Design_Appointment_Link}
     
 Go To The Schedule Design Appointment Page
-    Click Element    css=a.main-banner  #${Schedule_Appointment_Link}
+    #Click Element    css=a.main-banner  #${Schedule_Appointment_Link}
     #Wait For Condition    condition
     #IF    '${ROBOT_CI}' != 'True'
     #     ${Appoint_Link_Count} =  SeleniumLibrary.Get Element Count  //*[@id="primary"]/section/div[2]/div/div[1]/a/picture/img
@@ -50,6 +50,8 @@ Go To The Schedule Design Appointment Page
     #          Execute Javascript    arguments[0].click();     ARGUMENTS    ${Appoint_Link}
     #     END
     #END
+    Sleep    5 s
+    Click Element    //*[@id="wrapper"]/div[1]/div[1]/div[2]/a
 Click On Store Picker Button
     Click Button    ${Store_Picker_Button}
 

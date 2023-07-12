@@ -47,8 +47,8 @@ Verify Customer Registration As Homeowner In Cto Connect
     ${Customer_Number_CtoConnect} =  Get The Customer Number Of The Customer From The Response
     Verify The Customer Contact Details In CRM Matches With Values Created In Cto Connect    ${Customer_Number_CtoConnect}
     Validate The Customer Contact Details Created In CtoConnect In Salesforce Through API's    ${Customer_Number_CtoConnect}
-    Delete The Customer From Salesforce Through API  ${Customer_Number_CtoConnect}
-    Delete The Customer From CRM Through Through API    ${Customer_Number_CtoConnect}
+    #Delete The Customer From Salesforce Through API  ${Customer_Number_CtoConnect}
+    #Delete The Customer From CRM Through Through API    ${Customer_Number_CtoConnect}
 
 Verify Customer Registration As Pro In Cto Connect
     [Documentation]  Register a new customer as Pro and verify the details in CRM and Salesforce Through API's
