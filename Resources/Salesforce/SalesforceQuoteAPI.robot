@@ -23,6 +23,21 @@ Validate The Quote Details In SF
     ${Website_Cart_URL} =  Get Checkout URL From The Website
     Set Test Variable    ${Website_Cart_URL}
 
+Validate The Shipping Quote Details In SF
+    [Arguments]  ${Quote_Details_Expected_Dict}
+    Get The Shipping Quote Details For The Contact In SF  ${Quote_Details_Expected_Dict['QuoteId']}
+    Verify OrderId Matches With The Value  ${Quote_Details_Expected_Dict['QuoteId']}
+    Verify Associate Name Matches With The Value  ${Quote_Details_Expected_Dict['AssociateName']}
+    Verify Created By System Matches With The Value  ${Quote_Details_Expected_Dict['CreatedBySystem']}
+    Verify Associate Id Matches With The Value  ${Quote_Details_Expected_Dict['AssociateId']}
+    Verify SubTotal Matches With The Value  ${Quote_Details_Expected_Dict['QuoteSubTotal']}
+    Verify Tax Matches With The Value  ${Quote_Details_Expected_Dict['QuoteTax']}
+    Verify Shipping Tax Matches With The Value  ${Quote_Details_Expected_Dict['QuoteShippingTax']}
+    Verify Total Price Matches With The Value  ${Quote_Details_Expected_Dict['QuoteTotalPrice']}
+    Verify Grand Total Matches With The Value  ${Quote_Details_Expected_Dict['QuoteGrandTotal']}
+    ${Website_Cart_URL} =  Get Checkout URL From The Website
+    Set Test Variable    ${Website_Cart_URL}
+
 Validate The Quote Line Item Details In SF
     [Arguments]  ${Quote_Details_Expected_Dict}
     ${Fulfillment_Id} =  Get The Fullfillment Id For The Quote Line Item  ${Quote_Details_Expected_Dict['QuoteId']}  ${Quote_Details_Expected_Dict['FulfillmentName']}
@@ -55,6 +70,16 @@ Validate The Quote Fulfillment Details In SF
     Get The Quote Fulfillments Details For The Contact In SF  ${Quote_Details_Expected_Dict['QuoteId']}
     Verify Store Number For The Quote Fulfillment Matches With The Value  ${Quote_Details_Expected_Dict['QuoteFullfillmentStore']}
     Verify Delivery Type For The Quote Fulfillment Matches With The Value  ${Quote_Details_Expected_Dict['FulfillmentDeliveryType']}
+
+Validate The Shipping Quote Fulfillment Details In SF
+    [Arguments]  ${Quote_Details_Expected_Dict}
+    Get The Shipping Quote Fulfillments Details For The Contact In SF  ${Quote_Details_Expected_Dict['QuoteId']}
+    Verify Store Number For The Quote Fulfillment Matches With The Value  ${Quote_Details_Expected_Dict['QuoteFullfillmentStore']}
+    Verify Delivery Type For The Quote Fulfillment Matches With The Value  ${Quote_Details_Expected_Dict['FulfillmentDeliveryType']}
+    Verify Shipping Address1 For The Quote Fulfillment Matches With The Value  ${Quote_Details_Expected_Dict['ShippingAddress1']}
+    Verify Shipping Zipcode For The Quote Fulfillment Matches With The Value  ${Quote_Details_Expected_Dict['ShippingZipcode']}
+    Verify Shipping Carrier For The Quote Fulfillment Matches With The Value  ${Quote_Details_Expected_Dict['ShippingCarrier']}
+
 
 
 
@@ -100,10 +125,26 @@ Get The Quote Details For The Contact In SF
     Status Should Be    200    ${GET_SF_Quote_Response}
     Set Test Variable    ${GET_SF_Quote_Response}
 
+Get The Shipping Quote Details For The Contact In SF
+    [Arguments]  ${Order_Id}
+    ${SF_Authorization_Header} =  Get The Salesforce Authorization Token
+    ${SF_Quote_Query} =  CATENATE  SEPARATOR=+  q=SELECT  myOrderId__c,  Created_By_System__c,  myoCreatedDate__c,  Associate_ID__c,  Associate_Name__c,  Subtotal,  Tax,  ShippingHandling,  TotalPrice,  GrandTotal,  Store_No__c,  MyOrder_Cart_URL__c  FROM  Quote  WHERE  myOrderId__c='${Order_Id}'
+    ${GET_SF_Quote_Response} =  Get  url=${SF_Query_URL}  params=${SF_Quote_Query}  headers=${SF_Authorization_Header}  expected_status=any
+    Status Should Be    200    ${GET_SF_Quote_Response}
+    Set Test Variable    ${GET_SF_Quote_Response}
+
 Get The Quote Fulfillments Details For The Contact In SF
     [Arguments]  ${Order_Id}
     ${SF_Authorization_Header} =  Get The Salesforce Authorization Token
     ${SF_Fulfillment_Query} =  CATENATE  SEPARATOR=+  q=SELECT  Name,  External_Id__c,  Store_Number__c,  Delivery_Type__c  FROM  Fulfillment__c  WHERE  Quote__r.myOrderId__c='${Order_Id}'
+    ${GET_SF_Fulfillment_Response} =  Get  url=${SF_Query_URL}  params=${SF_Fulfillment_Query}  headers=${SF_Authorization_Header}  expected_status=any
+    Status Should Be    200    ${GET_SF_Fulfillment_Response}
+    Set Test Variable    ${GET_SF_Fulfillment_Response}
+
+Get The Shipping Quote Fulfillments Details For The Contact In SF
+    [Arguments]  ${Order_Id}
+    ${SF_Authorization_Header} =  Get The Salesforce Authorization Token
+    ${SF_Fulfillment_Query} =  CATENATE  SEPARATOR=+  q=SELECT  Name,  External_Id__c,  Address_Line_1__c,  Zip_Code__c,  ShippingType__c,  Store_Number__c,  Delivery_Type__c  FROM  Fulfillment__c  WHERE  Quote__r.myOrderId__c='${Order_Id}'
     ${GET_SF_Fulfillment_Response} =  Get  url=${SF_Query_URL}  params=${SF_Fulfillment_Query}  headers=${SF_Authorization_Header}  expected_status=any
     Status Should Be    200    ${GET_SF_Fulfillment_Response}
     Set Test Variable    ${GET_SF_Fulfillment_Response}
@@ -192,6 +233,13 @@ Verify Tax Matches With The Value
     #run keyword and continue on failure  SHOULD BE TRUE  ${Contact_LeadSource_SF} == ${Lead_Flag}
     Run Keyword And Continue On Failure  Should Be Equal As Numbers  ${Quote_Tax_SF}  ${Tax}   msg=The Quote Tax In SF Should Be ${Tax} But The Actual Value Is ${Quote_Tax_SF}
 
+Verify Shipping Tax Matches With The Value
+    [Arguments]  ${ShippingTax}
+    ${Quote_Shiping_Tax_SF} =  set variable  ${GET_SF_Quote_Response.json()['records'][0]["ShippingHandling"]}
+    log  ${Quote_Shiping_Tax_SF}
+    #run keyword and continue on failure  SHOULD BE TRUE  ${Contact_LeadSource_SF} == ${Lead_Flag}
+    Run Keyword And Continue On Failure  Should Be Equal As Numbers  ${Quote_Shiping_Tax_SF}  ${ShippingTax}   msg=The Quote Tax In SF Should Be ${ShippingTax} But The Actual Value Is ${Quote_Shiping_Tax_SF}
+
 Verify Total Price Matches With The Value
     [Arguments]  ${Total_Price}
     ${Quote_TotalPrice_SF} =  set variable  ${GET_SF_Quote_Response.json()['records'][0]["TotalPrice"]}
@@ -277,4 +325,23 @@ Verify Delivery Type For The Quote Fulfillment Matches With The Value
     log  ${Quote_Fulfillment_DeliveryType_SF}
     Run Keyword And Continue On Failure  Should Be Equal As Strings  ${Quote_Fulfillment_DeliveryType_SF}  ${FulfillmentDeliveryType}  ignore_case=True  msg=The Fullfillment Delivery Type For Quote In SF Should Be ${FulfillmentDeliveryType} But The Actual Value Is ${Quote_Fulfillment_DeliveryType_SF}
 
+
+Verify Shipping Address1 For The Quote Fulfillment Matches With The Value
+    [Arguments]  ${ShippingAddress1}
+    ${Quote_Shipping_Address1_SF} =  set variable  ${GET_SF_Fulfillment_Response.json()['records'][0]["Address_Line_1__c"]}
+    log  ${Quote_Shipping_Address1_SF}
+    Run Keyword And Continue On Failure  Should Be Equal As Strings  ${Quote_Shipping_Address1_SF}  ${ShippingAddress1}  ignore_case=True  msg=The Shipping Address1 For Quote In SF Should Be ${ShippingAddress1} But The Actual Value Is ${Quote_Shipping_Address1_SF}
+
+
+Verify Shipping Zipcode For The Quote Fulfillment Matches With The Value
+    [Arguments]  ${ShippingZipcode}
+    ${Quote_Shipping_Zipcode_SF} =  set variable  ${GET_SF_Fulfillment_Response.json()['records'][0]["Zip_Code__c"]}
+    log  ${Quote_Shipping_Zipcode_SF}
+    Run Keyword And Continue On Failure  Should Be Equal As Strings  ${Quote_Shipping_Zipcode_SF}  ${ShippingZipcode}  ignore_case=True  msg=The Shipping Zipcode For Quote In SF Should Be ${ShippingZipcode} But The Actual Value Is ${Quote_Shipping_Zipcode_SF}
+
+Verify Shipping Carrier For The Quote Fulfillment Matches With The Value
+    [Arguments]  ${ShippingCarrier}
+    ${Quote_Shipping_Carrier_SF} =  set variable  ${GET_SF_Fulfillment_Response.json()['records'][0]["ShippingType__c"]}
+    log  ${Quote_Shipping_Carrier_SF}
+    Run Keyword And Continue On Failure  Should Be Equal As Strings  ${Quote_Shipping_Carrier_SF}  ${ShippingCarrier}  ignore_case=True  msg=The Shipping Carrier For Quote In SF Should Be ${ShippingCarrier} But The Actual Value Is ${Quote_Shipping_Carrier_SF}
 

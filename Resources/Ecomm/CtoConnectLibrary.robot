@@ -72,14 +72,27 @@ Register Or Update A Customer On Cto Connect
     Run Keyword If  ${Cust_Data_Dict['EmailOptIn']} == True
                     ...  Log    Marketing Email OptIn Is Already Selected
 
-    CtoConnectPage.Click Next To Enter Customer Phone Details
-    Sleep    10 seconds
-    CtoConnectPage.Verify Contact Phone Details Page Is Displayed
-    CtoConnectPage.Enter Phone In CtoConnect   ${Cust_Data_Dict['PhoneNumber']}
-    CtoConnectPage.Enter Password In CtoConnect    ${Cust_Data_Dict['Password']}
-    CtoConnectPage.Enter Confirm Password In CtoConnect    ${Cust_Data_Dict['Password']}
-    CtoConnectPage.Click Submit Button
+    IF    '${Cust_Data_Dict['CustomerType']}' == 'Pro'
+        Sleep    3 s
+        CtoConnectPage.Enter Phone For Pro In CtoConnect   ${Cust_Data_Dict['PhoneNumber']}
+        Select Pro Subtype From CtoConnect Page
+        Select Company Name From CtoConnect Page  ${Cust_Data_Dict['CompanyName']}
+        CtoConnectPage.Click Next To Enter Customer Phone Details
+        CtoConnectPage.Enter Password In CtoConnect    ${Cust_Data_Dict['Password']}
+        CtoConnectPage.Enter Confirm Password In CtoConnect    ${Cust_Data_Dict['Password']}
+        CtoConnectPage.Click Submit Button
+    ELSE
+        CtoConnectPage.Click Next To Enter Customer Phone Details
+        Sleep    10 seconds
+        CtoConnectPage.Verify Contact Phone Details Page Is Displayed
+        CtoConnectPage.Enter Phone In CtoConnect   ${Cust_Data_Dict['PhoneNumber']}
+        CtoConnectPage.Enter Password In CtoConnect    ${Cust_Data_Dict['Password']}
+        CtoConnectPage.Enter Confirm Password In CtoConnect    ${Cust_Data_Dict['Password']}
+        CtoConnectPage.Click Submit Button
+    END
+
     Sleep    30 s
+
     #Verify Login Page Is Displayed
 
 Element Should Be In View

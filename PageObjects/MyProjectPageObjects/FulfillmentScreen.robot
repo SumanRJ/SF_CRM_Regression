@@ -42,7 +42,7 @@ Click Remote Buy Fulfillment type
     Sleep    5
 
 Click Shipping Fulfillment Type
-     Set Focus To Element    //button[contains(@class,'action-sheet-button') and contains(.//span,'Shipping')]
+    Set Focus To Element    //button[contains(@class,'action-sheet-button') and contains(.//span,'Shipping')]
     ${ele}    Get WebElement    //button[contains(@class,'action-sheet-button') and contains(.//span,'Shipping')]
     Execute Javascript    arguments[0].click();     ARGUMENTS    ${ele}
     Sleep  2

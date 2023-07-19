@@ -90,6 +90,7 @@ Initialize Test Data Homeowner
     ${Cust_Marketing_Opt_In_CtoConnect} =  convert to boolean  False
     ${Cust_PhoneNumber_CtoConnect} =  Generate Random String    length=10  chars=[NUMBERS]
     ${Cust_OriginSystem_CtoConnect} =  Catenate	 SEPARATOR=	  C to Connect
+    ${Cust_ProSubType_CtoConnect} =  Set Variable  ${EMPTY}
 
     set suite variable  ${Cust_First_Name_CtoConnect}
     set suite variable  ${Cust_Last_Name_CtoConnect}
@@ -101,7 +102,8 @@ Initialize Test Data Homeowner
     set suite variable  ${Cust_Name_CtoConnect}
     set suite variable  ${Cust_CompanyName}
     Set Suite Variable  ${Cust_PhoneNumber_CtoConnect}
-    Set Suite Variable  ${Cust_OriginSystem_CtoConnect} 
+    Set Suite Variable  ${Cust_OriginSystem_CtoConnect}
+    Set Suite Variable    ${Cust_ProSubType_CtoConnect}
 
     &{Cust_Data_Create_Dict} =  Create Dictionary
                              ...    FirstName       ${Cust_First_Name_CtoConnect}
@@ -130,10 +132,12 @@ Initialize Test Data Pro
     ${Cust_Name_CtoConnect} =  Catenate	    SEPARATOR=${SPACE}  ${Cust_First_Name_CtoConnect}  ${Cust_Last_Name_CtoConnect}
     ${Cust_Password_CtoConnect} =  Catenate	    SEPARATOR=  TestAutomation123!
     ${Cust_Marketing_Opt_In_CtoConnect} =  convert to boolean  True
-    ${Cust_CompanyName} =  Catenate	    SEPARATOR=${SPACE}  ${Cust_Last_Name_CtoConnect}  Household
+    ${Cust_CompanyName} =  Set Variable   Flooring Services Inc
     ${Cust_PhoneNumber_CtoConnect} =  Generate Random String    length=10  chars=[NUMBERS]
     ${Cust_OriginSystem_CtoConnect} =  Catenate	 SEPARATOR=	  C to Connect
-    
+    ${Cust_ProSubType} =  Set Variable  General Contractor
+    ${Cust_ProSubType_CtoConnect} =  Set Variable  General Contractor
+
     set suite variable  ${Cust_First_Name_CtoConnect}
     set suite variable  ${Cust_Last_Name_CtoConnect}
     set suite variable  ${Cust_Email_Id_CtoConnect}
@@ -145,6 +149,7 @@ Initialize Test Data Pro
     set suite variable  ${Cust_CompanyName}
     Set Suite Variable  ${Cust_PhoneNumber_CtoConnect}
     Set Suite Variable  ${Cust_OriginSystem_CtoConnect}
+    Set Suite Variable    ${Cust_ProSubType_CtoConnect}
 
     &{Cust_Data_Create_Dict} =  Create Dictionary
                              ...    FirstName       ${Cust_First_Name_CtoConnect}
@@ -156,6 +161,8 @@ Initialize Test Data Pro
                              ...    Name            ${Cust_Name_CtoConnect}
                              ...    Password        ${Cust_Password_CtoConnect}
                              ...    IsPro           ${Cust_Is_Pro_CtoConnect}
+                             ...    CompanyName     ${Cust_CompanyName}
+                             ...    ProSubType      ${Cust_ProSubType}
 
     Set Test Variable    ${Cust_Data_Create_Dict}
     

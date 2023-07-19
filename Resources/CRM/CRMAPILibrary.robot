@@ -44,7 +44,7 @@ Verify The Customer Contact Details In CRM Matches With Values Created In Cto Co
     Verify IsPro Value From The Response Matches With The Value    ${Cust_Is_Pro_CtoConnect}
     Verify Customer EmailMarketingOptIn Value From The Response Matches With The Value    ${Cust_Marketing_Opt_In_CtoConnect}
     Verify Customer OriginSystem Value From The Response Matches With The value   ${Cust_OriginSystem_CtoConnect}
-    Verify Customer ProSubType Value From The Response Is Null
+    Verify Customer ProSubType Value From The Response Matches With The Value    ${Cust_ProSubType_CtoConnect}
     #Verify Customer AssignedStore Value From The Response Matches With The value    ${Customer_PrimaryStore_Ecomm}
     
 Verify The Customer Contact Details From CRM Matches With Values Created In Ecomm

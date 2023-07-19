@@ -15,14 +15,14 @@ Suite Setup   Set Selenium Implicit Wait    18 s
 *** Variables ***
 ${Quote_Total_Price}                   $6.60
 ${My_Project_URL}                      https://myproject-qa.app-dev.floordecor.com/login
-${My_Project_Redirect_URL}             https://myproject-qa.app-dev.floordecor.com/quote/649f2f41ff5ddd1f914f1498/overview
+${My_Project_Redirect_URL}             https://myproject-qa.app-dev.floordecor.com/quote/64b0629aade8bc3262895d65/overview
 ${BROWSER}                          Chrome
 ${MY_Project_Username}              102
 ${MY_Project_Password}              102
-${MY_Project_Store}                 106
+${MY_Project_Store}                 104
 ${My_Project_Quote_URL}             https://myproject-qa.app-dev.floordecor.com/quote/64798e6838d0230b7268faab/overview
 ${My_Project_New_Quote_URL}         https://myproject-qa.app-dev.floordecor.com/project/648027b7a3b3f655a8d347aa/overview
-${Checkout_URL}                     https://staging-web-flooranddecor.demandware.net/on/demandware.store/Sites-floor-decor-Site/default/MyOrder-Request?quoteId=0Q0Dg0000003hzn
+${Checkout_URL}                     https://staging-web-flooranddecor.demandware.net/on/demandware.store/Sites-floor-decor-Site/default/MyOrder-Request?quoteId=0Q0Dg000000D2JG
 ${ECOMM_URL}                        https://storefront:***REMOVED_ECOMM_PASSWORD***@staging-web-flooranddecor.demandware.net/s/floor-decor/account
 
 *** Test Cases ***
@@ -35,18 +35,18 @@ Place Order On WebSite
     &{Cust_Data_Create_Dict} =  Create Dictionary
                                  ...    FirstName       test FN
                                  ...    LastName        testLN
-                                 ...    Email           testfnts619202312338@test.com
+                                 ...    Email           testfnts7132023195226@test.com
                                  ...    Password        TestAutomation123!
                                  ...    CustomerType    Homeowner
                                  ...    EmailOptIn      True
-                                 ...    PhoneNumber     2141392969
+                                 ...    PhoneNumber     2142960929
                                  ...    CompanyName     Flooring
-                                 ...    Address1        1326 Johnson Dr
-                                 ...    City            Celina
+                                 ...    Address1        11700 luna road
+                                 ...    City            Dallas
                                  ...    State           Texas
-                                 ...    Zipcode         75009
+                                 ...    Zipcode         75234
 
-    Place The Order From The Checkout Page  ${Cust_Data_Create_Dict}
+    Place The Shipping Order From The Checkout Page  ${Cust_Data_Create_Dict}
     Sleep    90 s
 Delete Contact In SF
     [Tags]  Delete
@@ -76,17 +76,9 @@ Get Ecomm Checkout Values
 
     ${Quote_Tax_Ecomm_Checkout} =  Get The Quote Tax From The Checkout Page
 
+    ${Quote_Shipping_Tax_Checkout} =  Get The Quote Shipping Tax From The Checkout Page
+
     ${Quote_GrandTotal_Ecomm_Checkout} =  Get The Quote Grand Total From The Checkout Page
-
-    ${Quote_SKUNumber2_Ecomm_Checkout} =  Get The Second SKU Number From The Checkout Page
-
-    ${Quote_SKUDesc2_Ecomm_Checkout} =  Get The Second SKU Desc From The Checkout Page
-
-    ${Quote_SKUQty2_Ecomm_Checkout} =  Get The Second SKU Quantity From The Checkout Page
-
-    ${Quote_SKUEachPrice2_Ecomm_Checkout} =  Get The Second SKU Each Price From The Checkout Page
-
-    ${Quote_SKUTotalPrice2_Ecomm_Checkout} =  Get The Second SKU Total Price From The Checkout Page
 
 Create New Quote
     [Tags]  newquote
@@ -112,6 +104,7 @@ Get The Quote Details From MyProject APP
     Sleep    5 s
     Go To    ${My_Project_Redirect_URL}
     Sleep    5 s
+    Capture Page Screenshot   Quote_Details_MyProject.png
     ${MyProject_OrderID} =  Get The OrderId From The Quote Screen
     ${SKU_Number} =  Get The SKU Number From The Quote Screen
     ${SKU_Description} =  Get The SKU Desc From The Quote Screen
@@ -122,23 +115,32 @@ Get The Quote Details From MyProject APP
     ${Quote_Tax} =  Get The Tax On The Order For the Quote
     ${Quote_Total_With_Tax} =  Get The Total Price With Tax For The Quote
     ${Quote_Creation_Date} =  Get The Creation Date For the Quote
-    ${Quote_Fulfillment_Store} =  Get The Fulfillment Store For The Quote
+    ${Quote_Fullfillment_Store_Num} =  Get The Fulfillment Store For The Quote
+
+    ${Shipping_Carrier} =  Get The Shipping Carrier Type For The Quote
+    ${Shipping_Address1} =  Get The Shipping Address1 For The Quote
+    ${Shipping_Address1} =  Get The Shipping Zipcode For The Quote
+    ${Shipping_Store} =  Get The Shipping Fullfillment Store
+
 
     &{Quote_Details_Dict} =  Create Dictionary
-                                 ...    OrderId                 ${MyProject_OrderID}
+                                 ...    QuoteId                 ${MyProject_OrderID}
                                  ...    AssociateName           System Administrator
                                  ...    CreatedBySystem         MY_Project
                                  ...    AssociateId             102
+                                 ...    QuoteCreationDate       ${Quote_Creation_Date}
                                  ...    QuoteSubTotal           ${Quote_SubTotal}
                                  ...    QuoteTax                ${Quote_Tax}
                                  ...    QuoteTotalPrice         ${Quote_SubTotal}
                                  ...    QuoteGrandTotal         ${Quote_Total_With_Tax}
+                                 ...    QuoteFullfillmentStore  ${Quote_Fullfillment_Store_Num}
                                  ...    SKUNumber               ${SKU_Number}
                                  ...    SKUDescription          ${SKU_Description}
                                  ...    SKUQuantity             10
                                  ...    SKUTotalPrice           ${SKU_Total_Price}
-    Set Test Variable    ${Quote_Details_Dict}
-*** Keywords ***
+                                 ...    SKUEachPrice            ${SKU_Each_Price}
+
+    Log  ${Quote_Details_Dict}
 
 Compare Float And String Values
     [Arguments]  ${num1}  ${num2}

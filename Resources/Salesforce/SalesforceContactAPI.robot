@@ -105,7 +105,12 @@ Validate The Customer Contact Details Created In CtoConnect In Salesforce Throug
     Verify Customer Origin System From Response And Verify Value Matches With    ${Cust_OriginSystem_CtoConnect}
     Verify Customer Marketing Email Opt In Value From Response And Verify The Value Matches With  ${Customer_Number}    ${Cust_Marketing_Opt_In_CtoConnect}
     #Verify Customer Primary Store Number Value From Response And Verify The Value Matches With  ${Customer_PrimaryStore_Ecomm}
-    Verify Customer ProSubType From Response And Verify Value Is Null
+    IF    '${Cust_CustType_CtoConnect}' == 'Homeowner'
+        Verify Customer ProSubType From Response And Verify Value Is Null
+    ELSE
+         Verify Customer ProSubType From Response And Verify Value Matches With    ${Cust_ProSubType_CtoConnect}
+    END
+  
     Verify Customer PhoneNumber From Response Matches With  ${Cust_PhoneNumber_CtoConnect}
 
 Validate The Customer Contact Details Created Through Catalog Request In Ecomm In Salesforce Through API's

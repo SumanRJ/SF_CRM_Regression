@@ -325,6 +325,45 @@ Validate The Checkout Page In Ecomm
     ${Quote_GrandTotal_Ecomm_Checkout} =  Get The Quote Grand Total From The Checkout Page
     Run Keyword And Continue On Failure    Should Be Equal As Numbers    ${Quote_GrandTotal_Ecomm_Checkout}   ${Quote_Details_Dict['QuoteGrandTotal']}
 
+Validate The Shipping Quote Checkout Page In Ecomm
+    [Arguments]  ${Checkout_URL}  ${Quote_Details_Dict}
+    Open The Staging Ecomm
+    Go To    ${Checkout_URL}
+    Sleep    5 s
+    Capture Page Screenshot   ECOMM_CHECOUT_Page.png
+    ${Quote_Id_Ecomm_Checkout} =  Get The QuoteID From The Checkout Page
+    Run Keyword And Continue On Failure    Should Be Equal As Strings    ${Quote_Id_Ecomm_Checkout}   ${Quote_Details_Dict['QuoteId']}  ignore_case=True
+
+    ${Quote_Associate_Ecomm_Checkout} =  Get The Quote Associate From The Checkout Page
+    Run Keyword And Continue On Failure    Should Be Equal As Strings    ${Quote_Associate_Ecomm_Checkout}   ${Quote_Details_Dict['AssociateName']}  ignore_case=True
+
+    ${Quote_SKUNumber_Ecomm_Checkout} =  Get The SKU Number From The Checkout Page
+    Run Keyword And Continue On Failure    Should Be Equal As Strings    ${Quote_SKUNumber_Ecomm_Checkout}   ${Quote_Details_Dict['SKUNumber']}  ignore_case=True
+
+    ${Quote_SKUDesc_Ecomm_Checkout} =  Get The SKU Desc From The Checkout Page
+    Run Keyword And Continue On Failure    Should Be Equal As Strings    ${Quote_SKUDesc_Ecomm_Checkout}   ${Quote_Details_Dict['SKUDescription']}  ignore_case=True
+
+    ${Quote_SKUQty_Ecomm_Checkout} =  Get The SKU Quantity From The Checkout Page
+    Run Keyword And Continue On Failure    Should Be Equal As Numbers    ${Quote_SKUQty_Ecomm_Checkout}   ${Quote_Details_Dict['SKUQuantity']}
+
+    ${Quote_SKUEachPrice_Ecomm_Checkout} =  Get The SKU Each Price From The Checkout Page
+    Run Keyword And Continue On Failure    Should Be Equal As Numbers    ${Quote_SKUEachPrice_Ecomm_Checkout}   ${Quote_Details_Dict['SKUEachPrice']}
+
+    ${Quote_SKUTotalPrice_Ecomm_Checkout} =  Get The SKU Total Price From The Checkout Page
+    Run Keyword And Continue On Failure    Should Be Equal As Numbers    ${Quote_SKUTotalPrice_Ecomm_Checkout}   ${Quote_Details_Dict['SKUTotalPrice']}
+
+    ${Quote_SubTotal_Ecomm_Checkout} =  Get The Quote SubTotal From The Checkout Page
+    Run Keyword And Continue On Failure    Should Be Equal As Numbers    ${Quote_SubTotal_Ecomm_Checkout}   ${Quote_Details_Dict['QuoteSubTotal']}
+
+    ${Quote_Tax_Ecomm_Checkout} =  Get The Quote Tax From The Checkout Page
+    Run Keyword And Continue On Failure    Should Be Equal As Numbers    ${Quote_Tax_Ecomm_Checkout}   ${Quote_Details_Dict['QuoteTax']}
+
+    ${Quote_Shipping_Tax_Ecomm_Checkout} =  Get The Quote Shipping Tax From The Checkout Page
+    Run Keyword And Continue On Failure    Should Be Equal As Numbers    ${Quote_Shipping_Tax_Ecomm_Checkout}   ${Quote_Details_Dict['QuoteShippingTax']}
+
+    ${Quote_GrandTotal_Ecomm_Checkout} =  Get The Quote Grand Total From The Checkout Page
+    Run Keyword And Continue On Failure    Should Be Equal As Numbers    ${Quote_GrandTotal_Ecomm_Checkout}   ${Quote_Details_Dict['QuoteGrandTotal']}
+
 Validate The Multi Sku Checkout Page In Ecomm
     [Arguments]  ${Checkout_URL}  ${Quote_Details_Dict}
     Open The Staging Ecomm

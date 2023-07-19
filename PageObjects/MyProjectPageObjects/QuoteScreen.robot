@@ -82,37 +82,37 @@ Get The OrderId From The Quote Screen
     [Return]  ${Quote_OrderID}
 
 Get The SKU Number From The Quote Screen
-    ${SKU_Number_Text} =  Get Text    //*[@id="sku-number"]
+    ${SKU_Number_Text} =  Get Element Attribute    //*[@id="sku-number"]  innerHTML
     ${SKU_Number_List} =  Split String    ${SKU_Number_Text}  :
     ${SKU_Number} =  Strip String    ${SKU_Number_List}[1]
     [Return]  ${SKU_Number}
 
 Get The Second SKU Number From The Quote Screen
-    ${SKU_Number_Text} =  Get Text    (//*[@id="sku-number"])[2]
+    ${SKU_Number_Text} =  Get Element Attribute    (//*[@id="sku-number"])[2]  innerHTML
     ${SKU_Number_List} =  Split String    ${SKU_Number_Text}  :
     ${SKU_Number} =  Strip String    ${SKU_Number_List}[1]
     [Return]  ${SKU_Number}
 
 Get The Total Price For The SKU On The Quote
-    ${Total_Price_SKU} =  Get Text    //*[@id="lineitem-total-price"]
+    ${Total_Price_SKU} =  Get Element Attribute    //*[@id="lineitem-total-price"]  innerHTML
     ${Total_Price_SKU} =  Strip String    ${Total_Price_SKU}
     ${Total_Price_SKU_Value} =  Fetch From Right  ${Total_Price_SKU}  $
     [Return]  ${Total_Price_SKU_Value}
 
 Get The Total Price For The Second SKU On The Quote
-    ${Total_Price_SKU} =  Get Text    (//*[@id="lineitem-total-price"])[2]
+    ${Total_Price_SKU} =  Get Element Attribute    (//*[@id="lineitem-total-price"])[2]  innerHTML
     ${Total_Price_SKU} =  Strip String    ${Total_Price_SKU}
     ${Total_Price_SKU_Value} =  Fetch From Right  ${Total_Price_SKU}  $
     [Return]  ${Total_Price_SKU_Value}
 
 Get The SKU Price On One Each
-    ${Each_Price} =  Get Text    //*[@id="product-price"]
+    ${Each_Price} =  Get Element Attribute    //*[@id="product-price"]  innerHTML
     ${Each_Price} =  Split String    ${Each_Price}  Each
     ${Each_Price_Value} =  Fetch From Right  ${Each_Price}[0]  $
     [Return]  ${Each_Price_Value}
 
 Get The Second SKU Price On One Each
-    ${Each_Price} =  Get Text    (//*[@id="product-price"])[2]
+    ${Each_Price} =  Get Element Attribute    (//*[@id="product-price"])[2]  innerHTML
     ${Each_Price} =  Split String    ${Each_Price}  Each
     ${Each_Price_Value} =  Fetch From Right  ${Each_Price}[0]  $
     [Return]  ${Each_Price_Value}
@@ -152,9 +152,38 @@ Get The SKU Desc From The Quote Screen
     [Return]  ${SKU_Description}
 
 Get The Second SKU Desc From The Quote Screen
-    ${SKU_Description} =  Get Text  (//*[@id="product-title"])[2]
+    ${SKU_Description} =  Get Element Attribute  (//*[@id="product-title"])[2]  innerHTML
     ${SKU_Description} =  Strip String    ${SKU_Description}
     [Return]  ${SKU_Description}
+
+Get The Shipping Carrier Type For The Quote
+    ${Shipping_Carrier} =  Get Element Attribute  css=.base-text-meta:nth-child(2) > .quote-overview__meta--value  innerHTML
+    ${Shipping_Carrier} =  Strip String    ${Shipping_Carrier}
+    [Return]  ${Shipping_Carrier}
+
+Get The Shipping Address1 For The Quote
+    ${Shipping_Address1} =  Get Element Attribute  css=.form__subheading:nth-child(1)  innerHTML
+    ${Shipping_Address1} =  Strip String    ${Shipping_Address1}
+    [Return]  ${Shipping_Address1}
+
+Get The Shipping Zipcode For The Quote
+    ${Shipping_Zipcode} =  Get Element Attribute  css=.form__subheading:nth-child(4)  innerHTML
+    ${Shipping_Zipcode} =  Strip String    ${Shipping_Zipcode}
+    [Return]  ${Shipping_Zipcode}
+
+Get The Shipping Fullfillment Store
+    ${Shipping_Store} =  Get Element Attribute  xpath=//ion-row[2]/ion-col/div/p  innerHTML
+    ${Shipping_Store} =  Strip String    ${Shipping_Store}
+    ${Shipping_Store_List} =  Split String    ${Shipping_Store}  :
+    ${Shipping_Store} =  Fetch From Left    ${Shipping_Store_List}[1]    -
+    ${Shipping_Store} =  Strip String    ${Shipping_Store}
+    ${Shipping_Store_List} =  Split String    ${Shipping_Store}
+    [Return]  ${Shipping_Store_List}[0]
+
+Get The Shipping Tax For The Quote
+    ${Quote_Shipping_Tax} =  Get Element Attribute    id=quote-shipping  innerHTML
+    ${Quote_Shipping_Tax} =  Fetch From Right  ${Quote_Shipping_Tax}  $
+    [Return]  ${Quote_Shipping_Tax}
 
 Add Shipping Address For The Quote
     [Arguments]  ${Shipping_Data_Dict}

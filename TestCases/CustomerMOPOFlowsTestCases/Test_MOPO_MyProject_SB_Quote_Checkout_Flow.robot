@@ -18,7 +18,7 @@ ${My_Project_URL}                   https://myproject-qa.app-dev.floordecor.com/
 ${BROWSER}                          Chrome
 ${MY_Project_Username}              102
 ${MY_Project_Password}              102
-${MY_Project_Store}                 106
+${MY_Project_Store}                 104
 ${ECOMM_URL}                        https://storefront:***REMOVED_ECOMM_PASSWORD***@staging-web-flooranddecor.demandware.net/s/floor-decor/account
 
 
@@ -123,6 +123,30 @@ Verify MOPO Myproject SB Multi SKU Quote Checkout flow
     Validate Sale Transaction In SF For The Quote  ${Quote_Details_Dict}
     Validate The Second Sale Line Item Transaction In SF For The Quote  ${Quote_Details_Dict}
 
+Verify MOPO Myproject Shipping Quote Checkout flow
+    [Documentation]  Create an Contact, project ,and quote with Fulfillment as shipping from myproject app.
+    ...  Checkout quote on website .Validate quote details and transaction details in SF.Validate quote details on checkout page.
+    [Tags]  MyProject_MOPO_Shipping_Quote
+    Initialize Test Data    MyProject_Quote_Opportunity
+    Open The MyProject App
+    Login Into MyProject    ${MY_Project_Username}    ${MY_Project_Password}    ${MY_Project_Store}
+    Register A New Customer Through My Project  ${Cust_Data_Create_Dict}
+    ${Customer_Number_MyProject} =  Get The Customer Number From MyProject
+    Create New Project For The Customer
+    #Create A New Quote For The Customer  Storage Buy
+    Create A New Quote With A SKU And Fullfillment Type For The Customer  Shipping  100268952  ${Cust_Data_Create_Dict}
+    Sleep    36 s
+    ${Quote_Details_Dict} =  Get The Shipping Quote Details From MyProject APP
+    Set To Dictionary  ${Quote_Details_Dict}   FulfillmentName=Shipping: 104 Dallas
+    Validate The Shipping Quote Details In SF  ${Quote_Details_Dict}
+    Validate The Quote Line Item Details In SF  ${Quote_Details_Dict}
+    Validate The Shipping Quote Fulfillment Details In SF  ${Quote_Details_Dict}
+    Validate The Shipping Quote Checkout Page In Ecomm  ${Website_Cart_URL}  ${Quote_Details_Dict}
+    Set To Dictionary  ${Cust_Data_Create_Dict}   State=Texas
+    Place The Shipping Order From The Checkout Page  ${Cust_Data_Create_Dict}
+    Sleep    90 s
+    Validate Sale Transaction In SF For The Quote  ${Quote_Details_Dict}
+
 
 *** Keywords ***
 
@@ -166,10 +190,10 @@ Initialize Test Data
                                  ...    EmailOptIn      ${Cust_Marketing_Opt_In}
                                  ...    PhoneNumber     214${Cust_PhoneNumber}
                                  ...    CompanyName     Flooring
-                                 ...    Address1        1326 Johnson Dr
-                                 ...    City            Celina
-                                 ...    State           Texas
-                                 ...    Zipcode         75009
+                                 ...    Address1        11700 Luna Road
+                                 ...    City            Dallas
+                                 ...    State           TX
+                                 ...    Zipcode         75234
 
             Set Test Variable    ${Cust_Data_Create_Dict}
     END

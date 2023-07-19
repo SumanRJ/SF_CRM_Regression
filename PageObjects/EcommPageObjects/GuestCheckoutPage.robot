@@ -47,6 +47,7 @@ ${SKU_2_Desc_Label_Text}            css=.b-store_item:nth-child(4) .b-store_item
 ${SKU_2_Qty_Label_Text}             css=.b-store_item:nth-child(4) .b-qty_selector-value
 ${SKU_2_Each_Price_Label_Text}      css=.b-store_item:nth-child(4) .m-price
 ${SKU_2_TotalPrice_Label_Text}      css=.b-store_item:nth-child(4) .b-store_item-subtotal_price
+${Quote_Shipping_Tax_Label_Text}    css=.b-scs_sidebar-item:nth-child(4) > .b-scs_sidebar-value
 
 *** Keywords ***
 Add The Item To The Cart
@@ -65,6 +66,15 @@ Checkout The Item
 
 Click Next To Enter Customer Billing Details
     Click Button    ${Billing_Details_Button}   
+
+Click Next To Confirm Shipping Details And Enter Customer Billing Details
+    Sleep    3 s
+    Click Element    (//span[contains(text(),'next: billing')])[1]
+    Sleep    3 s
+    ${Use_Address_Button} =  Get Element Count    //button[contains(text(), "Use This Address")]
+    IF    ${Use_Address_Button} == 1
+         Click Element    //button[contains(text(), "Use This Address")]
+    END
 
 Enter Customer FirstName
     [Arguments]  ${Cust_First_Name}
@@ -155,7 +165,11 @@ Click On Place Order
     
     ${Place_Order}    Get WebElement    ${Place_Order_Button}
     Execute Javascript    arguments[0].click();     ARGUMENTS    ${Place_Order}
-
+    Sleep    3 s
+    ${Use_Address_Button} =  Get Element Count    //button[contains(text(), "Use This Address")]
+    IF    ${Use_Address_Button} == 1
+         Click Element    //button[contains(text(), "Use This Address")]
+    END
 Verify Order Is Placed Successfully
     Wait Until Page Contains Element    ${Order_Confirmation_Title}     timeout=45 seconds
 
@@ -227,6 +241,11 @@ Get The Quote SubTotal From The Checkout Page
 
 Get The Quote Tax From The Checkout Page
     ${Quote_Tax} =  Get Text  ${Quote_Tax_Label_Text}
+    ${Quote_Tax_Value} =  Fetch From Right  ${Quote_Tax}  $
+    [Return]  ${Quote_Tax_Value}
+
+Get The Quote Shipping Tax From The Checkout Page
+    ${Quote_Tax} =  Get Text  ${Quote_Shipping_Tax_Label_Text}
     ${Quote_Tax_Value} =  Fetch From Right  ${Quote_Tax}  $
     [Return]  ${Quote_Tax_Value}
 

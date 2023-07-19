@@ -1,5 +1,6 @@
 *** Settings ***
 Library    SeleniumLibrary
+Resource    QuoteScreen.robot
 
 *** Variables ***
 ${sqft}    100
@@ -106,3 +107,20 @@ Select Fulfillment Type As Storage Buy For The Second SKU
     Execute Javascript    arguments[0].click();     ARGUMENTS    ${Storage_Buy_Same_Store}
 
     #Click Element    //ion-label[contains(text(),'In-Store Pickup -')]
+
+Select Fulfillment Type As Shipping And Enter The Shipping Address
+    [Arguments]  ${Shipping_Data_Dict}
+
+    Sleep    3 s
+    #Click Element    (//ion-radio[@id='undefined'])[3]
+    ${Shipping}    Get WebElement    (//ion-radio[@id='undefined'])[2]
+    Execute Javascript    arguments[0].click();     ARGUMENTS    ${Shipping}
+    Click Next To Enter Shipping Details
+    Enter Shipping Address1  ${Shipping_Data_Dict["Address1"]}
+    Enter Shipping City  ${Shipping_Data_Dict["City"]}
+    Enter Shipping State  ${Shipping_Data_Dict["State"]}
+    Enter Shipping Zipcode  ${Shipping_Data_Dict["Zipcode"]}
+    Click Next To Enter Shipping Details
+    Sleep    9 s
+    Click On Save Button To Confirm The Shipping
+    Sleep    3 s

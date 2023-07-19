@@ -215,6 +215,32 @@ Create A New Quote For The Customer
     Sleep    5 s
     QuoteScreen.Click Estimate Total And Taxes
 
+Create A New Quote With A SKU And Fullfillment Type For The Customer
+    [Arguments]  ${Quote_Type}  ${SKU_Number}  ${Shipping_Data_Dict}
+    ProjectDetailsScreen.Click Create New Quote button
+    CreateNewQuoteScreen.Verify Create New Quote screen
+    CreateNewQuoteScreen.Click on the Create Quote button
+    QuoteScreen.Verify Quote Screen
+    QuoteScreen.Click Add Product button
+    BrowseProductsScreen.Verify Browse Products screen
+    BrowseProductsScreen.Search for a product With SKU  ${SKU_Number}
+    BrowseProductsScreen.Click Search Result
+    CalculateQuantityScreen.Verify Calculate Quantity screen
+    CalculateQuantityScreen.Input eaches
+    IF    '${Quote_Type}' == 'Remote Buy'
+        CalculateQuantityScreen.Select Fulfillment Type As Remote Buy And Select A Different Store
+    END
+    IF    '${Quote_Type}' == 'Storage Buy'
+        CalculateQuantityScreen.Select Fulfillment Type As Storage Buy
+    END
+     IF    '${Quote_Type}' == 'Shipping'
+        CalculateQuantityScreen.Select Fulfillment Type As Shipping And Enter The Shipping Address  ${Shipping_Data_Dict}
+    END
+    CalculateQuantityScreen.Click Add to Quote button
+    QuoteScreen.Verify Quote Screen
+    Sleep    5 s
+    QuoteScreen.Click Estimate Total And Taxes
+
 Create A New Quote With Multi SKU For The Customer
     [Arguments]  ${Quote_Type}  ${SKU_Number1}  ${SKU_Number2}
     ProjectDetailsScreen.Click Create New Quote button
@@ -370,5 +396,48 @@ Get The Multi SKU Quote Details From MyProject APP
                                  ...    SKUQuantity2            10
                                  ...    SKUTotalPrice2          ${SKU_Total_Price2}
                                  ...    SKUEachPrice2           ${SKU_Each_Price2}
+
+    [Return]  ${Quote_Details_Dict}
+
+Get The Shipping Quote Details From MyProject APP
+    Capture Page Screenshot   Quote_Details_MyProject.png
+    ${MyProject_OrderID} =  Get The OrderId From The Quote Screen
+    ${SKU_Number} =  Get The SKU Number From The Quote Screen
+    ${SKU_Description} =  Get The SKU Desc From The Quote Screen
+    ${SKU_Total_Price} =  Get The Total Price For The SKU On The Quote
+    ${SKU_Each_Price} =  Get The SKU Price On One Each
+
+    ${Quote_SubTotal} =  Get The SubTotal On The Order For the Quote
+    ${Quote_Tax} =  Get The Tax On The Order For the Quote
+    ${Quote_Total_With_Tax} =  Get The Total Price With Tax For The Quote
+    ${Quote_Creation_Date} =  Get The Creation Date For the Quote
+    ${Quote_Fullfillment_Store_Num} =  Get The Fulfillment Store For The Quote
+    ${Shipping_Carrier} =  Get The Shipping Carrier Type For The Quote
+    ${Shipping_Address1} =  Get The Shipping Address1 For The Quote
+    ${Shipping_Zipcode} =  Get The Shipping Zipcode For The Quote
+    ${Fulfillment_Store_Num} =  Get The Shipping Fullfillment Store
+    ${Quote_Shipping_Tax} =  Get The Shipping Tax For The Quote
+
+    &{Quote_Details_Dict} =  Create Dictionary
+                                 ...    QuoteId                 ${MyProject_OrderID}
+                                 ...    AssociateName           System Administrator
+                                 ...    CreatedBySystem         MY_Project
+                                 ...    AssociateId             102
+                                 ...    QuoteCreationDate       ${Quote_Creation_Date}
+                                 ...    QuoteSubTotal           ${Quote_SubTotal}
+                                 ...    QuoteTax                ${Quote_Tax}
+                                 ...    QuoteShippingTax        ${Quote_Shipping_Tax}
+                                 ...    QuoteTotalPrice         ${Quote_SubTotal}
+                                 ...    QuoteGrandTotal         ${Quote_Total_With_Tax}
+                                 ...    QuoteFullfillmentStore  ${Fulfillment_Store_Num}
+                                 ...    SKUNumber               ${SKU_Number}
+                                 ...    SKUDescription          ${SKU_Description}
+                                 ...    SKUQuantity             10
+                                 ...    SKUTotalPrice           ${SKU_Total_Price}
+                                 ...    SKUEachPrice            ${SKU_Each_Price}
+                                 ...    ShippingCarrier         ${Shipping_Carrier}
+                                 ...    ShippingAddress1        ${Shipping_Address1}
+                                 ...    ShippingZipcode         ${Shipping_Zipcode}
+                                 ...    FulfillmentDeliveryType  Shipping
 
     [Return]  ${Quote_Details_Dict}
