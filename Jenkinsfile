@@ -12,7 +12,7 @@ pipeline {
     }
 
     options {
-        timeout(time: 2, unit: 'HOURS')   // timeout on whole pipeline job
+        timeout(time: 4, unit: 'HOURS')   // timeout on whole pipeline job
     }
 
     environment{
