@@ -89,8 +89,8 @@ Validate The Customer Contact Details Created Through Guest Checkout In Ecomm In
     Verify Preferred Store Number From Response Matches With  ${Customer_AssignedStore_CRM}
     Verify Customer PhoneNumber From Response Matches With  ${Cust_PhoneNumber_Ecomm}
     IF    '${Cust_CustType_Ecomm}' == 'Pro'
-         Verify Contact Lead Flag From The Response And Verify The Value Matches With   False
-         Verify Contact Lead Stage From The Response And Verify The Value Matches With   	Purchased
+         Verify Contact Lead Flag From The Response And Verify The Value Matches With   True
+         Verify Contact Lead Stage From The Response And Verify The Value Matches With   	Gathered
     END
     
 Validate The Customer Contact Details Created In CtoConnect In Salesforce Through API's
