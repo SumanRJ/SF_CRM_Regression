@@ -176,7 +176,7 @@ Initialize Test Data
         ${Cust_HomeStore_Zipcode_Ecomm} =  Set Variable  75234
         ${Cust_Address1_Ecomm} =    Set Variable  11900 Research Rd
         ${Cust_City_Ecomm} =  Set Variable  Frisco
-        ${Cust_State_Ecomm} =  Set Variable  Texas
+        ${Cust_State_Ecomm} =  Set Variable  TX
         ${Cust_Zipcode_Ecomm} =  Set Variable  75033
         ${Cust_General_Opt_In} =  convert to boolean  True
         ${Cust_PPR_Marketing_OptIn} =  convert to boolean  True

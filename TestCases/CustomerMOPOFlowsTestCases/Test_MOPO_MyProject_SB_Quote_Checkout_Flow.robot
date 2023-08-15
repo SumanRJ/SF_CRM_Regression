@@ -7,6 +7,8 @@ Resource    ../../Resources/Salesforce/SalesforceOpportunityAPI.robot
 Resource    ../../Resources/Salesforce/SalesforceQuoteAPI.robot
 Resource    ../../Resources/Ecomm/EcommLibrary.robot
 Resource    ../../Resources/Ecomm/GuestCheckoutLibrary.robot
+Resource    ../../Resources/IME/IMEAPI_Customer_Creation.robot
+Resource    ../../Resources/IME/IMEAPI_Quote_Creation.robot
 
 
 Suite Setup     Intialize Setup
@@ -20,7 +22,7 @@ ${MY_Project_Username}              102
 ${MY_Project_Password}              102
 ${MY_Project_Store}                 104
 ${ECOMM_URL}                        https://storefront:***REMOVED_ECOMM_PASSWORD***@staging-web-flooranddecor.demandware.net/s/floor-decor/account
-
+${IME_URL}                          https://fdazapidev.azure-api.net/ime-customer-feed-service/v1.0.0/customer/update
 
 
 *** Test Cases ***
@@ -146,6 +148,16 @@ Verify MOPO Myproject Shipping Quote Checkout flow
     Place The Shipping Order From The Checkout Page  ${Cust_Data_Create_Dict}
     Sleep    90 s
     Validate Sale Transaction In SF For The Quote  ${Quote_Details_Dict}
+
+Verify MOPO IME Quote Checkout flow
+    [Documentation]  Create an IME Contact,IME Quote,checkout quote on website.Validate quote details and transaction details in SF.
+    ...  Validate quote details on checkout page.
+    [Tags]  IME_MOPO_QUOTE
+    Initialize Post Data For Customer Creation To Send The Post Request For The IME API
+    Make The Post Request To The IME API Endpoint For Customer Creation  ${IME_URL}  ${Post_Body_IME_API}
+    ${Customer_Number_IME} =  Get The Customer Number From The IME Post Response
+    Sleep    30 s
+    Create IME Quote With Specific SKU   ${Customer_Number_IME}
 
 
 *** Keywords ***

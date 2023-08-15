@@ -22,7 +22,7 @@ ${ECOMM_URL}                                   https://storefront:***REMOVED_ECO
 ${My_Project_URL}                              https://myproject-qa.app-dev.floordecor.com/login
 ${MY_Project_Username}                         102
 ${MY_Project_Password}                         102
-${MY_Project_Store}                            104
+${MY_Project_Store}                            104 Dallas
 ${Project_Create_API}                          https://fdazapidev.azure-api.net/universal-project-service-qa/v1/create-project
 ${Project_CreateRoom_API}                      https://fdazapidev.azure-api.net/universal-project-service-qa/v1/create-project-room
 ${Project_CreateArea_API}                      https://fdazapidev.azure-api.net/universal-project-service-qa/v1/create-project-area
@@ -40,7 +40,7 @@ Verify Contact Role On Opportunity For A New Contact Created Through IME
     [Documentation]  Create a contact through IME Contact API, Validate on opportunity contact role is created and data
     ...  on contact role date (name, email, phone number, company name)is matching with contact data.
     ...  Also validate role is set as Primary and primary flag is set as true on contact role object and origin source as Salesforce
-    [Tags]    Contact_Role_Opportunity_IME  Regression_Customer_Opportunity
+    [Tags]    Contact_Role_Opportunity_IME  Regression_Customer_Opportunity  Regression_Update
     Initialize Post Data For Customer Creation To Send The Post Request For The IME API
     Make The Post Request To The IME API Endpoint For Customer Creation  ${IME_URL}  ${Post_Body_IME_API}
     ${Customer_Number_IME} =  Get The Customer Number From The IME Post Response
@@ -49,7 +49,7 @@ Verify Contact Role On Opportunity For A New Contact Created Through IME
 
 Verify Contact Role Is Created On Contact Opportunity For A Contact Created Through Third Party API
     [Documentation]  Validate contact role on contact opportunity when contact is created from Third party API
-    [Tags]  Contact_Role_Opportunity_TPP
+    [Tags]  Contact_Role_Opportunity_TPP  Regression_Update
     Initialize Test Data  Test_Web_Guest_Checkout_HO
     Open The Staging Ecomm
     Register A Customer In Ecomm Through Catalog Request As Homeowner  ${Cust_Data_Create_Dict}
@@ -59,7 +59,7 @@ Verify Contact Role Is Created On Contact Opportunity For A Contact Created Thro
     #Validate Contact Role On The Opportunity For The Contact  ${Cust_Contact_Role_Expected_Dict}
 Verify Contact Roles Are Created On Opportunity When A New Contact With Contratcor Info Is Created Through Website Design Appointment
     [Documentation]  Validate contact role on contact opportunity when contact is created from design appointment with contractor info
-    [Tags]    Contact_Role_Opportunity_DA
+    [Tags]    Contact_Role_Opportunity_DA  Regression_Update
     Initialize Test Data  Design_Appointment
     Open The Staging Ecomm
     Add A Contractor For The Customer Through Ecomm Design Services And Schedule Appointment  ${Cust_Data_Create_Dict}  ${Contractor_Data_Dict}
@@ -69,7 +69,7 @@ Verify Contact Roles Are Created On Opportunity When A New Contact With Contratc
 
 Verify Contact Role Is Created On Opportunity When A New Contact Without Contratcor Info Is Created Through Website Design Appointment
     [Documentation]  Validate contact role on contact opportunity when contact is created from design appointment without contractor info
-    [Tags]    Contact_Role_Opportunity_Contractor_DA
+    [Tags]    Contact_Role_Opportunity_Contractor_DA  Regression_Update
     Initialize Test Data  Design_Appointment
     Open The Staging Ecomm
     Add Customer Data And Schedule Appointment In Ecomm Design Appointment  ${Cust_Data_Create_Dict}
@@ -78,7 +78,7 @@ Verify Contact Role Is Created On Opportunity When A New Contact Without Contrat
 
 Verify Contact Roles Are Created On HO Contact Opportunity When A when myproject quote is created with stakeholder info
     [Documentation]  Validate contact role on contact opportunity when myproject quote is updated with stakeholder info
-    [Tags]  Contact_Role_Opportunity_MyProjectStakeholder
+    [Tags]  Contact_Role_Opportunity_MyProjectStakeholder  Regression_Update
     Initialize Test Data    MyProject_Quote_Opportunity_HO
     Open The MyProject App
     Login Into MyProject    ${MY_Project_Username}    ${MY_Project_Password}    ${MY_Project_Store}
@@ -106,7 +106,7 @@ Verify Contact Roles Are Created On HO Contact Opportunity When A when myproject
 
 Verify Contact Roles Are Created On Pro Contact Opportunity When A when myproject quote is created with stakeholder info
     [Documentation]  Validate contact role on contact opportunity when myproject quote is Created with stakeholder info
-    [Tags]  Contact_Role_Opportunity_MyProjectStakeholder_Pro
+    [Tags]  Contact_Role_Opportunity_MyProjectStakeholder_Pro  Regression_Update
     Initialize Test Data    MyProject_Quote_Opportunity_Pro
     Open The MyProject App
     Login Into MyProject    ${MY_Project_Username}    ${MY_Project_Password}    ${MY_Project_Store}

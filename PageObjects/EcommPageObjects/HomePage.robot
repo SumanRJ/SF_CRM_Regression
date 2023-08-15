@@ -5,11 +5,11 @@ Library               SeleniumLibrary
 *** Variables ***
 ${Accept_Cookies_Button}                    xpath://*[@id="onetrust-accept-btn-handler"]
 ${Catalog_Close_Button}                     xpath:/html/body/div[11]/div/button
-${Newsletter_FirstName_Text}                //*[@id="newsletter_firstname"]
-${Newsletter_LastName_Text}                 //*[@id="newsletter_lastname"]
-${Newsletter_Email_Text}                    //*[@id="newsletter_email"]
-${Newsletter_CustType_HO_RadioButton}       //*[@id="homeowner"]
-${Newsletter_CustType_Pro_RadioButton}       //*[@id="professional"]
+${Newsletter_FirstName_Text}                //*[@id="dwfrm_newsletter_firstname"]
+${Newsletter_LastName_Text}                 //*[@id="dwfrm_newsletter_lastname"]
+${Newsletter_Email_Text}                    //*[@id="dwfrm_newsletter_email"]
+${Newsletter_CustType_HO_RadioButton}       //*[@id="dwfrm_newsletter_userType_Homeowner"]
+${Newsletter_CustType_Pro_RadioButton}       //*[@id="dwfrm_newsletter_userType_PRO"]
 ${Newsletter_SignUp_Button}                  //*[@id="submitBtn-m"]
 ${Request_Catalog_Link}                     link:Request a Catalog
 ${ROBOT_CI}                                 False
@@ -56,14 +56,26 @@ Scroll To Newsletter Signup
     HomePage.Scroll To Element    ${Newsletter_FirstName_Text}
     
 Enter FirstName In The Newsletter Signup
-    Input Text    ${Newsletter_FirstName_Text}    ${Cust_First_Name_Ecomm}    
-    
+    Input Text    ${Newsletter_FirstName_Text}    ${Cust_First_Name_Ecomm}
+
+Enter The FirstName In The Newsletter Signup
+    [Arguments]  ${First_Name}
+    Input Text    ${Newsletter_FirstName_Text}    ${First_Name}
+
 Enter LastName In The Newsletter Signup
     Input Text    ${Newsletter_LastName_Text}    ${Cust_Last_Name_Ecomm}    
 
+Enter The LastName In The Newsletter Signup
+    [Arguments]  ${LastName}
+    Input Text    ${Newsletter_LastName_Text}    ${LastName}
+
 Enter Email In The Newsletter Signup
     Input Text    ${Newsletter_Email_Text}    ${Cust_Email_Id_Ecomm}
-    
+
+Enter The Email In The Newsletter Signup
+    [Arguments]  ${Email}
+    Input Text    ${Newsletter_Email_Text}    ${Email}
+
 Select Customer Type In The Newsletter Signup As Homeowner
                         
     ${Ho_Radio_Button}    Get WebElement    ${Newsletter_CustType_HO_RadioButton}

@@ -27,7 +27,7 @@ Verify Customer Update For Homeowner Customer With Email Optout
     [Documentation]  Login with existing customer in ecomm with type as Homeowner and email flag as optout.
     ...  Make sure user updated First name, last name, email address, phone number, customer type and optin flag on checkout billing page.
     ...  Validate in CRM/SF only email optin flag should update and none of the existing data should be updated.
-    [Tags]    test_homeowner  Regression_Customer_Update
+    [Tags]    test_homeowner  Regression_Customer_Update  Regression_Update
 
     Initialize Test Data  Scenario_1
     Open The Staging Ecomm
@@ -48,7 +48,7 @@ Verify Customer Update For Pro Customer With Email Optin
     [Documentation]  Login with existing customer in ecomm with type as Pro and email flag as optin.
     ...  Make sure user updated First name, last name, email address, phone number, customer type and optin flag on checkout billing page.
     ...  Validate in CRM/SF only email optin flag should update and none of the existing data should be updated.
-    [Tags]    test_pro  Regression_Customer_Update1
+    [Tags]    test_pro  Regression_Customer_Update1  Regression_Update
 
     Initialize Test Data  Scenario_2
     Open The Staging Ecomm
@@ -69,7 +69,7 @@ Verify Customer Update For Pro Customer With Email Optout And Blank Phone Number
     [Documentation]  Login with existing customer without contact number,first name in ecomm with type as Pro and email flag as optout.
     ...  Make sure user updated First name, last name, email address, phone number, customer type and optin flag on checkout billing page.
     ...  Validate in CRM/SF only email optin flag,First name and contact number should update and none of the existing data should be updated.
-    [Tags]    test_pro_2  Regression_Customer_Update
+    [Tags]    test_pro_2  Regression_Customer_Update  Regression_Update
 
     Initialize Test Data  Scenario_3
     Open The Staging Ecomm

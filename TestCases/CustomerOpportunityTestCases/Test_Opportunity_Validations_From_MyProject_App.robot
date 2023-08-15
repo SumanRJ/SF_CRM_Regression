@@ -14,7 +14,7 @@ ${My_Project_URL}                   https://myproject-qa.app-dev.floordecor.com/
 ${BROWSER}                          Chrome
 ${MY_Project_Username}              102
 ${MY_Project_Password}              102
-${MY_Project_Store}                 104
+${MY_Project_Store}                 104 Dallas
 
 
 
@@ -23,7 +23,7 @@ ${MY_Project_Store}                 104
 Verify MyProject Quote Creation From MyProject App And Validating Project Opportunity In SF
     [Documentation]  Create a contact, create a project from myproject app and validate project opportunity is created in SF for that contact.
     ...  Validate customer, project stage, project id  fields in SF on opportunity object
-    [Tags]  MyProject_APP_Quote  Smoke_Suite
+    [Tags]  MyProject_APP_Quote  Smoke_Suite  Regression_Update
     Initialize Test Data    MyProject_Quote_Opportunity
     Open The MyProject App
     Login Into MyProject    ${MY_Project_Username}    ${MY_Project_Password}    ${MY_Project_Store}

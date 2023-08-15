@@ -26,6 +26,40 @@ ${expected_qty}=  ${10}
 
 *** Keywords ***
 
+Create IME Quote With Specific SKU
+    [Arguments]  ${customernumber}
+    ${expected_QuoteId}=    Generate Random String    length=6  chars=[NUMBERS]
+    ${expected_quote_result}=  Convert To String  IME${expected_QuoteId}
+    ${rooms}=  Create List  ${room}
+    ${areas}=  Create List  floor
+    ${sku1}=   Create Dictionary
+                ...   sku   100268952
+                ...   description   Harbour Island Polished Linear Mosaic
+                ...   qty   10
+                ...   uom   sq.ft
+                ...   boxQty   1
+                ...   isGeneric   0
+    ${products}  Create List   ${sku1}
+    &{IME_Quote_Json_body}=     Create Dictionary
+                                ...  storeNumber   ${expected_store}
+                                ...  customerId   ${customernumber}
+                                ...  createDate   2023-07-29 19:01:25.107
+                                ...  affiliateId   102
+                                ...  woId       189375211119
+                                ...  quoteId    ${expected_QuoteId}
+                                ...  rooms      ${rooms}
+                                ...  areas      ${areas}
+                                ...  products   ${products}
+
+
+    @{IME_Quote_Json}  Create List   ${IME_Quote_Json_body}
+    ${headers}=  Create Dictionary  Ocp-Apim-Subscription-Key  ***REMOVED_SUBSCRIPTION_KEY***
+    log  ${headers}
+    ${IME_Quote_response}=  POST  https://fdazapidev.azure-api.net/ime-quote-proxy-service/v1.0.0/ime/create-quote  json=@{IME_Quote_Json}  headers=${headers}  expected_status=200
+    log  ${IME_Quote_response}
+    Set Test Variable    ${IME_Quote_response}
+    [Return]  IME${expected_QuoteId}
+
 Create IME Quote with generic and specific SKU's using API
    [Arguments]  ${customernumber}
    ${expected_QuoteId}=    Generate Random String    length=6  chars=[NUMBERS]

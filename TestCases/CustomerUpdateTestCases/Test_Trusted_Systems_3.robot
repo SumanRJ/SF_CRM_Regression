@@ -125,30 +125,17 @@ TC6: Verify Trusted System For TPP API For A Contact With Email And Phone Number
     Validate The Contact Updated Through Third Party Pickup In CRM  ${Cust_Data_Expected_Dict}
     Validate The Contact Updated Through Third Party Pickup In SF  ${Customer_Number}  ${Cust_Data_Expected_Dict}
 
-TC7: Verify Trusted For Pro/Homeowner Linking For A Contact With Blank Email
-    [Documentation]  Create a  contact without email id and with phone number through myproject,
-    ...  then using DESIGN appointment contractor form add email id for that phone number.
-    ...  Should update email address on existing contact in CRM/SF.
+TC7: Verify Trusted System For Newsletter Signup For HO Contact For A Contact With Blank Email
+    [Documentation]   Create a Homeowner account without email id and with phone number through myproject,
+    ...  then using Newsletter form add email id for that phone number.Should update email address on existing contact in CRM/SF.
     ...  Validate First name, last name, email id, phone number, origin system and last updated system fields.
-    [Tags]  test_trusted_proholinking_blankemail
-    Initialize Test Data  Test_ProHoLink_Blank_Email
+    [Tags]  test_trusted_newssignup_blankemail
+    Initialize Test Data  Test_NewsSignup_Blank_Email
     ${Customer_Number} =    Create A New Customer On MyProject   ${Cust_Data_Create_Dict}
     Open The Staging Ecomm
-    Add A Contractor For The Customer Through Ecomm Design Services And Schedule Appointment  ${Cust_Data_DesignAppointment_Dict}  ${Contractor_Data_Dict}
+    Register A Customer In Ecomm Through Newsletter Signup    ${Cust_Data_NewsSignUp_Dict}
 
 
-TC8: Verify Trusted For Pro/Homeowner Linking For A Pro Contact With Blank Phone Number
-    [Documentation]  Create a Pro account without Phone number and address data and with email id through myproject.
-     ...  then using design appointment contractor form, add phone number for that email id.
-     ...  Should update phone number on existing contact in CRM/SF.Validate First name, last name, email id, phone number,origin system and last updated system fields.
-    [Tags]  test_trusted_proholinking_blankphone
-    Log  Pass
-
-TC9: Verify Trusted For Pro/Homeowner Linking For A Contact With Valid Email And PhoneNumber
-    [Documentation]  Create a contact with email id and phone number.Update first name,last name,emailid on existing contact number through design appointment contractor section.
-    ...  validate info should not updated in CRM/SF.Validate First name,last name,email id,phone number,origin system and last updated system fields.
-    [Tags]  test_trusted_proholinking_noblank
-    Log  Pass
 
 *** Keywords ***
 Initialize Test Data
@@ -473,7 +460,7 @@ Initialize Test Data
         Set Test Variable    ${Cust_Data_Expected_Dict}
     END
 
-    IF  '${Scenario}' == 'Test_ProHoLink_Blank_Email'
+    IF  '${Scenario}' == 'Test_NewsSignup_Blank_Email'
 
         ${Cust_First_Name_MyProject} =  Catenate	SEPARATOR=	testFN
         ${Cust_Last_Name_MyProject} =  Catenate	SEPARATOR=  testLN
@@ -497,26 +484,14 @@ Initialize Test Data
         Set Test Variable    ${Cust_Data_Create_Dict}
         ${Cust_Email_Id_MyProject_Updated} =  Catenate	    SEPARATOR=@  testfnts${Timestamp}  test.com
 
-        ${Cust_First_Name_Ecomm} =  Catenate	SEPARATOR=	testHOFN
-        ${Cust_Last_Name_Ecomm} =  Catenate	SEPARATOR=  testHOLN
-        ${Cust_Email_Id_Ecomm} =  Catenate	    SEPARATOR=@  testecommts${Timestamp}  test.com
-        ${Cust_CustType_Ecomm} =  Catenate	    SEPARATOR=  Homeowner
-        ${Cust_CompanyName_Ecomm} =  Set Variable  Flooring Services Company
-        ${Cust_Marketing_Opt_In_Ecomm} =  convert to boolean  True
-        ${Cust_PhoneNumber_Ecomm} =  Generate Random String    length=10  chars=[NUMBERS]
-        ${Cust_Name_Ecomm} =  Catenate	    SEPARATOR=${SPACE}  ${Cust_First_Name_MyProject}  ${Cust_Last_Name_MyProject}
+        &{Cust_Data_NewsSignUp_Dict} =  Create Dictionary
+                             ...    FirstName       ${Cust_First_Name_MyProject}
+                             ...    LastName        ${Cust_Last_Name_MyProject}
+                             ...    Email           ${Cust_Email_Id_MyProject_Updated}
+                             ...    CustomerType    ${Cust_CustType_MyProject}
 
-        &{Cust_Data_DesignAppointment_Dict} =  Create Dictionary
-                             ...    FirstName       ${Cust_First_Name_Ecomm}
-                             ...    LastName        ${Cust_Last_Name_Ecomm}
-                             ...    Email           ${Cust_Email_Id_Ecomm}
-                             ...    CustomerType    ${Cust_CustType_Ecomm}
-                             ...    CompanyName     ${Cust_CompanyName_Ecomm}
-                             ...    EmailOptIn      ${Cust_Marketing_Opt_In_Ecomm}
-                             ...    PhoneNumber     ${Cust_PhoneNumber_Ecomm}
-                             ...    Name            ${Cust_Name_Ecomm}
 
-        Set Test Variable    ${Cust_Data_DesignAppointment_Dict}
+        Set Test Variable    ${Cust_Data_NewsSignUp_Dict}
 
         ${Contractor_Email} =  Catenate	    SEPARATOR=@  testcontractorts${Timestamp}  test.com
         ${Contractor_FirstName} =  Catenate	    SEPARATOR=   Johnson

@@ -264,6 +264,25 @@ Register A Customer In Ecomm Through Newsletter Signup As
     HomePage.Verify Customer Signed Up Successfully
     Sleep    60 s
 
+Register A Customer In Ecomm Through Newsletter Signup
+    [Arguments]  ${Customer_Data_Dict}
+    [Documentation]  Register Customer Through Newsletter Signup
+    #Open The Staging Ecomm
+    HomePage.Scroll To Newsletter Signup
+    HomePage.Enter The FirstName In The Newsletter Signup  ${Customer_Data_Dict['FirstName']}
+
+    HomePage.Enter The LastName In The Newsletter Signup  ${Customer_Data_Dict['LastName']}
+    HomePage.Enter The Email In The Newsletter Signup   ${Customer_Data_Dict['Email']}
+    Run Keyword If  '${Customer_Data_Dict['CustomerType']}' == 'Homeowner'
+                    ...  HomePage.Select Customer Type In The Newsletter Signup As Homeowner
+
+    Run Keyword If  '${Customer_Data_Dict['CustomerType']}' == 'Pro'
+                    ...  HomePage.Select Customer Type In The Newsletter Signup As Pro
+
+    HomePage.Click SignUp Button
+    HomePage.Verify Customer Signed Up Successfully
+    Sleep    60 s
+
 Register A Customer In Ecomm Through Catalog Request As Homeowner
    [Documentation]  Register Customer As Homeowner Through Catalog Request
    [Arguments]  ${Customer_Data_Dict}

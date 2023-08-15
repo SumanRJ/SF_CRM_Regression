@@ -34,7 +34,7 @@ ${ECOMM_URL_WITHOUT_CREDS}                      https://staging-web-flooranddeco
 
 TC1: Verify Trusted System For MyProject
     [Documentation]  Verify Trusted System Validations For MyProject
-    [Tags]    test_trustedsystem_myproject  Regression_Customer_Update
+    [Tags]    test_trustedsystem_myproject  Regression_Customer_Update  Regression_Update
 
     Initialize Test Data  Test_MyProject_Pro
     Open The Staging Ecomm
@@ -50,7 +50,7 @@ TC1: Verify Trusted System For MyProject
 
 TC2: Verify Trusted System For Ecomm Account Page Update
     [Documentation]  Verify Trusted System Validations For Ecomm Account Page Update
-    [Tags]  test_trustedsystem_webaccountupdate
+    [Tags]  test_trustedsystem_webaccountupdate  Regression_Update
 
     Initialize Test Data  Test_WebAccountUpdate_HO
     Open The Staging Ecomm
@@ -69,12 +69,13 @@ TC2: Verify Trusted System For Ecomm Account Page Update
 
 TC3: Verify Trusted System For Web Guest Checkout
     [Documentation]  Verify Trusted System Validations For Web Guest Checkout
-    [Tags]  test_trustedsystem_webguestcheckout
+    [Tags]  test_trustedsystem_webguestcheckout  Regression_Update
 
     Initialize Test Data  Test_Web_Checkout_Pro
     Open The Staging Ecomm
     Register A Customer From Account Registration Page  ${Cust_Data_Create_Dict}
-    Logout From Ecomm
+    #Logout From Ecomm
+    Sleep    15 s
     Make A Get Request To ES CRM API TO Get Contact Details By Email    ${Cust_Data_Create_Dict['Email']}
     ${Customer_Number} =  Get The Customer Number Of The Customer From The Response
     Sleep  15 seconds
@@ -90,7 +91,7 @@ TC4: Verify Trusted System For Web Authenticated Checkout
     [Documentation]  Verify Trusted System Validations For Web Autenticated Checkout.Login with existing customer without contact number,first name in ecomm with type as Pro and email flag as optout.
     ...  Make sure user updated First name, last name, email address, phone number, customer type and optin flag on checkout billing page.
     ...  Validate in CRM/SF only email optin flag,First name and contact number should update and none of the existing data should be updated.
-    [Tags]  test_trustedsystem_webauthcheckout
+    [Tags]  test_trustedsystem_webauthcheckout  Regression_Update
 
     Initialize Test Data  Test_Web_Auth_Checkout_Pro
     Open The Staging Ecomm
@@ -112,7 +113,7 @@ TC5: Verify Trusted System For Website Design Scheduler
     [Documentation]  Existing customer is available in CRM/SF with customer type as pro and email is blank and a phone number.
     ...   create a design appointment with  email id  and same phone number from SF. Update Pro subtype and company name  to different values from values on contact.
     ...  Validate in CRM/SF email, pro subtype and company should be updated.
-    [Tags]  test_trustedsystem_design
+    [Tags]  test_trustedsystem_design  Regression_Update
     Initialize Test Data  Test_Web_Design_Scheduler_Pro
     ${Customer_Number_Pro} =    Create A New Customer On MyProject   ${Cust_Data_Create_Dict}
     Open The Staging Ecomm
@@ -122,7 +123,7 @@ TC5: Verify Trusted System For Website Design Scheduler
 
 TC6: Verify Trusted System For MyProject For A Homeowner
     [Documentation]  Automate update scenario for a homeowner from Myproject and validate CRM/SF as per trusted guidelines doc
-    [Tags]  test_trustedsystem_myprojectho
+    [Tags]  test_trustedsystem_myprojectho  Regression_Update
     Initialize Test Data  Test_MyProject_Ho
     Open The Staging Ecomm
     Register A Customer From Account Registration Page  ${Cust_Data_Create_Dict}
@@ -138,7 +139,7 @@ TC6: Verify Trusted System For MyProject For A Homeowner
 
 TC7: Verify Trusted System For MyProject For Pro With PPR Account
     [Documentation]  Automate update scenario for a Pro PPR account from Myproject and validate CRM/SF as per trusted guidelines doc.
-    [Tags]  test_trustedsystem_myproject_proppr
+    [Tags]  test_trustedsystem_myproject_proppr  Regression_Update
     Initialize Test Data  Pro_Enroll_PPR_MyProject
     Open The Staging Ecomm
     Register A Pro Customer And Enroll In PPR From Account Registration Page  ${Cust_Data_Create_Dict}
@@ -154,7 +155,7 @@ TC7: Verify Trusted System For MyProject For Pro With PPR Account
 
 TC8: Verify Trusted System For Ecomm Account Page Update For A Homeowner
     [Documentation]  Verify Trusted System Validations For Ecomm Account Page Update For A Ho
-    [Tags]  test_trustedsystem_webaccountupdate_ho
+    [Tags]  test_trustedsystem_webaccountupdate_ho  Regression_Update
 
     Initialize Test Data  Test_WebAccountUpdate_HO
     Open The Staging Ecomm
@@ -173,7 +174,7 @@ TC8: Verify Trusted System For Ecomm Account Page Update For A Homeowner
 
 TC 9: Verify Trusted System For Ecomm Account Page Update For A Pro With PPR
     [Documentation]  Automate update scenario for a Pro PPR account from ecomm edit and validate CRM/SF as per trusted guidelines doc
-    [Tags]  test_trustedsystem_webaccountupdate_proppr
+    [Tags]  test_trustedsystem_webaccountupdate_proppr  Regression_Update
 
     Initialize Test Data  Pro_Enroll_PPR_AccountEdit
     Open The Staging Ecomm
@@ -192,7 +193,7 @@ TC 9: Verify Trusted System For Ecomm Account Page Update For A Pro With PPR
 
 TC 10: Verify Trusted System For A HO Contact From Salesforce Contact Edit Page
     [Documentation]  Automate update scenario for a homeowner from SF edit and validate CRM/SF as per trusted guidelines doc
-    [Tags]  test_trustedsystem_salesforceedit
+    [Tags]  test_trustedsystem_salesforceedit  Regression_Update
     Initialize Test Data  Test_Salesforce_Ho
     Open The Staging Ecomm
     Register A Customer From Account Registration Page  ${Cust_Data_Create_Dict}
@@ -211,7 +212,7 @@ TC 10: Verify Trusted System For A HO Contact From Salesforce Contact Edit Page
 
 TC 11: Verify Trusted System For A Pro Contact From Salesforce Contact Edit Page
     [Documentation]  Automate update scenario for a pro from SF edit and validate CRM/SF as per trusted guidelines doc
-    [Tags]  test_trustedsystem_salesforceedit
+    [Tags]  test_trustedsystem_salesforceedit  Regression_Update
     Initialize Test Data  Test_Salesforce_Pro
     ${Customer_Number} =    Create A New Customer On MyProject   ${Cust_Data_Create_Dict}
     Sleep    15 seconds
@@ -226,7 +227,7 @@ TC 11: Verify Trusted System For A Pro Contact From Salesforce Contact Edit Page
 
 TC 12: Verify Trusted System For A Pro PPR Contact From Salesforce Contact Edit Page
     [Documentation]  Automate update scenario for a pro ppr enrolled from SF edit and validate CRM/SF as per trusted guidelines doc
-    [Tags]  test_trustedsystem_salesforceedit
+    [Tags]  test_trustedsystem_salesforceedit_ppr  Regression_Update
     Initialize Test Data  Test_Salesforce_ProPPR
     Open The Staging Ecomm
     Register A Pro Customer And Enroll In PPR From Account Registration Page  ${Cust_Data_Create_Dict}
@@ -377,7 +378,7 @@ Initialize Test Data
         ${Cust_HomeStore_Zipcode_Ecomm} =  Set Variable  75234
         ${Cust_Address1_Ecomm} =    Set Variable  11900 Research Rd
         ${Cust_City_Ecomm} =  Set Variable  Frisco
-        ${Cust_State_Ecomm} =  Set Variable  Texas
+        ${Cust_State_Ecomm} =  Set Variable  TX
         ${Cust_Zipcode_Ecomm} =  Set Variable  75033
         ${Cust_General_Opt_In} =  convert to boolean  True
         ${Cust_PPR_Marketing_OptIn} =  convert to boolean  True
@@ -531,7 +532,7 @@ Initialize Test Data
         ${Cust_HomeStore_Zipcode_Ecomm} =  Set Variable  75234
         ${Cust_Address1_Ecomm} =    Set Variable  11900 Research Rd
         ${Cust_City_Ecomm} =  Set Variable  Frisco
-        ${Cust_State_Ecomm} =  Set Variable  Texas
+        ${Cust_State_Ecomm} =  Set Variable  TX
         ${Cust_Zipcode_Ecomm} =  Set Variable  75033
         ${Cust_General_Opt_In} =  convert to boolean  True
         ${Cust_PPR_Marketing_OptIn} =  convert to boolean  True
@@ -775,6 +776,8 @@ Initialize Test Data
                              ...    CustomerType    ${Cust_CustType}
                              ...    EmailOptIn      ${Cust_Marketing_Opt_In_Updated}
                              ...    PhoneNumber     ${Cust_Data_Create_Dict['PhoneNumber']}
+                             ...    OriginSystem    Website - Account Creation
+                             ...    Address1        ${Cust_Address1}
 
         Set Test Variable    ${Cust_Data_Expected_Dict}
 
@@ -833,6 +836,9 @@ Initialize Test Data
                              ...    CustomerType    ${Cust_CustType}
                              ...    EmailOptIn      ${Cust_Marketing_Opt_In_Updated}
                              ...    PhoneNumber     ${Cust_Data_Update_Dict['PhoneNumber']}
+                             ...    Address1        ${Cust_Address1}
+                             ...    OriginSystem    Website - Account Creation
+
 
         Set Test Variable    ${Cust_Data_Expected_Dict}
         Set Test Variable    ${Cust_Data_Create_Dict}

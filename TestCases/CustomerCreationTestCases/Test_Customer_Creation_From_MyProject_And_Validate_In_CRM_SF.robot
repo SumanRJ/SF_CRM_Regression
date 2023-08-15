@@ -15,7 +15,7 @@ ${My_Project_URL}           https://myproject-qa.app-dev.floordecor.com/login
 ${BROWSER}                  Chrome
 ${MY_Project_Username}      102
 ${MY_Project_Password}      102
-${MY_Project_Store}         104
+${MY_Project_Store}         104 Dallas
 
 *** Test Cases ***
 
@@ -94,7 +94,8 @@ Initialize Test Data
     ${Cust_Name_MyProject} =  Catenate	    SEPARATOR=${SPACE}  ${Cust_First_Name_MyProject}  ${Cust_Last_Name_MyProject}
     ${Cust_OriginSystem_Expected} =  Catenate	 SEPARATOR=   MyProject - Add Customer Page
     ${Cust_LastSystemUpdated_Expected} =  Catenate	 SEPARATOR=   MyProject - Add Customer Page
-    ${Cust_Primary_Store_Expected} =    Set Variable    ${MY_Project_Store}
+    ${Cust_Primary_Store_Expected} =    Split String    ${MY_Project_Store}
+    ${Cust_Primary_Store_Expected} =    Set Variable    ${Cust_Primary_Store_Expected}[0]
 
     Set Suite Variable    ${Cust_First_Name_MyProject}
     Set Suite Variable    ${Cust_Last_Name_MyProject}

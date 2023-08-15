@@ -7,7 +7,7 @@ Library          SeleniumLibrary
 *** Variables ***
 ${MyProject_UserName_Text}          xpath://input[@name='username']
 ${MyProject_Password_Text}          xpath://input[@name='password']
-${MyProject_Store_Select}           login-store
+${MyProject_Store_Select}           id:login-store
 ${MyProject_Login_Button}           xpath://ion-button[@type='submit']
 
 *** Keywords ***
@@ -27,10 +27,15 @@ Enter MyProject Password
 
 Enter MyProject Store
     [Arguments]  ${Store}
-    Wait Until Element Is Enabled    ${MyProject_Store_Select}  timeout=5 seconds
-    ${Select_Store_Input}    Get WebElement           ${MyProject_Store_Select}
-    Execute Javascript    arguments[0].value = ${Store};     ARGUMENTS    ${Select_Store_Input}
-    Sleep    2 s
+    #Wait Until Element Is Enabled    ${MyProject_Store_Select}  timeout=5 seconds
+    #${Select_Store_Input}    Get WebElement           ${MyProject_Store_Select}
+    #Execute Javascript    arguments[0].value = ${Store};     ARGUMENTS    ${Select_Store_Input}
+    #Sleep    2 s
+    #Select From List By Value    ${MyProject_Store_Select}  ${Store}
+    Click Element    (//div[contains(text(),'store')])[1]
+    Sleep    3 s
+    Click Element    (//div[contains(text(),'${Store}')])[1]
+    Sleep    3 s
 
 Click MyProject Login Button
     Click Element    ${MyProject_Login_Button}

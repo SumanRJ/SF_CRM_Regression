@@ -28,14 +28,14 @@ ${ECOMM_URL}                                   https://storefront:***REMOVED_ECO
 ${My_Project_URL}                              https://myproject-qa.app-dev.floordecor.com/login
 ${MY_Project_Username}                         102
 ${MY_Project_Password}                         102
-${MY_Project_Store}                            104
+${MY_Project_Store}                            104 Dallas
 
 
 
 *** Test Cases ***
 Verify Customer Registration As Homeowner In Ecomm Through Design Scheduler
     [Documentation]  Register a new customer as homeowner In Ecomm Through Design Scheduler and verify the details in CRM and Salesforce Through API's
-    [Tags]    test_homeowner  Regression_Customer_Creation  Smoke_Suite
+    [Tags]    test_homeowner  Regression_Customer_Creation  Smoke_Suite  Regression_Update
 
     Initialize Test Data Homeowner
     Open The Staging Ecomm
@@ -48,7 +48,7 @@ Verify Customer Registration As Homeowner In Ecomm Through Design Scheduler
 
 Verify Customer Registration As Pro In Ecomm Through Design Scheduler
     [Documentation]  Register a new customer as Pro In Ecomm Through Design Scheduler and verify the details in CRM and Salesforce Through API's
-    [Tags]    test_pro  Regression_Customer_Creation  Smoke_Suite
+    [Tags]    test_pro  Regression_Customer_Creation  Smoke_Suite  Regression_Update
 
     Initialize Test Data Pro
     Open The Staging Ecomm
@@ -62,7 +62,7 @@ Verify Customer Registration As Pro In Ecomm Through Design Scheduler
 
 TC3: Verify Customer Contact Creation Through Contractor Section From Design Appointment
     [Documentation]  Automate Contact creation through contractor section from design appointment.
-    [Tags]  TC3  Regression_Customer_Creation  Smoke_Suite
+    [Tags]  TC3  Regression_Customer_Creation  Smoke_Suite  Regression_Update
 
     Initialize Test Data  Contractor_Scenario
     ${Customer_Number_HO} =    Create A New Customer On MyProject   ${Cust_Data_Create_Dict}
@@ -127,7 +127,7 @@ Initialize Test Data Pro
     ${Cust_Password_Ecomm} =  Catenate	    SEPARATOR=  TestAutomation123!
     ${Cust_Marketing_Opt_In_Ecomm} =  convert to boolean  True
     ${Cust_CompanyName} =  Catenate	    SEPARATOR=${SPACE}    Flooring Services Company
-    ${Cust_Pro_SubType} =  Catenate	    SEPARATOR=${SPACE}    Property Manager
+    ${Cust_Pro_SubType} =  Set Variable    Property Manager
     ${Cust_PhoneNumber_Ecomm} =  Generate Random String    length=10  chars=[NUMBERS]
 
     ${Cust_LastSystemUpdated_Ecomm} =  Catenate	 SEPARATOR=   Website - Designer Scheduler

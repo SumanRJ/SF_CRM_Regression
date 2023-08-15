@@ -24,7 +24,7 @@ ${Customer_HomeStore_Zipcode_Text}      xpath://*[@id="pprStorePicker"]/div[2]/i
 ${Customer_HomeStore_Search_Button}     xpath://*[@id="pprStorePicker"]/div[2]/div[2]/button
 ${First_HomeStore_Link}                 xpath://*[@id="pprStorePicker"]/div[2]/div[3]/div/div[2]/div[1]/h4
 ${Ecomm_RegisterPage_PhoneNumber_Text}  id:dwfrm_profile_customer_phone
-${Ecomm_RegisterPage_State_Select}      id:dwfrm_pprenroll_states_stateUS       #id:dwfrm_profile_address_states_stateUS
+${Ecomm_RegisterPage_State_Select}      name=dwfrm_pprenroll_states_stateUS         #id:dwfrm_profile_address_states_stateUS
 ${Ecomm_RegisterPage_PPRTerms_Checkbox}  id:dwfrm_pprenroll_pprTerms      #name:dwfrm_profile_customer_acceptPprTerms
 ${Customer_PPR_Submit_Button}            (//button[contains(text(),'ENROLL')])[1]   #xpath://*[@id="PprEnrollForm"]/div/button
 ${Ecomm_RegisterPage_Address1_Text}      id:dwfrm_pprenroll_address1      #id:dwfrm_profile_address_address1
@@ -142,6 +142,7 @@ Enter Customer City
 
 Enter Customer State
     [Arguments]  ${State}
+    Sleep    3 s
     #Select From List By Label    ${Ecomm_RegisterPage_State_Select}  ${State}
     ${Cust_State_Texas}    Get WebElement    ${Ecomm_RegisterPage_State_Select}
     Execute Javascript    arguments[0].value='${State}';     ARGUMENTS    ${Cust_State_Texas}

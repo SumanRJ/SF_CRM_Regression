@@ -29,6 +29,7 @@ Verify Customer Updates For Homeowner Contact With Email Opt In
     #${Customer_Number_HO} =  Get The Customer Number From Account Overview Page
     Update The Customer On The Account Overview Page  ${Cust_Data_Update_Dict}
     Logout From Ecomm
+    Sleep    15 s
     Make A Get Request To ES CRM API TO Get Contact Details By Email    ${Cust_Data_Update_Dict['Email']}
     ${Customer_Number_HO} =  Get The Customer Number Of The Customer From The Response
     Validate The Customer Data In CRM After The Customer Is Updated In Ecomm Account Overview Page  ${Cust_Data_Update_Dict}
@@ -47,6 +48,7 @@ Verify Customer Updates For Homeowner Contact With Email Opt Out
     #${Customer_Number_HO} =  Get The Customer Number From Account Overview Page
     Update The Customer On The Account Overview Page  ${Cust_Data_Update_Dict}
     Logout From Ecomm
+    Sleep    15 s
     Make A Get Request To ES CRM API TO Get Contact Details By Email    ${Cust_Data_Update_Dict['Email']}
     ${Customer_Number_HO} =  Get The Customer Number Of The Customer From The Response
     Validate The Customer Data In CRM After The Customer Is Updated In Ecomm Account Overview Page  ${Cust_Data_Update_Dict}
@@ -57,7 +59,7 @@ Verify Customer Updates For Homeowner Contact With Email Opt Out
 Verify Customer Updates For Pro Contact With Email Opt In
     [Documentation]  Existing customer is available in CRM/SF with customer type as Pro and email opted in.
                      ...  Now create on ecomm update first name, last name, email id, contact number, email optin flag to false and validate updates in CRM/SF
-    [Tags]    test_proin  Regression_Customer_Update
+    [Tags]    test_proin  Regression_Customer_Update  Regression_Update
 
     Initialize Test Data  Pro_OptIn
     Open The Staging Ecomm
@@ -65,6 +67,7 @@ Verify Customer Updates For Pro Contact With Email Opt In
     #${Customer_Number_Pro} =  Get The Customer Number From Account Overview Page
     Update The Customer On The Account Overview Page  ${Cust_Data_Update_Dict}
     Logout From Ecomm
+    Sleep    15 s
     Make A Get Request To ES CRM API TO Get Contact Details By Email    ${Cust_Data_Update_Dict['Email']}
     ${Customer_Number_Pro} =  Get The Customer Number Of The Customer From The Response
     Validate The Customer Data In CRM After The Customer Is Updated In Ecomm Account Overview Page  ${Cust_Data_Update_Dict}
@@ -75,7 +78,7 @@ Verify Customer Updates For Pro Contact With Email Opt In
 Verify Customer Updates For Pro Contact With Email Opt Out
     [Documentation]  Existing customer is available in CRM/SF with customer type as Pro and email opted out.
                      ...  Now create on ecomm update first name, last name, email id, contact number, email optin flag to true and validate updates in CRM/SF
-    [Tags]    test_proout  Regression_Customer_Update
+    [Tags]    test_proout  Regression_Customer_Update  Regression_Update
 
     Initialize Test Data  Pro_OptOut
     Open The Staging Ecomm
@@ -83,6 +86,7 @@ Verify Customer Updates For Pro Contact With Email Opt Out
     #${Customer_Number_Pro} =  Get The Customer Number From Account Overview Page
     Update The Customer On The Account Overview Page  ${Cust_Data_Update_Dict}
     Logout From Ecomm
+    Sleep    15 s
     Make A Get Request To ES CRM API TO Get Contact Details By Email    ${Cust_Data_Update_Dict['Email']}
     ${Customer_Number_Pro} =  Get The Customer Number Of The Customer From The Response
     #Make A Get Request To The ES CRM API To Get The Customer Contact Details    ${Customer_Number_Pro}
@@ -94,7 +98,7 @@ Verify Customer Updates For Pro Contact With Email Opt Out
 Verify Customer Updates For Homeowner Contact To Pro With Email Opt In
     [Documentation]  Existing customer is available in CRM/SF with customer type as Homeowner and email opted in.
                      ...  Now create on ecomm update first name, last name, email id, contact number, email optin flag to false and validate updates in CRM/SF
-    [Tags]    test_homeownertopro
+    [Tags]    test_homeownertopro  Regression_Update
 
     Initialize Test Data  Homeowner_To_Pro
     Open The Staging Ecomm
@@ -102,6 +106,7 @@ Verify Customer Updates For Homeowner Contact To Pro With Email Opt In
     #${Customer_Number} =  Get The Customer Number From Account Overview Page
     Update Personal Details For The Customer On The Account Overview Page  ${Cust_Data_Update_Dict}
     Logout From Ecomm
+    Sleep    15 s
     Make A Get Request To ES CRM API TO Get Contact Details By Email    ${Cust_Data_Update_Dict['Email']}
     ${Customer_Number} =  Get The Customer Number Of The Customer From The Response
     Validate The Customer Data In CRM After The Customer Is Updated In Ecomm Account Overview Page  ${Cust_Data_Update_Dict}
