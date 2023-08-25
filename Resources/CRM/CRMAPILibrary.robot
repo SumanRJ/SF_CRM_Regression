@@ -58,7 +58,6 @@ Verify The Customer Contact Details From CRM Matches With Values Created In Ecom
     Verify Customer EmailMarketingOptIn Value From The Response Matches With The Value    ${Cust_Marketing_Opt_In_Ecomm}
     Verify Customer OriginSystem Value From The Response Matches With The value  ${Cust_OriginSystem_Ecomm}
     Verify Customer LastUpdatedSystem Value From The Response Matches With The value   ${Cust_OriginSystem_Ecomm}
-    Verify Customer ProSubType Value From The Response Is Null
     Verify Customer CompanyName From Response Matches With The Value    ${Cust_CompanyName}
     Get EcommID Of The Customer In CRM
     

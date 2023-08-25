@@ -51,7 +51,7 @@ ClickEmailOptIn
 
 Select Pro Subtype From CtoConnect Page
         ${Pro_SubType_Option}    Get WebElement    id=proSubtype
-        Execute Javascript    arguments[0].value='General Contractor';     ARGUMENTS    ${Pro_SubType_Option}
+        Execute Javascript    arguments[0].value='Property Manager';     ARGUMENTS    ${Pro_SubType_Option}
 
 Select Company Name From CtoConnect Page
     [Arguments]  ${Company_Name}

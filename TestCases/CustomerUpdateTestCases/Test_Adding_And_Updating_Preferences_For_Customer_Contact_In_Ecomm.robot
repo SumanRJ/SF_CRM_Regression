@@ -57,7 +57,7 @@ Verify Adding Marketing Preferences And PPR Prferences For A Pro PPR Enrolled Cu
     Validate The Customer Contact Details In CRM For The Customer Created In Ecomm And Enrolled In PPR  ${Cust_Data_Create_Dict}
     ${Customer_Number} =  Get The Customer Number Of The Customer From The Response
     Validate The Customer Contact Details In SF For The Customer Created In Ecomm And Enrolled In PPR    ${Customer_Number}  ${Cust_Data_Create_Dict}
-    Set To Dictionary  ${Cust_Data_Create_Dict}   EmailOptIn=${EmailOptIn_Updated}  PPRMarketingOptIn=${Cust_PPRMarketingOptIn_Updated}  LastUpdatedSystem=SF Outbound Service
+    Set To Dictionary  ${Cust_Data_Create_Dict}   EmailOptIn=${EmailOptIn_Updated}  PPRMarketingOptIn=${Cust_PPRMarketingOptIn_Updated}
     Add Or Update Marketing Preferences For The Contact In Ecomm    ${Cust_Data_Create_Dict}
     Sleep    15 s
     Make A Get Request To The ES CRM API To Get The Customer Contact Details    ${Customer_Number}
@@ -104,8 +104,8 @@ Verify Adding Preferences In SF And Validating The Contact In Ecomm
     EXCEPT
          Log  Click On My Account to Log into account
     FINALLY
-        RegisterCustomerPage.Click On My Account
-        RegisterCustomerPage.Click On Register
+        #RegisterCustomerPage.Click On Register
+        Log  Successfullly logged Into Account
     END
     ${Email_Optin_Ecomm} =  Get The EmailOptIn Value From Ecomm Preferences
     Verify Customer EmailMarketingOptIn Value From The Response Matches With The Value    ${Email_Optin_Ecomm}
@@ -175,6 +175,7 @@ Initialize Test Data
                              ...    LastName        ${Cust_Last_Name_Ecomm}
                              ...    Email           ${Cust_Email_Id_Ecomm}
                              ...    CustomerType    ${Cust_CustType_Ecomm}
+                             ...    ProSubType      Property Manager
                              ...    CompanyName     ${Cust_CompanyName}
                              ...    EmailOptIn      ${Cust_Marketing_Opt_In_Ecomm}
                              ...    GeneralOptIn    ${Cust_General_Opt_In}
@@ -225,6 +226,7 @@ Initialize Test Data
                              ...    LastName        ${Cust_Last_Name_Ecomm}
                              ...    Email           ${Cust_Email_Id_Ecomm}
                              ...    CustomerType    ${Cust_CustType_Ecomm}
+                             ...    ProSubType      Property Manager
                              ...    CompanyName     ${Cust_CompanyName}
                              ...    EmailOptIn      ${Cust_Marketing_Opt_In_Ecomm}
                              ...    GeneralOptIn    ${Cust_General_Opt_In}
@@ -265,6 +267,7 @@ Initialize Test Data
                              ...    LastName        ${Cust_Last_Name_Ecomm}
                              ...    Email           ${Cust_Email_Id_Ecomm}
                              ...    CustomerType    ${Cust_CustType_Ecomm}
+                             ...    ProSubType      Property Manager
                              ...    CompanyName     ${Cust_CompanyName}
                              ...    EmailOptIn      ${EmailOptIn_Updated}
                              ...    PhoneNumber     214${Cust_PhoneNumber_Ecomm}

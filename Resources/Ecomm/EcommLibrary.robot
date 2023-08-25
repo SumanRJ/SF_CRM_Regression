@@ -36,6 +36,10 @@ Register A Customer As
     RegisterCustomerPage.Enter Customer Password    ${Cust_Password_Ecomm}
     RegisterCustomerPage.Confirm Customer Password  ${Cust_Password_Ecomm}
     RegisterCustomerPage.Select Customer Type As  ${Cust_CustType_Ecomm}
+    IF    '${Cust_CustType_Ecomm}' == 'Pro'
+         RegisterCustomerPage.Select Customer Pro SubType In Account Registraion Page  ${Cust_CustProSubType_Ecomm}
+         RegisterCustomerPage.Select Customer Company Name In Account Registraion Page  ${Cust_CompanyName}
+    END
     RegisterCustomerPage.Select Email Opt In For Customer  ${Cust_Marketing_Opt_In_Ecomm}
     RegisterCustomerPage.Click Submit To Register The Customer
     Check If Customer Is On Account Overview Page
@@ -53,6 +57,10 @@ Register A Customer From Account Registration Page
     RegisterCustomerPage.Enter Customer Password    ${Cust_Create_Dict['Password']}
     RegisterCustomerPage.Confirm Customer Password  ${Cust_Create_Dict['Password']}
     RegisterCustomerPage.Select Customer Type As  ${Cust_Create_Dict['CustomerType']}
+    IF    '${Cust_Create_Dict['CustomerType']}' == 'Pro'
+         RegisterCustomerPage.Select Customer Pro SubType In Account Registraion Page  ${Cust_Create_Dict['ProSubType']}
+         RegisterCustomerPage.Select Customer Company Name In Account Registraion Page  ${Cust_Create_Dict['CompanyName']}
+    END
     RegisterCustomerPage.Select Email Opt In For Customer  ${Cust_Create_Dict['EmailOptIn']}
     RegisterCustomerPage.Click Submit To Register The Customer
     Check If Customer Is On Account Overview Page
@@ -70,6 +78,8 @@ Register A Pro Customer And Enroll In PPR From Account Registration Page
     RegisterCustomerPage.Enter Customer Password    ${Cust_Create_Dict['Password']}
     RegisterCustomerPage.Confirm Customer Password  ${Cust_Create_Dict['Password']}
     RegisterCustomerPage.Select Customer Type As  ${Cust_Create_Dict['CustomerType']}
+    RegisterCustomerPage.Select Customer Pro SubType In Account Registraion Page  ${Cust_Create_Dict['ProSubType']}
+    RegisterCustomerPage.Select Customer Company Name In Account Registraion Page  ${Cust_Create_Dict['CompanyName']}
     RegisterCustomerPage.Select Email Opt In For Customer  ${Cust_Create_Dict['EmailOptIn']}
     RegisterCustomerPage.Select Pro PPR Opt In For Customer  ${Cust_Create_Dict['ProPPROptIn']}
     RegisterCustomerPage.Click Submit To Register The Customer

@@ -13,7 +13,7 @@ Resource              ../../Resources/Salesforce/SalesforceContactAPI.robot
 Resource              ../../Resources/Salesforce/SalesforceDeleteCustomerAPI.robot
 
 Suite Setup           Initialize Suite Variables
-Suite Teardown        Cleanup Resources
+#Suite Teardown        Cleanup Resources
 
 *** Variables ***
 
@@ -122,10 +122,11 @@ Initialize Test Data Pro
     ${Cust_Name_Ecomm} =  Catenate	    SEPARATOR=${SPACE}  ${Cust_First_Name_Ecomm}  ${Cust_Last_Name_Ecomm}
     ${Cust_Password_Ecomm} =  Catenate	    SEPARATOR=  TestAutomation123!
     ${Cust_Marketing_Opt_In_Ecomm} =  convert to boolean  True
-    ${Cust_CompanyName} =  Catenate	    SEPARATOR=${SPACE}  ${Cust_Last_Name_Ecomm}   no assigned company
+    ${Cust_CompanyName} =  Set Variable  Flooring Services Inc
     ${Cust_LastSystemUpdated_Ecomm} =  Catenate	 SEPARATOR=   Website - Account Creation
     ${Cust_OriginSystem_Ecomm} =  Catenate	 SEPARATOR=   Website - Account Creation
-    ${Cust_Pro_SubType_Pro_SF_Expected} =  Set Variable    None
+    ${Cust_Pro_SubType_Pro_SF_Expected} =  Set Variable    Property Manager
+    ${Cust_CustProSubType_Ecomm} =  Set Variable  Property Manager
 
     
     
@@ -142,6 +143,7 @@ Initialize Test Data Pro
     Set Suite Variable  ${Cust_LastSystemUpdated_Ecomm}       
     Set Suite Variable  ${Cust_Pro_SubType_Pro_SF_Expected}    
     Set Suite Variable    ${Cust_PhoneNumber_Ecomm}
+    Set Suite Variable    ${Cust_CustProSubType_Ecomm}
     
 Initialize Test Data
     [Arguments]  ${Scenario}
@@ -171,6 +173,7 @@ Initialize Test Data
                              ...    LastName        ${Cust_Last_Name_Ecomm}
                              ...    Email           ${Cust_Email_Id_Ecomm}
                              ...    CustomerType    ${Cust_CustType_Ecomm}
+                             ...    ProSubType      Property Manager
                              ...    CompanyName     ${Cust_CompanyName}
                              ...    EmailOptIn      ${Cust_Marketing_Opt_In_Ecomm}
                              ...    PhoneNumber     9${Cust_PhoneNumber_Ecomm}
@@ -183,7 +186,7 @@ Initialize Test Data
                              ...    State           ${Cust_State_Ecomm}
                              ...    Zipcode         ${Cust_Zipcode_Ecomm}
                              ...    OriginSystem    Website - Account Creation
-                             ...    LastUpdatedSystem  Website - PPR Enrollment
+                             ...    LastUpdatedSystem  Salesforce
                              ...    PPRMarketingOptIn  True
                              ...    PrimaryStore    104
 

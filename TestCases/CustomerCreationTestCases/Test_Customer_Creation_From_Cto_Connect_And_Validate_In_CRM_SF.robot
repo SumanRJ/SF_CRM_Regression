@@ -135,8 +135,8 @@ Initialize Test Data Pro
     ${Cust_CompanyName} =  Set Variable   Flooring Services Inc
     ${Cust_PhoneNumber_CtoConnect} =  Generate Random String    length=10  chars=[NUMBERS]
     ${Cust_OriginSystem_CtoConnect} =  Catenate	 SEPARATOR=	  C to Connect
-    ${Cust_ProSubType} =  Set Variable  General Contractor
-    ${Cust_ProSubType_CtoConnect} =  Set Variable  General Contractor
+    ${Cust_ProSubType} =  Set Variable  Property Manager
+    ${Cust_ProSubType_CtoConnect} =  Set Variable  Property Manager
 
     set suite variable  ${Cust_First_Name_CtoConnect}
     set suite variable  ${Cust_Last_Name_CtoConnect}

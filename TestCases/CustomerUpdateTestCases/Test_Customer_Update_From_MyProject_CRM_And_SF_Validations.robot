@@ -103,8 +103,8 @@ Initialize Test Data
                              ...    LastName        ${Cust_Last_Name}
                              ...    Email           ${Cust_Email_Id}
                              ...    CustomerType    ${Cust_CustType}
-                             ...    CompanyName     ${Cust_CompanyName}
-                             ...    ProSubType      ${Cust_Pro_SubType}
+                             ...    CompanyName     Flooring Update
+                             ...    ProSubType      Remodeler
                              ...    EmailOptIn      ${Cust_Marketing_Opt_In_Updated}
                              ...    PhoneNumber     214${Cust_PhoneNumber}
                              ...    Name            ${Cust_Name}

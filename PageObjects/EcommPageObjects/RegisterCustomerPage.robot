@@ -84,6 +84,15 @@ Select Customer Type As
         Execute Javascript    arguments[0].click();     ARGUMENTS    ${Customer_Type_Pro}
     END
 
+Select Customer Pro SubType In Account Registraion Page
+    [Arguments]  ${Pro_Sub_Type}
+    ${Cust_ProSubType_Option}    Get WebElement    name=proType
+    Execute Javascript    arguments[0].value='${Pro_Sub_Type}';     ARGUMENTS    ${Cust_ProSubType_Option}
+
+Select Customer Company Name In Account Registraion Page
+    [Arguments]  ${Company_Name}
+    Input Text    name=companyName    ${Company_Name}
+    
 Select Email Opt In For Customer
     [Arguments]  ${EmailOptIn}
     #Scroll Element Into View  ${Customer_Type_Radio}
