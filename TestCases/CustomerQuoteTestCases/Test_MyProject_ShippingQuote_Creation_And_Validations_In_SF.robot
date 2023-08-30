@@ -74,7 +74,7 @@ Verify MyProject Shipping Quote Creation
     ${Project_Quote_LineItemsId} =  Get Quote LineItemsId From The Response  ${Project_QuoteLineItems_Response}
 
     #Get Quote line id From The Response of API
-    Sleep  1m
+    Sleep  120 s
     #Post query to get Quote details from SF
     ${Project_Validation_Response} =  Get The Project Details From SF By Passing The Post Query  ${Project_Query_URL}  ${Project_Id}  ${Authorization_Header_MyProject}
     Validate The Project Details In SF  ${Project_Validations_Dict}  ${Project_RoomId}  ${Project_Area_Id}
@@ -115,7 +115,7 @@ Verify MyProject Remote Buy Quote Creation
     ${Project_Quote_LineItemsId} =  Get Quote LineItemsId From The Response  ${Project_QuoteLineItems_Response}
 
     #Get Quote line id From The Response of API
-    Sleep  1m
+    Sleep  120 s
     #Post query to get Quote details from SF
     ${Project_Validation_Response} =  Get The Project Details From SF By Passing The Post Query  ${Project_Query_URL}  ${Project_Id}  ${Authorization_Header_MyProject}
     Validate The Project Details In SF  ${Project_RB_Validations_Dict}  ${Project_RoomId}  ${Project_Area_Id}

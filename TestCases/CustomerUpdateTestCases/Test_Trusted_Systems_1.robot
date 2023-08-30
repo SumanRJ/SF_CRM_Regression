@@ -391,6 +391,7 @@ Initialize Test Data
                              ...    CompanyName     ${Cust_CompanyName}
                              ...    EmailOptIn      ${Cust_Marketing_Opt_In_Ecomm}
                              ...    GeneralOptIn    ${Cust_General_Opt_In}
+                             ...    ProSubType      Property Manager
                              ...    PhoneNumber     214${Cust_PhoneNumber_Ecomm}
                              ...    Name            ${Cust_Name_Ecomm}
                              ...    ProPPROptIn     ${Cust_Pro_PPR_Opt_In_Ecomm}
@@ -467,7 +468,7 @@ Initialize Test Data
                              ...    FirstName       ${Cust_First_Name} Update
                              ...    LastName        ${Cust_Last_Name} Update
                              ...    Email           update${Cust_Email_Id}
-                             ...    CustomerType    ${Cust_CustType}
+                             ...    CustomerType    Remodeler
                              ...    CompanyName     update ${Cust_CompanyName}
                              ...    ProSubType      ${Cust_Pro_SubType}
                              ...    EmailOptIn      ${Cust_Marketing_Opt_In_Updated}
@@ -543,6 +544,7 @@ Initialize Test Data
                              ...    Email           ${Cust_Email_Id_Ecomm}
                              ...    CustomerType    ${Cust_CustType_Ecomm}
                              ...    CompanyName     ${Cust_CompanyName}
+                             ...    ProSubType      Flooring Installer
                              ...    EmailOptIn      ${Cust_Marketing_Opt_In_Ecomm}
                              ...    GeneralOptIn    ${Cust_General_Opt_In}
                              ...    PhoneNumber     214${Cust_PhoneNumber_Ecomm}
@@ -612,6 +614,7 @@ Initialize Test Data
                              ...    LastName        ${Cust_Last_Name_Ecomm}
                              ...    Email           ${Cust_Email_Id_Ecomm}
                              ...    CustomerType    ${Cust_CustType_Ecomm}
+                             ...    ProSubType      Property Manager
                              ...    CompanyName     ${Cust_CompanyName}
                              ...    EmailOptIn      ${Cust_Marketing_Opt_In_Ecomm}
                              ...    GeneralOptIn    ${Cust_General_Opt_In}
@@ -647,7 +650,7 @@ Initialize Test Data
                              ...    Zipcode         ${Cust_Zipcode_Ecomm}
                              ...    Password        ${Cust_Password_Ecomm}
                              ...    CompanyName     update ${Cust_CompanyName}
-                             ...    ProSubType      Property Manager
+                             ...    ProSubType      Remodeler
 
         Set Test Variable    ${Cust_Data_Update_Dict}
 
@@ -657,7 +660,7 @@ Initialize Test Data
                              ...    Email           ${Cust_Email_Id_Ecomm}
                              ...    CustomerType    ${Cust_CustType_Ecomm}
                              ...    CompanyName     update ${Cust_CompanyName}
-                             ...    ProSubType      Property Manager
+                             ...    ProSubType      Remodeler
                              ...    EmailOptIn      ${Cust_Marketing_Opt_In_Ecomm}
                              ...    PhoneNumber     214${Cust_PhoneNumber_Ecomm}
                              ...    PrimaryStore    104
@@ -735,6 +738,8 @@ Initialize Test Data
                              ...    CustomerType    ${Cust_CustType}
                              ...    EmailOptIn      ${Cust_Marketing_Opt_In}
                              ...    PhoneNumber     214${Cust_PhoneNumber}
+                             ...    ProSubType      Property Manager
+                             ...    CompanyName     Flooring Inc
 
         Set Test Variable    ${Cust_Data_Create_Dict}
 
@@ -806,6 +811,9 @@ Initialize Test Data
                              ...    EmailOptIn      ${Cust_Marketing_Opt_In}
                              ...    PhoneNumber     214${Cust_PhoneNumber}
                              ...    Name            ${Cust_Name}
+                             ...    ProSubType      Property Manager
+                             ...    CompanyName     Flooring Inc
+
 
         ${Cust_Address1} =  Generate Random String    length=10  chars=[NUMBERS][LETTERS]
         ${Cust_City} =  Set Variable    Dallas

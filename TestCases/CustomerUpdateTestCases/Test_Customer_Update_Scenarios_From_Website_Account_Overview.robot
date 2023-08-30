@@ -104,7 +104,7 @@ Verify Customer Updates For Homeowner Contact To Pro With Email Opt In
     Open The Staging Ecomm
     Register A Customer From Account Registration Page  ${Cust_Data_Create_Dict}
     #${Customer_Number} =  Get The Customer Number From Account Overview Page
-    Update Personal Details For The Customer On The Account Overview Page  ${Cust_Data_Update_Dict}
+    Update The Customer Personal Details On The Account Edit Page  ${Cust_Data_Update_Dict}
     Logout From Ecomm
     Sleep    15 s
     Make A Get Request To ES CRM API TO Get Contact Details By Email    ${Cust_Data_Update_Dict['Email']}
@@ -237,6 +237,8 @@ Initialize Test Data
                              ...    CustomerType    ${Cust_CustType}
                              ...    EmailOptIn      ${Cust_Marketing_Opt_In}
                              ...    PhoneNumber     214${Cust_PhoneNumber}
+                             ...    ProSubType      Property Manager
+                             ...    CompanyName     Flooring Inc
 
         Set Test Variable    ${Cust_Data_Create_Dict}
 
@@ -264,7 +266,8 @@ Initialize Test Data
                              ...    State           ${Cust_State}
                              ...    Zipcode         ${Cust_Zipcode}
                              ...    Password        ${Cust_Password}
-                             ...    CompanyName     ${Cust_CompanyName}
+                             ...    ProSubType      Property Manager
+                             ...    CompanyName     Flooring Inc
 
         Set Test Variable    ${Cust_Data_Update_Dict}
     END
@@ -286,6 +289,8 @@ Initialize Test Data
                              ...    CustomerType    ${Cust_CustType}
                              ...    EmailOptIn      ${Cust_Marketing_Opt_In}
                              ...    PhoneNumber     214${Cust_PhoneNumber}
+                             ...    ProSubType      Property Manager
+                             ...    CompanyName     Flooring Inc
 
         Set Test Variable    ${Cust_Data_Create_Dict}
 
@@ -313,7 +318,8 @@ Initialize Test Data
                              ...    State           ${Cust_State}
                              ...    Zipcode         ${Cust_Zipcode}
                              ...    Password        ${Cust_Password}
-                             ...    CompanyName     ${Cust_CompanyName}
+                             ...    ProSubType      Property Manager
+                             ...    CompanyName     Flooring Inc
 
         Set Test Variable    ${Cust_Data_Update_Dict}
     END
@@ -359,7 +365,8 @@ Initialize Test Data
                              ...    State           ${Cust_State}
                              ...    Zipcode         ${Cust_Zipcode}
                              ...    Password        ${Cust_Password}
-                             ...    CompanyName     ${Cust_Last_Name} household
+                             ...    ProSubType      Property Manager
+                             ...    CompanyName     Flooring Inc
 
         Set Test Variable    ${Cust_Data_Update_Dict}
     END

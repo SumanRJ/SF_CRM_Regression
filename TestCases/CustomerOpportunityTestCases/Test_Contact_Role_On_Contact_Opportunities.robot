@@ -49,7 +49,7 @@ Verify Contact Role On Opportunity For A New Contact Created Through IME
 
 Verify Contact Role Is Created On Contact Opportunity For A Contact Created Through Third Party API
     [Documentation]  Validate contact role on contact opportunity when contact is created from Third party API
-    [Tags]  Contact_Role_Opportunity_TPP  Regression_Update
+    [Tags]  Contact_Role_Opportunity_TPP
     Initialize Test Data  Test_Web_Guest_Checkout_HO
     Open The Staging Ecomm
     Register A Customer In Ecomm Through Catalog Request As Homeowner  ${Cust_Data_Create_Dict}

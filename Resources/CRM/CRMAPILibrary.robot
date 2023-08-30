@@ -238,7 +238,7 @@ Validate The Customer Data In CRM After The Customer Is Updated In Ecomm Account
     Verify CustomerType From The Response Matches With The Value    ${Customer_Data_Dict['CustomerType']}
     Verify Customer EmailMarketingOptIn Value From The Response Matches With The Value    ${Customer_Data_Dict['EmailOptIn']}
     Verify Customer CompanyName From Response Matches With The Value    ${Customer_Data_Dict['CompanyName']}
-    Verify Customer PrimaryStore Value From The Response Matches With The value    ${Customer_Data_Dict['HomeStore']}
+    Verify Customer Assigned Store Value From The Response Matches With The value    ${Customer_Data_Dict['HomeStore']}
     IF    '${Customer_Data_Dict['CustomerType']}' == 'Pro'
          Verify Customer ProSubType Value From The Response Matches With The Value   ${Customer_Data_Dict['ProSubType']}
     END
