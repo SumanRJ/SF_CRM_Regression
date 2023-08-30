@@ -52,6 +52,10 @@ ${Quote_Shipping_Tax_Label_Text}    css=.b-scs_sidebar-item:nth-child(4) > .b-sc
 *** Keywords ***
 Add The Item To The Cart
     Wait Until Element Is Visible    ${AddTo_Cart_Button}
+
+    ${instore_pickup_option}    Get WebElement         id:dwfrm_addToCart_deliveryOption-in-store-pickup
+    Execute Javascript    arguments[0].click();     ARGUMENTS    ${instore_pickup_option}
+
     ${AddCart_Button}    Get WebElement         ${AddTo_Cart_Button}
     Execute Javascript    arguments[0].click();     ARGUMENTS    ${AddCart_Button}
     #Click Button    ${AddTo_Cart_Button}
@@ -59,8 +63,6 @@ Add The Item To The Cart
     
 Checkout The Item And Continue As Guest
     Click Link    ${Checkout_Link}
-    Sleep    5 s
-    Capture Page Screenshot  copage.png
     Click Button  ${Continue_As_Guest_Button}
 
 Checkout The Item
