@@ -48,7 +48,7 @@ Verify Customer Update For Pro Customer With Email Optin
     [Documentation]  Login with existing customer in ecomm with type as Pro and email flag as optin.
     ...  Make sure user updated First name, last name, email address, phone number, customer type and optin flag on checkout billing page.
     ...  Validate in CRM/SF only email optin flag should update and none of the existing data should be updated.
-    [Tags]    test_pro  Regression_Customer_Update1  Regression_Update
+    [Tags]    test_pro  Regression_Customer_Update1
 
     Initialize Test Data  Scenario_2
     Open The Staging Ecomm
@@ -180,6 +180,8 @@ Initialize Test Data
                              ...    EmailOptIn      ${Cust_Marketing_Opt_In}
                              ...    PhoneNumber     628${Cust_PhoneNumber}
                              ...    Name            ${Cust_Name}
+                             ...    ProSubType      Property Manager
+                             ...    CompanyName     Flooring Inc
 
         &{Cust_Update_Body_SF} =  Create Dictionary
                                   ...  Phone    214${Cust_PhoneNumber}
@@ -229,6 +231,8 @@ Initialize Test Data
                              ...    EmailOptIn      ${Cust_Marketing_Opt_In}
                              ...    PhoneNumber     214${Cust_PhoneNumber}
                              ...    Name            ${Cust_Name}
+                             ...    ProSubType      Property Manager
+                             ...    CompanyName     Flooring Inc
 
         ${Cust_Address1} =  Generate Random String    length=10  chars=[NUMBERS][LETTERS]
         ${Cust_City} =  Set Variable    Dallas
