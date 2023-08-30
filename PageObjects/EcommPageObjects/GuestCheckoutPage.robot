@@ -59,6 +59,8 @@ Add The Item To The Cart
     
 Checkout The Item And Continue As Guest
     Click Link    ${Checkout_Link}
+    Sleep    5 s
+    Capture Page Screenshot  copage.png
     Click Button  ${Continue_As_Guest_Button}
 
 Checkout The Item
