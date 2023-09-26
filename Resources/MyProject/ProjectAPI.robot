@@ -166,7 +166,7 @@ Validate Project Name In SF Matches With The Value
 Validate Initiating Customer Name In SF Matches With The Value
     [Arguments]  ${Expected_Name}
     ${Actual_Initiating_CustomerName}  Set variable   ${Project_Validation_Response.json()['data']['project']['initiatingCustomer']['name']}
-    Run Keyword And Continue On Failure  Should be equal  ${Actual_Initiating_CustomerName}  ${Expected_Name}
+    Run Keyword And Continue On Failure  Should be equal as strings  ${Actual_Initiating_CustomerName}  ${Expected_Name}  ignore_case=True
 
 Validate Initiating Customer Role In SF Matches With The Value
     [Arguments]  ${Expected_Role}

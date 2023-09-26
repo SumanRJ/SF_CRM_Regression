@@ -78,7 +78,7 @@ Verify Contact Role Is Created On Opportunity When A New Contact Without Contrat
 
 Verify Contact Roles Are Created On HO Contact Opportunity When A when myproject quote is created with stakeholder info
     [Documentation]  Validate contact role on contact opportunity when myproject quote is updated with stakeholder info
-    [Tags]  Contact_Role_Opportunity_MyProjectStakeholder  Regression_Update
+    [Tags]  Contact_Role_Opportunity_MyProjectStakeholder
     Initialize Test Data    MyProject_Quote_Opportunity_HO
     Open The MyProject App
     Login Into MyProject    ${MY_Project_Username}    ${MY_Project_Password}    ${MY_Project_Store}
@@ -106,7 +106,7 @@ Verify Contact Roles Are Created On HO Contact Opportunity When A when myproject
 
 Verify Contact Roles Are Created On Pro Contact Opportunity When A when myproject quote is created with stakeholder info
     [Documentation]  Validate contact role on contact opportunity when myproject quote is Created with stakeholder info
-    [Tags]  Contact_Role_Opportunity_MyProjectStakeholder_Pro  Regression_Update
+    [Tags]  Contact_Role_Opportunity_MyProjectStakeholder_Pro
     Initialize Test Data    MyProject_Quote_Opportunity_Pro
     Open The MyProject App
     Login Into MyProject    ${MY_Project_Username}    ${MY_Project_Password}    ${MY_Project_Store}

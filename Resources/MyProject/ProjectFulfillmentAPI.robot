@@ -158,7 +158,7 @@ Validate Quote Fulfillment Type From SF Matches With The Value
 Validate Quote Fulfillment Name From SF Matches With The Value
     [Arguments]  ${Expected_Fulfillment_Name}
     ${Actual_Fulfillment_Name}  Set variable   ${Quote_Validation_Response.json()['data']['quote']['fulfillments'][0]['fulfillmentName']}
-    Run Keyword And Continue On Failure  Should be equal  ${Actual_Fulfillment_Name}  ${Expected_Fulfillment_Name}  ignore_case=True
+    Run Keyword And Continue On Failure  Should be equal as strings   ${Actual_Fulfillment_Name}  ${Expected_Fulfillment_Name}  ignore_case=True
 
 Validate Quote Fulfillment Store From SF Matches With The Value
     [Arguments]  ${Expected_Fulfillment_Store}
