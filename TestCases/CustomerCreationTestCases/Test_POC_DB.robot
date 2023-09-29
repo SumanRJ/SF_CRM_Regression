@@ -1,6 +1,5 @@
 *** Settings ***
 Library    DatabaseLibrary
-Library    SSHLibrary
 
 *** Variables ***
 ${IP_DATABASE}    ps-fd-email-dev-2.postgres.database.azure.com
