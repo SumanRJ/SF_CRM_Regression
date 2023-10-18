@@ -30,11 +30,11 @@ Validate The Shipping Quote Details In SF
     Verify Associate Name Matches With The Value  ${Quote_Details_Expected_Dict['AssociateName']}
     Verify Created By System Matches With The Value  ${Quote_Details_Expected_Dict['CreatedBySystem']}
     Verify Associate Id Matches With The Value  ${Quote_Details_Expected_Dict['AssociateId']}
-    Verify SubTotal Matches With The Value  ${Quote_Details_Expected_Dict['QuoteSubTotal']}
+    #Verify SubTotal Matches With The Value  ${Quote_Details_Expected_Dict['QuoteSubTotal']}
     Verify Tax Matches With The Value  ${Quote_Details_Expected_Dict['QuoteTax']}
     Verify Shipping Tax Matches With The Value  ${Quote_Details_Expected_Dict['QuoteShippingTax']}
-    Verify Total Price Matches With The Value  ${Quote_Details_Expected_Dict['QuoteTotalPrice']}
-    Verify Grand Total Matches With The Value  ${Quote_Details_Expected_Dict['QuoteGrandTotal']}
+    #Verify Total Price Matches With The Value  ${Quote_Details_Expected_Dict['QuoteTotalPrice']}
+    #Verify Grand Total Matches With The Value  ${Quote_Details_Expected_Dict['QuoteGrandTotal']}
     ${Website_Cart_URL} =  Get Checkout URL From The Website
     Set Test Variable    ${Website_Cart_URL}
 

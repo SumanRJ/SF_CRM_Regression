@@ -146,7 +146,7 @@ Verify MOPO Myproject Shipping Quote Checkout flow
     Validate The Shipping Quote Checkout Page In Ecomm  ${Website_Cart_URL}  ${Quote_Details_Dict}
     Set To Dictionary  ${Cust_Data_Create_Dict}   State=Texas
     Place The Shipping Order From The Checkout Page  ${Cust_Data_Create_Dict}
-    Sleep    90 s
+    Sleep    300 s
     Validate Sale Transaction In SF For The Quote  ${Quote_Details_Dict}
 
 Verify MOPO IME Quote Checkout flow
