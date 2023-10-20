@@ -12,12 +12,13 @@ ${Newsletter_CustType_HO_RadioButton}       //*[@id="dwfrm_newsletter_userType_H
 ${Newsletter_CustType_Pro_RadioButton}       //*[@id="dwfrm_newsletter_userType_PRO"]
 ${Newsletter_SignUp_Button}                  //*[@id="submitBtn-m"]
 ${Request_Catalog_Link}                     link:Request a Catalog
+${ContactUS_Link}                           link:Contact Us
 ${ROBOT_CI}                                 False
 
 *** Keywords ***
 Open The Ecomm App On The Chrome Browser
     IF    '${ROBOT_CI}' == 'True'
-        OPEN BROWSER  ${ECOMM_URL}  ${BROWSER}    options=add_argument("--disable-gpu"); add_argument("window-size=1920,1080"); add_argument("--no-sandbox"); add_argument('--disable-dev-shm-usage'); add_argument("--disable-popup-blocking"); add_argument("--disable-notifications"); add_argument("--disable-infobars"); add_argument("--disable-geolocation"); add_argument("--ignore-certificate-errors"); add_experimental_option('excludeSwitches', ['enable-logging'])
+        OPEN BROWSER  ${ECOMM_URL}  ${BROWSER}    options=add_argument("--headless"); add_argument("--disable-gpu"); add_argument("window-size=1920,1080"); add_argument("--no-sandbox"); add_argument('--disable-dev-shm-usage'); add_argument("--disable-popup-blocking"); add_argument("--disable-notifications"); add_argument("--disable-infobars"); add_argument("--disable-geolocation"); add_argument("--ignore-certificate-errors"); add_experimental_option('excludeSwitches', ['enable-logging'])
     ELSE
         OPEN BROWSER  ${ECOMM_URL}  ${BROWSER}    options=add_argument("--no-sandbox"); add_argument('--disable-dev-shm-usage'); add_argument("--disable-popup-blocking"); add_argument("--disable-notifications"); add_argument("--disable-infobars"); add_argument("--disable-geolocation"); add_experimental_option('excludeSwitches', ['enable-logging'])
         MAXIMIZE BROWSER WINDOW
@@ -103,4 +104,8 @@ Click On The Request Catalog Link
     #Click Link    ${Request_Catalog_Link}
     ${Catalog_Link}    Get WebElement    ${Request_Catalog_Link}
     Execute Javascript    arguments[0].click();     ARGUMENTS    ${Catalog_Link}
+
+Click On The Contact Us Form Link
+    ${ContactUs}    Get WebElement    ${ContactUS_Link}
+    Execute Javascript    arguments[0].click();     ARGUMENTS    ${ContactUs}
 

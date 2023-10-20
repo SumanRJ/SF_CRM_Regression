@@ -144,6 +144,16 @@ Validate The Customer Contact Details Updated Through Catalog Request In Ecomm I
     Verify Customer Last System Updated From Response And Verify Value Matches With    ${Customer_Data_Dict['LastUpdatedSystem']}
     Verify Customer PhoneNumber From Response Matches With  ${Customer_Data_Dict['PhoneNumber']}
 
+Validate The Customer Created From Contact Form Data In SF
+    [Arguments]  ${Customer_Number}  ${Customer_Data_Dict}
+    Get The Salesforce Authorization Token
+    Make A Get Request To The Salesforce Contact API For The Ecomm Customer And Verify The Response     ${Customer_Number}
+    Verify Customer Name From Response Matches With The Name  ${Customer_Data_Dict['FirstName']} ${Customer_Data_Dict['LastName']}
+    Verify Customer Email From Response And Verify Value Matches With    ${Customer_Data_Dict['Email']}
+    Verify Customer Origin System From Response And Verify Value Matches With      ${Customer_Data_Dict['OriginSystem']}
+    Verify Customer Marketing Email Opt In Value From Response And Verify The Value Matches With  ${Customer_Number}    ${Customer_Data_Dict['EmailOptIn']}
+    Verify Customer PhoneNumber From Response Matches With  ${Customer_Data_Dict['PhoneNumber']}
+
 Validate The Customer Contact Details Created In MyProject In Salesforce Through API's
     [Documentation]    The Customer Details Created For The Customer In MyProject Are Verified In SF For The Customer Number Passed
     [Arguments]    ${Customer_Number}

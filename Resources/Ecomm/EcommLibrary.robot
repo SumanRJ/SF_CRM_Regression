@@ -6,6 +6,7 @@ Resource        ../../PageObjects/EcommPageObjects/AccountOverviewPage.robot
 Resource        ../../PageObjects/EcommPageObjects/LoginPage.robot
 Resource        ../../PageObjects/EcommPageObjects/CatalogPage.robot
 Resource        ../../PageObjects/EcommPageObjects/GuestCheckoutPage.robot
+Resource    ../../PageObjects/EcommPageObjects/ContactUsPage.robot
 
 *** Variables ***
 ${ECOMM_URL_WITHOUT_CREDS}                      https://staging-web-flooranddecor.demandware.net/on/demandware.store/Sites-floor-decor-Site/default/Home-Show
@@ -443,3 +444,18 @@ Validate The Multi Sku Checkout Page In Ecomm
 
     ${Quote_SKUTotalPrice2_Ecomm_Checkout} =  Get The Second SKU Total Price From The Checkout Page
     Run Keyword And Continue On Failure    Should Be Equal As Numbers    ${Quote_SKUTotalPrice2_Ecomm_Checkout}   ${Quote_Details_Dict['SKUTotalPrice2']}
+
+
+Register A Customer In Ecomm Through Contact Us Form
+    [Arguments]  ${Customer_Data_Dict}
+    HomePage.Scroll To Newsletter Signup
+    HomePage.Click On The Contact Us Form Link
+    Enter Customer First Name On Contact Form  ${Customer_Data_Dict['FirstName']}
+    Enter Customer Last Name On Contact Form  ${Customer_Data_Dict['LastName']}
+    Enter Customer Email On Contact Form  ${Customer_Data_Dict['Email']}
+    Enter Customer PhoneNumber On Contact Form  ${Customer_Data_Dict['PhoneNumber']}
+    Enter Reason For Contact On Contact Form  ${Customer_Data_Dict['Reason']}
+    Enter Subject On Contact Form  ${Customer_Data_Dict['Subject']}
+    Enter Comments On Contact Form  ${Customer_Data_Dict['Comments']}
+    Click Submit Button On Contact Form
+

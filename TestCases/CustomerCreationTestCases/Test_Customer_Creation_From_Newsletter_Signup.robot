@@ -13,7 +13,7 @@ Resource              ../../Resources/Salesforce/SalesforceContactAPI.robot
 Resource              ../../Resources/Salesforce/SalesforceDeleteCustomerAPI.robot
 
 Suite Setup           Initialize Suite Variables
-Suite Teardown        Close All Browsers
+#Suite Teardown        Close All Browsers
 
 *** Variables ***
 
@@ -51,8 +51,46 @@ Verify Customer Registration As Pro In Ecomm Through Newsletter Signup
 Verify Customer Registration From Contact Us Form In Ecomm Through Newsletter Signup
     [Documentation]  Automate Customer registration flow through contact us form on website
     [Tags]  Contact_Us
-    
+    Initialize Test Data
+    Open The Staging Ecomm
+    Register A Customer In Ecomm Through Contact Us Form   ${Cust_Data_ContactForm_Dict}
+    Sleep    15 s
+    Make A Get Request To ES CRM API TO Get Contact Details By Email    ${Cust_Data_ContactForm_Dict['Email']}
+    ${Customer_Number} =  Get The Customer Number Of The Customer From The Response
+    Validate The Customer Created From Contact Form Data In CRM  ${Cust_Data_Expected_Dict}
+    Validate The Customer Created From Contact Form Data In SF   ${Customer_Number}  ${Cust_Data_Expected_Dict}
+
+
+
+
+
 *** Keywords ***
+
+Initialize Test Data
+
+    ${Timestamp} =  Evaluate    '{dt.month}{dt.day}{dt.year}{dt.hour}{dt.minute}{dt.second}'.format(dt=datetime.datetime.now())    modules=datetime
+    ${Cust_PhoneNumber_Ecomm} =  Generate Random String    length=10  chars=[NUMBERS]
+
+    &{Cust_Data_ContactForm_Dict} =  Create Dictionary
+                             ...    FirstName       testfn
+                             ...    LastName        testln
+                             ...    Email           testfnts${Timestamp}@test.com
+                             ...    Reason          General Information
+                             ...    Subject         New Customer
+                             ...    Comments         New Customer Comment
+                             ...    PhoneNumber     ${Cust_PhoneNumber_Ecomm}
+
+    &{Cust_Data_Expected_Dict} =  Create Dictionary
+                             ...    FirstName                 testfn
+                             ...    LastName                  testln
+                             ...    Email                     testfnts${Timestamp}@test.com
+                             ...    OriginSystem              Website-Contact Us Form
+                             ...    EmailOptIn                False
+                             ...    LastSystemUpdated         Website-Contact Us Form
+                             ...    PhoneNumber               ${Cust_PhoneNumber_Ecomm}
+
+    Set Test Variable    ${Cust_Data_ContactForm_Dict}
+    Set Test Variable    ${Cust_Data_Expected_Dict}
 
 Initialize Test Data Homeowner
 
