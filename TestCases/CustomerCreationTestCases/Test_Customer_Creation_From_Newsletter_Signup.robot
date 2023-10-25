@@ -48,7 +48,7 @@ Verify Customer Registration As Pro In Ecomm Through Newsletter Signup
     #Delete The Customer From Salesforce Through API    ${Customer_Number_CRM}
     #Delete The Customer From CRM Through Through API   ${Customer_Number_CRM}
 
-Verify Customer Registration From Contact Us Form In Ecomm Through Newsletter Signup
+Verify Customer Registration From Contact Us Form In Ecomm
     [Documentation]  Automate Customer registration flow through contact us form on website
     [Tags]  Contact_Us
     Initialize Test Data

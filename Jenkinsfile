@@ -43,7 +43,7 @@ pipeline {
         stage('Run Robot Tests'){
             steps{
                 container('robot-selenium-chrome-standalone'){
-                    sh "robot -d test-results -N Smoke_Test_Suite --selenium-manager true --variable Browser:headlesschrome --variable ROBOT_CI:True --include Regression_Update ${params.robotOptions} ${params.testsToRun} "
+                    sh "robot -d test-results -N Regression_Test_Suite --variable Browser:headlesschrome --variable ROBOT_CI:True --include Regression_Update ${params.robotOptions} ${params.testsToRun} "
                 }
             }
             post {
