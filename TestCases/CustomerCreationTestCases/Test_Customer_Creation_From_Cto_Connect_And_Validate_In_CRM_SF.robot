@@ -30,7 +30,7 @@ ${ECOMM_URL_WITHOUT_CREDS}                     https://staging-web-flooranddecor
 *** Test Cases ***
 Verify Customer Registration As Homeowner In Cto Connect
     [Documentation]  Register a new customer as homeowner and verify the details in CRM and Salesforce Through API's
-    [Tags]    test_homeowner  C_To_Connect  Smoke_Suite  Regression_Update
+    [Tags]    test_homeowner  C_To_Connect  Smoke_Suite  Regression_Update1
 
     Initialize Test Data Homeowner
     #Open The Staging Ecomm
@@ -52,7 +52,7 @@ Verify Customer Registration As Homeowner In Cto Connect
 
 Verify Customer Registration As Pro In Cto Connect
     [Documentation]  Register a new customer as Pro and verify the details in CRM and Salesforce Through API's
-    [Tags]    test_pro  C_To_Connect  Smoke_Suite  Regression_Update
+    [Tags]    test_pro  C_To_Connect  Smoke_Suite  Regression_Update1
     Initialize Test Data Pro
     #Register A Customer On Cto Connect As  "Pro"
     #Login Into Ecomm    ${Cust_Email_Id_CtoConnect}    ${Cust_Password_CtoConnect}
