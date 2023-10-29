@@ -13,14 +13,15 @@ Resource              ../../Resources/Salesforce/SalesforceContactAPI.robot
 Resource              ../../Resources/Salesforce/SalesforceDeleteCustomerAPI.robot
 
 Suite Setup           Initialize Suite Variables
-#Suite Teardown        Cleanup Resources
+Suite Teardown        Cleanup Resources
 
 *** Variables ***
 
-${BROWSER}                                     Chrome
+${BROWSER}                                    Chrome
 ${ECOMM_URL}                                  https://storefront:***REMOVED_ECOMM_PASSWORD***@staging-web-flooranddecor.demandware.net/s/floor-decor/account
 
 *** Test Cases ***
+
 Verify Customer Registration As Homeowner In Ecomm
     [Documentation]  Register a new customer as homeowner and verify the details in CRM and Salesforce Through API's
     [Tags]    test_homeowner  Regression_Customer_Creation  Smoke_Suite  Regression_Update
