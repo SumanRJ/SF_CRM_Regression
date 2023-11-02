@@ -57,7 +57,7 @@ Initialize Post Data For Customer Creation To Send The Post Request For The IME 
 Make The Post Request To The IME API Endpoint For Customer Creation
     [Arguments]  ${URL}     ${Json_Post_Body}
 
-    ${Authorization_Header_IME}=  Create Dictionary  Ocp-Apim-Subscription-Key  Config.azureApiKey
+    ${Authorization_Header_IME}=  Create Dictionary  Ocp-Apim-Subscription-Key  128b0255e6bc4ff494d58bf37c517ced
     ${Post_Response_IME} =  POST    url=${URL}  json=${Json_Post_Body}  headers=${Authorization_Header_IME}
     Status Should Be    201     ${Post_Response_IME}
     Set Test Variable    ${Post_Response_IME}
