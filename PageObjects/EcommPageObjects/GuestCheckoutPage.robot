@@ -174,6 +174,12 @@ Click On Place Order
     IF    ${Use_Address_Button} == 1
          Click Element    //button[contains(text(), "Use This Address")]
     END
+    ${Use_Address1_Button} =  Get Element Count    //button[contains(text(), "Use as entered")]
+    IF    ${Use_Address1_Button} == 1
+         Click Element    //button[contains(text(), "Use as entered")]
+    END
+
+
 Verify Order Is Placed Successfully
     Wait Until Page Contains Element    ${Order_Confirmation_Title}     timeout=45 seconds
 

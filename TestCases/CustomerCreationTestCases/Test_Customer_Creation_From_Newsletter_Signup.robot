@@ -13,7 +13,7 @@ Resource              ../../Resources/Salesforce/SalesforceContactAPI.robot
 Resource              ../../Resources/Salesforce/SalesforceDeleteCustomerAPI.robot
 
 Suite Setup           Initialize Suite Variables
-#Suite Teardown        Close All Browsers
+Suite Teardown        Close All Browsers
 
 *** Variables ***
 
