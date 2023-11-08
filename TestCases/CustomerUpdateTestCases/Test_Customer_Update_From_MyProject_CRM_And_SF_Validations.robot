@@ -41,9 +41,10 @@ Verify Customer Update For Homeowner Customer In MyProject
     ${Customer_Number_HO} =  Get The Customer Number Of The Customer From The Response
     Update The Customer On MyProject  ${Customer_Number_HO}  ${Cust_Data_Update_Dict}
     Validate The Customer Data In CRM After The Customer Is Updated In MyProject  ${Customer_Number_HO}  ${Cust_Data_Update_Dict}
+    Sleep    10 s
     Validate The Customer Data In SF After The Customer Is Updated In MyProject  ${Customer_Number_HO}  ${Cust_Data_Update_Dict}
-    Delete The Customer From Salesforce Through API    ${Customer_Number_HO}
-    Delete The Customer From CRM Through Through API  ${Customer_Number_HO}
+    #Delete The Customer From Salesforce Through API    ${Customer_Number_HO}
+    #Delete The Customer From CRM Through Through API  ${Customer_Number_HO}
 
 Verify Customer Update For Pro Customer In MyProject
     [Documentation]  Register a new customer as pro and verify the details in CRM and Salesforce Through API's
@@ -58,9 +59,10 @@ Verify Customer Update For Pro Customer In MyProject
     ${Customer_Number_Pro} =  Get The Customer Number Of The Customer From The Response
     Update The Customer On MyProject  ${Customer_Number_Pro}  ${Cust_Data_Update_Dict}
     Validate The Customer Data In CRM After The Customer Is Updated In MyProject  ${Customer_Number_Pro}  ${Cust_Data_Update_Dict}
+    Sleep    10 s
     Validate The Customer Data In SF After The Customer Is Updated In MyProject  ${Customer_Number_Pro}  ${Cust_Data_Update_Dict}
-    Delete The Customer From Salesforce Through API    ${Customer_Number_Pro}
-    Delete The Customer From CRM Through Through API    ${Customer_Number_Pro}
+    #Delete The Customer From Salesforce Through API    ${Customer_Number_Pro}
+    #Delete The Customer From CRM Through Through API    ${Customer_Number_Pro}
 
 *** Keywords ***
 
@@ -118,7 +120,7 @@ Initialize Test Data
         ${Cust_Email_Id} =  Catenate	    SEPARATOR=@  testfnts${Timestamp}  test.com
         ${Cust_Password} =  Catenate	    SEPARATOR=  TestAutomation123!
         ${Cust_CustType} =  Catenate	    SEPARATOR=  Homeowner
-        ${Cust_CompanyName} =  Catenate	    SEPARATOR=${SPACE}  ${Cust_Last_Name}  Household
+        ${Cust_CompanyName} =  Set Variable  Flooring Services Inc
         ${Cust_Marketing_Opt_In} =  convert to boolean  False
         ${Cust_PhoneNumber} =  Generate Random String    length=7  chars=[NUMBERS]
         ${Cust_Name} =  Catenate	    SEPARATOR=${SPACE}  ${Cust_First_Name}  ${Cust_Last_Name}
@@ -144,7 +146,7 @@ Initialize Test Data
                              ...    LastName        ${Cust_Last_Name_Updated}
                              ...    Email           ${Cust_Email_Id}
                              ...    CustomerType    ${Cust_CustType}
-                             ...    CompanyName     ${Cust_CompanyName}
+                             ...    CompanyName     ${Cust_CompanyName} Updated
                              ...    EmailOptIn      ${Cust_Marketing_Opt_In_Updated}
                              ...    PhoneNumber     972${Cust_PhoneNumber}
                              ...    Name            ${Cust_Name}

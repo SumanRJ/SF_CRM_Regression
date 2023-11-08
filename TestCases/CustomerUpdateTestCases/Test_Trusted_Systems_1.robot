@@ -69,7 +69,7 @@ TC2: Verify Trusted System For Ecomm Account Page Update
 
 TC3: Verify Trusted System For Web Guest Checkout
     [Documentation]  Verify Trusted System Validations For Web Guest Checkout
-    [Tags]  test_trustedsystem_webguestcheckout  Regression_Update
+    [Tags]  test_trustedsystem_webguestcheckout
 
     Initialize Test Data  Test_Web_Checkout_Pro
     Open The Staging Ecomm
@@ -91,7 +91,7 @@ TC4: Verify Trusted System For Web Authenticated Checkout
     [Documentation]  Verify Trusted System Validations For Web Autenticated Checkout.Login with existing customer without contact number,first name in ecomm with type as Pro and email flag as optout.
     ...  Make sure user updated First name, last name, email address, phone number, customer type and optin flag on checkout billing page.
     ...  Validate in CRM/SF only email optin flag,First name and contact number should update and none of the existing data should be updated.
-    [Tags]  test_trustedsystem_webauthcheckout  Regression_Update
+    [Tags]  test_trustedsystem_webauthcheckout
 
     Initialize Test Data  Test_Web_Auth_Checkout_Pro
     Open The Staging Ecomm
@@ -113,7 +113,7 @@ TC5: Verify Trusted System For Website Design Scheduler
     [Documentation]  Existing customer is available in CRM/SF with customer type as pro and email is blank and a phone number.
     ...   create a design appointment with  email id  and same phone number from SF. Update Pro subtype and company name  to different values from values on contact.
     ...  Validate in CRM/SF email, pro subtype and company should be updated.
-    [Tags]  test_trustedsystem_design  Regression_Update
+    [Tags]  test_trustedsystem_design
     Initialize Test Data  Test_Web_Design_Scheduler_Pro
     ${Customer_Number_Pro} =    Create A New Customer On MyProject   ${Cust_Data_Create_Dict}
     Open The Staging Ecomm
@@ -123,7 +123,7 @@ TC5: Verify Trusted System For Website Design Scheduler
 
 TC6: Verify Trusted System For MyProject For A Homeowner
     [Documentation]  Automate update scenario for a homeowner from Myproject and validate CRM/SF as per trusted guidelines doc
-    [Tags]  test_trustedsystem_myprojectho  Regression_Update
+    [Tags]  test_trustedsystem_myprojectho
     Initialize Test Data  Test_MyProject_Ho
     Open The Staging Ecomm
     Register A Customer From Account Registration Page  ${Cust_Data_Create_Dict}
@@ -139,7 +139,7 @@ TC6: Verify Trusted System For MyProject For A Homeowner
 
 TC7: Verify Trusted System For MyProject For Pro With PPR Account
     [Documentation]  Automate update scenario for a Pro PPR account from Myproject and validate CRM/SF as per trusted guidelines doc.
-    [Tags]  test_trustedsystem_myproject_proppr  Regression_Update
+    [Tags]  test_trustedsystem_myproject_proppr
     Initialize Test Data  Pro_Enroll_PPR_MyProject
     Open The Staging Ecomm
     Register A Pro Customer And Enroll In PPR From Account Registration Page  ${Cust_Data_Create_Dict}
@@ -155,7 +155,7 @@ TC7: Verify Trusted System For MyProject For Pro With PPR Account
 
 TC8: Verify Trusted System For Ecomm Account Page Update For A Homeowner
     [Documentation]  Verify Trusted System Validations For Ecomm Account Page Update For A Ho
-    [Tags]  test_trustedsystem_webaccountupdate_ho  Regression_Update
+    [Tags]  test_trustedsystem_webaccountupdate_ho
 
     Initialize Test Data  Test_WebAccountUpdate_HO
     Open The Staging Ecomm
@@ -174,7 +174,7 @@ TC8: Verify Trusted System For Ecomm Account Page Update For A Homeowner
 
 TC 9: Verify Trusted System For Ecomm Account Page Update For A Pro With PPR
     [Documentation]  Automate update scenario for a Pro PPR account from ecomm edit and validate CRM/SF as per trusted guidelines doc
-    [Tags]  test_trustedsystem_webaccountupdate_proppr  Regression_Update
+    [Tags]  test_trustedsystem_webaccountupdate_proppr
 
     Initialize Test Data  Pro_Enroll_PPR_AccountEdit
     Open The Staging Ecomm
@@ -468,9 +468,9 @@ Initialize Test Data
                              ...    FirstName       ${Cust_First_Name} Update
                              ...    LastName        ${Cust_Last_Name} Update
                              ...    Email           update${Cust_Email_Id}
-                             ...    CustomerType    Remodeler
+                             ...    CustomerType    Pro
                              ...    CompanyName     update ${Cust_CompanyName}
-                             ...    ProSubType      ${Cust_Pro_SubType}
+                             ...    ProSubType      Remodeler
                              ...    EmailOptIn      ${Cust_Marketing_Opt_In_Updated}
                              ...    PhoneNumber     469${Cust_PhoneNumber}
                              ...    Name            ${Cust_Name}

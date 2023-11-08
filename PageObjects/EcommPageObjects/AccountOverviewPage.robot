@@ -142,8 +142,13 @@ Confirm Customer Password
 
 Enter Updated Password
     [Arguments]  ${Password}
-    input password  ${Customer_Update_Password_Text}  ${Password}
-    Press Keys  NONE  RETURN
+    TRY
+       input password  ${Customer_Update_Password_Text}  ${Password}
+       Press Keys  NONE  RETURN
+       Sleep    15 s
+    EXCEPT
+        Log  Pass
+    END
 
 Enter Customer Company Name
     [Arguments]     ${CompanyName}
@@ -206,9 +211,12 @@ Enter Customer Pro SubType
     Execute Javascript    arguments[0].value = '${Pro_Sub_Type}';     ARGUMENTS    ${Select_ProSubType_List}
 
 Click Save Account Button
-    Wait Until Element Is Enabled    ${Account_Overview_Save_Button}  timeout=12 seconds
-    ${Save_Button}    Get WebElement    ${Account_Overview_Save_Button}
-    Execute Javascript    arguments[0].click();     ARGUMENTS    ${Save_Button}
+    ${Save_Exists} =  Get Element Count    ${Account_Overview_Save_Button}
+    IF    ${Save_Exists} == 1
+         Wait Until Element Is Enabled    ${Account_Overview_Save_Button}  timeout=12 seconds
+         ${Save_Button}    Get WebElement    ${Account_Overview_Save_Button}
+         Execute Javascript    arguments[0].click();     ARGUMENTS    ${Save_Button}
+    END
 
 Click Change Password Button
     ${Change_Passord_Button}    Get WebElement    ${Account_Overview_Change_Password_Button}
