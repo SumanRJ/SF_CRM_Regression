@@ -43,7 +43,7 @@ pipeline {
         stage('Run Robot Tests'){
             steps{
                 container('robot-selenium-chrome-standalone'){
-                    sh "robot -d test-results -N Regression_Test_Suite --variable ECOMM_URL:https://ecommdev.flooranddecor.com/ --variable ECOMM_URL_WITHOUT_CREDS:https://ecommdev.flooranddecor.com/ --variable ROBOT_CI:True --include Regression_Update ${params.robotOptions} ${params.testsToRun} "
+                    sh "robot -d test-results -N Regression_Test_Suite --variable ECOMM_URL:https://ecommdev.flooranddecor.com/ --variable ECOMM_URL_WITHOUT_CREDS:https://ecommdev.flooranddecor.com/ --variable ROBOT_CI:True --include Regression_Ecomm ${params.robotOptions} ${params.testsToRun} "
                 }
             }
             post {

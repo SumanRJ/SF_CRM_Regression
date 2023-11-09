@@ -20,7 +20,7 @@ ${ECOMM_URL}                                   https://storefront:***REMOVED_ECO
 
 Verify Customer Registration As Homeowner In Ecomm Through Catalog Request
     [Documentation]  Register A New Customer As Homeowner In Ecomm Through Catalog Request And Verify The Details In CRM And Salesforce Through API's
-    [Tags]    test_homeowner  Regression_Customer_Creation  test_samplerun  Smoke_Suite  Regression_Update
+    [Tags]    test_homeowner  Regression_Ecomm  test_samplerun  Smoke_Suite  Regression_Update
 
     Initialize Test Data Homeowner
     Open The Staging Ecomm
