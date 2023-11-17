@@ -45,10 +45,6 @@ pipeline {
                 container('robot-selenium-chrome-standalone'){
                     sh "robot -d test-results -N Regression_Test_Suite --variable ROBOT_CI:True --include Regression_Update ${params.robotOptions} ${params.testsToRun} "
                 }
-            steps{
-                container('robot-selenium-chrome-standalone'){
-                    sh "robot ${params.robotOptions} -d test-results ${params.testsToRun} "
-                }
             }
             post {
                 always {
