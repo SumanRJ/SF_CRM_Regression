@@ -14,9 +14,11 @@ spec:
       imagePullPolicy: IfNotPresent
       name: robot-selenium-chrome-standalone
       resources:
-        limits: {}
+        limits:
+          memory: 2560Mi
+          cpu: 2000m
         requests:
-          memory: 4096Mi
+          memory: 2560Mi
           cpu: 2000m
       securityContext:
         privileged: false
