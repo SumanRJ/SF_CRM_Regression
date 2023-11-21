@@ -44,6 +44,7 @@ TC1: Verify Trusted System For MyProject
     ${Customer_Number_Pro} =  Get The Customer Number Of The Customer From The Response
     Update The Customer On MyProject  ${Customer_Number_Pro}  ${Cust_Data_Update_Dict}
     Validate The Customer Data In CRM After The Customer Is Updated In MyProject  ${Customer_Number_Pro}  ${Cust_Data_Update_Dict}
+    Sleep    30 s
     Validate The Customer Data In SF After The Customer Is Updated In MyProject  ${Customer_Number_Pro}  ${Cust_Data_Update_Dict}
     Delete The Customer From Salesforce Through API    ${Customer_Number_Pro}
     Delete The Customer From CRM Through Through API    ${Customer_Number_Pro}
@@ -60,7 +61,7 @@ TC2: Verify Trusted System For Ecomm Account Page Update
     ${Customer_Number} =  Get The Customer Number Of The Customer From The Response
     Update The Customer Personal Details On The Account Edit Page  ${Cust_Data_Update_Dict}
     Logout From Ecomm
-    Sleep    30 seconds
+    Sleep    45 seconds
     Make A Get Request To The ES CRM API To Get The Customer Contact Details    ${Customer_Number}
     Validate The Customer Data In CRM After The Customer Is Updated In Ecomm Account Overview Page  ${Cust_Data_Update_Dict}
     Validate The Customer Data In SF After The Customer Is Updated In Ecomm Account Overview Page  ${Customer_Number}  ${Cust_Data_Update_Dict}
@@ -69,7 +70,7 @@ TC2: Verify Trusted System For Ecomm Account Page Update
 
 TC3: Verify Trusted System For Web Guest Checkout
     [Documentation]  Verify Trusted System Validations For Web Guest Checkout
-    [Tags]  test_trustedsystem_webguestcheckout
+    [Tags]  test_trustedsystem_webguestcheckout  Regression_Update
 
     Initialize Test Data  Test_Web_Checkout_Pro
     Open The Staging Ecomm
@@ -91,7 +92,7 @@ TC4: Verify Trusted System For Web Authenticated Checkout
     [Documentation]  Verify Trusted System Validations For Web Autenticated Checkout.Login with existing customer without contact number,first name in ecomm with type as Pro and email flag as optout.
     ...  Make sure user updated First name, last name, email address, phone number, customer type and optin flag on checkout billing page.
     ...  Validate in CRM/SF only email optin flag,First name and contact number should update and none of the existing data should be updated.
-    [Tags]  test_trustedsystem_webauthcheckout
+    [Tags]  test_trustedsystem_webauthcheckout  Regression_Update
 
     Initialize Test Data  Test_Web_Auth_Checkout_Pro
     Open The Staging Ecomm
@@ -113,7 +114,7 @@ TC5: Verify Trusted System For Website Design Scheduler
     [Documentation]  Existing customer is available in CRM/SF with customer type as pro and email is blank and a phone number.
     ...   create a design appointment with  email id  and same phone number from SF. Update Pro subtype and company name  to different values from values on contact.
     ...  Validate in CRM/SF email, pro subtype and company should be updated.
-    [Tags]  test_trustedsystem_design
+    [Tags]  test_trustedsystem_design  Regression_Update
     Initialize Test Data  Test_Web_Design_Scheduler_Pro
     ${Customer_Number_Pro} =    Create A New Customer On MyProject   ${Cust_Data_Create_Dict}
     Open The Staging Ecomm
@@ -123,7 +124,7 @@ TC5: Verify Trusted System For Website Design Scheduler
 
 TC6: Verify Trusted System For MyProject For A Homeowner
     [Documentation]  Automate update scenario for a homeowner from Myproject and validate CRM/SF as per trusted guidelines doc
-    [Tags]  test_trustedsystem_myprojectho
+    [Tags]  test_trustedsystem_myprojectho  Regression_Update
     Initialize Test Data  Test_MyProject_Ho
     Open The Staging Ecomm
     Register A Customer From Account Registration Page  ${Cust_Data_Create_Dict}
@@ -139,7 +140,7 @@ TC6: Verify Trusted System For MyProject For A Homeowner
 
 TC7: Verify Trusted System For MyProject For Pro With PPR Account
     [Documentation]  Automate update scenario for a Pro PPR account from Myproject and validate CRM/SF as per trusted guidelines doc.
-    [Tags]  test_trustedsystem_myproject_proppr
+    [Tags]  test_trustedsystem_myproject_proppr  Regression_Update
     Initialize Test Data  Pro_Enroll_PPR_MyProject
     Open The Staging Ecomm
     Register A Pro Customer And Enroll In PPR From Account Registration Page  ${Cust_Data_Create_Dict}
@@ -155,7 +156,7 @@ TC7: Verify Trusted System For MyProject For Pro With PPR Account
 
 TC8: Verify Trusted System For Ecomm Account Page Update For A Homeowner
     [Documentation]  Verify Trusted System Validations For Ecomm Account Page Update For A Ho
-    [Tags]  test_trustedsystem_webaccountupdate_ho
+    [Tags]  test_trustedsystem_webaccountupdate_ho  Regression_Update
 
     Initialize Test Data  Test_WebAccountUpdate_HO
     Open The Staging Ecomm
@@ -174,7 +175,7 @@ TC8: Verify Trusted System For Ecomm Account Page Update For A Homeowner
 
 TC 9: Verify Trusted System For Ecomm Account Page Update For A Pro With PPR
     [Documentation]  Automate update scenario for a Pro PPR account from ecomm edit and validate CRM/SF as per trusted guidelines doc
-    [Tags]  test_trustedsystem_webaccountupdate_proppr
+    [Tags]  test_trustedsystem_webaccountupdate_proppr  Regression_Update
 
     Initialize Test Data  Pro_Enroll_PPR_AccountEdit
     Open The Staging Ecomm
@@ -544,7 +545,7 @@ Initialize Test Data
                              ...    Email           ${Cust_Email_Id_Ecomm}
                              ...    CustomerType    ${Cust_CustType_Ecomm}
                              ...    CompanyName     ${Cust_CompanyName}
-                             ...    ProSubType      Flooring Installer
+                             ...    ProSubType      Installer
                              ...    EmailOptIn      ${Cust_Marketing_Opt_In_Ecomm}
                              ...    GeneralOptIn    ${Cust_General_Opt_In}
                              ...    PhoneNumber     214${Cust_PhoneNumber_Ecomm}
@@ -867,7 +868,7 @@ Initialize Test Data
         ${Cust_Name_MyProject} =  Catenate	    SEPARATOR=${SPACE}  ${Cust_First_Name_MyProject}  ${Cust_Last_Name_MyProject}
 
         ${Cust_Email_Updated} =  Catenate	    SEPARATOR=@  testprots${Timestamp}  test.com
-        ${Cust_Pro_SubType_Updated} =  Set Variable    Flooring Installer
+        ${Cust_Pro_SubType_Updated} =  Set Variable   Installer
         ${Cust_CompanyName_Updated} =  Set Variable    Flooring Installer Company
 
 

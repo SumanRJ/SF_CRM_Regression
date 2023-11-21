@@ -94,18 +94,19 @@ Select Customer Type As Pro
     Execute Javascript    arguments[0].click();     ARGUMENTS    ${Pro_RadioBtn}
 
 Select ProSubType And Enter The Company Name
-    [Arguments]  ${ProSubType}  ${CompanyName}
+    [Arguments]  ${Pro_Sub_Type_MenuOption}  ${CompanyName}
     #Select From List By Value    id:ds-select-pro-subtype    ${ProSubType}
     Sleep    5 s
-    ${Pro_SubType}    Get WebElement    //span[contains(text(),'Select a Pro Subtype')]
-    Execute Javascript    arguments[0].click();     ARGUMENTS    ${Pro_SubType}
+    ${Pro_SubType_Select_Option}    Get WebElement    //span[contains(text(),'Select a Pro Subtype')]
+    Execute Javascript    arguments[0].click();     ARGUMENTS    ${Pro_SubType_Select_Option}
 
     #Click Element  //span[contains(text(),'Select a Pro Subtype')]
-    Sleep    3 seconds
+    Sleep    5 seconds
     #Select From List By Index    id:time-select    1
 
-    ${Pro_SubType_Option}    Get WebElement    //div[contains(text(),'Property Manager')]
-    Execute Javascript    arguments[0].click();     ARGUMENTS    ${Pro_SubType_Option}
+    Log  ${Pro_Sub_Type_MenuOption}
+    ${Pro_SubType_Option1}    Get WebElement    //div[contains(text(),'${Pro_Sub_Type_MenuOption}')]
+    Execute Javascript    arguments[0].click();     ARGUMENTS    ${Pro_SubType_Option1}
 
     Input Text    name:request.custCompanyName    ${CompanyName}
     capture page screenshot  Ecomm_DesignServices_CustomerDetails1.png
@@ -185,7 +186,21 @@ Select Available Time From Calendar
          Click Element    //div[contains(text(),'8:30am-9:30am')]
          Return From Keyword
     END
-
+    ${Option4_Count} =  Get Element Count    //div[contains(text(),'9am-10am')]
+    IF    ${Option4_Count} == 1
+         Click Element    //div[contains(text(),'9am-10am')]
+         Return From Keyword
+    END
+    ${Option4_Count} =  Get Element Count    //div[contains(text(),'9:15am-10:15am')]
+    IF    ${Option4_Count} == 1
+         Click Element    //div[contains(text(),'9:15am-10:15am')]
+         Return From Keyword
+    END
+    ${Option4_Count} =  Get Element Count    //div[contains(text(),'9:30am-10:30am')]
+    IF    ${Option4_Count} == 1
+         Click Element    //div[contains(text(),'9:30am-10:30am')]
+         Return From Keyword
+    END
     #Get
     #${Select_Time}    Get WebElement         id:time-select
     #Execute Javascript    arguments[0].index = 1;     ARGUMENTS    ${Select_Time}

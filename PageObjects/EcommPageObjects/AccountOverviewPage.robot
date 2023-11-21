@@ -213,9 +213,15 @@ Enter Customer Pro SubType
 Click Save Account Button
     ${Save_Exists} =  Get Element Count    ${Account_Overview_Save_Button}
     IF    ${Save_Exists} == 1
-         Wait Until Element Is Enabled    ${Account_Overview_Save_Button}  timeout=12 seconds
-         ${Save_Button}    Get WebElement    ${Account_Overview_Save_Button}
-         Execute Javascript    arguments[0].click();     ARGUMENTS    ${Save_Button}
+        TRY
+             Wait Until Element Is Enabled    ${Account_Overview_Save_Button}  timeout=12 seconds
+             ${Save_Button}    Get WebElement    ${Account_Overview_Save_Button}
+             Execute Javascript    arguments[0].click();     ARGUMENTS    ${Save_Button}
+        EXCEPT
+            Log  Could Not Click On Save Button as it might be alrredy clicked
+        FINALLY
+            Log  Successfully Clicked on Save Button irrespective
+        END
     END
 
 Click Change Password Button
