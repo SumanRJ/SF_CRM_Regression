@@ -341,7 +341,7 @@ Initialize Test Data
                                   ...  lastName          ${Cust_Last_Name} Update
                                   ...  Customer_Type__c  Pro
                                   ...  Email             update${Cust_Email_Id}
-                                  ...  Type_of_Pro__c    Flooring Installer
+                                  ...  Type_of_Pro__c    Installer
                                   ...  Company_Name_Migration__c   Updated ${Cust_CompanyName}
 
         Set Test Variable    ${Cust_Update_Body_SF}
@@ -358,7 +358,7 @@ Initialize Test Data
                              ...    Email           update${Cust_Email_Id}
                              ...    CustomerType    Pro
                              ...    CompanyName     updated ${Cust_CompanyName}
-                             ...    ProSubType      Flooring Installer
+                             ...    ProSubType      Installer
                              ...    EmailOptIn      ${Cust_Marketing_Opt_In_Updated}
                              ...    PhoneNumber     628${Cust_PhoneNumber}
 
@@ -417,7 +417,7 @@ Initialize Test Data
                                   ...  lastName          ${Cust_Last_Name_Ecomm} Update
                                   ...  Customer_Type__c  Pro
                                   ...  Email             update${Cust_Email_Id_Ecomm}
-                                  ...  Type_of_Pro__c    Flooring Installer
+                                  ...  Type_of_Pro__c    Installer
                                   ...  Company_Name_Migration__c   Updated ${Cust_CompanyName}
 
         Set Test Variable    ${Cust_Update_Body_SF}
@@ -432,7 +432,7 @@ Initialize Test Data
                              ...    Email           update${Cust_Email_Id_Ecomm}
                              ...    CustomerType    Pro
                              ...    CompanyName     updated ${Cust_CompanyName}
-                             ...    ProSubType      Flooring Installer
+                             ...    ProSubType      Installer
                              ...    EmailOptIn      ${Cust_Marketing_Opt_In_Updated}
                              ...    PhoneNumber     628${Cust_PhoneNumber_Ecomm}
 

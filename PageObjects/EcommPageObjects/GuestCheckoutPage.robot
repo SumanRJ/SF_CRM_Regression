@@ -55,10 +55,11 @@ Add The Item To The Cart
 
     ${instore_pickup_option}    Get WebElement         id:dwfrm_addToCart_deliveryOption-in-store-pickup
     Execute Javascript    arguments[0].click();     ARGUMENTS    ${instore_pickup_option}
-
+    Sleep    3 s
     ${AddCart_Button}    Get WebElement         ${AddTo_Cart_Button}
     Execute Javascript    arguments[0].click();     ARGUMENTS    ${AddCart_Button}
     #Click Button    ${AddTo_Cart_Button}
+    Sleep     3 s
     Click Link      ${View_Cart_Link}
     
 Checkout The Item And Continue As Guest
