@@ -76,7 +76,7 @@ Click Next To Confirm Shipping Details And Enter Customer Billing Details
     Sleep    3 s
     Click Element    (//span[contains(text(),'next: billing')])[1]
     Sleep    3 s
-    ${Use_Address_Button} =  Get Element Count    //button[contains(text(), "Use This Address")]
+    ${Use_Address_Button} =  SeleniumLibrary.Get Element Count    //button[contains(text(), "Use This Address")]
     IF    ${Use_Address_Button} == 1
          Click Element    //button[contains(text(), "Use This Address")]
     END
@@ -171,11 +171,11 @@ Click On Place Order
     ${Place_Order}    Get WebElement    ${Place_Order_Button}
     Execute Javascript    arguments[0].click();     ARGUMENTS    ${Place_Order}
     Sleep    3 s
-    ${Use_Address_Button} =  Get Element Count    //button[contains(text(), "Use This Address")]
+    ${Use_Address_Button} =  SeleniumLibrary.Get Element Count    //button[contains(text(), "Use This Address")]
     IF    ${Use_Address_Button} == 1
          Click Element    //button[contains(text(), "Use This Address")]
     END
-    ${Use_Address1_Button} =  Get Element Count    //button[contains(text(), "Use as entered")]
+    ${Use_Address1_Button} =  SeleniumLibrary.Get Element Count    //button[contains(text(), "Use as entered")]
     IF    ${Use_Address1_Button} == 1
          Click Element    //button[contains(text(), "Use as entered")]
     END

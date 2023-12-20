@@ -70,7 +70,7 @@ Uncheck Email OptIn For The Customer
 Click Request Catalog Button
     ${Request_Catalog}    Get WebElement    ${Request_Catalog_Button}
     Execute Javascript    arguments[0].click();     ARGUMENTS    ${Request_Catalog}
-    ${Address_Confirm_Popup}=  Get Element Count   ${Invalid_Address_Button}
+    ${Address_Confirm_Popup}=  SeleniumLibrary.Get Element Count   ${Invalid_Address_Button}
 
     IF    ${Address_Confirm_Popup} > 0
             Select Radio Button    group_name=badRadio    value=false

@@ -166,37 +166,37 @@ Select Available Time From Calendar
     Click Element  //span[contains(text(),'Select your option')]
     Sleep    3 seconds
     #Select From List By Index    id:time-select    1
-    ${Option1_Count} =  Get Element Count    //div[contains(text(),'7:00am-8:00am')]
+    ${Option1_Count} =  SeleniumLibrary.Get Element Count    //div[contains(text(),'7:00am-8:00am')]
     IF    ${Option1_Count} == 1
          Click Element    //div[contains(text(),'7:00am-8:00am')]
          Return From Keyword
     END
-    ${Option2_Count} =  Get Element Count    //div[contains(text(),'8:00am-9:00am')]
+    ${Option2_Count} =  SeleniumLibrary.Get Element Count    //div[contains(text(),'8:00am-9:00am')]
     IF    ${Option2_Count} == 1
          Click Element    //div[contains(text(),'8:00am-9:00am')]
          Return From Keyword
     END
-    ${Option3_Count} =  Get Element Count    //div[contains(text(),'8:15am-9:15am')]
+    ${Option3_Count} =  SeleniumLibrary.Get Element Count    //div[contains(text(),'8:15am-9:15am')]
     IF    ${Option3_Count} == 1
          Click Element    //div[contains(text(),'8:15am-9:15am')]
          Return From Keyword
     END
-    ${Option4_Count} =  Get Element Count    //div[contains(text(),'8:30am-9:30am')]
+    ${Option4_Count} =  SeleniumLibrary.Get Element Count    //div[contains(text(),'8:30am-9:30am')]
     IF    ${Option4_Count} == 1
          Click Element    //div[contains(text(),'8:30am-9:30am')]
          Return From Keyword
     END
-    ${Option4_Count} =  Get Element Count    //div[contains(text(),'9am-10am')]
+    ${Option4_Count} =  SeleniumLibrary.Get Element Count    //div[contains(text(),'9am-10am')]
     IF    ${Option4_Count} == 1
          Click Element    //div[contains(text(),'9am-10am')]
          Return From Keyword
     END
-    ${Option4_Count} =  Get Element Count    //div[contains(text(),'9:15am-10:15am')]
+    ${Option4_Count} =  SeleniumLibrary.Get Element Count    //div[contains(text(),'9:15am-10:15am')]
     IF    ${Option4_Count} == 1
          Click Element    //div[contains(text(),'9:15am-10:15am')]
          Return From Keyword
     END
-    ${Option4_Count} =  Get Element Count    //div[contains(text(),'9:30am-10:30am')]
+    ${Option4_Count} =  SeleniumLibrary.Get Element Count    //div[contains(text(),'9:30am-10:30am')]
     IF    ${Option4_Count} == 1
          Click Element    //div[contains(text(),'9:30am-10:30am')]
          Return From Keyword

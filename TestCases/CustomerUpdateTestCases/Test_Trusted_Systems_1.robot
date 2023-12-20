@@ -175,7 +175,7 @@ TC8: Verify Trusted System For Ecomm Account Page Update For A Homeowner
 
 TC 9: Verify Trusted System For Ecomm Account Page Update For A Pro With PPR
     [Documentation]  Automate update scenario for a Pro PPR account from ecomm edit and validate CRM/SF as per trusted guidelines doc
-    [Tags]  test_trustedsystem_webaccountupdate_proppr  Regression_Update
+    [Tags]  test_trustedsystem_webaccountupdate_proppr
 
     Initialize Test Data  Pro_Enroll_PPR_AccountEdit
     Open The Staging Ecomm
