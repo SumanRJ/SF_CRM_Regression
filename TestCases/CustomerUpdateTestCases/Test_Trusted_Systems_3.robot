@@ -125,16 +125,40 @@ TC6: Verify Trusted System For TPP API For A Contact With Email And Phone Number
     Validate The Contact Updated Through Third Party Pickup In CRM  ${Cust_Data_Expected_Dict}
     Validate The Contact Updated Through Third Party Pickup In SF  ${Customer_Number}  ${Cust_Data_Expected_Dict}
 
-TC7: Verify Trusted System For Newsletter Signup For HO Contact For A Contact With Blank Email
-    [Documentation]   Create a Homeowner account without email id and with phone number through myproject,
-    ...  then using Newsletter form add email id for that phone number.Should update email address on existing contact in CRM/SF.
-    ...  Validate First name, last name, email id, phone number, origin system and last updated system fields.
-    [Tags]  test_trusted_newssignup_blankemail
-    Initialize Test Data  Test_NewsSignup_Blank_Email
-    ${Customer_Number} =    Create A New Customer On MyProject   ${Cust_Data_Create_Dict}
+TC7: Verify Trusted System For Newsletter Signup - Scenario 1
+    [Documentation]   Create a Pro account with Phone number and address data and with email id and optin as false through
+    ...  myproject then using News letter signup form, update first name for that email id.Should update first name on existing
+    ...  contact in CRM/SF.Validate First name, last name, email id, phone number, optin (should be false )origin system and last updated system fields.
+    [Tags]  test_trusted_newssignup
+
+    Initialize Test Data  Test_NewsSignup_1
+    ${Customer_Number} =    Create A New Customer On MyProject With Address Data  ${Cust_Data_Create_Dict}
     Open The Staging Ecomm
     Register A Customer In Ecomm Through Newsletter Signup    ${Cust_Data_NewsSignUp_Dict}
+    Sleep    15 s
+    Make A Get Request To The ES CRM API To Get The Customer Contact Details    ${Customer_Number}
+    Validate The Existing Contact Updated In Newsletter Signup In ES CRM   ${Customer_Data_Expected_Dict}
+    Validate The Existing Contact Updated In Newsletter Signup In SF   ${Customer_Number}  ${Customer_Data_Expected_Dict}
 
+TC8: Verify Trusted System For Newsletter Signup - Scenario 2
+    [Documentation]   Create a contact with email id and phone number.Update first name, last name, email id  fields on
+    ...  existing contact number and validate information should not  be updated in CRM/SF.
+    ...  Validate First name, last name, email id, phone number,email optin, origin system and last updated system fields.
+    [Tags]  test_trusted_newssignup_2
+
+    Initialize Test Data  Test_NewsSignup_2
+    Create A Contact In Salesforce  ${Cust_Create_Salesforce_Dict}
+    Sleep    15 s
+
+    Make A Get Request To ES CRM API TO Get Contact Details By Email    ${Cust_Create_Salesforce_Dict['Email']}
+    ${Customer_Number} =  Get The Customer Number Of The Customer From The Response
+
+    Open The Staging Ecomm
+    Register A Customer In Ecomm Through Newsletter Signup    ${Cust_Data_NewsSignUp_Dict}
+    Sleep  10 s
+    Make A Get Request To The ES CRM API To Get The Customer Contact Details    ${Customer_Number}
+    Validate The Existing Contact Updated In Newsletter Signup In ES CRM   ${Customer_Data_Expected_Dict}
+    Validate The Existing Contact Updated In Newsletter Signup In SF   ${Customer_Number}  ${Customer_Data_Expected_Dict}
 
 
 *** Keywords ***
@@ -460,12 +484,12 @@ Initialize Test Data
         Set Test Variable    ${Cust_Data_Expected_Dict}
     END
 
-    IF  '${Scenario}' == 'Test_NewsSignup_Blank_Email'
+    IF  '${Scenario}' == 'Test_NewsSignup_1'
 
         ${Cust_First_Name_MyProject} =  Catenate	SEPARATOR=	testFN
         ${Cust_Last_Name_MyProject} =  Catenate	SEPARATOR=  testLN
-        ${Cust_Email_Id_MyProject} =  Set Variable  ${EMPTY}
-        ${Cust_CustType_MyProject} =  Catenate	    SEPARATOR=  Homeowner
+        ${Cust_Email_Id_MyProject} =  Catenate	    SEPARATOR=@  testfnts${Timestamp}  test.com
+        ${Cust_CustType_MyProject} =  Catenate	    SEPARATOR=  Pro
         ${Cust_CompanyName_MyProject} =  Set Variable  Flooring Services Company
         ${Cust_Marketing_Opt_In_MyProject} =  convert to boolean  False
         ${Cust_PhoneNumber_MyProject} =  Generate Random String    length=10  chars=[NUMBERS]
@@ -476,35 +500,75 @@ Initialize Test Data
                              ...    LastName        ${Cust_Last_Name_MyProject}
                              ...    Email           ${Cust_Email_Id_MyProject}
                              ...    CustomerType    ${Cust_CustType_MyProject}
+                             ...    ProSubType      Remodeler
                              ...    CompanyName     ${Cust_CompanyName_MyProject}
                              ...    EmailOptIn      ${Cust_Marketing_Opt_In_MyProject}
                              ...    PhoneNumber     ${Cust_PhoneNumber_MyProject}
                              ...    Name            ${Cust_Name_MyProject}
+                             ...    Address1        11700 luna rd
+                             ...    City            Dallas
+                             ...    State           TX
+                             ...    Zipcode         75234
 
         Set Test Variable    ${Cust_Data_Create_Dict}
-        ${Cust_Email_Id_MyProject_Updated} =  Catenate	    SEPARATOR=@  testfnts${Timestamp}  test.com
 
         &{Cust_Data_NewsSignUp_Dict} =  Create Dictionary
-                             ...    FirstName       ${Cust_First_Name_MyProject}
+                             ...    FirstName       Update ${Cust_First_Name_MyProject}
                              ...    LastName        ${Cust_Last_Name_MyProject}
-                             ...    Email           ${Cust_Email_Id_MyProject_Updated}
+                             ...    Email           ${Cust_Email_Id_MyProject}
                              ...    CustomerType    ${Cust_CustType_MyProject}
 
 
         Set Test Variable    ${Cust_Data_NewsSignUp_Dict}
 
-        ${Contractor_Email} =  Catenate	    SEPARATOR=@  testcontractorts${Timestamp}  test.com
-        ${Contractor_FirstName} =  Catenate	    SEPARATOR=   Johnson
-        ${Contractor_LastName} =  Catenate	    SEPARATOR=   Decors
-
-        &{Contractor_Data_Dict} =  Create Dictionary
-                             ...    Email           ${Contractor_Email}
+        &{Customer_Data_Expected_Dict} =  Create Dictionary
+                             ...    FirstName       ${Cust_First_Name_MyProject}
+                             ...    LastName        ${Cust_Last_Name_MyProject}
+                             ...    Email           ${Cust_Email_Id_MyProject}
                              ...    CustomerType    ${Cust_CustType_MyProject}
-                             ...    EmailOptIn      ${Cust_Marketing_Opt_In_MyProject}
+                             ...    CompanyName     ${Cust_CompanyName_MyProject}
+                             ...    EmailOptIn      True
                              ...    PhoneNumber     ${Cust_PhoneNumber_MyProject}
-                             ...    Name            ${Contractor_FirstName} ${Contractor_LastName}
+                             ...    Name            ${Cust_Name_MyProject}
+                             ...    OriginSystem    MyProject - Add Customer Page
+                             ...    LastUpdatedSystem   Website - Newsletter
 
-        Set Test Variable    ${Contractor_Data_Dict}
+        Set Test Variable    ${Customer_Data_Expected_Dict}
+    END
+
+    IF  '${Scenario}' == 'Test_NewsSignup_2'
+
+        ${Cust_PhoneNumber_Sf} =  Generate Random String    length=10  chars=[NUMBERS]
+        ${Cust_Marketing_Opt_In} =  convert to boolean  False
+
+        &{Cust_Create_Salesforce_Dict} =  Create Dictionary
+                             ...    firstName               ${EMPTY}
+                             ...    lastName                testln
+                             ...    Email                   testfnts${Timestamp}@test.com
+                             ...    Phone                   ${Cust_PhoneNumber_Sf}
+                             ...    Customer_Type__c        Homeowner
+
+        Set Test Variable    ${Cust_Create_Salesforce_Dict}
+
+        &{Cust_Data_NewsSignUp_Dict} =  Create Dictionary
+                             ...    FirstName       testfn
+                             ...    LastName        testln
+                             ...    Email           ${Cust_Create_Salesforce_Dict['Email']}
+                             ...    CustomerType    Homeowner
+
+        Set Test Variable    ${Cust_Data_NewsSignUp_Dict}
+
+        &{Customer_Data_Expected_Dict} =  Create Dictionary
+                             ...    FirstName       testfn
+                             ...    LastName        testln
+                             ...    Email           ${Cust_Create_Salesforce_Dict['Email']}
+                             ...    CustomerType    Homeowner
+                             ...    EmailOptIn      True
+                             ...    PhoneNumber     ${Cust_PhoneNumber_Sf}
+                             ...    OriginSystem    Salesforce
+                             ...    LastUpdatedSystem   Website - Newsletter
+
+        Set Test Variable    ${Customer_Data_Expected_Dict}
     END
 
 Initialize Suite Variables

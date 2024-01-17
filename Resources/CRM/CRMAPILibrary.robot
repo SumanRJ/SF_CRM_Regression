@@ -196,6 +196,16 @@ Validate The Contact Updated Through Third Party Pickup In CRM
     Verify Customer OriginSystem Value From The Response Matches With The value    ${Customer_Data_Dict['OriginSystem']}
     Verify Customer LastUpdatedSystem Value From The Response Matches With The value   ${Customer_Data_Dict['LastUpdatedSystem']}
 
+Validate The Existing Contact Updated In Newsletter Signup In ES CRM
+   [Arguments]  ${Customer_Data_Dict}
+   Verify FirstName LastName From The Response Matches With The Values    ${Customer_Data_Dict['FirstName']}    ${Customer_Data_Dict['LastName']}
+   Verify Email From The Response Matches With The Value    ${Customer_Data_Dict['Email']}
+   Verify Customer EmailMarketingOptIn Value From The Response Matches With The Value    ${Customer_Data_Dict['EmailOptIn']}
+   Verify Customer PhoneNumber From CRM Response Matches With The Value    ${Customer_Data_Dict['PhoneNumber']}
+   Verify Customer OriginSystem Value From The Response Matches With The value    ${Customer_Data_Dict['OriginSystem']}
+   Verify Customer LastUpdatedSystem Value From The Response Matches With The value   ${Customer_Data_Dict['LastUpdatedSystem']}
+
+
 Validate The Customer Contact Details In CRM For The Customer Created In Ecomm And Enrolled In PPR
     [Arguments]  ${Customer_Data_Dict}
     Verify FirstName LastName From The Response Matches With The Values    ${Customer_Data_Dict['FirstName']}    ${Customer_Data_Dict['LastName']}

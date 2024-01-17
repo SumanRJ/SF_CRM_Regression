@@ -212,6 +212,17 @@ Validate The Contact Updated Through Third Party Pickup In SF
     Verify Customer Origin System From Response And Verify Value Matches With    ${Cust_Data_Dict['OriginSystem']}
     Verify Customer Last System Updated From Response And Verify Value Matches With    ${Cust_Data_Dict['LastUpdatedSystem']}
 
+Validate The Existing Contact Updated In Newsletter Signup In SF
+    [Arguments]  ${Customer_Number}     ${Cust_Data_Dict}
+    Get The Salesforce Authorization Token
+    Make A Get Request To The Salesforce Contact API For The TPP Customer And Verify The Response    ${Customer_Number}
+    Verify Customer Name From Response Matches With The Name  ${Cust_Data_Dict['FirstName']} ${Cust_Data_Dict['LastName']}
+    Verify Customer Email From Response And Verify Value Matches With    ${Cust_Data_Dict['Email']}
+    Verify Customer PhoneNumber From Response Matches With  ${Cust_Data_Dict['PhoneNumber']}
+    Verify Customer Marketing Email Opt In Value From Response And Verify The Value Matches With  ${Customer_Number}    ${Cust_Data_Dict['EmailOptIn']}
+    Verify Customer Origin System From Response And Verify Value Matches With    ${Cust_Data_Dict['OriginSystem']}
+    Verify Customer Last System Updated From Response And Verify Value Matches With    ${Cust_Data_Dict['LastUpdatedSystem']}
+
 Validate The Customer Contact Details In SF For The Customer Created In Ecomm And Enrolled In PPR
     [Arguments]  ${Customer_Number}  ${Cust_Data_Dict}
     Get The Salesforce Authorization Token

@@ -13,6 +13,7 @@ ${ECOMM_URL_WITHOUT_CREDS}                      https://staging-web-flooranddeco
 
 
 *** Keywords ***
+
 Open The Staging Ecomm
 
     Open The Ecomm App On The Chrome Browser
@@ -292,7 +293,7 @@ Register A Customer In Ecomm Through Newsletter Signup
 
     HomePage.Click SignUp Button
     HomePage.Verify Customer Signed Up Successfully
-    Sleep    60 s
+    Sleep    10 s
 
 Register A Customer In Ecomm Through Catalog Request As Homeowner
    [Documentation]  Register Customer As Homeowner Through Catalog Request
