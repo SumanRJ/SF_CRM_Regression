@@ -35,6 +35,7 @@ ${Ecomm_RegisterPage_Enroll_Button}      (//button[contains(text(),'ENROLL NEW A
 *** Keywords ***
 
 Click On My Account
+    Press Keys   NONE   ESC
     click element  ${MY_Account_Header}
 
 Click On Register

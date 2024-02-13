@@ -45,6 +45,7 @@ Close The Catalog Popup
 
 Enter The SKU Number In The Search To Add The Item In the Cart
     [Arguments]    ${SKU_Number}
+    Press Keys  NONE  ESC
     Click Element    xpath://input[@name='q']
     Input Text    xpath://input[@name='q']    ${SKU_Number}
 

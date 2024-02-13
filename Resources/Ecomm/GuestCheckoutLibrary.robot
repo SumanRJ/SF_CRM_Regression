@@ -12,6 +12,7 @@ ${SKU_Number}               100268952    #100527084
 Register A Customer In Ecomm Through Guest Checkout As
     [Documentation]    Creates Customer In Ecomm Through Guest Checkout
     [Arguments]    ${Customer_Type}
+    Press Keys  NONE  ESC
     Enter The SKU Number In The Search To Add The Item In the Cart   ${SKU_Number}
     Click On The Sku Item
     Add The Item To The Cart

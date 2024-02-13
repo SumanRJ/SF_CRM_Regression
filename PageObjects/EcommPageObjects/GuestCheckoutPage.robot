@@ -70,7 +70,10 @@ Checkout The Item
     Click Link    ${Checkout_Link}
 
 Click Next To Enter Customer Billing Details
-    Click Button    ${Billing_Details_Button}   
+    #Click Button    ${Billing_Details_Button}
+    ${Billing_Details_Button_Next}    Get WebElement    ${Billing_Details_Button}
+    Execute Javascript    arguments[0].click();     ARGUMENTS    ${Billing_Details_Button_Next}
+    #capture page screenshot  Ecomm_GuestCheckOutHO_CustomerDetails.png
 
 Click Next To Confirm Shipping Details And Enter Customer Billing Details
     Sleep    3 s
