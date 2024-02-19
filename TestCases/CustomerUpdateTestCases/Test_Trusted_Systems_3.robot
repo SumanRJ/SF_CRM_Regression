@@ -39,7 +39,7 @@ TC1: Verify Trusted System For A HO Contact Without Email From Website Catalog F
     [Documentation]  Create a Homeowner account without email id and with phone number through myproject,then using Catalog request
     ...  form add email id for that phone number.Should update email address on existing contact in CRM/SF.
     ...  Validate First name, last name, email id, phone number, origin system and last updated system fields.
-    [Tags]  test_trustedsystem_catalogform_ho
+    [Tags]  test_trustedsystem_catalogform_ho  CRM_Regression
     Initialize Test Data  Test_CatalogForm_HO
     ${Customer_Number} =    Create A New Customer On MyProject   ${Cust_Data_Create_Dict}
     Open The Staging Ecomm
@@ -56,7 +56,7 @@ TC2: Verify Trusted System For A PRO Contact From Website Catalog Form
     [Documentation]  Create a Pro account without Phone number and address data and with email id through myproject then using catalog request form,
     ...  add phone number for that email id and change address info other than what was there on contact.
     ...  Should update phone number  on existing contact in CRM/SF.Validate First name, last name, email id, phone number, address data, origin system and last updated system fields.
-    [Tags]  test_trustedsystem_catalogform_pro
+    [Tags]  test_trustedsystem_catalogform_pro  CRM_Regression
     Initialize Test Data  Test_CatalogForm_Pro
     ${Customer_Number} =    Create A New Customer On MyProject With Address Data   ${Cust_Data_Create_Dict}
     Open The Staging Ecomm
@@ -84,7 +84,7 @@ TC4: Verify Trusted System For TPP API For A Contact Without EmailId
     [Documentation]  Create a  contact without email id and with phone number through myproject,
     ...  then using TPP API add email id for that phone number.Should update email address on existing contact in CRM/SF.
     ...  Validate First name, last name, email id, phone number, origin system and last updated system fields.
-    [Tags]  test_trustedsystem_tpp
+    [Tags]  test_trustedsystem_tpp  CRM_Regression
     Initialize Test Data  Test_TPP_Blank_Email
     ${Customer_Number} =    Create A New Customer On MyProject   ${Cust_Data_Create_Dict}
     Sleep    15 seconds
@@ -99,7 +99,7 @@ TC5: Verify Trusted System For TPP API For A Contact Without PhoneNumber
     [Documentation]  Create a Pro account without Phone number and address data and with email id through myproject.
      ...  then using TPP API, add phone number for that email id.Should update phone number on existing contact in CRM/SF.
      ...  Validate First name, last name, email id, phone number,origin system and last updated system fields.
-    [Tags]  test_trustedsystem_tpp_blankphone
+    [Tags]  test_trustedsystem_tpp_blankphone  CRM_Regression
     Initialize Test Data  Test_TPP_Blank_Phone
     ${Customer_Number} =    Create A New Customer On MyProject   ${Cust_Data_Create_Dict}
     Sleep    15 seconds
@@ -129,7 +129,7 @@ TC7: Verify Trusted System For Newsletter Signup - Scenario 1
     [Documentation]   Create a Pro account with Phone number and address data and with email id and optin as false through
     ...  myproject then using News letter signup form, update first name for that email id.Should update first name on existing
     ...  contact in CRM/SF.Validate First name, last name, email id, phone number, optin (should be false )origin system and last updated system fields.
-    [Tags]  test_trusted_newssignup
+    [Tags]  test_trusted_newssignup  CRM_Regression
 
     Initialize Test Data  Test_NewsSignup_1
     ${Customer_Number} =    Create A New Customer On MyProject With Address Data  ${Cust_Data_Create_Dict}
@@ -144,7 +144,7 @@ TC8: Verify Trusted System For Newsletter Signup - Scenario 2
     [Documentation]   Create a contact with email id and phone number.Update first name, last name, email id  fields on
     ...  existing contact number and validate information should not  be updated in CRM/SF.
     ...  Validate First name, last name, email id, phone number,email optin, origin system and last updated system fields.
-    [Tags]  test_trusted_newssignup_2
+    [Tags]  test_trusted_newssignup_2  CRM_Regression
 
     Initialize Test Data  Test_NewsSignup_2
     Create A Contact In Salesforce  ${Cust_Create_Salesforce_Dict}

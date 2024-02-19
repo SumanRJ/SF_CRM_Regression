@@ -23,7 +23,7 @@ ${ECOMM_URL}                                  https://storefront:***REMOVED_ECOM
 Verify Adding Marketing Preferences For A Homeowner Customer And Validating Preferences In CRM And SF
     [Documentation]  When Homeowner user can login to account and add marketing preferences through Robot framework and
     ...  validate preference object in CRM and SF.
-    [Tags]  Preferences_Ho  Regression_Customer_Update  Regression_Update
+    [Tags]  Preferences_Ho  Regression_Customer_Update  Regression_Update  CRM_Regression
     Initialize Test Data  Homeowner_OptIn
     Open The Staging Ecomm
     Register A Customer From Account Registration Page  ${Cust_Data_Create_Dict}
@@ -46,7 +46,7 @@ Verify Adding Marketing Preferences For A Homeowner Customer And Validating Pref
 Verify Adding Marketing Preferences And PPR Prferences For A Pro PPR Enrolled Customer And Validating Preferences In CRM And SF
     [Documentation]  When pro user can login to the account and add Marketing and PPR preferences for a Pro PPR enrolled
      ...  contact through Robot framework and validate preference object in CRM and SF.
-    [Tags]  Preferences_Pro  Regression_Customer_Update  Regression_Update
+    [Tags]  Preferences_Pro  Regression_Customer_Update  Regression_Update  CRM_Regression
     Initialize Test Data  Pro_Enroll_PPR
     Open The Staging Ecomm
     Register A Pro Customer And Enroll In PPR From Account Registration Page  ${Cust_Data_Create_Dict}
@@ -70,7 +70,7 @@ Verify Adding Marketing Preferences And PPR Prferences For A Pro PPR Enrolled Cu
 Verify Updating Marketing Preferences And PPR Prferences For A Pro PPR Enrolled Customer From Salesforce And Validating Preferences In CRM And Ecomm
     [Documentation]  Create an ecomm PPR Enrolled account,Validate preferences(Marketing, ppr flags) in ecomm, CRM and SF.
     ...  Update preferences (both to false) in SF, Validate preferences in CRM and ecomm.
-    [Tags]  Preferences_Pro_PPR  Regression_Customer_Update  Regression_Update
+    [Tags]  Preferences_Pro_PPR  Regression_Customer_Update  Regression_Update  CRM_Regression
 
     Initialize Test Data  Pro_Enroll_PPR_Preferences
     Open The Staging Ecomm

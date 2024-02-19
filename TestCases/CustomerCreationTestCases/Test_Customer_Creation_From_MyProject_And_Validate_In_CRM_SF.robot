@@ -21,7 +21,7 @@ ${MY_Project_Store}         104 Dallas
 
 Verify Customer Registration As Homeowner In MyProject
     [Documentation]  Register A New Customer As Homeowner In MyProject And Verify The Details In CRM And Salesforce Through API's
-    [Tags]    test_homeowner  Regression_Customer_Creation  Smoke_Suite
+    [Tags]    test_homeowner  Regression_Customer_Creation  Smoke_Suite  CRM_Regression
 
     Initialize Test Data    Homeowner
     Login Into MyProject    ${MY_Project_Username}    ${MY_Project_Password}    ${MY_Project_Store}
@@ -38,7 +38,7 @@ Verify Customer Registration As Homeowner In MyProject
 
 Verify Customer Registration As Pro In MyProject
     [Documentation]  Register A New Customer As Pro In MyProject And Verify The Details In CRM And Salesforce Through API's
-    [Tags]    test_pro  Regression_Customer_Creation  Smoke_Suite
+    [Tags]    test_pro  Regression_Customer_Creation  Smoke_Suite  CRM_Regression
     Initialize Test Data    Pro
     Login Into MyProject    ${MY_Project_Username}  ${MY_Project_Password}  ${MY_Project_Store}
     Register A New Customer Through My Project As  "pro"

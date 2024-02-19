@@ -20,7 +20,7 @@ ${ECOMM_URL}                                   https://storefront:***REMOVED_ECO
 
 Verify Customer Registration As Homeowner In Ecomm Through Catalog Request
     [Documentation]  Register A New Customer As Homeowner In Ecomm Through Catalog Request And Verify The Details In CRM And Salesforce Through API's
-    [Tags]    test_homeowner  Regression_Ecomm  test_samplerun  Smoke_Suite  Regression_Update
+    [Tags]    test_homeowner  Regression_Ecomm  CRM_Regression  Smoke_Suite  Regression_Update
 
     Initialize Test Data Homeowner
     Open The Staging Ecomm
@@ -33,7 +33,7 @@ Verify Customer Registration As Homeowner In Ecomm Through Catalog Request
 
 Verify Customer Registration Through IME API
     [Documentation]  Register A New Customer By Making A Post Request Through IME API And Verify Details IN CRM And SF
-    [Tags]    IME_Cust_Registration  Regression_Customer_Creation  Smoke_Suite  Regression_Update
+    [Tags]    IME_Cust_Registration  Regression_Customer_Creation  Smoke_Suite  Regression_Update  CRM_Regression
     Initialize Post Data For Customer Creation To Send The Post Request For The IME API
     Make The Post Request To The IME API Endpoint For Customer Creation  ${IME_URL}  ${Post_Body_IME_API}
     ${Customer_Number_IME} =  Get The Customer Number From The IME Post Response

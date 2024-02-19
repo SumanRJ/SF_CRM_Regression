@@ -59,7 +59,7 @@ Verify Customer Updates For Homeowner Contact With Email Opt Out
 Verify Customer Updates For Pro Contact With Email Opt In
     [Documentation]  Existing customer is available in CRM/SF with customer type as Pro and email opted in.
                      ...  Now create on ecomm update first name, last name, email id, contact number, email optin flag to false and validate updates in CRM/SF
-    [Tags]    test_proin  Regression_Customer_Update  Regression_Update
+    [Tags]    test_proin  Regression_Customer_Update  Regression_Update  CRM_Regression
 
     Initialize Test Data  Pro_OptIn
     Open The Staging Ecomm
@@ -78,7 +78,7 @@ Verify Customer Updates For Pro Contact With Email Opt In
 Verify Customer Updates For Pro Contact With Email Opt Out
     [Documentation]  Existing customer is available in CRM/SF with customer type as Pro and email opted out.
                      ...  Now create on ecomm update first name, last name, email id, contact number, email optin flag to true and validate updates in CRM/SF
-    [Tags]    test_proout  Regression_Customer_Update  Regression_Update
+    [Tags]    test_proout  Regression_Customer_Update  Regression_Update  CRM_Regression
 
     Initialize Test Data  Pro_OptOut
     Open The Staging Ecomm
@@ -98,7 +98,7 @@ Verify Customer Updates For Pro Contact With Email Opt Out
 Verify Customer Updates For Homeowner Contact To Pro With Email Opt In
     [Documentation]  Existing customer is available in CRM/SF with customer type as Homeowner and email opted in.
                      ...  Now create on ecomm update first name, last name, email id, contact number, email optin flag to false and validate updates in CRM/SF
-    [Tags]    test_homeownertopro  Regression_Update
+    [Tags]    test_homeownertopro  Regression_Update  CRM_Regression
 
     Initialize Test Data  Homeowner_To_Pro
     Open The Staging Ecomm
