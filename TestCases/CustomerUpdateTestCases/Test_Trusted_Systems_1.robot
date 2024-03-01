@@ -890,7 +890,7 @@ Initialize Test Data
                              ...    LastName        ${Cust_Last_Name_MyProject}
                              ...    Email           ${Cust_Email_Updated}
                              ...    CustomerType    ${Cust_CustType_MyProject}
-                             ...    CompanyName     ${Cust_CompanyName_Updated}
+                             ...    CompanyName     ${Cust_CompanyName_MyProject}
                              ...    ProSubType      ${Cust_Pro_SubType_Updated}
                              ...    EmailOptIn      ${Cust_Marketing_Opt_In_MyProject}
                              ...    PhoneNumber     628${Cust_PhoneNumber_MyProject}
