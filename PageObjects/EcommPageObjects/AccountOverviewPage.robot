@@ -5,37 +5,39 @@ Library          String
 
 *** Variables ***
 
-${Personal_Data_Link}                   link:Personal Data
-${Customer_Profile_FirstName_Text}      id:dwfrm_profile_customer_firstname
-${Customer_Number_Label}                xpath://*[@id="RegistrationForm"]/div[1]/span[2]
-${MY_Account_Header}                    class:b-header_account-control
-${Customer_Logout_Link}                 link:Log Out
-${Customer_Store_List}                  name=store  #id:homeStore
-${Customer_FirstName_Text}              name=firstName      #id:dwfrm_profile_customer_firstname
-${Customer_LastName_Text}               name=lastName  #id:dwfrm_profile_customer_lastname
-${Customer_PhoneNumber_Text}            name=phone   #id:dwfrm_profile_customer_phone
-${Ecomm_AccountPage_Address1_Text}      name=address1   #id:dwfrm_profile_address_address1
-${Ecomm_AccountPage_City_Text}          name=city  #id:dwfrm_profile_address_city
-${Ecomm_AccountPage_State_Select}       name=usStates  #id:dwfrm_profile_address_states_stateUS
-${Ecomm_AccountPage_Zipcode_Text}       name=zipCode  #id:dwfrm_profile_address_zip
-${Ecomm_AccountPage_CompanyName_Text}   name=companyName  #id:dwfrm_profile_customer_companyName
-${Ecomm_AccountPage_ProSubType_Text}    name=proType  #id:dwfrm_profile_customer_companyName
-${Customer_Email_Text}                  name=email  #id:dwfrm_profile_customer_email
-${Customer_Login_Password_Text}         name=password  #id:dwfrm_profile_login_password
-${Customer_Login_PasswordConfirm_Text}  name=confirmPassword  #id:dwfrm_profile_login_passwordconfirm
-${Customer_Type_Radio}                  name=customerType  #dwfrm_profile_customer_fieldUserType
-${Account_Overview_Save_Button}         (//button[contains(text(),'SAVE ACCOUNT')])[1]  #name:dwfrm_profile_confirm
+${AO_Personal_Data_Link}                    link:Personal Data
+${AO_Customer_Profile_FirstName_Text}       id:dwfrm_profile_customer_firstname
+${AO_Customer_Number_Label}                 xpath://*[@id="RegistrationForm"]/div[1]/span[2]
+${AO_MY_Account_Header}                     class:b-header_account-control
+${AO_Customer_Logout_Link}                  link:Log Out
+${AO_Customer_Store_List}                   name=store  #id:homeStore
+${AO_Customer_FirstName_Text}               name=firstName      #id:dwfrm_profile_customer_firstname
+${AO_Customer_LastName_Text}                name=lastName  #id:dwfrm_profile_customer_lastname
+${AO_Customer_PhoneNumber_Text}             name=phone   #id:dwfrm_profile_customer_phone
+${Ecomm_AccountPage_Address1_Text}          name=address1   #id:dwfrm_profile_address_address1
+${Ecomm_AccountPage_City_Text}              name=city  #id:dwfrm_profile_address_city
+${Ecomm_AccountPage_State_Select}           name=usStates  #id:dwfrm_profile_address_states_stateUS
+${Ecomm_AccountPage_Zipcode_Text}           name=zipCode  #id:dwfrm_profile_address_zip
+${Ecomm_AccountPage_CompanyName_Text}       name=companyName  #id:dwfrm_profile_customer_companyName
+${Ecomm_AccountPage_ProSubType_Text}        name=proType  #id:dwfrm_profile_customer_companyName
+${AO_Customer_Email_Text}                      name=email  #id:dwfrm_profile_customer_email
+${AO_Customer_Login_Password_Text}             name=password  #id:dwfrm_profile_login_password
+${AO_Customer_Login_PasswordConfirm_Text}      name=confirmPassword  #id:dwfrm_profile_login_passwordconfirm
+${AO_Customer_Type_Radio}                      name=customerType  #dwfrm_profile_customer_fieldUserType
+${Account_Overview_Save_Button}             (//button[contains(text(),'SAVE ACCOUNT')])[1]  #name:dwfrm_profile_confirm
 ${Account_Overview_Change_Password_Button}       (//button[contains(text(),'CHANGE PASSWORD')])[1]
-${Email_Preferences_Link}               link:Email Preferences
-${My_Account_Overview_Link}             link:Account Overview
+${AO_Email_Preferences_Link}                   link:Email Preferences
+${My_Account_Overview_Link}                 link:Account Overview
 ${Customer_AccountOverview_EmailOptIn_CheckBox}         id:general_marketing_optin
-${Customer_Type_HO_RadioButton}                  id:profile_homeowner
-${Customer_Type_Pro_RadioButton}                  id:profile_pro
+${Customer_Type_HO_RadioButton}                         id:profile_homeowner
+${Customer_Type_Pro_RadioButton}                        id:profile_pro
 ${Customer_MarketingPreferences_GeneralOptIn_CheckBox}     id:general_marketing_optin
 ${Customer_MarketingPreferences_PPROptIn_CheckBox}          id:ppr_optin
 ${Cust_Marketing_Preferences_Button}                id:marketing-optin-submit
 ${Cust_AccountOverview_Label}                       (//div[contains(text(),'ACCOUNT OVERVIEW')])[1]
 ${Customer_Update_Password_Text}            name=editProfilePassword
+
+
 *** Keywords ***
 
 Check If Customer Is On Account Overview Page
@@ -47,15 +49,15 @@ Check If Customer Is On Account Overview Page
     #END
 
 Click On The Personal Data Link
-    click element  ${MY_Account_Header}
-    Click link  ${Personal_Data_Link}
+    click element  ${AO_MY_Account_Header}
+    Click link  ${AO_Personal_Data_Link}
 
 Click On The Email Preferences Link
-    click element  ${MY_Account_Header}
-    Click link  ${Email_Preferences_Link}
+    click element  ${AO_MY_Account_Header}
+    Click link  ${AO_Email_Preferences_Link}
 
 Navigate To The Account Overview Page
-    click element  ${MY_Account_Header}
+    click element  ${AO_MY_Account_Header}
     Click link  ${My_Account_Overview_Link}
 
 Click On The Preference Customizations Link
@@ -94,18 +96,18 @@ Click On The Save Marketing Preferences Button
 
 
 Get The Customer Number
-    wait until element is visible  ${Customer_Profile_FirstName_Text}
+    wait until element is visible  ${AO_Customer_Profile_FirstName_Text}
     capture page screenshot  Ecomm_Customer_Number.png
-    ${Customer_Number} =  get element attribute  ${Customer_Number_Label}  innerHTML
+    ${Customer_Number} =  get element attribute  ${AO_Customer_Number_Label}  innerHTML
     ${Customer_Number_Ecomm} =  Strip String  ${Customer_Number}
     log  ${Customer_Number_Ecomm}
     [Return]    ${Customer_Number_Ecomm}
 
 Click On My Account
-    click element  ${MY_Account_Header}
+    click element  ${AO_MY_Account_Header}
     
 Click On Logout
-    click link  ${Customer_Logout_Link}
+    click link  ${AO_Customer_Logout_Link}
     
 Verify Ecomm Login Page Is Displayed
     page should contain  Login To My Account
@@ -115,30 +117,30 @@ Get The Home Store Of The Customer
     [Documentation]    Returns The Assigned Home Store For The Customer
     Check If Customer Is On Account Overview Page
     Click On The Personal Data Link
-    ${Customer_PrimaryStore_Ecomm} =    Get Selected List Value  ${Customer_Store_List}
+    ${Customer_PrimaryStore_Ecomm} =    Get Selected List Value  ${AO_Customer_Store_List}
     Set Suite Variable    ${Customer_PrimaryStore_Ecomm}    
     [Return]    ${Customer_PrimaryStore_Ecomm}
 
 Enter Customer First Name
     [Arguments]  ${First_Name}
-    input text  ${Customer_FirstName_Text}  ${First_Name}
+    input text  ${AO_Customer_FirstName_Text}  ${First_Name}
 
 Enter Customer Last Name
     [Arguments]  ${Last_Name}
-    input text  ${Customer_LastName_Text}  ${Last_Name}
+    input text  ${AO_Customer_LastName_Text}  ${Last_Name}
 
 Enter Customer Email
     [Arguments]  ${Email}
-    input text  ${Customer_Email_Text}  ${Email}
+    input text  ${AO_Customer_Email_Text}  ${Email}
 
 
 Enter Customer Password
     [Arguments]  ${Password}
-    input password  ${Customer_Login_Password_Text}  ${Password}
+    input password  ${AO_Customer_Login_Password_Text}  ${Password}
 
 Confirm Customer Password
     [Arguments]  ${Password}
-    input password  ${Customer_Login_PasswordConfirm_Text}  ${Password}
+    input password  ${AO_Customer_Login_PasswordConfirm_Text}  ${Password}
 
 Enter Updated Password
     [Arguments]  ${Password}
@@ -157,7 +159,7 @@ Enter Customer Company Name
 
 Enter Customer Phone Number
     [Arguments]   ${PhoneNumber}
-    Input Text    ${Customer_PhoneNumber_Text}    ${PhoneNumber}
+    Input Text    ${AO_Customer_PhoneNumber_Text}    ${PhoneNumber}
 
 Enter Customer Address1
     [Arguments]  ${Address1}
@@ -202,7 +204,7 @@ Select Customer Type As
 
 Enter Customer Home Store
     [Arguments]  ${Homestore}
-    ${Select_Store_List}    Get WebElement         ${Customer_Store_List}
+    ${Select_Store_List}    Get WebElement         ${AO_Customer_Store_List}
     Execute Javascript    arguments[0].value = '${Homestore}';     ARGUMENTS    ${Select_Store_List}
 
 Enter Customer Pro SubType

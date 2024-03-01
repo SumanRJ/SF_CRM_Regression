@@ -32,7 +32,7 @@ Register A Customer As
     RegisterCustomerPage.Enter Customer First Name  ${Cust_First_Name_Ecomm}
     RegisterCustomerPage.Enter Customer Last Name   ${Cust_Last_Name_Ecomm}
     RegisterCustomerPage.Enter Customer Email   ${Cust_Email_Id_Ecomm}
-    RegisterCustomerPage.Confirm Customer Email  ${Cust_Email_Id_Ecomm}
+    #RegisterCustomerPage.Confirm Customer Email  ${Cust_Email_Id_Ecomm}
     RegisterCustomerPage.Enter Customer PhoneNumber  ${Cust_PhoneNumber_Ecomm}
 
     RegisterCustomerPage.Enter Customer Password    ${Cust_Password_Ecomm}
@@ -54,7 +54,7 @@ Register A Customer From Account Registration Page
     RegisterCustomerPage.Enter Customer First Name  ${Cust_Create_Dict['FirstName']}
     RegisterCustomerPage.Enter Customer Last Name   ${Cust_Create_Dict['LastName']}
     RegisterCustomerPage.Enter Customer Email   ${Cust_Create_Dict['Email']}
-    RegisterCustomerPage.Confirm Customer Email  ${Cust_Create_Dict['Email']}
+    #RegisterCustomerPage.Confirm Customer Email  ${Cust_Create_Dict['Email']}
     RegisterCustomerPage.Enter Customer PhoneNumber   ${Cust_Create_Dict['PhoneNumber']}
     RegisterCustomerPage.Enter Customer Password    ${Cust_Create_Dict['Password']}
     RegisterCustomerPage.Confirm Customer Password  ${Cust_Create_Dict['Password']}
@@ -75,7 +75,7 @@ Register A Pro Customer And Enroll In PPR From Account Registration Page
     RegisterCustomerPage.Enter Customer First Name  ${Cust_Create_Dict['FirstName']}
     RegisterCustomerPage.Enter Customer Last Name   ${Cust_Create_Dict['LastName']}
     RegisterCustomerPage.Enter Customer Email   ${Cust_Create_Dict['Email']}
-    RegisterCustomerPage.Confirm Customer Email  ${Cust_Create_Dict['Email']}
+    #RegisterCustomerPage.Confirm Customer Email  ${Cust_Create_Dict['Email']}
     RegisterCustomerPage.Enter Customer PhoneNumber   ${Cust_Create_Dict['PhoneNumber']}
     RegisterCustomerPage.Enter Customer Password    ${Cust_Create_Dict['Password']}
     RegisterCustomerPage.Confirm Customer Password  ${Cust_Create_Dict['Password']}

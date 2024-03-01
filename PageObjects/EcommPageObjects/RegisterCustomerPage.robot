@@ -6,18 +6,18 @@ Library               String
 *** Variables ***
 ${MY_Account_Header}                    class:b-header_account-control
 ${MY_Account_Register_Link}             link:Register
-${Customer_FirstName_Text}              name=firstName      #id:dwfrm_profile_customer_firstname
-${Customer_LastName_Text}               name=lastName       #id:dwfrm_profile_customer_lastname
-${Customer_Email_Text}                  name=email          #id:dwfrm_profile_customer_email
-${Customer_EmailConfirm_Text}           name=confirmEmail   #id:dwfrm_profile_customer_emailconfirm
-${Customer_Phone_Text}                  name=phone   #id:dwfrm_profile_customer_emailconfirm
+${Customer_FirstName_Text}              name=dwfrm_accountRegistration_firstName  #firstName      #id:dwfrm_profile_customer_firstname
+${Customer_LastName_Text}               name=dwfrm_accountRegistration_lastName       #id:dwfrm_profile_customer_lastname
+${Customer_Email_Text}                  name=dwfrm_accountRegistration_email          #id:dwfrm_profile_customer_email
+${Customer_EmailConfirm_Text}           name=dwfrm_accountRegistration_confirmEmail   #id:dwfrm_profile_customer_emailconfirm
+${Customer_Phone_Text}                  name=dwfrm_accountRegistration_phone   #id:dwfrm_profile_customer_emailconfirm
 
-${Customer_Login_Password_Text}         name=password   #id:dwfrm_profile_login_password
-${Customer_Login_PasswordConfirm_Text}  name=confirmPassword  #id:dwfrm_profile_login_passwordconfirm
-${Customer_Type_Radio}                  name=customerType
-${Customer_EmailOptIn_CheckBox}         name=newsletterOptIn    #id:dwfrm_profile_customer_addtoemaillist
+${Customer_Login_Password_Text}         name=dwfrm_accountRegistration_password   #id:dwfrm_profile_login_password
+${Customer_Login_PasswordConfirm_Text}  name=dwfrm_accountRegistration_confirmpassword  #id:dwfrm_profile_login_passwordconfirm
+${Customer_Type_Radio}                  name=dwfrm_accountRegistration_customerType
+${Customer_EmailOptIn_CheckBox}         name=dwfrm_accountRegistration_newsletterOptIn    #id:dwfrm_profile_customer_addtoemaillist
 ${Customer_Submit_Button}               (//button[contains(text(),'CREATE ACCOUNT')])[1]   #xpath://*[@id="sendBtn"]
-${Customer_ProPPROptIn_CheckBox}        name=pprOptIn  #id:dwfrm_profile_customer_enrollPpr
+${Customer_ProPPROptIn_CheckBox}        name=dwfrm_accountRegistration_pprOptIn  #id:dwfrm_profile_customer_enrollPpr
 ${Ecomm_RegisterPage_CompanyName_Text}  id:dwfrm_pprenroll_companyName    #id:dwfrm_profile_customer_companyNameMandatory
 ${Customer_HomeStore_Select}            name=store      #xpath://*[@id="pprStorePicker"]/h3
 ${Customer_HomeStore_Zipcode_Text}      xpath://*[@id="pprStorePicker"]/div[2]/input
@@ -76,23 +76,23 @@ Select Customer Type As
     [Arguments]  ${Cust_Type}
 
     IF  '${Cust_Type}' == 'Homeowner'
-        ${Customer_Type_HO}    Get WebElement    id:profile_homeowner
+        ${Customer_Type_HO}    Get WebElement    id:dwfrm_accountRegistration_customerType_Homeowner
         Execute Javascript    arguments[0].click();     ARGUMENTS    ${Customer_Type_HO}
     END
 
     IF  '${Cust_Type}' == 'Pro'
-        ${Customer_Type_Pro}    Get WebElement    id:profile_pro
+        ${Customer_Type_Pro}    Get WebElement    id:dwfrm_accountRegistration_customerType_PRO
         Execute Javascript    arguments[0].click();     ARGUMENTS    ${Customer_Type_Pro}
     END
 
 Select Customer Pro SubType In Account Registraion Page
     [Arguments]  ${Pro_Sub_Type}
-    ${Cust_ProSubType_Option}    Get WebElement    name=proType
+    ${Cust_ProSubType_Option}    Get WebElement    name=dwfrm_accountRegistration_proSubtype
     Execute Javascript    arguments[0].value='${Pro_Sub_Type}';     ARGUMENTS    ${Cust_ProSubType_Option}
 
 Select Customer Company Name In Account Registraion Page
     [Arguments]  ${Company_Name}
-    Input Text    name=companyName    ${Company_Name}
+    Input Text    name=dwfrm_accountRegistration_companyName    ${Company_Name}
     
 Select Email Opt In For Customer
     [Arguments]  ${EmailOptIn}
