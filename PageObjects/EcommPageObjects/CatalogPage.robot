@@ -65,7 +65,8 @@ Click Email OptIn For The Customer
 
 
 Uncheck Email OptIn For The Customer
-    Unselect Checkbox    ${Catalog_Email_OptIn_Checkbox}
+    ${Request_Catalog_EmailOptOut}    Get WebElement    ${Catalog_Email_OptIn_Checkbox}
+    Execute Javascript    arguments[0].checked=false;     ARGUMENTS    ${Request_Catalog_EmailOptOut}
 
 Click Request Catalog Button
     ${Request_Catalog}    Get WebElement    ${Request_Catalog_Button}
