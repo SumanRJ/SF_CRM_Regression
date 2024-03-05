@@ -18,8 +18,8 @@ Resource              ../../Resources/Ecomm/DesignServicesLibrary.robot
 Resource              ../../Resources/CRM/CRMDesignAppointmentValidations.robot
 Resource              ../../Resources/Salesforce/SalesforceDesignAppointmentValidations.robot
 
-Suite Setup           Initialize Suite Variables
-Suite Teardown        Cleanup Resources
+Test Setup           Initialize Suite Variables
+Test Teardown        Cleanup Resources
 
 *** Variables ***
 
