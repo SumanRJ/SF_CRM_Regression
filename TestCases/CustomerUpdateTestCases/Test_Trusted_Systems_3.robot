@@ -129,7 +129,7 @@ TC7: Verify Trusted System For Newsletter Signup - Scenario 1
     [Documentation]   Create a Pro account with Phone number and address data and with email id and optin as false through
     ...  myproject then using News letter signup form, update first name for that email id.Should update first name on existing
     ...  contact in CRM/SF.Validate First name, last name, email id, phone number, optin (should be false )origin system and last updated system fields.
-    [Tags]  test_trusted_newssignup  CRM_Regression
+    [Tags]  test_trusted_newssignup  CRM_Regression  Regression_Update
 
     Initialize Test Data  Test_NewsSignup_1
     ${Customer_Number} =    Create A New Customer On MyProject With Address Data  ${Cust_Data_Create_Dict}
@@ -144,7 +144,7 @@ TC8: Verify Trusted System For Newsletter Signup - Scenario 2
     [Documentation]   Create a contact with email id and phone number.Update first name, last name, email id  fields on
     ...  existing contact number and validate information should not  be updated in CRM/SF.
     ...  Validate First name, last name, email id, phone number,email optin, origin system and last updated system fields.
-    [Tags]  test_trusted_newssignup_2  CRM_Regression
+    [Tags]  test_trusted_newssignup_2  CRM_Regression  Regression_Update
 
     Initialize Test Data  Test_NewsSignup_2
     Create A Contact In Salesforce  ${Cust_Create_Salesforce_Dict}
