@@ -161,6 +161,16 @@ Validate The Customer Created From Contact Form Data In CRM
     Verify Customer EmailMarketingOptIn Value From The Response Matches With The Value    ${Customer_Data_Dict['EmailOptIn']}
     Verify Customer OriginSystem Value From The Response Matches With The value  ${Customer_Data_Dict['OriginSystem']}
 
+Validate The Customer Created From MyProject Stakeholder In CRM
+    [Arguments]  ${Customer_Data_Dict}
+    Verify FirstName LastName From The Response Matches With The Values    ${Customer_Data_Dict['FirstName']}    ${Customer_Data_Dict['LastName']}
+    Verify Email From The Response Matches With The Value    ${Customer_Data_Dict['Email']}
+    Verify CustomerType From The Response Matches With The Value    ${Customer_Data_Dict['CustomerType']}
+
+    Verify Customer PhoneNumber From CRM Response Matches With The Value    ${Customer_Data_Dict['PhoneNumber']}
+    Verify Customer OriginSystem Value From The Response Matches With The value  ${Customer_Data_Dict['OriginSystem']}
+    Verify Customer LastUpdatedSystem Value From The Response Matches With The value   ${Customer_Data_Dict['LastUpdatedSystem']}
+
 Verify The Customer Contact Details In CRM Matches With Values Created In MyProject Through Customer Creation
     [Documentation]  The Customer Details Created In MyProject Are Verified In ES CRM For The Customer
 

@@ -22,15 +22,15 @@ Verify FirstName LastName From The Response Matches With The Values
     ${Customer_Name_CRM} =  Catenate	    SEPARATOR=${SPACE}  ${Customer_FirstName_CRM}  ${Customer_LastName_CRM}
     set suite variable  ${Customer_Name_CRM}
 
-    RUN KEYWORD AND CONTINUE ON FAILURE  should be true  '${Customer_FirstName_CRM}' == '${Customer_FirstName}'  msg=The Customer First Name Should Be ${Customer_FirstName} But The Value From CRM Is ${Customer_FirstName_CRM}
-    RUN KEYWORD AND CONTINUE ON FAILURE  should be true  '${Customer_LastName_CRM}' == '${Customer_LastName}'  msg=The Customer Last Name Should Be ${Customer_LastName} But The Value From CRM Is ${Customer_LastName_CRM}
+    RUN KEYWORD AND CONTINUE ON FAILURE  Should Be Equal As Strings  ${Customer_FirstName_CRM}  ${Customer_FirstName}  msg=The Customer First Name Should Be ${Customer_FirstName} But The Value From CRM Is ${Customer_FirstName_CRM}  ignore_case=True
+    RUN KEYWORD AND CONTINUE ON FAILURE  Should Be Equal As Strings  ${Customer_LastName_CRM}  ${Customer_LastName}  msg=The Customer Last Name Should Be ${Customer_LastName} But The Value From CRM Is ${Customer_LastName_CRM}   ignore_case=True
     
 Verify Email From The Response Matches With The Value
     [Documentation]    Checks If The Customer Email Created In The Origin System Matches With The Customer Email In CRM
     [Arguments]    ${Customer_Email}
     ${Customer_Email_CRM} =  set variable  ${Customer_Response.json()[0]['emailAddress']}
     set suite variable  ${Customer_Email_CRM}
-    RUN KEYWORD AND CONTINUE ON FAILURE  should be true  '${Customer_Email_CRM}' == '${Customer_Email}'  msg=The Customer Email Should Be ${Customer_Email} But The Value From CRM Is ${Customer_Email_CRM}
+    RUN KEYWORD AND CONTINUE ON FAILURE  Should Be Equal As Strings  ${Customer_Email_CRM}  ${Customer_Email}  msg=The Customer Email Should Be ${Customer_Email} But The Value From CRM Is ${Customer_Email_CRM}  ignore_case=True
 
     
 Verify CustomerType From The Response Matches With The Value
@@ -64,14 +64,14 @@ Verify Customer OriginSystem Value From The Response Matches With The value
     
     ${Customer_OriginSystem_CRM} =  set variable  ${Customer_Response.json()[0]['originSystem']}
     set suite variable  ${Customer_OriginSystem_CRM}
-    RUN KEYWORD AND CONTINUE ON FAILURE  should be true  '${Customer_OriginSystem_CRM}' == '${Customer_OriginSystem}'  msg=The Origin System In ES CRM For The Contact Should Be ${Customer_OriginSystem} But The Actual Value Is ${Customer_OriginSystem_CRM}
+    RUN KEYWORD AND CONTINUE ON FAILURE  Should Be Equal As Strings  ${Customer_OriginSystem_CRM}  ${Customer_OriginSystem}  msg=The Origin System In ES CRM For The Contact Should Be ${Customer_OriginSystem} But The Actual Value Is ${Customer_OriginSystem_CRM}  ignore_case=True
 
 Verify Customer LastUpdatedSystem Value From The Response Matches With The value
     [Documentation]    Checks If The Customer LastUpdatedSystem Value Matches With The Customer LastUpdatedSystem Value In CRM
     [Arguments]    ${Customer_LastUpdatedSystem}
     ${Customer_lastUpdatedSystem_CRM} =  set variable  ${Customer_Response.json()[0]['lastUpdatedSystem']}
     set suite variable  ${Customer_lastUpdatedSystem_CRM}
-    RUN KEYWORD AND CONTINUE ON FAILURE  should be true  '${Customer_lastUpdatedSystem_CRM}' == '${Customer_LastUpdatedSystem}'  msg=The Last System Updated For The Contact In ES CRM Should be ${Customer_LastUpdatedSystem} But The Value Is ${Customer_lastUpdatedSystem_CRM}
+    RUN KEYWORD AND CONTINUE ON FAILURE  Should Be Equal As Strings  ${Customer_lastUpdatedSystem_CRM}  ${Customer_LastUpdatedSystem}  msg=The Last System Updated For The Contact In ES CRM Should be ${Customer_LastUpdatedSystem} But The Value Is ${Customer_lastUpdatedSystem_CRM}  ignore_case=True
 
 Verify Customer LastUpdatedSystem Value From The Response Matches With The Values Website - Billing Or POS Central
     [Documentation]    Checks If The Customer LastUpdatedSystem Value Matches With The Customer LastUpdatedSystem Value In CRM

@@ -23,6 +23,20 @@ Click Create New Quote button
     Click Element    //ion-button[contains(text(),'Create New Quote')]
     Sleep    1
 
+Click On More Details Button
+    Click Element    id=tab-button-More Details
+    Sleep    2 s
+
+Click On Add Pro Link
+    Click Element    id=add-pro-link
+    Sleep     2 s
+
+Click On Add People Link
+    ${Add_People_Link}    Get WebElement    id=add-standard-link
+    Execute Javascript    arguments[0].click();     ARGUMENTS    ${Add_People_Link}
+    #Click Element    id=add-standard-link
+    Sleep     2 s
+
 Click Import Quote button
     Scroll Element Into View    //ion-button[contains(text(),'Import Quote')]
     Sleep    1

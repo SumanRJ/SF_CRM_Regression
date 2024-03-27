@@ -74,9 +74,10 @@ Verify MyProject Shipping Quote Creation
     ${Project_Quote_LineItemsId} =  Get Quote LineItemsId From The Response  ${Project_QuoteLineItems_Response}
 
     #Get Quote line id From The Response of API
-    Sleep  120 s
+    Sleep  30 s
     #Post query to get Quote details from SF
     ${Project_Validation_Response} =  Get The Project Details From SF By Passing The Post Query  ${Project_Query_URL}  ${Project_Id}  ${Authorization_Header_MyProject}
+     Sleep  120 s
     Validate The Project Details In SF  ${Project_Validations_Dict}  ${Project_RoomId}  ${Project_Area_Id}
     Get The Quote Fulfillments Details From SF By Passing The Post Query  ${Project_Query_URL}  ${Project_QuoteId}  ${Authorization_Header_MyProject}
     Validate The Quote Fulfillment Details In SF  ${Post_Body_Fulfillment}  ${Project_Fulfillment_Id}  ${Post_Body_Quote_LineItems['lineItems']}
@@ -115,9 +116,10 @@ Verify MyProject Remote Buy Quote Creation
     ${Project_Quote_LineItemsId} =  Get Quote LineItemsId From The Response  ${Project_QuoteLineItems_Response}
 
     #Get Quote line id From The Response of API
-    Sleep  120 s
+    Sleep  30 s
     #Post query to get Quote details from SF
     ${Project_Validation_Response} =  Get The Project Details From SF By Passing The Post Query  ${Project_Query_URL}  ${Project_Id}  ${Authorization_Header_MyProject}
+    Sleep  90 s
     Validate The Project Details In SF  ${Project_RB_Validations_Dict}  ${Project_RoomId}  ${Project_Area_Id}
     Get The Quote Fulfillments Details From SF By Passing The Post Query  ${Project_Query_URL}  ${Project_QuoteId}  ${Authorization_Header_MyProject}
     Validate The RB Quote Fulfillment Details In SF  ${Post_Body_Fulfillment}  ${Project_Fulfillment_Id}  ${Post_Body_Quote_LineItems['lineItems']}

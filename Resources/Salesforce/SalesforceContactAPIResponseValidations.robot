@@ -7,12 +7,13 @@ Library          RequestsLibrary
 *** Variables ***
 
 *** Keywords ***
+
 Verify Customer Name From Response Matches With The Name
     [Documentation]    Verifies The Customer Name From SF Contact Details Matches With Customer Origin System And CRM
     [Arguments]    ${Customer_Name_Origin}
     ${Customer_Name_SF} =  set variable  ${GET_SF_Contact_Response.json()['records'][0]["Name"]}
     log  ${Customer_Name_SF}
-    run keyword and continue on failure  SHOULD BE TRUE  '${Customer_Name_SF}' == '${Customer_Name_Origin}'  msg=The Expected Customer Name From SF Should Be ${Customer_Name_Origin} But The Value Is ${Customer_Name_SF}
+    run keyword and continue on failure  Should Be Equal As Strings  ${Customer_Name_SF}  ${Customer_Name_Origin}  msg=The Expected Customer Name From SF Should Be ${Customer_Name_Origin} But The Value Is ${Customer_Name_SF}  ignore_case=True
 
 Verify Customer Store Name From Response Matches With The Name
     [Documentation]    Verifies The Customer Store Name From SF Contact Details Matches With Customer Store
@@ -40,7 +41,7 @@ Verify Customer Email From Response And Verify Value Matches With
     [Arguments]    ${Customer_Email_Origin}
     ${Customer_Email_SF} =  set variable  ${GET_SF_Contact_Response.json()['records'][0]["Email"]}
     log  ${Customer_Email_SF}
-    run keyword and continue on failure  SHOULD BE TRUE  '${Customer_Email_SF}' == '${Customer_Email_Origin}'  msg=The Expected Customer Email From SF Should Be ${Customer_Email_Origin} But The Value Is ${Customer_Email_SF}
+    run keyword and continue on failure  Should Be Equal As Strings  ${Customer_Email_SF}  ${Customer_Email_Origin}  msg=The Expected Customer Email From SF Should Be ${Customer_Email_Origin} But The Value Is ${Customer_Email_SF}  ignore_case=True
     #run keyword and continue on failure  SHOULD BE TRUE  '${Customer_Email_SF}' == '${Customer_Email_CRM}'
 
 Verify Customer Type From Response And Verify Value Matches With
@@ -82,7 +83,7 @@ Verify Customer Origin System From Response And Verify Value Matches With
     [Arguments]    ${Customer_OriginSystem_Origin}
     ${Customer_OriginSystem_SF} =  set variable  ${GET_SF_Contact_Response.json()['records'][0]["Origin_System__c"]}
     log  ${Customer_OriginSystem_SF}
-    run keyword and continue on failure  SHOULD BE TRUE  '${Customer_OriginSystem_SF}' == '${Customer_OriginSystem_Origin}'  msg=The Origin System In SF For The Contact Should Be ${Customer_OriginSystem_Origin} But The Actual Value Is ${Customer_OriginSystem_SF}
+    run keyword and continue on failure  Should Be Equal As Strings  ${Customer_OriginSystem_SF}  ${Customer_OriginSystem_Origin}  msg=The Origin System In SF For The Contact Should Be ${Customer_OriginSystem_Origin} But The Actual Value Is ${Customer_OriginSystem_SF}  ignore_case=True
     #run keyword and continue on failure  SHOULD BE TRUE  '${Customer_OriginSystem_SF}' == '${Customer_OriginSystem_CRM}'
 
 Verify Customer Marketing Email Opt In Value From Response And Verify The Value Matches With

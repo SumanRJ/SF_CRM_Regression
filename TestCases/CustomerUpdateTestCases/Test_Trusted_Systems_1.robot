@@ -34,7 +34,7 @@ ${ECOMM_URL_WITHOUT_CREDS}                      https://staging-web-flooranddeco
 
 TC1: Verify Trusted System For MyProject
     [Documentation]  Verify Trusted System Validations For MyProject
-    [Tags]    test_trustedsystem_myproject  Regression_Customer_Update  Regression_Update  CRM_Regression
+    [Tags]    test_trustedsystem_myproject  Regression_Customer_Update  CRM_Regression
 
     Initialize Test Data  Test_MyProject_Pro
     Open The Staging Ecomm
@@ -51,7 +51,7 @@ TC1: Verify Trusted System For MyProject
 
 TC2: Verify Trusted System For Ecomm Account Page Update
     [Documentation]  Verify Trusted System Validations For Ecomm Account Page Update
-    [Tags]  test_trustedsystem_webaccountupdate  Regression_Update  CRM_Regression
+    [Tags]  test_trustedsystem_webaccountupdate  CRM_Regression
 
     Initialize Test Data  Test_WebAccountUpdate_HO
     Open The Staging Ecomm
@@ -70,7 +70,7 @@ TC2: Verify Trusted System For Ecomm Account Page Update
 
 TC3: Verify Trusted System For Web Guest Checkout
     [Documentation]  Verify Trusted System Validations For Web Guest Checkout
-    [Tags]  test_trustedsystem_webguestcheckout  Regression_Update  CRM_Regression
+    [Tags]  test_trustedsystem_webguestcheckout  CRM_Regression
 
     Initialize Test Data  Test_Web_Checkout_Pro
     Open The Staging Ecomm
@@ -92,7 +92,7 @@ TC4: Verify Trusted System For Web Authenticated Checkout
     [Documentation]  Verify Trusted System Validations For Web Autenticated Checkout.Login with existing customer without contact number,first name in ecomm with type as Pro and email flag as optout.
     ...  Make sure user updated First name, last name, email address, phone number, customer type and optin flag on checkout billing page.
     ...  Validate in CRM/SF only email optin flag,First name and contact number should update and none of the existing data should be updated.
-    [Tags]  test_trustedsystem_webauthcheckout  Regression_Update  CRM_Regression
+    [Tags]  test_trustedsystem_webauthcheckout  CRM_Regression
 
     Initialize Test Data  Test_Web_Auth_Checkout_Pro
     Open The Staging Ecomm
@@ -114,7 +114,7 @@ TC5: Verify Trusted System For Website Design Scheduler
     [Documentation]  Existing customer is available in CRM/SF with customer type as pro and email is blank and a phone number.
     ...   create a design appointment with  email id  and same phone number from SF. Update Pro subtype and company name  to different values from values on contact.
     ...  Validate in CRM/SF email, pro subtype and company should be updated.
-    [Tags]  test_trustedsystem_design  Regression_Update  CRM_Regression
+    [Tags]  test_trustedsystem_design  CRM_Regression
     Initialize Test Data  Test_Web_Design_Scheduler_Pro
     ${Customer_Number_Pro} =    Create A New Customer On MyProject   ${Cust_Data_Create_Dict}
     Open The Staging Ecomm
@@ -124,7 +124,7 @@ TC5: Verify Trusted System For Website Design Scheduler
 
 TC6: Verify Trusted System For MyProject For A Homeowner
     [Documentation]  Automate update scenario for a homeowner from Myproject and validate CRM/SF as per trusted guidelines doc
-    [Tags]  test_trustedsystem_myprojectho  Regression_Update  CRM_Regression
+    [Tags]  test_trustedsystem_myprojectho   CRM_Regression
     Initialize Test Data  Test_MyProject_Ho
     Open The Staging Ecomm
     Register A Customer From Account Registration Page  ${Cust_Data_Create_Dict}
@@ -140,7 +140,7 @@ TC6: Verify Trusted System For MyProject For A Homeowner
 
 TC7: Verify Trusted System For MyProject For Pro With PPR Account
     [Documentation]  Automate update scenario for a Pro PPR account from Myproject and validate CRM/SF as per trusted guidelines doc.
-    [Tags]  test_trustedsystem_myproject_proppr  Regression_Update  CRM_Regression
+    [Tags]  test_trustedsystem_myproject_proppr   CRM_Regression
     Initialize Test Data  Pro_Enroll_PPR_MyProject
     Open The Staging Ecomm
     Register A Pro Customer And Enroll In PPR From Account Registration Page  ${Cust_Data_Create_Dict}
@@ -156,7 +156,7 @@ TC7: Verify Trusted System For MyProject For Pro With PPR Account
 
 TC8: Verify Trusted System For Ecomm Account Page Update For A Homeowner
     [Documentation]  Verify Trusted System Validations For Ecomm Account Page Update For A Ho
-    [Tags]  test_trustedsystem_webaccountupdate_ho  Regression_Update  CRM_Regression
+    [Tags]  test_trustedsystem_webaccountupdate_ho  CRM_Regression
 
     Initialize Test Data  Test_WebAccountUpdate_HO
     Open The Staging Ecomm
