@@ -15,6 +15,12 @@ Verify Customer Name From Response Matches With The Name
     log  ${Customer_Name_SF}
     run keyword and continue on failure  Should Be Equal As Strings  ${Customer_Name_SF}  ${Customer_Name_Origin}  msg=The Expected Customer Name From SF Should Be ${Customer_Name_Origin} But The Value Is ${Customer_Name_SF}  ignore_case=True
 
+Verify Invite To Pay Flag From Response Matches With The Value
+    [Arguments]  ${Invite_To_Pay_Flag}
+    ${Customer_InviteToPay_SF} =  set variable  ${GET_SF_Contact_Response.json()['records'][0]["Invite2Pay_Eligible__c"]}
+    log  ${Customer_InviteToPay_SF}
+    run keyword and continue on failure  Should Be Equal As Strings  ${Customer_InviteToPay_SF}  ${Invite_To_Pay_Flag}  msg=The Expected Invite2Pay Flag From SF Should Be ${Invite_To_Pay_Flag} But The Actual Value Is ${Customer_InviteToPay_SF}  ignore_case=True
+
 Verify Customer Store Name From Response Matches With The Name
     [Documentation]    Verifies The Customer Store Name From SF Contact Details Matches With Customer Store
     [Arguments]    ${Cust_Store_Name_InternalDS}
@@ -97,6 +103,17 @@ Verify Customer Marketing Email Opt In Value From Response And Verify The Value 
     log  ${Customer_EmailMarketingOptIn_SF}
     run keyword and continue on failure  SHOULD BE TRUE  ${Customer_EmailMarketingOptIn_SF} == ${Customer_EmailOptin_Origin}  msg=The Email OptIn Value IN SF Should Be ${Customer_EmailOptin_Origin} But The Actual Value Is ${Customer_EmailMarketingOptIn_SF}
     #run keyword and continue on failure  SHOULD BE TRUE  ${Customer_EmailMarketingOptIn_SF} == ${Customer_EmailOptin_CRM}
+
+Verify Customer Media Marketing Opt In Value From Response And Verify The Value Matches With
+    [Documentation]    Verifies The Customer EmailOptIn From SF Contact Details Matches With Customer OriginSystem and CRM
+    [Arguments]    ${Customer_Number}    ${Customer_MediaOptin_Origin}
+
+    ${SF_Contact_MediaMarketingOptIn_Query} =  Catenate	  SEPARATOR=+	q=SELECT  Media_Marketing_Opt_In__c  FROM  Communication_Preference__c  WHERE  Contact__r.CUSTOMERNUMBER__c='${Customer_Number}'
+    ${GET_SF_Contact_OptIn_Response} =  Get  url=${SF_Query_URL}  params=${SF_Contact_MediaMarketingOptIn_Query}  headers=${SF_Authorization_Header}  expected_status=any
+    Status Should Be    200    ${GET_SF_Contact_OptIn_Response}
+    ${Customer_MediaMarketingOptIn_SF} =  set variable  ${GET_SF_Contact_OptIn_Response.json()['records'][0]["Media_Marketing_Opt_In__c"]}
+    log  ${Customer_MediaMarketingOptIn_SF}
+    run keyword and continue on failure  SHOULD BE TRUE  ${Customer_MediaMarketingOptIn_SF} == ${Customer_MediaOptin_Origin}  msg=The Email OptIn Value IN SF Should Be ${Customer_MediaOptin_Origin} But The Actual Value Is ${Customer_MediaMarketingOptIn_SF}
 
 Verify Customer Last System Updated From Response And Verify Value Matches With
     [Documentation]    Verifies The Customer LastUpdatedSystem From SF Contact Details Matches With LastUpdatedSystem In CRM

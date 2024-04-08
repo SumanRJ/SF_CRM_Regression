@@ -57,6 +57,14 @@ Verify Customer EmailMarketingOptIn Value From The Response Matches With The Val
     set suite variable  ${Customer_MarketOptIn_CRM}
     RUN KEYWORD AND CONTINUE ON FAILURE  should be true  ${Customer_MarketOptIn_CRM} == ${Customer_EmailMarketOptIn}  msg=The Email OptIn Value IN ES CRM Should Be ${Customer_EmailMarketOptIn} But The Actual Value Is ${Customer_MarketOptIn_CRM}
 
+Verify Customer MediaMarketingOptIn Value From The Response Matches With The Value
+    [Documentation]    Checks If The Customer MediaMarketOptIn Value From The Origin System Matches With The Customer MediaMarketOptIn In CRM
+    [Arguments]    ${Customer_MediaMarketOptIn}
+
+    ${Customer_MediaMarketOptIn_CRM} =  set variable  ${Customer_Response.json()[0]['preferences']['mediaMarketingOptIn']}
+    set suite variable  ${Customer_MediaMarketOptIn_CRM}
+    RUN KEYWORD AND CONTINUE ON FAILURE  should be true  ${Customer_MediaMarketOptIn_CRM} == ${Customer_MediaMarketOptIn}  msg=The Email OptIn Value IN ES CRM Should Be ${Customer_MediaMarketOptIn} But The Actual Value Is ${Customer_MediaMarketOptIn_CRM}
+
 
 Verify Customer OriginSystem Value From The Response Matches With The value
     [Documentation]    Checks If The Customer OriginSystem Value Matches With The Customer OriginSystem Value In CRM
@@ -156,6 +164,12 @@ Verify Customer Address1 Value From The CRM Response Matches With The Value
     ${Customer_Address1_CRM} =  set variable  ${Customer_Response.json()[0]['addresses'][0]['addressLine1']}
     log  ${Customer_Address1_CRM}
     run keyword and continue on failure  Should Be Equal As Strings  ${Customer_Address1_CRM}  ${Address1}  ignore_case=True  msg=The Customer Addressline1 Should Be ${Address1} But The Value From CRM Is ${Customer_Address1_CRM}
+
+Validate The Invite To Pay Flag In CRM Matches With The Value
+    [Arguments]  ${Invite_To_Pay_Flag}
+    ${Invite_To_Pay_Flag_CRM} =  set variable  ${Customer_Response.json()[0]['invite2PayEligible']}
+    log  ${Invite_To_Pay_Flag_CRM}
+    run keyword and continue on failure  Should Be Equal As Strings  ${Invite_To_Pay_Flag_CRM}  ${Invite_To_Pay_Flag}  ignore_case=True  msg=The Customer Invite2PayFlag Should Be ${Invite_To_Pay_Flag} But The Value From CRM Is ${Invite_To_Pay_Flag_CRM}
 
 Verify Customer PPRMarketingOptIn Value From The Response Matches With The Value
     [Arguments]  ${PPR_OptIn_Flag}

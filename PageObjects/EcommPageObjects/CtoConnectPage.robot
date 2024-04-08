@@ -4,24 +4,24 @@ Library               SeleniumLibrary
 
 
 *** Variables ***
-${CTO_FirstName_Text}                    //input[contains(@id,'signup_firstname')]
-${CTO_LastName_Text}                     //input[contains(@id,'signup_lastname')]
-${CTO_Email_Text}                        //input[contains(@id,'signup_email')]
-${CTO_Homeowner_RadioButton}             //input[contains(@id,'signup_homeowner')]
-${CTO_Pro_RadioButton}                   //input[contains(@id,'signup_pro')]
+${CTO_FirstName_Text}                    //input[contains(@id,'dwfrm_proMarketingSignupForm_firstName')]
+${CTO_LastName_Text}                     //input[contains(@id,'dwfrm_proMarketingSignupForm_lastName')]
+${CTO_Email_Text}                        //input[contains(@id,'dwfrm_proMarketingSignupForm_email')]
+${CTO_Homeowner_RadioButton}             //input[contains(@id,'dwfrm_proMarketingSignupForm_userType_Homeowner')]
+${CTO_Pro_RadioButton}                   //input[contains(@id,'dwfrm_proMarketingSignupForm_userType_PRO')]
 ${CTO_Email_OptIn_Checkbox}              id:signup_optin
 ${CTO_Next_Button}                       xpath://button[contains(text(), 'Next') and @type='submit']
-${CTO_PhoneNumber_Text}                  id:signupPhone
+${CTO_PhoneNumber_Text}                  id:dwfrm_proMarketingSignupForm_phone
 ${CTO_Password_Text}                     id:create_password
 ${CTO_Password_ConfirmText}              id:create_confirmPassword
 ${CTO_Create_Contact_Button}             xpath://button[contains(text(),'Create Account') and @type='submit']
 ${CTO_Login_Link}                        link:Login
-${CTO_PhoneNumber_Create_Text}           id:createPhone
+${CTO_PhoneNumber_Create_Text}           id:dwfrm_proMarketingSignupForm_company
 
 *** Keywords ***
 
-Verify Cto Connect App Is Dispalyed`
-    Wait Until Page Contains Element   ${CTO_FirstName_Text}   timeout=15 s
+Verify Marketing Model App Is Dispalyed
+    Wait Until Page Contains Element   ${CTO_Email_Text}   timeout=15 s
     
 Enter FirstName
     #${Next}    Get WebElement    ${Next_Button}
@@ -40,7 +40,7 @@ Select Customer Type As Homeowner
         Execute Javascript    arguments[0].click();     ARGUMENTS    ${Ho_Radio_Button}
 
 Select Customer Type As Pro
-        Wait Until Element Is Enabled  ${CTO_Pro_RadioButton}  10 seconds
+        #Wait Until Element Is Enabled  ${CTO_Pro_RadioButton}  10 seconds
         ${Pro_Radio_Button}    Get WebElement    ${CTO_Pro_RadioButton}
         Execute Javascript    arguments[0].click();     ARGUMENTS    ${Pro_Radio_Button}
     
@@ -50,12 +50,12 @@ ClickEmailOptIn
 
 
 Select Pro Subtype From CtoConnect Page
-        ${Pro_SubType_Option}    Get WebElement    id=proSubtype
+        ${Pro_SubType_Option}    Get WebElement    name=dwfrm_proMarketingSignupForm_proSubtype
         Execute Javascript    arguments[0].value='Property Manager';     ARGUMENTS    ${Pro_SubType_Option}
 
 Select Company Name From CtoConnect Page
     [Arguments]  ${Company_Name}
-    Input Text    id:companyName    ${Company_Name}
+    Input Text    id:dwfrm_proMarketingSignupForm_company    ${Company_Name}
 
 Click Next To Enter Customer Phone Details
     #Click Button    xpath:/html/body/div[12]/div/div/div/div[1]/div[2]/div/form/div[5]/button
@@ -83,10 +83,10 @@ Enter Password
 Enter Confirm Password    
     Input Password    ${CTO_Password_ConfirmText}    ${Cust_Password_CtoConnect}
     
-Click Submit Button
-    click button   ${CTO_Create_Contact_Button}
-#        ${Submit_Button}    Get WebElement    ${Create_Contact_Button}
-#        Execute Javascript    arguments[0].click();     ARGUMENTS    ${Submit_Button}
+Click Signup Button On Marketing Model
+
+        ${Signup_Button}    Get WebElement    xpath:/html/body/div[6]/div/div/div/div[1]/form/button
+        Execute Javascript    arguments[0].click();     ARGUMENTS    ${Signup_Button}
 
 Enter FirstName In CtoConnect
     [Arguments]  ${Cust_FirstName}
@@ -115,3 +115,8 @@ Enter Password In CtoConnect
 Enter Confirm Password In CtoConnect
     [Arguments]  ${Cust_Password}
     Input Password    ${CTO_Password_ConfirmText}    ${Cust_Password}
+
+Click Close Button On Marketing Model
+
+    ${Close_Button}    Get WebElement    xpath:/html/body/div[6]/div/button
+    Execute Javascript    arguments[0].click();     ARGUMENTS    ${Close_Button}
