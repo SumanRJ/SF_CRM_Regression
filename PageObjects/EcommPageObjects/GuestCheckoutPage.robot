@@ -63,11 +63,16 @@ Add The Item To The Cart
     Click Link      ${View_Cart_Link}
     
 Checkout The Item And Continue As Guest
-    Click Link    ${Checkout_Link}
+    #Click Link    ${Checkout_Link}
+    ${Checkout_Click}    Get WebElement         ${Checkout_Link}
+    Execute Javascript    arguments[0].click();     ARGUMENTS    ${Checkout_Click}
+
     Click Button  ${Continue_As_Guest_Button}
 
 Checkout The Item
-    Click Link    ${Checkout_Link}
+    #Click Link    ${Checkout_Link}
+    ${Checkout_Click}    Get WebElement         ${Checkout_Link}
+    Execute Javascript    arguments[0].click();     ARGUMENTS    ${Checkout_Click}
 
 Click Next To Enter Customer Billing Details
     #Click Button    ${Billing_Details_Button}

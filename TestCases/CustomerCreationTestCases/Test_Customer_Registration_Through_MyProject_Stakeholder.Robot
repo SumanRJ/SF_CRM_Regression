@@ -2,6 +2,7 @@
 Documentation  ALl The Tests Related To The Myproject Stakeholder Creation Are Located Here
 
 Library    SeleniumLibrary
+Library    Collections
 Resource    ../../Resources/MyProject/MyProjectCommonFunctions.robot
 Resource    ../../Resources/Salesforce/SalesforceOpportunityAPI.robot
 Resource    ../../Resources/CRM/CRMAPILibrary.robot
@@ -16,7 +17,7 @@ ${My_Project_URL}                   https://myproject-qa.app-dev.floordecor.com/
 ${BROWSER}                          Chrome
 ${MY_Project_Username}              102
 ${MY_Project_Password}              102
-${MY_Project_Store}                 104 Dallas
+${MY_Project_Store}                 104
 
 
 
@@ -62,6 +63,49 @@ TC2:Verify Customer Registration Flow Through Myproject Stakeholder Page For A P
     Sleep    15 s
     Validate Contact Role On The Opportunity For The Contact  ${StakeholderPro_Contact_Role_Expected_Dict}
 
+TC3: Validate Automate Stakeholder Update In Myproject And Validate in SF
+    [Documentation]  Create a stakeholder pro without phone number during Add process in myproject.
+    ...  Now edit the stakeholder page and add the phone number for pro. Now in SF validate if the phone number data
+    ...  updated on opportunity contact role.
+    [Tags]  TC3
+    Initialize Test Data    MyProject_Opportunity
+    Open The MyProject App
+    Login Into MyProject    ${MY_Project_Username}    ${MY_Project_Password}    ${MY_Project_Store}
+    Register A New Customer Through My Project  ${Cust_Data_Create_Dict}
+    ${Customer_Number_MyProject} =  Get The Customer Number From MyProject
+    Create New Project For The Customer
+    Create A New Stakeholder Contact For The Project  ${Stakeholder_Dict_Pro_BlankPhone}
+    Sleep    15 s
+    Make A Get Request To ES CRM API TO Get Contact Details By Email    ${Stakeholder_Dict_Pro['Email']}
+    ${Customer_Number_SH} =  Get The Customer Number Of The Customer From The Response
+    Validate The Customer Created From MyProject Stakeholder Data In SF   ${Customer_Number_SH}  ${Stakeholder_Dict_Pro_BlankPhone}
+    Sleep    15 s
+    Validate Contact Role On The Opportunity For The Contact  ${StakeholderPro_Contact_Role_Expected_Dict_BlankPhone}
+    Set To Dictionary  ${Stakeholder_Dict_Pro_BlankPhone}   PhoneNumber=${Stakeholder_Pro_PhoneNumber_Updated}
+    Set To Dictionary  ${StakeholderPro_Contact_Role_Expected_Dict_BlankPhone}   PhoneNumber=${Stakeholder_Pro_PhoneNumber_Updated}
+    Update The Stakeholder Contact PhoneNumber For The Project  ${Stakeholder_Dict_Pro_BlankPhone}
+    Sleep    15 s
+    Validate Contact Role On The Opportunity For The Contact  ${StakeholderPro_Contact_Role_Expected_Dict_BlankPhone}
+
+TC4: Validate Automate Stakeholder Delete In Myproject And Validate In SF
+    [Documentation]  Automate Stakeholder delete in Myproject and validate in SF
+    [Tags]  TC4
+    Initialize Test Data    MyProject_Opportunity
+    Open The MyProject App
+    Login Into MyProject    ${MY_Project_Username}    ${MY_Project_Password}    ${MY_Project_Store}
+    Register A New Customer Through My Project  ${Cust_Data_Create_Dict}
+    ${Customer_Number_MyProject} =  Get The Customer Number From MyProject
+    Create New Project For The Customer
+    Create A New Stakeholder Contact For The Project  ${Stakeholder_Dict_Pro}
+    Sleep    15 s
+    Make A Get Request To ES CRM API TO Get Contact Details By Email    ${Stakeholder_Dict_Pro['Email']}
+    ${Customer_Number_SH} =  Get The Customer Number Of The Customer From The Response
+    Validate The Customer Created From MyProject Stakeholder Data In SF   ${Customer_Number_SH}  ${Stakeholder_Dict_Pro}
+    Sleep    15 s
+    Validate Contact Role On The Opportunity For The Contact  ${StakeholderPro_Contact_Role_Expected_Dict}
+    Delete The Stakeholder Contact For The Project
+    Sleep    15 s
+    Validate Contact Role Is Deleted On The Opportunity For The Contact  ${Stakeholder_Dict_Pro}
 
 
 *** Keywords ***
@@ -76,26 +120,6 @@ Initialize Test Data
     IF    '${Scenario}' == 'MyProject_Opportunity'
             ${Authorization_Header_MyProject}=  Create Dictionary  Ocp-Apim-Subscription-Key  ***REMOVED_SUBSCRIPTION_KEY***
             Set Test Variable    ${Authorization_Header_MyProject}
-
-            ${CreatedBy_User}=       Create Dictionary
-                                 ...   name        System Administrator
-                                 ...   id          102
-                                 ...   type        ASSOCIATE
-                                 ...   system      MY_PROJECT
-            Set Test Variable    ${CreatedBy_User}
-
-            ${Shipping_Address} =  Create Dictionary
-                           ...  addressLine1	1319 Johnson Drive
-                           ...  addressLine2	""
-                           ...  city	        Celina
-                           ...  email	        testhofnts812022412@test.com
-                           ...  firstName	    testhofn
-                           ...  lastName	    testholn
-                           ...  phoneNumber	    9727893451
-                           ...  state	        TX
-                           ...  zipCode	        75009
-
-            Set Test Variable    ${Shipping_Address}
 
             ${Timestamp} =  Evaluate    '{dt.month}{dt.day}{dt.year}{dt.hour}{dt.minute}{dt.second}'.format(dt=datetime.datetime.now())    modules=datetime
             log  ${Timestamp}
@@ -131,6 +155,18 @@ Initialize Test Data
                                  ...    CustomerType     Pro
             Set Test Variable    ${Stakeholder_Dict_Pro}
 
+            &{StakeholderPro_Contact_Role_Expected_Dict} =  Create Dictionary
+                                                  ...    FirstName       MyProjectSHPro${Cust_First_Name}
+                                                  ...    LastName        MyProjectSHPro${Cust_Last_Name}
+                                                  ...    Email           MyProjectSHPro${Cust_Email_Id}
+                                                  ...    CompanyName     MyProjectSHPro${Cust_Last_Name} household
+                                                  ...    PhoneNumber     972${Cust_PhoneNumber}
+                                                  ...    Role            Installer
+                                                  ...    IsPrimaryFlag   False
+                                                  ...    OriginSource    MyProject Quote
+
+            Set Test Variable    ${StakeholderPro_Contact_Role_Expected_Dict}
+
             &{Stakeholder_Dict_Ho} =  Create Dictionary
                                  ...    FirstName       MyProjectSHHO${Cust_First_Name}
                                  ...    LastName        MyProjectSHHO${Cust_Last_Name}
@@ -153,16 +189,29 @@ Initialize Test Data
 
             Set Test Variable    ${StakeholderHo_Contact_Role_Expected_Dict}
 
-            &{StakeholderPro_Contact_Role_Expected_Dict} =  Create Dictionary
+            &{Stakeholder_Dict_Pro_BlankPhone} =  Create Dictionary
+                                 ...    FirstName       MyProjectSHPro${Cust_First_Name}
+                                 ...    LastName        MyProjectSHPro${Cust_Last_Name}
+                                 ...    Email           MyProjectSHPro${Cust_Email_Id}
+                                 ...    PhoneNumber     ${EMPTY}
+                                 ...    OriginSystem    MyProject - Add Person Page
+                                 ...    LastUpdatedSystem     Salesforce
+                                 ...    CustomerType     Pro
+
+            Set Test Variable    ${Stakeholder_Dict_Pro_BlankPhone}
+
+            &{StakeholderPro_Contact_Role_Expected_Dict_BlankPhone} =  Create Dictionary
                                                   ...    FirstName       MyProjectSHPro${Cust_First_Name}
                                                   ...    LastName        MyProjectSHPro${Cust_Last_Name}
                                                   ...    Email           MyProjectSHPro${Cust_Email_Id}
                                                   ...    CompanyName     MyProjectSHPro${Cust_Last_Name} household
-                                                  ...    PhoneNumber     972${Cust_PhoneNumber}
+                                                  ...    PhoneNumber     ${EMPTY}
                                                   ...    Role            Installer
                                                   ...    IsPrimaryFlag   False
                                                   ...    OriginSource    MyProject Quote
 
-            Set Test Variable    ${StakeholderPro_Contact_Role_Expected_Dict}
+            Set Test Variable    ${StakeholderPro_Contact_Role_Expected_Dict_BlankPhone}
 
+            ${Stakeholder_Pro_PhoneNumber_Updated} =  Generate Random String    length=10  chars=[NUMBERS]
+            Set Test Variable    ${Stakeholder_Pro_PhoneNumber_Updated}
     END

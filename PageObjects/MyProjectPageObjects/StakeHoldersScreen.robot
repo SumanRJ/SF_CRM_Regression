@@ -23,3 +23,7 @@ Enter Stakeholder Phone Number
 
 Click Submit Button To Register The Stakeholder
     Click Element    xpath=//ion-button[@id='add-stakeholder']
+    
+Click Remove Pro Button To Delete The Stakeholder
+    Click Element    //ion-button[@id="delete-stakeholder"]
+    Sleep    5 s

@@ -193,6 +193,15 @@ Create A New Stakeholder Contact For The Project
     StakeHoldersScreen.Enter Stakeholder Phone Number  ${Stakeholder_Dict['PhoneNumber']}
     StakeHoldersScreen.Click Submit Button To Register The Stakeholder
 
+Update The Stakeholder Contact PhoneNumber For The Project
+    [Arguments]  ${Stakeholder_Dict}
+    ProjectDetailsScreen.Click On The MyPro Card To Update
+    StakeHoldersScreen.Enter Stakeholder Phone Number  ${Stakeholder_Dict['PhoneNumber']}
+    StakeHoldersScreen.Click Submit Button To Register The Stakeholder
+
+Delete The Stakeholder Contact For The Project
+    ProjectDetailsScreen.Click On The MyPro Card To Update
+    StakeHoldersScreen.Click Remove Pro Button To Delete The Stakeholder
 
 Create New Quote For The Customer
     ProjectDetailsScreen.Click Create New Quote button

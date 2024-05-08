@@ -26,6 +26,10 @@ Click Create New Quote button
 Click On More Details Button
     Click Element    id=tab-button-More Details
     Sleep    2 s
+    
+Click On The MyPro Card To Update
+    Click Element    //*[@id="main"]/div/ion-content/ion-grid/ion-row[6]/ion-col/ion-row[2]/ion-col/ion-card
+    Sleep    3 s
 
 Click On Add Pro Link
     Click Element    id=add-pro-link

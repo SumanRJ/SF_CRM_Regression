@@ -184,9 +184,13 @@ Verify Customer PhoneNumber From Response Matches With
     ${Customer_PhoneNumber_SF} =  set variable  ${GET_SF_Contact_Response.json()['records'][0]["Phone"]}
     log  ${Customer_PhoneNumber_SF}
     IF    '${Customer_PhoneNumber_SF}' == 'None'
-        Log  The Customer Phone Number Is Blank
-        Run Keyword And Continue On Failure    Should Be True    ${Customer_PhoneNumber_SF} != None  msg=Customer PhoneNumber Is Blank
-    ELSE
+        IF    '${Customer_PhoneNumber_Expected}' == '${EMPTY}'
+            Log  The Customer Phone Number Is Blank As Expected
+        ELSE
+            Log  The Customer Phone Number Is Blank
+            Run Keyword And Continue On Failure    Should Be True    ${Customer_PhoneNumber_SF} != None  msg=Customer PhoneNumber Is Blank
+        END
+            ELSE
         ${PhoneNumber_LastFour_Expected} =	Get Substring	${Customer_PhoneNumber_Expected}	 -4
         ${PhoneNumber_LastFour_SF} =	Get Substring	${Customer_PhoneNumber_SF}	 -4
         run keyword and continue on failure  Should Be Equal As Strings  ${PhoneNumber_LastFour_SF}  ${PhoneNumber_LastFour_Expected}  msg=The Contact PhoneNumber In SF Should Be ${Customer_PhoneNumber_Expected} But The Actual Value Is ${Customer_PhoneNumber_SF}
