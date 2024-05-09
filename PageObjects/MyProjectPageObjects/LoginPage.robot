@@ -32,10 +32,16 @@ Enter MyProject Store
     #Execute Javascript    arguments[0].value = ${Store};     ARGUMENTS    ${Select_Store_Input}
     #Sleep    2 s
     #Select From List By Value    ${MyProject_Store_Select}  ${Store}
-    Click Element    (//div[contains(text(),'store')])[1]
-    Sleep    3 s
-    Click Element    (//div[contains(text(),'${Store}')])[1]
-    Sleep    3 s
+    ${Store_Select_Count} =  Get Element Count    (//div[contains(text(),'store')])[1]
+    IF    ${Store_Select_Count} == 1
+          Click Element    (//div[contains(text(),'store')])[1]
+          Sleep    3 s
+          Click Element    (//div[contains(text(),'${Store}')])[1]
+          Sleep    3 s
+    ELSE
+         Input Text    css=#login-store-text-input > .native-input    ${Store}
+    END
+
 
 Click MyProject Login Button
     Click Element    ${MyProject_Login_Button}

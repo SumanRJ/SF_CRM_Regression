@@ -26,7 +26,7 @@ ${ECOMM_URL}                                   https://storefront:***REMOVED_ECO
 *** Test Cases ***
 Verify Customer Registration As Homeowner In Ecomm Through Guest Checkout
     [Documentation]  Register A New Customer As Homeowner In Ecomm Through Guest Checkout And Verify The Details In CRM And Salesforce Through API's
-    [Tags]    test_homeowner  Regression_Ecomm  Smoke_Suite  Regression_Update  CRM_Regression
+    [Tags]    test_homeowner  Regression_Ecomm  Smoke_Suite  CRM_Regression
 
     Initialize Test Data Homeowner
     Open The Staging Ecomm
@@ -39,7 +39,7 @@ Verify Customer Registration As Homeowner In Ecomm Through Guest Checkout
 
 Verify Customer Registration As Pro In Ecomm Through Guest Checkout
     [Documentation]  Register A New Customer As Pro In Ecomm Through Guest Checkout And Verify The Details In CRM And Salesforce Through API's
-    [Tags]    test_pro  Regression_Ecomm  Smoke_Suite  Regression_Update  CRM_Regression
+    [Tags]    test_pro  Regression_Ecomm  Smoke_Suite  CRM_Regression
 
     Initialize Test Data Pro
     Open The Staging Ecomm

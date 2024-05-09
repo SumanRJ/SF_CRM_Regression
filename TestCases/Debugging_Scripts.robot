@@ -24,8 +24,25 @@ ${My_Project_Quote_URL}             https://myproject-qa.app-dev.floordecor.com/
 ${My_Project_New_Quote_URL}         https://myproject-qa.app-dev.floordecor.com/project/648027b7a3b3f655a8d347aa/overview
 ${Checkout_URL}                     https://staging-web-flooranddecor.demandware.net/on/demandware.store/Sites-floor-decor-Site/default/MyOrder-Request?quoteId=0Q0Dg000000D2JG
 ${ECOMM_URL}                        https://storefront:***REMOVED_ECOMM_PASSWORD***@staging-web-flooranddecor.demandware.net/s/floor-decor/account
+${SF_URL}                           https://flooranddecor--devint.sandbox.lightning.force.com/one/one.app#eyJjb21wb25lbnREZWYiOiJvbmU6YWxvaGFQYWdlIiwiYXR0cmlidXRlcyI6eyJhZGRyZXNzIjoiaHR0cHM6Ly9mbG9vcmFuZGRlY29yLS1kZXZpbnQtLWMuc2FuZGJveC52Zi5mb3JjZS5jb20vYXBleC9FY29tbV9Mb2dpbl9VcGRhdGU%2FaWQ9MDAzVEkwMDAwMDdlYmtuWUFBIn0sInN0YXRlIjp7fX0%3D
 
 *** Test Cases ***
+
+Input Tests
+    [Tags]  Debug
+    Open Browser    ${SF_URL}   ${BROWSER}
+    Sleep     5s
+    Input Text    id=username    madhava.krishna@flooranddecor.com
+    Input Password    id=password    Salesfource@5
+    Click Element    id=Login
+    Sleep    5 s
+    Go To    ${SF_URL}
+    Sleep    15 s
+    ${frme_count} =   Get Element Count    xpath://iframe
+    Log  frme_count
+    Select Frame    xpath://iframe
+    Input Text    id=EcommLoginUpdatePage:ecommLoginUpdateForm:formBlock:j_id3:textEcommLoginInput    ABCDED
+    Click Element    id=EcommLoginUpdatePage:ecommLoginUpdateForm:formBlock:j_id5:submitButton
 
 Place Order On WebSite
     [Tags]  Order

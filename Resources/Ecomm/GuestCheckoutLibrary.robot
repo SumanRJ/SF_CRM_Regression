@@ -6,7 +6,7 @@ Resource        ../../PageObjects/EcommPageObjects/HomePage.robot
 
 
 *** Variables ***
-${SKU_Number}               100268952    #100527084
+${SKU_Number}               100047117   #100268952
 
 *** Keywords ***
 Register A Customer In Ecomm Through Guest Checkout As

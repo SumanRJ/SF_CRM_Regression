@@ -129,6 +129,10 @@ Validate Contact Role On The Opportunity For The Contact
     Verify IsPrimary Flag On The Contact Role Matches With The Value  ${Contact_Role_Expected_Data_Dict['IsPrimaryFlag']}
     Verify Origin Source On The Contact Role Matches With The Value  ${Contact_Role_Expected_Data_Dict['OriginSource']}
 
+Validate Contact Role Is Deleted On The Opportunity For The Contact
+    [Arguments]  ${Contact_Role_Expected_Data_Dict}
+    Get The Contact Role Details On The Opportunity Through Query API  ${Contact_Role_Expected_Data_Dict['Email']}
+    Verify The Contact Role Is Deleted
 
 Get The Contact Role Details On The Opportunity Through Query API
     [Arguments]  ${Customer_Email}
@@ -302,6 +306,11 @@ Verify Contact Name On The Contact Role Matches With The Value
     log  ${ContactRole_ContactName_SF}
     Run Keyword And Continue On Failure  Should Be Equal As Strings  ${ContactRole_ContactName_SF}  ${Customer_Name_Expected}  ignore_case=True
 
+Verify The Contact Role Is Deleted
+    ${ContactRole_Row_Count} =  Get Length  ${GET_SF_ContactRole_Response.json()['records']}
+    log  ${ContactRole_Row_Count}
+    Run Keyword And Continue On Failure  Should Be True    ${ContactRole_Row_Count}==0
+
 Verify Contact Email On The Contact Role Matches With The Value
     [Arguments]  ${Customer_Email_Expected}
     ${ContactRole_ContactEmail_SF} =  set variable  ${GET_SF_ContactRole_Response.json()['records'][0]["Contact"]["Email"]}
@@ -312,9 +321,18 @@ Verify Contact Phone On The Contact Role Matches With The Value
     [Arguments]  ${Customer_Phone_Expected}
     ${ContactRole_ContactPhone_SF} =  set variable  ${GET_SF_ContactRole_Response.json()['records'][0]["Contact"]["Phone"]}
     log  ${ContactRole_ContactPhone_SF}
-    ${PhoneNumber_LastFour_Expected} =	Get Substring	${Customer_Phone_Expected}	 -4
-    ${PhoneNumber_LastFour_SF} =	Get Substring	${ContactRole_ContactPhone_SF}	 -4
-    Run Keyword And Continue On Failure  Should Be Equal As Strings  ${PhoneNumber_LastFour_SF}  ${PhoneNumber_LastFour_Expected}  ignore_case=True
+    IF    '${ContactRole_ContactPhone_SF}' == 'None'
+        IF    '${Customer_Phone_Expected}' == '${EMPTY}'
+            Log  The Customer Phone Number Is Blank As Expected
+        ELSE
+            Log  The Customer Phone Number Is Blank
+            Run Keyword And Continue On Failure    Should Be True    ${ContactRole_ContactPhone_SF} != None  msg=Customer PhoneNumber Is Blank
+        END
+    ELSE
+        ${PhoneNumber_LastFour_Expected} =	Get Substring	${Customer_Phone_Expected}	 -4
+        ${PhoneNumber_LastFour_SF} =	Get Substring	${ContactRole_ContactPhone_SF}	 -4
+        Run Keyword And Continue On Failure  Should Be Equal As Strings  ${PhoneNumber_LastFour_SF}  ${PhoneNumber_LastFour_Expected}  ignore_case=True
+    END
 
 Verify Contact Company On The Contact Role Matches With The Value
     [Arguments]  ${Customer_Company_Expected}

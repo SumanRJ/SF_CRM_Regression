@@ -14,6 +14,7 @@ Resource    ../../PageObjects/MyProjectPageObjects/QuoteScreen.robot
 Resource    ../../PageObjects/MyProjectPageObjects/BrowseProductsScreen.robot
 Resource    ../../PageObjects/MyProjectPageObjects/CalculateQuantityScreen.robot
 Resource    ../../PageObjects/MyProjectPageObjects/FulfillmentScreen.robot
+Resource    ../../PageObjects/MyProjectPageObjects/StakeHoldersScreen.robot
 
 *** Variables ***
 ${ROBOT_CI}         False
@@ -177,6 +178,30 @@ Create New Project For The Customer
     CreateNewProjectScreen.Click the Floor Area
     CreateNewProjectScreen.Click Save New Project
     ProjectDetailsScreen.Verify Project Details screen
+
+Create A New Stakeholder Contact For The Project
+    [Arguments]  ${Stakeholder_Dict}
+    ProjectDetailsScreen.Click On More Details Button
+    IF    '${Stakeholder_Dict['CustomerType']}' == 'Pro'
+        ProjectDetailsScreen.Click On Add Pro Link
+    ELSE
+        ProjectDetailsScreen.Click On Add People Link
+    END
+    StakeHoldersScreen.Enter Stakeholder First Name  ${Stakeholder_Dict['FirstName']}
+    StakeHoldersScreen.Enter Stakeholder Last Name  ${Stakeholder_Dict['LastName']}
+    StakeHoldersScreen.Enter Stakeholder Email  ${Stakeholder_Dict['Email']}
+    StakeHoldersScreen.Enter Stakeholder Phone Number  ${Stakeholder_Dict['PhoneNumber']}
+    StakeHoldersScreen.Click Submit Button To Register The Stakeholder
+
+Update The Stakeholder Contact PhoneNumber For The Project
+    [Arguments]  ${Stakeholder_Dict}
+    ProjectDetailsScreen.Click On The MyPro Card To Update
+    StakeHoldersScreen.Enter Stakeholder Phone Number  ${Stakeholder_Dict['PhoneNumber']}
+    StakeHoldersScreen.Click Submit Button To Register The Stakeholder
+
+Delete The Stakeholder Contact For The Project
+    ProjectDetailsScreen.Click On The MyPro Card To Update
+    StakeHoldersScreen.Click Remove Pro Button To Delete The Stakeholder
 
 Create New Quote For The Customer
     ProjectDetailsScreen.Click Create New Quote button
