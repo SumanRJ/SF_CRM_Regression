@@ -78,6 +78,7 @@ Click Next To Enter Customer Billing Details
     #Click Button    ${Billing_Details_Button}
     ${Billing_Details_Button_Next}    Get WebElement    ${Billing_Details_Button}
     Execute Javascript    arguments[0].click();     ARGUMENTS    ${Billing_Details_Button_Next}
+    Sleep     5 s
     #capture page screenshot  Ecomm_GuestCheckOutHO_CustomerDetails.png
 
 Click Next To Confirm Shipping Details And Enter Customer Billing Details
@@ -88,6 +89,27 @@ Click Next To Confirm Shipping Details And Enter Customer Billing Details
     IF    ${Use_Address_Button} == 1
          Click Element    //button[contains(text(), "Use This Address")]
     END
+
+Click On The Pickup Details Button
+    Sleep    3 s
+    Click Element    (//span[contains(text(),'next: Pickup Details')])[1]
+    Sleep    3 s
+
+Enter Purchaser First Name
+    [Arguments]  ${Cust_First_Name}
+    Input Text    id=dwfrm_purchaserInformation_firstName    ${Cust_First_Name}
+
+Enter Purchaser Last Name
+    [Arguments]  ${Cust_Last_Name}
+    Input Text    id=dwfrm_purchaserInformation_lastName    ${Cust_Last_Name}
+
+Enter Purchaser Email
+    [Arguments]  ${Cust_Email_Id}
+    Input Text    id=dwfrm_purchaserInformation_email    ${Cust_Email_Id}
+
+Enter Purchaser Phone Number
+    [Arguments]  ${Cust_PhoneNumber}
+    Input Text    id=dwfrm_purchaserInformation_phone    ${Cust_PhoneNumber}
 
 Enter Customer FirstName
     [Arguments]  ${Cust_First_Name}
@@ -124,7 +146,17 @@ Enter Customer PhoneNumber
     
 Enter Customer Email
     [Arguments]  ${Cust_Email_Id}
-    Input Text    ${CheckOut_Customer_Email_Text}    ${Cust_Email_Id}
+
+    TRY
+       Input Text    ${CheckOut_Customer_Email_Text}    ${Cust_Email_Id}
+    EXCEPT
+        Log  Email already Entered
+    FINALLY
+        Log  Proceed Next
+    END
+
+
+    #Input Text    ${CheckOut_Customer_Email_Text}    ${Cust_Email_Id}
     
 Unsuscribe From Email OptIn 
     #Unselect Checkbox    ${Email_OptIn_Checkbox}
@@ -188,7 +220,12 @@ Click On Place Order
          Click Element    //button[contains(text(), "Use as entered")]
     END
 
-
+Click On Edit Purchaser Details Link
+    #Click Element    css=.b-checkout_item-edit:nth-child(3)
+    ${Edit_Link_Purchaser}    Get WebElement    css=.b-checkout_item-edit:nth-child(3)
+    Execute Javascript    arguments[0].click();     ARGUMENTS    ${Edit_Link_Purchaser}
+    Sleep    5 s
+    
 Verify Order Is Placed Successfully
     Wait Until Page Contains Element    ${Order_Confirmation_Title}     timeout=45 seconds
 

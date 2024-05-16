@@ -183,7 +183,7 @@ Initialize Test Data
                              ...    Name            ${Cust_Name_Ecomm}
                              ...    ProPPROptIn     ${Cust_Pro_PPR_Opt_In_Ecomm}
                              ...    Password        ${Cust_Password_Ecomm}
-                             ...    HomeStore       ${Cust_HomeStore_Zipcode_Ecomm}
+                             ...    HomeStore       104
                              ...    Address1        ${Cust_Address1_Ecomm}
                              ...    City            ${Cust_City_Ecomm}
                              ...    State           ${Cust_State_Ecomm}
@@ -234,7 +234,7 @@ Initialize Test Data
                              ...    Name            ${Cust_Name_Ecomm}
                              ...    ProPPROptIn     ${Cust_Pro_PPR_Opt_In_Ecomm}
                              ...    Password        ${Cust_Password_Ecomm}
-                             ...    HomeStore       ${Cust_HomeStore_Zipcode_Ecomm}
+                             ...    HomeStore       104
                              ...    Address1        ${Cust_Address1_Ecomm}
                              ...    City            ${Cust_City_Ecomm}
                              ...    State           ${Cust_State_Ecomm}
@@ -274,7 +274,7 @@ Initialize Test Data
                              ...    Name            ${Cust_Name_Ecomm}
                              ...    ProPPROptIn     ${Cust_Pro_PPR_Opt_In_Ecomm}
                              ...    Password        ${Cust_Password_Ecomm}
-                             ...    HomeStore       ${Cust_HomeStore_Zipcode_Ecomm}
+                             ...    HomeStore       104
                              ...    Address1        ${Cust_Address1_Ecomm}
                              ...    City            ${Cust_City_Ecomm}
                              ...    State           ${Cust_State_Ecomm}

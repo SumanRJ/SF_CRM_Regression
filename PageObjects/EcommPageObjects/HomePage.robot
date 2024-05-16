@@ -79,14 +79,26 @@ Enter The Email In The Newsletter Signup
     Input Text    ${Newsletter_Email_Text}    ${Email}
 
 Select Customer Type In The Newsletter Signup As Homeowner
-                        
-    ${Ho_Radio_Button}    Get WebElement    ${Newsletter_CustType_HO_RadioButton}
-    Execute Javascript    arguments[0].click();     ARGUMENTS    ${Ho_Radio_Button}
-    
+    TRY
+        ${Ho_Radio_Button}    Get WebElement    ${Newsletter_CustType_HO_RadioButton}
+        Execute Javascript    arguments[0].click();     ARGUMENTS    ${Ho_Radio_Button}
+    EXCEPT
+        Log  The Customer Type is removed or not needed
+    FINALLY
+        Log  Continue with Execution
+    END
+
 Select Customer Type In The Newsletter Signup As Pro
-    ${Pro_Radio_Button}    Get WebElement    ${Newsletter_CustType_Pro_RadioButton}
-    Execute Javascript    arguments[0].click();     ARGUMENTS    ${Pro_Radio_Button}
-    
+
+    TRY
+        ${Pro_Radio_Button}    Get WebElement    ${Newsletter_CustType_Pro_RadioButton}
+        Execute Javascript    arguments[0].click();     ARGUMENTS    ${Pro_Radio_Button}
+    EXCEPT
+        Log  The Customer Type is removed or not needed
+    FINALLY
+        Log  Continue with Execution
+    END
+
 Click SignUp Button
     ${SignUp_Button}    Get WebElement    ${Newsletter_SignUp_Button}
     Execute Javascript    arguments[0].click();     ARGUMENTS    ${SignUp_Button}

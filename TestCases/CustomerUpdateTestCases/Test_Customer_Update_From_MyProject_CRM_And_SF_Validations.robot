@@ -98,6 +98,12 @@ Initialize Test Data
                              ...    EmailOptIn      ${Cust_Marketing_Opt_In}
                              ...    PhoneNumber     214${Cust_PhoneNumber}
                              ...    Name            ${Cust_Name}
+                             ...    Address1        11700 Luna Road
+                             ...    City            Dallas
+                             ...    State           TX
+                             ...    Zipcode         75234
+                             ...    HomeStore       104
+
         Set Test Variable    ${Cust_Data_Create_Dict}
 
         &{Cust_Data_Update_Dict} =  Create Dictionary

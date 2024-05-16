@@ -79,7 +79,8 @@ Verify Customer Update For Pro Customer With Email Optout And Blank Phone Number
     Make A Get Request To ES CRM API TO Get Contact Details By Email    ${Cust_Data_Create_Dict['Email']}
     ${Customer_Number_Pro} =  Get The Customer Number Of The Customer From The Response
     Update The Customer Contact Details In SF  ${Customer_Number_Pro}  ${Cust_Update_Body_SF}
-    Update The Customer On Ecomm Through Billing Checkout Page  ${Cust_Data_Update_Dict}
+    Sleep    15 s
+    Update The Pro Customer On Ecomm Through Billing Checkout Page  ${Cust_Data_Update_Dict}
     Make A Get Request To The ES CRM API To Get The Customer Contact Details    ${Customer_Number_Pro}
     Validate The Customer Data In CRM After The Customer Is Updated In Ecomm Billing Checkout Page  ${Cust_Data_Expected_Dict}
     Validate The Customer Data In SF After The Customer Is Updated In Ecomm Billing Checkout Page  ${Customer_Number_Pro}  ${Cust_Data_Expected_Dict}
@@ -233,13 +234,19 @@ Initialize Test Data
                              ...    Name            ${Cust_Name}
                              ...    ProSubType      Property Manager
                              ...    CompanyName     Flooring Inc
+                             ...    Address1        11700 Luna Road
+                             ...    City            Dallas
+                             ...    State           TX
+                             ...    Zipcode         75234
+                             ...    HomeStore       104
 
-        ${Cust_Address1} =  Generate Random String    length=10  chars=[NUMBERS][LETTERS]
+        ${Cust_Address1} =  Set Variable  11700 Luna Road
         ${Cust_City} =  Set Variable    Dallas
         ${Cust_Zipcode} =  Set Variable    75234
         ${Cust_State_Ecomm} =  Set Variable    Texas
         ${Cust_Marketing_Opt_In_Updated} =  convert to boolean  True
         ${Cust_CustType_Updated} =  Catenate	    SEPARATOR=  Homeowner
+        ${Cust_PhoneNumber_Updated} =  Generate Random String    length=7  chars=[NUMBERS]
 
         &{Cust_Update_Body_SF} =  Create Dictionary
                                   ...  Phone    ${EMPTY}

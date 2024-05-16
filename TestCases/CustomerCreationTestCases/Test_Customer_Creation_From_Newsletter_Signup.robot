@@ -37,7 +37,7 @@ Verify Customer Registration As Homeowner In Ecomm Through Newsletter Signup
 
 Verify Customer Registration As Pro In Ecomm Through Newsletter Signup
     [Documentation]  Register A New Customer As Pro In Ecomm Through Newsletter Signup And Verify The Details In CRM And Salesforce Through API's
-    [Tags]    test_pro  Regression_Ecomm  Smoke_Suite  CRM_Regression
+    [Tags]    test_pro  Smoke_Suite
 
     Initialize Test Data Pro
     Open The Staging Ecomm

@@ -239,6 +239,11 @@ Initialize Test Data
                              ...    PhoneNumber     214${Cust_PhoneNumber}
                              ...    ProSubType      Property Manager
                              ...    CompanyName     Flooring Inc
+                             ...    Address1        11700 Luna Road
+                             ...    City            Dallas
+                             ...    State           TX
+                             ...    Zipcode         75234
+                             ...    HomeStore       104
 
         Set Test Variable    ${Cust_Data_Create_Dict}
 
@@ -291,6 +296,12 @@ Initialize Test Data
                              ...    PhoneNumber     214${Cust_PhoneNumber}
                              ...    ProSubType      Property Manager
                              ...    CompanyName     Flooring Inc
+                             ...    Address1        11700 Luna Road
+                             ...    City            Dallas
+                             ...    State           TX
+                             ...    Zipcode         75234
+                             ...    HomeStore       104
+
 
         Set Test Variable    ${Cust_Data_Create_Dict}
 
@@ -370,6 +381,7 @@ Initialize Test Data
 
         Set Test Variable    ${Cust_Data_Update_Dict}
     END
+
 
 
 Initialize Suite Variables

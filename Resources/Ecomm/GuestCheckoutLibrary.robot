@@ -9,6 +9,7 @@ Resource        ../../PageObjects/EcommPageObjects/HomePage.robot
 ${SKU_Number}               100047117   #100268952
 
 *** Keywords ***
+
 Register A Customer In Ecomm Through Guest Checkout As
     [Documentation]    Creates Customer In Ecomm Through Guest Checkout
     [Arguments]    ${Customer_Type}
@@ -17,11 +18,19 @@ Register A Customer In Ecomm Through Guest Checkout As
     Click On The Sku Item
     Add The Item To The Cart
     Checkout The Item And Continue As Guest
+    Enter The Purchaser Details
+    Click On The Pickup Details Button
     Click Next To Enter Customer Billing Details
     Enter The Customer Details And Select Customer Type As  ${Cust_CustType_Ecomm}
     Enter The Customer Billing Details And Place The Order  ${Cust_Name_Ecomm}
     Verify Order Is Placed Successfully
     Sleep    30 s
+
+Enter The Purchaser Details
+    Enter Purchaser First Name   ${Cust_First_Name_Ecomm}
+    Enter Purchaser Last Name   ${Cust_Last_Name_Ecomm}
+    Enter Purchaser Email   ${Cust_Email_Id_Ecomm}
+    Enter Purchaser Phone Number  ${Cust_PhoneNumber_Ecomm}
 
 Register A Customer In Ecomm Website Through Guest Checkout
     [Documentation]    Creates Customer In Ecomm Through Guest Checkout
@@ -30,11 +39,20 @@ Register A Customer In Ecomm Website Through Guest Checkout
     Click On The Sku Item
     Add The Item To The Cart
     Checkout The Item And Continue As Guest
+    Enter The Purchaser Details In The Checkout Page  ${Customer_Data_Dict}
+    Click On The Pickup Details Button
     Click Next To Enter Customer Billing Details
     Enter The Customer Details In The Guest Checkout  ${Customer_Data_Dict}
     Enter The Customer Billing Details And Place The Order  ${Customer_Data_Dict['FirstName']}
     Verify Order Is Placed Successfully
     Sleep  45 seconds
+
+Enter The Purchaser Details In The Checkout Page
+    [Arguments]  ${Customer_Data_Dict}
+    Enter Purchaser First Name   ${Customer_Data_Dict['FirstName']}
+    Enter Purchaser Last Name   ${Customer_Data_Dict['LastName']}
+    Enter Purchaser Email   ${Customer_Data_Dict['Email']}
+    Enter Purchaser Phone Number  ${Customer_Data_Dict['PhoneNumber']}
 
 Place The Order From The Checkout Page
     [Arguments]  ${Customer_Data_Dict}
@@ -150,6 +168,16 @@ Update The Customer On Ecomm Through Billing Checkout Page
     Verify Order Is Placed Successfully
     Sleep    30s
 
+Update The Pro Customer On Ecomm Through Billing Checkout Page
+    [Arguments]  ${Customer_Data_Dict}
+    Enter The SKU Number In The Search To Add The Item In the Cart   ${SKU_Number}
+    Click On The Sku Item
+    Add The Item To The Cart
+    Checkout The Item
+    Click Next To Enter Customer Billing Details
+    Click On Edit And Update The Customer Details From The Billing Page  ${Customer_Data_Dict}
+    Sleep    30s
+
 Add Or Update The Customer Details In The Billing Page
     [Arguments]  ${Customer_Data_Dict}
     GuestCheckoutPage.Enter Customer FirstName  ${Customer_Data_Dict['FirstName']}
@@ -172,3 +200,31 @@ Add Or Update The Customer Details In The Billing Page
 
     Run Keyword If  '${Customer_Data_Dict['CustomerType']}' == 'Pro'
                     ...  GuestCheckoutPage.Select Customer Type As Pro
+
+Click On Edit And Update The Customer Details From The Billing Page
+    [Arguments]  ${Customer_Data_Dict}
+    Sleep    5 s
+    Click On Edit Purchaser Details Link
+    Add Or Update The Purchaser Details  ${Customer_Data_Dict}
+    Click On The Pickup Details Button
+    Click On The Pickup Details Button
+    Click Next To Enter Customer Billing Details
+    Enter The Customer Billing Details On The Checkout Page And Place The Order  ${Customer_Data_Dict}
+    Verify Order Is Placed Successfully
+
+Add Or Update The Purchaser Details
+    [Arguments]  ${Customer_Data_Dict}
+    Enter Purchaser First Name   ${Customer_Data_Dict['FirstName']}
+    Enter Purchaser Last Name   ${Customer_Data_Dict['LastName']}
+    Enter Purchaser Email   ${Customer_Data_Dict['Email']}
+    Enter Purchaser Phone Number  ${Customer_Data_Dict['PhoneNumber']}
+
+Enter The Customer Billing Details On The Checkout Page And Place The Order
+    [Arguments]  ${Customer_Data_Dict}
+    GuestCheckoutPage.Enter Credit Card Number
+    GuestCheckoutPage.Enter Name On The Card  ${Customer_Data_Dict['FirstName']}
+    GuestCheckoutPage.Enter Expiration Date For The Card
+    GuestCheckoutPage.Enter Security Code For The Card
+    Run Keyword If  '${Customer_Data_Dict['EmailOptIn']}' == 'True'
+                    ...  GuestCheckoutPage.Suscribe To Email OptIn
+    GuestCheckoutPage.Click On Place Order

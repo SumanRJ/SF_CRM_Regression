@@ -10,32 +10,32 @@ ${AO_Customer_Profile_FirstName_Text}       id:dwfrm_profile_customer_firstname
 ${AO_Customer_Number_Label}                 xpath://*[@id="RegistrationForm"]/div[1]/span[2]
 ${AO_MY_Account_Header}                     class:b-header_account-control
 ${AO_Customer_Logout_Link}                  link:Log Out
-${AO_Customer_Store_List}                   name=store  #id:homeStore
-${AO_Customer_FirstName_Text}               name=firstName      #id:dwfrm_profile_customer_firstname
-${AO_Customer_LastName_Text}                name=lastName  #id:dwfrm_profile_customer_lastname
-${AO_Customer_PhoneNumber_Text}             name=phone   #id:dwfrm_profile_customer_phone
-${Ecomm_AccountPage_Address1_Text}          name=address1   #id:dwfrm_profile_address_address1
-${Ecomm_AccountPage_City_Text}              name=city  #id:dwfrm_profile_address_city
-${Ecomm_AccountPage_State_Select}           name=usStates  #id:dwfrm_profile_address_states_stateUS
-${Ecomm_AccountPage_Zipcode_Text}           name=zipCode  #id:dwfrm_profile_address_zip
-${Ecomm_AccountPage_CompanyName_Text}       name=companyName  #id:dwfrm_profile_customer_companyName
-${Ecomm_AccountPage_ProSubType_Text}        name=proType  #id:dwfrm_profile_customer_companyName
-${AO_Customer_Email_Text}                      name=email  #id:dwfrm_profile_customer_email
-${AO_Customer_Login_Password_Text}             name=password  #id:dwfrm_profile_login_password
-${AO_Customer_Login_PasswordConfirm_Text}      name=confirmPassword  #id:dwfrm_profile_login_passwordconfirm
-${AO_Customer_Type_Radio}                      name=customerType  #dwfrm_profile_customer_fieldUserType
+${AO_Customer_Store_List}                   name=dwfrm_editProfileForm_store  #id:homeStore
+${AO_Customer_FirstName_Text}               name=dwfrm_editProfileForm_firstName      #id:dwfrm_profile_customer_firstname
+${AO_Customer_LastName_Text}                name=dwfrm_editProfileForm_lastName  #id:dwfrm_profile_customer_lastname
+${AO_Customer_PhoneNumber_Text}             name=dwfrm_editProfileForm_phone   #id:dwfrm_profile_customer_phone
+${Ecomm_AccountPage_Address1_Text}          name=dwfrm_editProfileForm_address1   #id:dwfrm_profile_address_address1
+${Ecomm_AccountPage_City_Text}              name=dwfrm_editProfileForm_city  #id:dwfrm_profile_address_city
+${Ecomm_AccountPage_State_Select}           name=dwfrm_editProfileForm_states_state  #id:dwfrm_profile_address_states_stateUS
+${Ecomm_AccountPage_Zipcode_Text}           name=dwfrm_editProfileForm_zipCode  #id:dwfrm_profile_address_zip
+${Ecomm_AccountPage_CompanyName_Text}       name=dwfrm_editProfileForm_companyName  #id:dwfrm_profile_customer_companyName
+${Ecomm_AccountPage_ProSubType_Text}        name=dwfrm_editProfileForm_proSubtype  #id:dwfrm_profile_customer_companyName
+${AO_Customer_Email_Text}                      name=dwfrm_editProfileForm_email  #id:dwfrm_profile_customer_email
+${AO_Customer_Login_Password_Text}             name=dwfrm_editProfileForm_password  #id:dwfrm_profile_login_password
+${AO_Customer_Login_PasswordConfirm_Text}      name=dwfrm_editProfileForm_confirmPassword  #id:dwfrm_profile_login_passwordconfirm
+${AO_Customer_Type_Radio}                      name=dwfrm_editProfileForm_customerType  #dwfrm_profile_customer_fieldUserType
 ${Account_Overview_Save_Button}             (//button[contains(text(),'SAVE ACCOUNT')])[1]  #name:dwfrm_profile_confirm
 ${Account_Overview_Change_Password_Button}       (//button[contains(text(),'CHANGE PASSWORD')])[1]
 ${AO_Email_Preferences_Link}                   link:Email Preferences
 ${My_Account_Overview_Link}                 link:Account Overview
 ${Customer_AccountOverview_EmailOptIn_CheckBox}         id:general_marketing_optin
-${Customer_Type_HO_RadioButton}                         id:profile_homeowner
-${Customer_Type_Pro_RadioButton}                        id:profile_pro
+${Customer_Type_HO_RadioButton}                         id:dwfrm_editProfileForm_customerType_Homeowner
+${Customer_Type_Pro_RadioButton}                        id:dwfrm_editProfileForm_customerType_PRO
 ${Customer_MarketingPreferences_GeneralOptIn_CheckBox}     id:general_marketing_optin
 ${Customer_MarketingPreferences_PPROptIn_CheckBox}          id:ppr_optin
 ${Cust_Marketing_Preferences_Button}                id:marketing-optin-submit
 ${Cust_AccountOverview_Label}                       (//div[contains(text(),'ACCOUNT OVERVIEW')])[1]
-${Customer_Update_Password_Text}            name=editProfilePassword
+${Customer_Update_Password_Text}            name=dwfrm_editProfileForm_password
 
 
 *** Keywords ***

@@ -103,7 +103,7 @@ TC4: Verify Trusted System For Web Authenticated Checkout
     ${Customer_Number_Pro} =  Get The Customer Number Of The Customer From The Response
     Update The Customer Contact Details In SF  ${Customer_Number_Pro}  ${Cust_Update_Body_SF}
     Sleep    30 seconds
-    Update The Customer On Ecomm Through Billing Checkout Page  ${Cust_Data_Update_Dict}
+    Update The Pro Customer On Ecomm Through Billing Checkout Page  ${Cust_Data_Update_Dict}
     Make A Get Request To The ES CRM API To Get The Customer Contact Details    ${Customer_Number_Pro}
     Validate The Customer Data In CRM After The Customer Is Updated In Ecomm Billing Checkout Page  ${Cust_Data_Expected_Dict}
     Validate The Customer Data In SF After The Customer Is Updated In Ecomm Billing Checkout Page  ${Customer_Number_Pro}  ${Cust_Data_Expected_Dict}
@@ -397,7 +397,7 @@ Initialize Test Data
                              ...    Name            ${Cust_Name_Ecomm}
                              ...    ProPPROptIn     ${Cust_Pro_PPR_Opt_In_Ecomm}
                              ...    Password        ${Cust_Password_Ecomm}
-                             ...    HomeStore       ${Cust_HomeStore_Zipcode_Ecomm}
+                             ...    HomeStore       104
                              ...    Address1        ${Cust_Address1_Ecomm}
                              ...    City            ${Cust_City_Ecomm}
                              ...    State           ${Cust_State_Ecomm}
@@ -463,6 +463,11 @@ Initialize Test Data
                              ...    EmailOptIn      ${Cust_Marketing_Opt_In}
                              ...    PhoneNumber     214${Cust_PhoneNumber}
                              ...    Name            ${Cust_Name}
+                             ...    Address1        11700 Luna Road
+                             ...    City            Dallas
+                             ...    State           TX
+                             ...    Zipcode         75234
+                             ...    HomeStore       104
         Set Test Variable    ${Cust_Data_Create_Dict}
 
         &{Cust_Data_Update_Dict} =  Create Dictionary
@@ -552,7 +557,7 @@ Initialize Test Data
                              ...    Name            ${Cust_Name_Ecomm}
                              ...    ProPPROptIn     ${Cust_Pro_PPR_Opt_In_Ecomm}
                              ...    Password        ${Cust_Password_Ecomm}
-                             ...    HomeStore       ${Cust_HomeStore_Zipcode_Ecomm}
+                             ...    HomeStore       104
                              ...    Address1        ${Cust_Address1_Ecomm}
                              ...    City            ${Cust_City_Ecomm}
                              ...    State           ${Cust_State_Ecomm}
@@ -623,7 +628,7 @@ Initialize Test Data
                              ...    Name            ${Cust_Name_Ecomm}
                              ...    ProPPROptIn     ${Cust_Pro_PPR_Opt_In_Ecomm}
                              ...    Password        ${Cust_Password_Ecomm}
-                             ...    HomeStore       ${Cust_HomeStore_Zipcode_Ecomm}
+                             ...    HomeStore       104
                              ...    Address1        ${Cust_Address1_Ecomm}
                              ...    City            ${Cust_City_Ecomm}
                              ...    State           ${Cust_State_Ecomm}
@@ -644,7 +649,7 @@ Initialize Test Data
                              ...    CustomerType    ${Cust_CustType_Ecomm}
                              ...    EmailOptIn      ${Cust_Marketing_Opt_In_Ecomm}
                              ...    PhoneNumber     469${Cust_PhoneNumber_Ecomm_Updated}
-                             ...    HomeStore    241
+                             ...    HomeStore       241
                              ...    Address1        ${Cust_Address1_Ecomm}
                              ...    City            ${Cust_City_Ecomm}
                              ...    State           ${Cust_State_Ecomm}
@@ -741,6 +746,11 @@ Initialize Test Data
                              ...    PhoneNumber     214${Cust_PhoneNumber}
                              ...    ProSubType      Property Manager
                              ...    CompanyName     Flooring Inc
+                             ...    Address1        11700 Luna Road
+                             ...    City            Dallas
+                             ...    State           TX
+                             ...    Zipcode         75234
+                             ...    HomeStore       104
 
         Set Test Variable    ${Cust_Data_Create_Dict}
 
@@ -783,7 +793,7 @@ Initialize Test Data
                              ...    EmailOptIn      ${Cust_Marketing_Opt_In_Updated}
                              ...    PhoneNumber     ${Cust_Data_Create_Dict['PhoneNumber']}
                              ...    OriginSystem    Website - Account Creation
-                             ...    Address1        ${Cust_Address1}
+                             ...    Address1        11700 Luna Road
 
         Set Test Variable    ${Cust_Data_Expected_Dict}
 
@@ -814,7 +824,11 @@ Initialize Test Data
                              ...    Name            ${Cust_Name}
                              ...    ProSubType      Property Manager
                              ...    CompanyName     Flooring Inc
-
+                             ...    Address1        11700 Luna Road
+                             ...    City            Dallas
+                             ...    State           TX
+                             ...    Zipcode         75234
+                             ...    HomeStore       104
 
         ${Cust_Address1} =  Generate Random String    length=10  chars=[NUMBERS][LETTERS]
         ${Cust_City} =  Set Variable    Dallas
@@ -845,7 +859,7 @@ Initialize Test Data
                              ...    CustomerType    ${Cust_CustType}
                              ...    EmailOptIn      ${Cust_Marketing_Opt_In_Updated}
                              ...    PhoneNumber     ${Cust_Data_Update_Dict['PhoneNumber']}
-                             ...    Address1        ${Cust_Address1}
+                             ...    Address1        11700 Luna Road
                              ...    OriginSystem    Website - Account Creation
 
 

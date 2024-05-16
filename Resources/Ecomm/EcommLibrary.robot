@@ -18,6 +18,7 @@ Open The Staging Ecomm
 
     Open The Ecomm App On The Chrome Browser
     #Add Sign In Details On The PopUp
+    Sleep     5s 
     Click Accept Cookies On The Ecomm Site
     Sleep    5 seconds
     #Close The Catalog Popup
@@ -41,6 +42,12 @@ Register A Customer As
     IF    '${Cust_CustType_Ecomm}' == 'Pro'
          RegisterCustomerPage.Select Customer Pro SubType In Account Registraion Page  ${Cust_CustProSubType_Ecomm}
          RegisterCustomerPage.Select Customer Company Name In Account Registraion Page  ${Cust_CompanyName}
+         RegisterCustomerPage.Select Pro Customer Address1 In Account Registraion Page  ${Cust_Address1_Ecomm}
+         RegisterCustomerPage.Select Pro Customer City In Account Registraion Page  ${Cust_City_Ecomm}
+         RegisterCustomerPage.Select Pro Customer State In Account Registraion Page  ${Cust_State_Ecomm}
+         RegisterCustomerPage.Select Pro Customer Zipcode In Account Registraion Page  ${Cust_Zipcode_Ecomm}
+         RegisterCustomerPage.Select Pro Customer Preferred Store In Account Registraion Page  ${Cust_Store_Ecomm}
+
     END
     RegisterCustomerPage.Select Email Opt In For Customer  ${Cust_Marketing_Opt_In_Ecomm}
     RegisterCustomerPage.Click Submit To Register The Customer
@@ -62,6 +69,11 @@ Register A Customer From Account Registration Page
     IF    '${Cust_Create_Dict['CustomerType']}' == 'Pro'
          RegisterCustomerPage.Select Customer Pro SubType In Account Registraion Page  ${Cust_Create_Dict['ProSubType']}
          RegisterCustomerPage.Select Customer Company Name In Account Registraion Page  ${Cust_Create_Dict['CompanyName']}
+         RegisterCustomerPage.Select Pro Customer Address1 In Account Registraion Page  ${Cust_Create_Dict['Address1']}
+         RegisterCustomerPage.Select Pro Customer City In Account Registraion Page  ${Cust_Create_Dict['City']}
+         RegisterCustomerPage.Select Pro Customer State In Account Registraion Page  ${Cust_Create_Dict['State']}
+         RegisterCustomerPage.Select Pro Customer Zipcode In Account Registraion Page  ${Cust_Create_Dict['Zipcode']}
+         RegisterCustomerPage.Select Pro Customer Preferred Store In Account Registraion Page  ${Cust_Create_Dict['HomeStore']}
     END
     RegisterCustomerPage.Select Email Opt In For Customer  ${Cust_Create_Dict['EmailOptIn']}
     RegisterCustomerPage.Click Submit To Register The Customer
@@ -82,6 +94,11 @@ Register A Pro Customer And Enroll In PPR From Account Registration Page
     RegisterCustomerPage.Select Customer Type As  ${Cust_Create_Dict['CustomerType']}
     RegisterCustomerPage.Select Customer Pro SubType In Account Registraion Page  ${Cust_Create_Dict['ProSubType']}
     RegisterCustomerPage.Select Customer Company Name In Account Registraion Page  ${Cust_Create_Dict['CompanyName']}
+    RegisterCustomerPage.Select Pro Customer Address1 In Account Registraion Page  ${Cust_Create_Dict['Address1']}
+    RegisterCustomerPage.Select Pro Customer City In Account Registraion Page  ${Cust_Create_Dict['City']}
+    RegisterCustomerPage.Select Pro Customer State In Account Registraion Page  ${Cust_Create_Dict['State']}
+    RegisterCustomerPage.Select Pro Customer Zipcode In Account Registraion Page  ${Cust_Create_Dict['Zipcode']}
+    RegisterCustomerPage.Select Pro Customer Preferred Store In Account Registraion Page  ${Cust_Create_Dict['HomeStore']}
     RegisterCustomerPage.Select Email Opt In For Customer  ${Cust_Create_Dict['EmailOptIn']}
     RegisterCustomerPage.Select Pro PPR Opt In For Customer  ${Cust_Create_Dict['ProPPROptIn']}
     RegisterCustomerPage.Click Submit To Register The Customer

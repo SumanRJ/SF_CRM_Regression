@@ -93,7 +93,29 @@ Select Customer Pro SubType In Account Registraion Page
 Select Customer Company Name In Account Registraion Page
     [Arguments]  ${Company_Name}
     Input Text    name=dwfrm_accountRegistration_companyName    ${Company_Name}
+
+Select Pro Customer Address1 In Account Registraion Page
+    [Arguments]  ${Cust_Address1}
+    Input Text    id=dwfrm_accountRegistration_address1    ${Cust_Address1}
     
+Select Pro Customer City In Account Registraion Page
+    [Arguments]  ${Cust_City}
+    Input Text    id=dwfrm_accountRegistration_city    ${Cust_City}
+
+Select Pro Customer State In Account Registraion Page
+    [Arguments]  ${Cust_State}
+    ${Cust_State_ListElement}    Get WebElement    id=dwfrm_accountRegistration_states_state
+    Execute Javascript    arguments[0].value='${Cust_State}';     ARGUMENTS    ${Cust_State_ListElement}
+
+Select Pro Customer Zipcode In Account Registraion Page
+    [Arguments]  ${Cust_Zipcode}
+    Input Text    id=dwfrm_accountRegistration_zipCode    ${Cust_Zipcode}
+
+Select Pro Customer Preferred Store In Account Registraion Page
+    [Arguments]  ${Cust_Store}
+    ${Cust_Store_ListElement}    Get WebElement    id=dwfrm_accountRegistration_store
+    Execute Javascript    arguments[0].value='${Cust_Store}';     ARGUMENTS    ${Cust_Store_ListElement}
+
 Select Email Opt In For Customer
     [Arguments]  ${EmailOptIn}
     #Scroll Element Into View  ${Customer_Type_Radio}

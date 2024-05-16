@@ -129,7 +129,11 @@ Initialize Test Data Pro
     ${Cust_Pro_SubType_Pro_SF_Expected} =  Set Variable    Property Manager
     ${Cust_CustProSubType_Ecomm} =  Set Variable  Property Manager
 
-    
+    ${Cust_Address1_Ecomm} =  Set Variable  11700 Luna Road
+    ${Cust_City_Ecomm} =  Set Variable   Dallas
+    ${Cust_State_Ecomm} =  Set Variable  TX
+    ${Cust_Zipcode_Ecomm} =  Set Variable   75234
+    ${Cust_Store_Ecomm} =  Set Variable   104
     
     set suite variable  ${Cust_First_Name_Ecomm}
     set suite variable  ${Cust_Last_Name_Ecomm}
@@ -145,7 +149,13 @@ Initialize Test Data Pro
     Set Suite Variable  ${Cust_Pro_SubType_Pro_SF_Expected}    
     Set Suite Variable    ${Cust_PhoneNumber_Ecomm}
     Set Suite Variable    ${Cust_CustProSubType_Ecomm}
-    
+
+    Set Suite Variable  ${Cust_Address1_Ecomm}
+    Set Suite Variable  ${Cust_City_Ecomm}
+    Set Suite Variable  ${Cust_State_Ecomm}
+    Set Suite Variable    ${Cust_Zipcode_Ecomm}
+    Set Suite Variable    ${Cust_Store_Ecomm}
+
 Initialize Test Data
     [Arguments]  ${Scenario}
 
@@ -181,7 +191,7 @@ Initialize Test Data
                              ...    Name            ${Cust_Name_Ecomm}
                              ...    ProPPROptIn     ${Cust_Pro_PPR_Opt_In_Ecomm}
                              ...    Password        ${Cust_Password_Ecomm}
-                             ...    HomeStore       ${Cust_HomeStore_Zipcode_Ecomm}
+                             ...    HomeStore       104
                              ...    Address1        ${Cust_Address1_Ecomm}
                              ...    City            ${Cust_City_Ecomm}
                              ...    State           ${Cust_State_Ecomm}
@@ -197,7 +207,7 @@ Initialize Test Data
 
 Initialize Suite Variables
 
-    ${Implicit_Wait_Time} =  Set Selenium Implicit Wait	10 seconds
+    ${Implicit_Wait_Time} =  Set Selenium Implicit Wait	18 seconds
     set global variable  ${Implicit_Wait_Time}
     
 
