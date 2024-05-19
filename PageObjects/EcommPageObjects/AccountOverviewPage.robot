@@ -101,7 +101,7 @@ Get The Customer Number
     ${Customer_Number} =  get element attribute  ${AO_Customer_Number_Label}  innerHTML
     ${Customer_Number_Ecomm} =  Strip String  ${Customer_Number}
     log  ${Customer_Number_Ecomm}
-    [Return]    ${Customer_Number_Ecomm}
+    RETURN    ${Customer_Number_Ecomm}
 
 Click On My Account
     click element  ${AO_MY_Account_Header}
@@ -119,7 +119,7 @@ Get The Home Store Of The Customer
     Click On The Personal Data Link
     ${Customer_PrimaryStore_Ecomm} =    Get Selected List Value  ${AO_Customer_Store_List}
     Set Suite Variable    ${Customer_PrimaryStore_Ecomm}    
-    [Return]    ${Customer_PrimaryStore_Ecomm}
+    RETURN    ${Customer_PrimaryStore_Ecomm}
 
 Enter Customer First Name
     [Arguments]  ${First_Name}

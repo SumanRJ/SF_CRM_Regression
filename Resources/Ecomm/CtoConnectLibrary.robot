@@ -84,4 +84,4 @@ Element Should Be In View
     ${visible}=    Call Method
     ...                ${s2l.driver}
     ...                execute_script    ${js} return isInViewport(arguments[0]);    ${element}
-    [Return]    ${visible}
+    RETURN    ${visible}

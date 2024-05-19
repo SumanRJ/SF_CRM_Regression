@@ -27,7 +27,7 @@ Initialize Post Data For Quote Line Items
                              ...    createdBy        ${Created_By}
 
     Set Test Variable    ${Post_Body_LineItems}
-    [Return]  ${Post_Body_LineItems}
+    RETURN  ${Post_Body_LineItems}
 
 Create Quote Line Items Request For The Project
     [Arguments]  ${Quote_LineItems_URL}  ${Quote_LineItems_Body}  ${Headers}
@@ -35,7 +35,7 @@ Create Quote Line Items Request For The Project
     ${Quote_LineItems_Response}=  POST  ${Quote_LineItems_URL}  json=${Quote_LineItems_Body}  headers=${Headers}  expected_status=201
     log  ${Quote_LineItems_Response}
     Set Test Variable   ${Quote_LineItems_Response}
-    [Return]  ${Quote_LineItems_Response}
+    RETURN  ${Quote_LineItems_Response}
 
 Creating Quote line items for a quote through API
 
@@ -78,4 +78,4 @@ Get Quote line Items Id From The Response
     ${Quote_lineItemsId}   Set variable    ${Quote_LineItems_Response.json()['data'][0]['id']}
     log    ${Quote_lineItemsId}
     Set Test Variable   ${Quote_lineItemsId}
-    [Return]  ${Quote_lineItemsId}
+    RETURN  ${Quote_lineItemsId}

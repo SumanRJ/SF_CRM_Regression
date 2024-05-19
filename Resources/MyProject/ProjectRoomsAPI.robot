@@ -19,7 +19,7 @@ Intialize Post Data For Project Room Creation
                                ...    createdBy          ${Created_By}
 
     Set Test Variable    ${Post_Body_ProjectRoom}
-    [Return]  ${Post_Body_ProjectRoom}
+    RETURN  ${Post_Body_ProjectRoom}
 
 Intialize Post Data For Project Rooms Creation
     [Arguments]  ${Project_Id}  ${Created_By}
@@ -46,7 +46,7 @@ Intialize Post Data For Project Rooms Creation
                                ...    rooms              ${Rooms_List}
 
     Set Test Variable    ${Post_Body_ProjectRooms}
-    [Return]  ${Post_Body_ProjectRooms}
+    RETURN  ${Post_Body_ProjectRooms}
 
 Create Project Room For The Project
     [Arguments]  ${ProjectRoom_URL}  ${Post_Body_ProjectRoom}  ${Headers}
@@ -54,7 +54,7 @@ Create Project Room For The Project
     ${Project_Room_Response}=  POST  ${ProjectRoom_URL}  json=${Post_Body_ProjectRoom}  headers=${Headers}  expected_status=201
     log  ${Project_Room_Response}
     Set Test Variable   ${Project_Room_Response}
-    [Return]  ${Project_Room_Response}
+    RETURN  ${Project_Room_Response}
 
 Create Project Multi Rooms For The Project
     [Arguments]  ${Project_MultiRoom_URL}  ${Post_Body_ProjectRooms}  ${Headers}
@@ -62,7 +62,7 @@ Create Project Multi Rooms For The Project
     ${Project_Rooms_Response}=  POST  ${Project_MultiRoom_URL}  json=${Post_Body_ProjectRooms}  headers=${Headers}  expected_status=201
     log  ${Project_Rooms_Response}
     Set Test Variable   ${Project_Rooms_Response}
-    [Return]  ${Project_Rooms_Response}
+    RETURN  ${Project_Rooms_Response}
 
 Get Project Room Id From The Response
     [Documentation]  Returns the Roomid From the response object
@@ -71,4 +71,4 @@ Get Project Room Id From The Response
     ${Project_RoomId}   Set Variable    ${Project_Room_Response.json()['data']['id']}
     log    ${Project_RoomId}
     Set Test Variable   ${Project_RoomId}
-    [Return]  ${Project_RoomId}
+    RETURN  ${Project_RoomId}

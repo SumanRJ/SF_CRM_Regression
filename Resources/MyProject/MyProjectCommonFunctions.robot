@@ -378,7 +378,7 @@ Get The Quote Details From MyProject APP
                                  ...    SKUTotalPrice           ${SKU_Total_Price}
                                  ...    SKUEachPrice            ${SKU_Each_Price}
 
-    [Return]  ${Quote_Details_Dict}
+    RETURN  ${Quote_Details_Dict}
 
 Get The Multi SKU Quote Details From MyProject APP
     Capture Page Screenshot   Quote_Details_MyProject.png
@@ -422,7 +422,7 @@ Get The Multi SKU Quote Details From MyProject APP
                                  ...    SKUTotalPrice2          ${SKU_Total_Price2}
                                  ...    SKUEachPrice2           ${SKU_Each_Price2}
 
-    [Return]  ${Quote_Details_Dict}
+    RETURN  ${Quote_Details_Dict}
 
 Get The Shipping Quote Details From MyProject APP
     Capture Page Screenshot   Quote_Details_MyProject.png
@@ -465,4 +465,4 @@ Get The Shipping Quote Details From MyProject APP
                                  ...    ShippingZipcode         ${Shipping_Zipcode}
                                  ...    FulfillmentDeliveryType  Shipping
 
-    [Return]  ${Quote_Details_Dict}
+    RETURN  ${Quote_Details_Dict}

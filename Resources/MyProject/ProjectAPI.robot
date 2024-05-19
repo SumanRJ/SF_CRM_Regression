@@ -45,7 +45,7 @@ Intialize Post Data For Project Creation
                                      ...    store                104
 
     Set Test Variable    ${Post_Body_ProjectCreation}
-    [Return]    ${Post_Body_ProjectCreation}
+    RETURN    ${Post_Body_ProjectCreation}
 
 Intialize Post Data For Remote Buy Project Creation
     [Arguments]  ${CreatedBy_User}  ${expected_customernumber}
@@ -75,7 +75,7 @@ Intialize Post Data For Remote Buy Project Creation
                                      ...    store                104
 
     Set Test Variable    ${Post_Body_ProjectCreation}
-    [Return]    ${Post_Body_ProjectCreation}
+    RETURN    ${Post_Body_ProjectCreation}
 
 Create A Project Through API
     [Documentation]  Creates A Project And Returns The Response Object If The Project Is Successfully Created
@@ -83,7 +83,7 @@ Create A Project Through API
     ${Project_Post_Response}=  POST  ${URL}  json=${Post_Body_ProjectCreation}  headers=${Headers}  expected_status=201
     Log  ${Project_Post_Response}
     Set Test Variable  ${Project_Post_Response}
-    [Return]  ${Project_Post_Response}
+    RETURN  ${Project_Post_Response}
 
 Get Project Id From The Response
     [Documentation]  Returns The ProjectId From The Response Object
@@ -91,7 +91,7 @@ Get Project Id From The Response
     ${Project_Id}   Set variable   ${Project_Response.json()['data']['id']}
     log    ${Project_Id}
     Set Test Variable  ${Project_Id}
-    [Return]  ${Project_Id}
+    RETURN  ${Project_Id}
 
 Update Project With Stakeholder Info Through API
     [Arguments]  ${URL}  ${Stakeholder_Info_Dict}  ${Headers}
@@ -99,7 +99,7 @@ Update Project With Stakeholder Info Through API
     ${Project_Stakeholder_Post_Response}=  POST  ${URL}  json=${Stakeholder_Info_Dict}  headers=${Headers}  expected_status=200
     Log  ${Project_Stakeholder_Post_Response}
     Set Test Variable  ${Project_Stakeholder_Post_Response}
-    [Return]  ${Project_Stakeholder_Post_Response}
+    RETURN  ${Project_Stakeholder_Post_Response}
 
 Post query to get Quote details from SF
      ${headers}=  Create Dictionary  Ocp-Apim-Subscription-Key  ***REMOVED_SUBSCRIPTION_KEY***
@@ -117,7 +117,7 @@ Get The Project Details From SF By Passing The Post Query
     ${Project_Validation_Response}=  POST  ${Project_Query_URL}  json=${Project_Query_Body}  headers=${Headers}  expected_status=200
     Log  ${Project_Validation_Response}
     Set Test Variable  ${Project_Validation_Response}
-    [Return]  ${Project_Validation_Response}
+    RETURN  ${Project_Validation_Response}
 
 Validate The Project Details In SF
     [Arguments]  ${Project_Expected_Dict}  ${Project_Room_Id}  ${Project_Area_ID}

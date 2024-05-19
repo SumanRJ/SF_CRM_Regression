@@ -69,7 +69,7 @@ Make The Post Request To The IME API Endpoint For Customer Update
     Set Test Variable    ${Post_Response_IME}
 
 Get The Customer Number From The IME Post Response
-    [Return]    ${Post_Response_IME.json()['data']['customerNumber']}
+    RETURN    ${Post_Response_IME.json()['data']['customerNumber']}
     Sleep    15 seconds
 
 Verify The Customer Contact Details In CRM Matches With Values Created Through IME API

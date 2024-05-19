@@ -109,7 +109,7 @@ Get EcommID Of The Customer In CRM
     [Documentation]    Returns The Ecomm Id Value In CRM Response   
     ${Customer_EcommId_CRM} =  set variable  ${Customer_Response.json()[0]['ecommId']}
     set suite variable  ${Customer_EcommId_CRM}
-    [Return]    ${Customer_EcommId_CRM}
+    RETURN    ${Customer_EcommId_CRM}
     
 Verify Customer PrimaryStore Value From The Response Matches With The value
     [Documentation]    Verifies Customer Primary Store From Ecomm Matches With Value In CRM
@@ -138,17 +138,17 @@ Get The Customer Number Of The Customer From The Response
     [Documentation]  Returns The Customer Number From The CRM Response
     ${Customer_Number_CRM} =  set variable  ${Customer_Response.json()[0]['customerNumber']}
     Set Suite Variable    ${Customer_Number_CRM}    
-    [Return]    ${Customer_Number_CRM}
+    RETURN    ${Customer_Number_CRM}
     
 Set Customer ProSubType To Empty
     ${Cust_Pro_SubType} =  Set Variable    ${EMPTY}
-    [Return]    ${Cust_Pro_SubType}
+    RETURN    ${Cust_Pro_SubType}
     
 Get The Assigned Store Number From The Response
     [Documentation]  Returns The Assigned Store Number For The Customer From The Response
     ${Customer_AssignedStore_CRM} =  set variable  ${Customer_Response.json()[0]['assignedStore']}
     set suite variable  ${Customer_AssignedStore_CRM}
-    [Return]    ${Customer_AssignedStore_CRM}
+    RETURN    ${Customer_AssignedStore_CRM}
 
 Verify Customer PhoneNumber From CRM Response Matches With The Value
     [Documentation]    Verifies The Customer PhoneNumber Created In The OriginSystem Matches With The Value In The Argument

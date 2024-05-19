@@ -156,7 +156,7 @@ Get The Fullfillment Id For The Quote Line Item
     ${GET_SF_Fulfillment_Response} =  Get  url=${SF_Query_URL}  params=${SF_Fulfillment_Query}  headers=${SF_Authorization_Header}  expected_status=any
     Status Should Be    200    ${GET_SF_Fulfillment_Response}
     ${Fullfillment_Id} =  set variable  ${GET_SF_Fulfillment_Response.json()['records'][0]["External_Id__c"]}
-    [Return]  ${Fullfillment_Id}
+    RETURN  ${Fullfillment_Id}
 
 Get Quote Fullfillment Name From The Quote Fullfillment In SF
     [Arguments]  ${Order_Id}  ${Fullfillment_Type}
@@ -165,7 +165,7 @@ Get Quote Fullfillment Name From The Quote Fullfillment In SF
     ${GET_SF_Fulfillment_Response} =  Get  url=${SF_Query_URL}  params=${SF_Fulfillment_Query}  headers=${SF_Authorization_Header}  expected_status=any
     Status Should Be    200    ${GET_SF_Fulfillment_Response}
     ${Fullfillment_Name} =  set variable  ${GET_SF_Fulfillment_Response.json()['records'][0]["Name"]}
-    [Return]  ${Fullfillment_Name}
+    RETURN  ${Fullfillment_Name}
 
 Get The Quote Line Item Details For The Contact In SF
     [Arguments]  ${Fulfillment_Id}
@@ -256,7 +256,7 @@ Verify Grand Total Matches With The Value
 
 Get Checkout URL From The Website
     ${Checkout_URL} =  set variable  ${GET_SF_Quote_Response.json()['records'][0]["MyOrder_Cart_URL__c"]}
-    [Return]  ${Checkout_URL}
+    RETURN  ${Checkout_URL}
 
 Verify SKU Number Matches With The Value  
     [Arguments]  ${SKUNumber}

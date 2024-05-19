@@ -258,13 +258,13 @@ Get The Opportunity Name For The Design Appointment Contact From The Opportunity
     ${Contact_Opportunity_Name_SF} =  set variable  ${GET_SF_Opportunity_Response.json()['records'][0]["Name"]}
     log  ${Contact_Opportunity_Name_SF}
     Set Test Variable     ${Contact_Opportunity_Name_SF}
-    [Return]  ${Contact_Opportunity_Name_SF}
+    RETURN  ${Contact_Opportunity_Name_SF}
 
 Get The Opportunity Name From The Opportunity API Response
     ${Contact_Opportunity_Name_SF} =  set variable  ${GET_SF_Opportunity_Response.json()['records'][0]["Name"]}
     log  ${Contact_Opportunity_Name_SF}
     Set Test Variable     ${Contact_Opportunity_Name_SF}
-    [Return]  ${Contact_Opportunity_Name_SF}
+    RETURN  ${Contact_Opportunity_Name_SF}
 
 Verify Customer Number For The Contact On The Opportunity Matches With The Value
     [Arguments]  ${Expected_Customer_Number}

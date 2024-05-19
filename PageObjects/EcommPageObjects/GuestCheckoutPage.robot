@@ -255,84 +255,84 @@ Enter Third Party Phone
 Get The QuoteID From The Checkout Page
     ${Quote_Id} =  Get Text  ${Quote_Id_Label_Text}
     ${Quote_Id} =  Strip String  ${Quote_Id}
-    [Return]  ${Quote_Id}
+    RETURN  ${Quote_Id}
 
 
 Get The Quote Associate From The Checkout Page
     ${Quote_Associate} =  Get Text  ${Quote_Associate_Label_Text}
     ${Quote_Associate} =  Strip String  ${Quote_Associate}
-    [Return]  ${Quote_Associate}
+    RETURN  ${Quote_Associate}
 
 Get The SKU Number From The Checkout Page
     ${SKU_Number_Text} =  Get Text  ${SKU_Number_Label_Text}
     ${SKU_Number_List} =  Split String    ${SKU_Number_Text}  :
     ${SKU_Number} =  Strip String    ${SKU_Number_List}[1]
-    [Return]  ${SKU_Number}
+    RETURN  ${SKU_Number}
 
 Get The SKU Desc From The Checkout Page
     ${SKU_Desc} =  Get Text  ${SKU_Desc_Label_Text}
     ${SKU_Desc} =  Strip String  ${SKU_Desc}
-    [Return]  ${SKU_Desc}
+    RETURN  ${SKU_Desc}
 
 Get The SKU Quantity From The Checkout Page
     ${SKU_Qty} =  Get Value  ${SKU_Qty_Label_Text}
-    [Return]  ${SKU_Qty}
+    RETURN  ${SKU_Qty}
 
 Get The SKU Each Price From The Checkout Page
     ${SKU_Each_Price_Text} =  Get Text  ${SKU_Each_Price_Label_Text}
     ${SKU_Each_List} =  Split String    ${SKU_Each_Price_Text}  /
     ${SKU_Each_Price} =  Strip String    ${SKU_Each_List}[0]
     ${SKU_Each_Price_Value} =  Fetch From Right  ${SKU_Each_Price}  $
-    [Return]  ${SKU_Each_Price_Value}
+    RETURN  ${SKU_Each_Price_Value}
 
 Get The SKU Total Price From The Checkout Page
     ${SKU_TotalPrice} =  Get Text  ${SKU_TotalPrice_Label_Text}
     ${SKU_TotalPrice_Value} =  Fetch From Right  ${SKU_TotalPrice}  $
-    [Return]  ${SKU_TotalPrice_Value}
+    RETURN  ${SKU_TotalPrice_Value}
 
 Get The Quote SubTotal From The Checkout Page
     ${Quote_SubTotal} =  Get Text  ${Quote_SubTotal_Label_Text}
     ${Quote_SubTotal_Value} =  Fetch From Right  ${Quote_SubTotal}  $
-    [Return]  ${Quote_SubTotal_Value}
+    RETURN  ${Quote_SubTotal_Value}
 
 Get The Quote Tax From The Checkout Page
     ${Quote_Tax} =  Get Text  ${Quote_Tax_Label_Text}
     ${Quote_Tax_Value} =  Fetch From Right  ${Quote_Tax}  $
-    [Return]  ${Quote_Tax_Value}
+    RETURN  ${Quote_Tax_Value}
 
 Get The Quote Shipping Tax From The Checkout Page
     ${Quote_Tax} =  Get Text  ${Quote_Shipping_Tax_Label_Text}
     ${Quote_Tax_Value} =  Fetch From Right  ${Quote_Tax}  $
-    [Return]  ${Quote_Tax_Value}
+    RETURN  ${Quote_Tax_Value}
 
 Get The Quote Grand Total From The Checkout Page
     ${Quote_GrandTotal} =  Get Text  ${Quote_GrandTotal_Label_Text}
     ${Quote_GrandTotal_Value} =  Fetch From Right  ${Quote_GrandTotal}  $
-    [Return]  ${Quote_GrandTotal_Value}
+    RETURN  ${Quote_GrandTotal_Value}
 
 Get The Second SKU Number From The Checkout Page
     ${SKU_Number_Text} =  Get Text  ${SKU_2_Number_Label_Text}
     ${SKU_Number_List} =  Split String    ${SKU_Number_Text}  :
     ${SKU_Number} =  Strip String    ${SKU_Number_List}[1]
-    [Return]  ${SKU_Number}
+    RETURN  ${SKU_Number}
 
 Get The Second SKU Desc From The Checkout Page
     ${SKU_Desc} =  Get Text  ${SKU_2_Desc_Label_Text}
     ${SKU_Desc} =  Strip String  ${SKU_Desc}
-    [Return]  ${SKU_Desc}
+    RETURN  ${SKU_Desc}
 
 Get The Second SKU Quantity From The Checkout Page
     ${SKU_Qty} =  Get Value  ${SKU_2_Qty_Label_Text}
-    [Return]  ${SKU_Qty}
+    RETURN  ${SKU_Qty}
 
 Get The Second SKU Each Price From The Checkout Page
     ${SKU_Each_Price_Text} =  Get Text  ${SKU_2_Each_Price_Label_Text}
     ${SKU_Each_List} =  Split String    ${SKU_Each_Price_Text}  /
     ${SKU_Each_Price} =  Strip String    ${SKU_Each_List}[0]
     ${SKU_Each_Price_Value} =  Fetch From Right  ${SKU_Each_Price}  $
-    [Return]  ${SKU_Each_Price_Value}
+    RETURN  ${SKU_Each_Price_Value}
 
 Get The Second SKU Total Price From The Checkout Page
     ${SKU_TotalPrice} =  Get Text  ${SKU_2_TotalPrice_Label_Text}
     ${SKU_TotalPrice_Value} =  Fetch From Right  ${SKU_TotalPrice}  $
-    [Return]  ${SKU_TotalPrice_Value}
+    RETURN  ${SKU_TotalPrice_Value}

@@ -195,7 +195,7 @@ Get The Sales_Id For The Order Made By The Customer
     Set Test Variable    ${GET_SF_Sale_Response}
     ${SaleId_SF} =  set variable  ${GET_SF_Sale_Response.json()['records'][0]["POSTRANSACTION__c"]}
     log  ${SaleId_SF}
-    [Return]  ${SaleId_SF}
+    RETURN  ${SaleId_SF}
 
 
 Get The Sale Line Item Details For The Order

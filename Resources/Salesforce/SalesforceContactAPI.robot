@@ -387,7 +387,7 @@ Get The Salesforce Authorization Token
     set global variable  ${SF_Access_Token_Type}
     ${SF_Authorization_Header} =  Create Dictionary    Authorization=${SF_Access_Token_Type} ${SF_Access_Token}
     set global variable  ${SF_Authorization_Header}
-    [Return]    ${SF_Authorization_Header}
+    RETURN    ${SF_Authorization_Header}
     
 
 Make A Get Request To The Salesforce Contact API For The Ecomm Customer And Verify The Response
@@ -475,7 +475,7 @@ Send A Post Request For Third Party Pickup
     ${Post_Response_TPP} =  POST    url=${URL}  headers=${Headers}  json=${Body}
     Run Keyword And Continue On Failure    Status Should Be  201     ${Post_Response_TPP}
     #Log  ${Post_Response_TPP.json()['Email']}
-    [Return]    ${Post_Response_TPP}
+    RETURN    ${Post_Response_TPP}
 
 Make A Get Request To The Salesforce Contact API For The TPP Customer And Verify The Response
     [Documentation]    Sends A Get Request To The SalesForce Query URL By Passing A Contact Query For TPP Customer And Verifies Response Is Successfull
@@ -517,7 +517,7 @@ Create A Contact In Salesforce
     ${Customer_Create_SF_Response} =  POST    url=https://flooranddecor--devint.sandbox.my.salesforce.com/services/data/v54.0/sobjects/Contact/    headers=${SF_Authorization_Header}    json=${Customer_Data_Dict}
     Status Should Be    201      ${Customer_Create_SF_Response}
     ${Salesforce_Contact_Id} =  Set Variable  ${Customer_Create_SF_Response.json()["id"]}
-    [Return]  ${Salesforce_Contact_Id}
+    RETURN  ${Salesforce_Contact_Id}
 
 Update The Email OptIn For The Contact In SF
     [Arguments]  ${Customer_Number}  ${Customer_Preferences_Dict}

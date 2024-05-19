@@ -28,7 +28,7 @@ Initialize Data For Shipping Fulfillment
                           ...  quoteId         ${Quote_Id}
 
    Set Test Variable    ${Fulfillment_Body}
-   [Return]  ${Fulfillment_Body}
+   RETURN  ${Fulfillment_Body}
 
 
 Intialize data for Fulfillment Id API
@@ -73,7 +73,7 @@ Initialize Data For Remote Buy Fulfillment
                           ...  quoteId         ${Quote_Id}
 
    Set Test Variable    ${Fulfillment_Body}
-   [Return]  ${Fulfillment_Body}
+   RETURN  ${Fulfillment_Body}
 
 Create Fulfillments Request For The Project
     [Arguments]  ${Fulfillment_URL}  ${Fulfillment_Body}  ${Headers}
@@ -81,7 +81,7 @@ Create Fulfillments Request For The Project
     ${Fulfillment_response}=  POST  https://fdazapidev.azure-api.net/universal-project-service-qa/v1/create-quote-fulfillments  json=${fulfillment_body}  headers=${headers}  expected_status=201
     log  ${Fulfillment_response}
     Set Test Variable   ${Fulfillment_response}
-    [Return]  ${Fulfillment_response}
+    RETURN  ${Fulfillment_response}
 
 Fulfillment creation through API
     Intialize data for Fulfillment Id API
@@ -99,7 +99,7 @@ Get Fulfillment Id From The Response
     ${Fulfillment_Id} =   Set variable    ${Fulfillment_Response.json()['data'][0]['id']}
     log    ${Fulfillment_Id}
     Set Test Variable   ${Fulfillment_Id}
-    [Return]  ${Fulfillment_Id}
+    RETURN  ${Fulfillment_Id}
 
 Get fulfillment id From The Response of API
     ${Fulfillment_id_response}   Set variable    ${Fulfillment_response.json()['data'][0]['id']}
@@ -112,7 +112,7 @@ Get The Quote Fulfillments Details From SF By Passing The Post Query
     ${Quote_Validation_Response}=  POST  ${Project_Query_URL}  json=${Quote_Query_Body}  headers=${Headers}  expected_status=200
     Log  ${Quote_Validation_Response}
     Set Test Variable  ${Quote_Validation_Response}
-    [Return]  ${Quote_Validation_Response}
+    RETURN  ${Quote_Validation_Response}
 
 
 Validate The Quote Fulfillment Details In SF

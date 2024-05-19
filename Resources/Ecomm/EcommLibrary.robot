@@ -194,7 +194,7 @@ Get The Customer Number From Account Overview Page
     Click On The Personal Data Link
     ${Customer_Number_Ecomm} =  Get The Customer Number
     set suite variable  ${Customer_Number_Ecomm}
-    [Return]    ${Customer_Number_Ecomm}
+    RETURN    ${Customer_Number_Ecomm}
 
 Add Or Update Marketing Preferences For The Contact In Ecomm
     [Arguments]  ${Customer_Data_Dict}
@@ -256,7 +256,7 @@ Get The EmailOptIn Value From Ecomm Preferences
     FINALLY
         Capture Page Screenshot  Email_OptIn_Screen.png
     END
-    [Return]  ${Email_OptIn_Value}
+    RETURN  ${Email_OptIn_Value}
 
 
 Logout From Ecomm

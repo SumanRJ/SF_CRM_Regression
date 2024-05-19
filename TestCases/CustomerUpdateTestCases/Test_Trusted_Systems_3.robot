@@ -586,7 +586,7 @@ Create A New Customer On MyProject
     Login Into MyProject    ${MY_Project_Username}  ${MY_Project_Password}  ${MY_Project_Store}
     Register A New Customer Through My Project   ${Cust_Data_Dict}
     ${Customer_Number_MyProject} =  Get The Customer Number From MyProject
-    [Return]  ${Customer_Number_MyProject}
+    RETURN  ${Customer_Number_MyProject}
 
 Create A New Customer On MyProject With Address Data
     [Documentation]  Register A New Customer As Homeowner/Pro Through MyProject
@@ -595,4 +595,4 @@ Create A New Customer On MyProject With Address Data
     Login Into MyProject    ${MY_Project_Username}  ${MY_Project_Password}  ${MY_Project_Store}
     Register A New Customer Through My Project With Address Data    ${Cust_Data_Dict}
     ${Customer_Number_MyProject} =  Get The Customer Number From MyProject
-    [Return]  ${Customer_Number_MyProject}
+    RETURN  ${Customer_Number_MyProject}

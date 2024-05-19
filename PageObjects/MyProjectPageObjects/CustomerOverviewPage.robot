@@ -14,7 +14,7 @@ Get The Customer Number From MyProject
     ${Customer_Number} =  Get Text  ${Customer_Number_Label_CustomerOverview}
     ${Customer_Number} =  Strip String  ${Customer_Number}
 
-    [Return]    ${Customer_Number}
+    RETURN    ${Customer_Number}
 
 
 Click Edit Customer

@@ -28,7 +28,7 @@ Intialize Post Data For Project Area Creation
 
     log  ${ProjectArea_Body}
     Set Test Variable   ${ProjectArea_Body}
-    [Return]  ${ProjectArea_Body}
+    RETURN  ${ProjectArea_Body}
 
 Create Project Area For The Project
     [Arguments]  ${ProjectArea_URL}  ${ProjectArea_Body}  ${Headers}
@@ -36,7 +36,7 @@ Create Project Area For The Project
     ${ProjectArea_Response}=  POST  ${ProjectArea_URL}  json=${ProjectArea_Body}  headers=${Headers}  expected_status=201
     log  ${ProjectArea_Response}
     Set Test Variable  ${ProjectArea_Response}
-    [Return]  ${ProjectArea_Response}
+    RETURN  ${ProjectArea_Response}
 
 Get Project Area Id From The Response
     [Arguments]  ${ProjectArea_Response}
@@ -44,4 +44,4 @@ Get Project Area Id From The Response
     ${Project_AreaId}   Set variable    ${ProjectArea_Response.json()['data']['id']}
     log    ${Project_AreaId}
     Set Test Variable   ${Project_AreaId}
-    [Return]  ${Project_AreaId}
+    RETURN  ${Project_AreaId}

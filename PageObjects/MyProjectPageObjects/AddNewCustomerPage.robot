@@ -90,7 +90,7 @@ Click Create Customer On The Add New Customer
 Get The Customer Type Value For The Customer
     [Documentation]  Returns The Customer Type For The Customer
     ${Customer_Type} =  Get Value    xpath://*[@id="add-customer-type-select"]
-    [Return]    ${Customer_Type}
+    RETURN    ${Customer_Type}
 
 Click Save And Submit Button
 
