@@ -50,14 +50,17 @@ Check If Customer Is On Account Overview Page
 
 Click On The Personal Data Link
     click element  ${AO_MY_Account_Header}
+    Sleep    5 s
     Click link  ${AO_Personal_Data_Link}
 
 Click On The Email Preferences Link
     click element  ${AO_MY_Account_Header}
+    Sleep    5 s
     Click link  ${AO_Email_Preferences_Link}
 
 Navigate To The Account Overview Page
     click element  ${AO_MY_Account_Header}
+    Sleep    5 s
     Click link  ${My_Account_Overview_Link}
 
 Click On The Preference Customizations Link
@@ -105,7 +108,8 @@ Get The Customer Number
 
 Click On My Account
     click element  ${AO_MY_Account_Header}
-    
+    Sleep    5 s
+
 Click On Logout
     click link  ${AO_Customer_Logout_Link}
     

@@ -47,6 +47,7 @@ Verify Customer Registration As Pro In Ecomm
     Register A Customer As  "Pro"
     #Get The Customer Number From Account Overview Page
     Logout From Ecomm
+    Sleep    15 s
     Make A Get Request To ES CRM API TO Get Contact Details By Email  ${Cust_Email_Id_Ecomm}
     Verify The Customer Contact Details From CRM Matches With Values Created In Ecomm
     ${Customer_Number_Ecomm} =  Get The Customer Number Of The Customer From The Response
