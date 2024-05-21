@@ -72,7 +72,7 @@ TC1: Verify Opportunity And Design Appointment For A Customer With A Design Appo
 TC2: Verify Opportunity A For A Customer Created From A Catalog Request
     [Documentation]  From website when a catalog request is created,
                      ...  Validate data on Opportunity is created when no opportunity exists and validate the stage, contact id
-    [Tags]  Opportunity_Catalog  Regression_Customer_Opportunity  Smoke_Suite  Regression_Update
+    [Tags]  Opportunity_Catalog  Regression_Customer_Opportunity  Smoke_Suite
     Initialize Test Data  Customer_Data_HO
     Open The Staging Ecomm
     Set To Dictionary  ${Cust_Data_Create_Dict}  State=TX

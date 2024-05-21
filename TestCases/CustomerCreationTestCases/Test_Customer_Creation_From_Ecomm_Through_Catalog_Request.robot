@@ -37,6 +37,7 @@ Verify Customer Registration Through IME API
     Initialize Post Data For Customer Creation To Send The Post Request For The IME API
     Make The Post Request To The IME API Endpoint For Customer Creation  ${IME_URL}  ${Post_Body_IME_API}
     ${Customer_Number_IME} =  Get The Customer Number From The IME Post Response
+    Sleep    10 s
     Make A Get Request To The ES CRM API To Get The Customer Contact Details  ${Customer_Number_IME}
     Verify The Customer Contact Details In CRM Matches With Values Created Through IME API
     Validate The Customer Contact Details Created Through IME API In Salesforce Through API's    ${Customer_Number_IME}
