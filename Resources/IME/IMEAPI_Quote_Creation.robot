@@ -77,7 +77,7 @@ Create IME Quote with generic and specific SKU's using API
     ...   isGeneric   0
     ${sku2}=   Create Dictionary
     ...   sku   ${expected_genericsku}
-    ...   description   4\" Paint Grade Baseboard
+    ...   description   4 Paint Grade Baseboard
     ...   qty   10
     ...   uom   sticks
     ...   isGeneric   1
@@ -112,7 +112,7 @@ Create IME Quote with generic SKU's using API
    ${rooms}=  Create List  ${room}
    ${sku2}=   Create Dictionary
     ...   sku   ${expected_genericsku}
-    ...   description   4\" Paint Grade Baseboard
+    ...   description   4 Paint Grade Baseboard
     ...   qty   10
     ...   uom   sticks
     ...   isGeneric   1
