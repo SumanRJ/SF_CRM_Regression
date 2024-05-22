@@ -51,6 +51,7 @@ Go To The Schedule Design Appointment Page
     #     END
     #END
     Sleep    5 s
+    Press Keys  NONE   ESC
     Click Element    //*[@id="wrapper"]/div[1]/div[1]/div[2]/a
 Click On Store Picker Button
     Click Button    ${Store_Picker_Button}
