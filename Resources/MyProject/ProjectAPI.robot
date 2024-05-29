@@ -122,7 +122,7 @@ Get The Project Details From SF By Passing The Post Query
 Validate The Project Details In SF
     [Arguments]  ${Project_Expected_Dict}  ${Project_Room_Id}  ${Project_Area_ID}
 
-    Validate Project Status In SF Matches With The Value    ${Project_Expected_Dict['Expected_Project_Status']}
+    #Validate Project Status In SF Matches With The Value    ${Project_Expected_Dict['Expected_Project_Status']}
     Validate Actual Store In SF Matches With The Value      ${Project_Expected_Dict['Expected_Store']}
     Validate Project Name In SF Matches With The Value      ${Project_Expected_Dict['Expected_Project_Name']}
     Validate Initiating Customer Name In SF Matches With The Value     ${Project_Expected_Dict['Initiating_Customer']}

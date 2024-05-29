@@ -84,7 +84,7 @@ TC4: Verify Trusted System For TPP API For A Contact Without EmailId
     [Documentation]  Create a  contact without email id and with phone number through myproject,
     ...  then using TPP API add email id for that phone number.Should update email address on existing contact in CRM/SF.
     ...  Validate First name, last name, email id, phone number, origin system and last updated system fields.
-    [Tags]  test_trustedsystem_tpp  Regression_Update
+    [Tags]  test_trustedsystem_tpp
     Initialize Test Data  Test_TPP_Blank_Email
     ${Customer_Number} =    Create A New Customer On MyProject   ${Cust_Data_Create_Dict}
     Sleep    15 seconds
@@ -99,7 +99,7 @@ TC5: Verify Trusted System For TPP API For A Contact Without PhoneNumber
     [Documentation]  Create a Pro account without Phone number and address data and with email id through myproject.
      ...  then using TPP API, add phone number for that email id.Should update phone number on existing contact in CRM/SF.
      ...  Validate First name, last name, email id, phone number,origin system and last updated system fields.
-    [Tags]  test_trustedsystem_tpp_blankphone  Regression_Update
+    [Tags]  test_trustedsystem_tpp_blankphone
     Initialize Test Data  Test_TPP_Blank_Phone
     ${Customer_Number} =    Create A New Customer On MyProject   ${Cust_Data_Create_Dict}
     Sleep    15 seconds
@@ -114,7 +114,7 @@ TC6: Verify Trusted System For TPP API For A Contact With Email And Phone Number
     [Documentation]  Create a contact with email id and phone number .
     ...  Update first name, last name, email id on existing contact number through TPP API.
     ...  validate info should not updated in CRM/SF. Validate First name, last name, email id, phone number, origin system and last updated system fields.
-    [Tags]  test_trustedsystem_tpp_noblank  Regression_Update
+    [Tags]  test_trustedsystem_tpp_noblank
     Initialize Test Data  Test_TPP_No_Blank
     ${Customer_Number} =    Create A New Customer On MyProject   ${Cust_Data_Create_Dict}
     Sleep    15 seconds

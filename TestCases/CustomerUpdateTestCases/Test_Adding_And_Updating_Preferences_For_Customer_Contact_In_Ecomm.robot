@@ -108,6 +108,8 @@ Verify Adding Preferences In SF And Validating The Contact In Ecomm
         Log  Successfullly logged Into Account
     END
     ${Email_Optin_Ecomm} =  Get The EmailOptIn Value From Ecomm Preferences
+    Sleep    10 s
+    Make A Get Request To ES CRM API TO Get Contact Details By Email    ${Cust_Create_Salesforce_Dict['Email']}
     Verify Customer EmailMarketingOptIn Value From The Response Matches With The Value    ${Email_Optin_Ecomm}
     Verify Customer Marketing Email Opt In Value From Response And Verify The Value Matches With  ${Customer_Number}  ${Email_Optin_Ecomm}
 
