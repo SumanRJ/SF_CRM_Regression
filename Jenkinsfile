@@ -8,7 +8,7 @@ pipeline {
     }
 
     triggers {
-    cron( env.BRANCH_NAME.equals('master') ? 'H 7 * * *' : '')
+    cron( env.BRANCH_NAME.equals('master') ? 'H 2 * * *' : '')
     }
 
     options {
