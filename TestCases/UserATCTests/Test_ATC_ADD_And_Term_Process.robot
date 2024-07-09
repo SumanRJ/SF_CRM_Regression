@@ -1,0 +1,59 @@
+*** Settings ***
+
+
+Resource    ../../Resources/PostgresSQLDatabase/ATCRequestsTable.robot
+Resource    ../../Resources/Salesforce/SalesforceUserProfileAPI.robot
+Resource    ../../Resources/ATC/ATC_Common_Library.robot
+
+*** Variables ***
+${HOST}                 sftp-dev.floordecor.com
+${PORT}                 22
+${USERNAME}             sfatc
+${PASSWORD}             ***REMOVED_SFTP_PASSWORD***
+${SFTP_Remote_Input_File}           /in/
+${local_path_to_sf_atc_file}
+${remote_path_to_sf_atc_file}
+
+*** Test Cases ***
+DB Connect Postgres
+    [Tags]  DB_Test
+    Connect To My PostgreSQL Database And Select The SF ATC Schema
+
+
+Validate Automate ATC process ADD And Term Process
+    [Documentation]    POC to automate ATC process through Robot framework
+    [Tags]  POC
+
+    Open The SFTP Server  ${HOST}  ${PORT}  ${USERNAME}   ${PASSWORD}
+    Validate If The Input Directory Exists On The Remote Server  ${SFTP_Remote_Input_File}
+    ${Renamed_File_CSV} =  Rename File With CSV Extension In Current Folder
+    ${CSV_Table} =  Get The CSV Table From The CSV File  ./TestCases/UserATCTests/${Renamed_File_CSV}
+    Update CSV Row For Federation ID Worker Username and Email  ${CSV_Table}  0  ./TestCases/UserATCTests/${Renamed_File_CSV}
+    ${User_Profile_Dict} =  Read Specific Row From CSV File  ${CSV_Table}    0
+    Upload File To SFTP Server  ./TestCases/UserATCTests/${Renamed_File_CSV}   /in/${Renamed_File_CSV}
+    #Close Connection On The SFTP Server
+    Sleep    10 s
+    ${User_Permission_Set} =  Get The Permission Sets For The User Job Code   ${User_Profile_Dict['JOB_CODE']}
+    Validate The User Profile Created In SF   ${User_Profile_Dict}   ${User_Permission_Set}
+    Connect To My PostgreSQL Database And Select The SF ATC Schema
+    Validate The User Profile Record From The ATC Request Table   ${User_Profile_Dict}
+
+    Update CSV Row For Action Column  ${CSV_Table}  0  ./TestCases/UserATCTests/${Renamed_File_CSV}  TERM
+    ${User_Profile_Dict_Term} =  Read Specific Row From CSV File  ${CSV_Table}    0
+    ${Renamed_File_CSV} =  Rename File With CSV Extension In Current Folder
+    Upload File To SFTP Server  ./TestCases/UserATCTests/${Renamed_File_CSV}   /in/${Renamed_File_CSV}
+    Sleep    10 s
+    Validate The User Profile Terminated In SF   ${User_Profile_Dict}
+
+    
+
+
+
+TEST Debug
+    [Tags]  Debug
+    ${Renamed_File_CSV} =  Rename File With CSV Extension In Current Folder
+    ${CSV_Table} =  Get The CSV Table From The CSV File  ./TestCases/${Renamed_File_CSV}
+    ${User_Profile_Dict} =  Read Specific Row From CSV File  ${CSV_Table}    0
+
+*** Keywords ***
+
