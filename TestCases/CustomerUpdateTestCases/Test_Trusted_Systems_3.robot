@@ -39,7 +39,7 @@ TC1: Verify Trusted System For A HO Contact Without Email From Website Catalog F
     [Documentation]  Create a Homeowner account without email id and with phone number through myproject,then using Catalog request
     ...  form add email id for that phone number.Should update email address on existing contact in CRM/SF.
     ...  Validate First name, last name, email id, phone number, origin system and last updated system fields.
-    [Tags]  test_trustedsystem_catalogform_ho  CRM_Regression
+    [Tags]  test_trustedsystem_catalogform_ho
     Initialize Test Data  Test_CatalogForm_HO
     ${Customer_Number} =    Create A New Customer On MyProject   ${Cust_Data_Create_Dict}
     Open The Staging Ecomm
@@ -56,7 +56,7 @@ TC2: Verify Trusted System For A PRO Contact From Website Catalog Form
     [Documentation]  Create a Pro account without Phone number and address data and with email id through myproject then using catalog request form,
     ...  add phone number for that email id and change address info other than what was there on contact.
     ...  Should update phone number  on existing contact in CRM/SF.Validate First name, last name, email id, phone number, address data, origin system and last updated system fields.
-    [Tags]  test_trustedsystem_catalogform_pro  CRM_Regression
+    [Tags]  test_trustedsystem_catalogform_pro
     Initialize Test Data  Test_CatalogForm_Pro
     ${Customer_Number} =    Create A New Customer On MyProject With Address Data   ${Cust_Data_Create_Dict}
     Open The Staging Ecomm
