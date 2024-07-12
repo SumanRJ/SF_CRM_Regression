@@ -204,7 +204,8 @@ Enter Expiration Date For The Card
 
 Enter Security Code For The Card
     Input Text    ${Security_Code_Text}    ${Credit_Card_CVV}
-   
+    Sleep    5 s
+    
 Click On Place Order
     #Click Button    ${Place_Order_Button}
     
