@@ -46,8 +46,8 @@ TC1: Verify Trusted System For MyProject
     Validate The Customer Data In CRM After The Customer Is Updated In MyProject  ${Customer_Number_Pro}  ${Cust_Data_Update_Dict}
     Sleep    30 s
     Validate The Customer Data In SF After The Customer Is Updated In MyProject  ${Customer_Number_Pro}  ${Cust_Data_Update_Dict}
-    Delete The Customer From Salesforce Through API    ${Customer_Number_Pro}
-    Delete The Customer From CRM Through Through API    ${Customer_Number_Pro}
+    #Delete The Customer From Salesforce Through API    ${Customer_Number_Pro}
+    #Delete The Customer From CRM Through Through API    ${Customer_Number_Pro}
 
 TC2: Verify Trusted System For Ecomm Account Page Update
     [Documentation]  Verify Trusted System Validations For Ecomm Account Page Update
@@ -65,8 +65,8 @@ TC2: Verify Trusted System For Ecomm Account Page Update
     Make A Get Request To The ES CRM API To Get The Customer Contact Details    ${Customer_Number}
     Validate The Customer Data In CRM After The Customer Is Updated In Ecomm Account Overview Page  ${Cust_Data_Update_Dict}
     Validate The Customer Data In SF After The Customer Is Updated In Ecomm Account Overview Page  ${Customer_Number}  ${Cust_Data_Update_Dict}
-    Delete The Customer From Salesforce Through API    ${Customer_Number}
-    Delete The Customer From CRM Through Through API  ${Customer_Number}
+    #Delete The Customer From Salesforce Through API    ${Customer_Number}
+    #Delete The Customer From CRM Through Through API  ${Customer_Number}
 
 TC3: Verify Trusted System For Web Guest Checkout
     [Documentation]  Verify Trusted System Validations For Web Guest Checkout
@@ -85,8 +85,8 @@ TC3: Verify Trusted System For Web Guest Checkout
     Make A Get Request To The ES CRM API To Get The Customer Contact Details    ${Customer_Number}
     Validate The Customer Data In CRM After The Customer Is Updated In Ecomm Billing Checkout Page  ${Cust_Data_Expected_Dict}
     Validate The Customer Data In SF After The Customer Is Updated In Ecomm Billing Checkout Page  ${Customer_Number}  ${Cust_Data_Expected_Dict}
-    Delete The Customer From Salesforce Through API    ${Customer_Number}
-    Delete The Customer From CRM Through Through API  ${Customer_Number}
+    #Delete The Customer From Salesforce Through API    ${Customer_Number}
+    #Delete The Customer From CRM Through Through API  ${Customer_Number}
 
 TC4: Verify Trusted System For Web Authenticated Checkout
     [Documentation]  Verify Trusted System Validations For Web Autenticated Checkout.Login with existing customer without contact number,first name in ecomm with type as Pro and email flag as optout.
@@ -107,8 +107,8 @@ TC4: Verify Trusted System For Web Authenticated Checkout
     Make A Get Request To The ES CRM API To Get The Customer Contact Details    ${Customer_Number_Pro}
     Validate The Customer Data In CRM After The Customer Is Updated In Ecomm Billing Checkout Page  ${Cust_Data_Expected_Dict}
     Validate The Customer Data In SF After The Customer Is Updated In Ecomm Billing Checkout Page  ${Customer_Number_Pro}  ${Cust_Data_Expected_Dict}
-    Delete The Customer From Salesforce Through API    ${Customer_Number_Pro}
-    Delete The Customer From CRM Through Through API  ${Customer_Number_Pro}
+    #Delete The Customer From Salesforce Through API    ${Customer_Number_Pro}
+    #Delete The Customer From CRM Through Through API  ${Customer_Number_Pro}
 
 TC5: Verify Trusted System For Website Design Scheduler
     [Documentation]  Existing customer is available in CRM/SF with customer type as pro and email is blank and a phone number.
@@ -135,8 +135,8 @@ TC6: Verify Trusted System For MyProject For A Homeowner
     Sleep    15 s
     Validate The Customer Data In CRM After The Customer Is Updated In MyProject  ${Customer_Number}  ${Cust_Data_Update_Dict}
     Validate The Customer Data In SF After The Customer Is Updated In MyProject  ${Customer_Number}  ${Cust_Data_Update_Dict}
-    Delete The Customer From Salesforce Through API    ${Customer_Number}
-    Delete The Customer From CRM Through Through API    ${Customer_Number}
+    #Delete The Customer From Salesforce Through API    ${Customer_Number}
+    #Delete The Customer From CRM Through Through API    ${Customer_Number}
 
 TC7: Verify Trusted System For MyProject For Pro With PPR Account
     [Documentation]  Automate update scenario for a Pro PPR account from Myproject and validate CRM/SF as per trusted guidelines doc.
@@ -170,8 +170,8 @@ TC8: Verify Trusted System For Ecomm Account Page Update For A Homeowner
     Make A Get Request To The ES CRM API To Get The Customer Contact Details    ${Customer_Number}
     Validate The Customer Data In CRM After The Customer Is Updated In Ecomm Account Edit Page  ${Cust_Data_Update_Dict}
     Validate The Customer Data In SF After The Customer Is Updated In Ecomm Account Edit Page  ${Customer_Number}  ${Cust_Data_Update_Dict}
-    Delete The Customer From Salesforce Through API    ${Customer_Number}
-    Delete The Customer From CRM Through Through API  ${Customer_Number}
+    #Delete The Customer From Salesforce Through API    ${Customer_Number}
+    #Delete The Customer From CRM Through Through API  ${Customer_Number}
 
 TC 9: Verify Trusted System For Ecomm Account Page Update For A Pro With PPR
     [Documentation]  Automate update scenario for a Pro PPR account from ecomm edit and validate CRM/SF as per trusted guidelines doc
@@ -208,8 +208,8 @@ TC 10: Verify Trusted System For A HO Contact From Salesforce Contact Edit Page
     Make A Get Request To The ES CRM API To Get The Customer Contact Details    ${Customer_Number}
     Validate The Customer Data In CRM After The Customer Is Updated In SF Edit Page  ${Cust_Data_Expected_Dict}
     Validate The Customer Data In SF After The Customer Is Updated In SF Edit Page  ${Customer_Number}  ${Cust_Data_Expected_Dict}
-    Delete The Customer From Salesforce Through API    ${Customer_Number}
-    Delete The Customer From CRM Through Through API  ${Customer_Number}
+    #Delete The Customer From Salesforce Through API    ${Customer_Number}
+    #Delete The Customer From CRM Through Through API  ${Customer_Number}
 
 TC 11: Verify Trusted System For A Pro Contact From Salesforce Contact Edit Page
     [Documentation]  Automate update scenario for a pro from SF edit and validate CRM/SF as per trusted guidelines doc
@@ -223,8 +223,8 @@ TC 11: Verify Trusted System For A Pro Contact From Salesforce Contact Edit Page
     Make A Get Request To The ES CRM API To Get The Customer Contact Details    ${Customer_Number}
     Validate The Customer Data In CRM After The Customer Is Updated In SF Edit Page  ${Cust_Data_Expected_Dict}
     Validate The Customer Data In SF After The Customer Is Updated In SF Edit Page  ${Customer_Number}  ${Cust_Data_Expected_Dict}
-    Delete The Customer From Salesforce Through API    ${Customer_Number}
-    Delete The Customer From CRM Through Through API  ${Customer_Number}
+    #Delete The Customer From Salesforce Through API    ${Customer_Number}
+    #Delete The Customer From CRM Through Through API  ${Customer_Number}
 
 TC 12: Verify Trusted System For A Pro PPR Contact From Salesforce Contact Edit Page
     [Documentation]  Automate update scenario for a pro ppr enrolled from SF edit and validate CRM/SF as per trusted guidelines doc

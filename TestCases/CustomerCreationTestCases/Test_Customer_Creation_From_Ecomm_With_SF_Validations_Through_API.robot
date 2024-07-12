@@ -35,8 +35,8 @@ Verify Customer Registration As Homeowner In Ecomm
     Verify The Customer Contact Details From CRM Matches With Values Created In Ecomm
     ${Customer_Number_Ecomm} =  Get The Customer Number Of The Customer From The Response
     Validate The Customer Contact Details Created In Ecomm In Salesforce Through API's    ${Customer_Number_Ecomm}
-    Delete The Customer From Salesforce Through API    ${Customer_Number_Ecomm}
-    Delete The Customer From CRM Through Through API  ${Customer_Number_Ecomm}
+    #Delete The Customer From Salesforce Through API    ${Customer_Number_Ecomm}
+    #Delete The Customer From CRM Through Through API  ${Customer_Number_Ecomm}
 
 Verify Customer Registration As Pro In Ecomm
     [Documentation]  Register a new customer as pro and verify the details in CRM and Salesforce Through API's
@@ -52,8 +52,8 @@ Verify Customer Registration As Pro In Ecomm
     Verify The Customer Contact Details From CRM Matches With Values Created In Ecomm
     ${Customer_Number_Ecomm} =  Get The Customer Number Of The Customer From The Response
     Validate The Customer Contact Details Created In Ecomm In Salesforce Through API's    ${Customer_Number_Ecomm}
-    Delete The Customer From Salesforce Through API    ${Customer_Number_Ecomm}
-    Delete The Customer From CRM Through Through API    ${Customer_Number_Ecomm}
+    #Delete The Customer From Salesforce Through API    ${Customer_Number_Ecomm}
+    #Delete The Customer From CRM Through Through API    ${Customer_Number_Ecomm}
 
 Verify Enrolling Pro In PPR On Ecomm
     [Documentation]  Register A New Customer As Pro And Enroll In PPR And Validate The Contact Details In CRM and Salesforce Through API's
@@ -69,8 +69,8 @@ Verify Enrolling Pro In PPR On Ecomm
     Validate The Customer Contact Details In CRM For The Customer Created In Ecomm And Enrolled In PPR  ${Cust_Data_Create_Dict}
     ${Customer_Number} =  Get The Customer Number Of The Customer From The Response
     Validate The Customer Contact Details In SF For The Customer Created In Ecomm And Enrolled In PPR    ${Customer_Number}  ${Cust_Data_Create_Dict}
-    Delete The Customer From Salesforce Through API    ${Customer_Number}
-    Delete The Customer From CRM Through Through API    ${Customer_Number}
+    #Delete The Customer From Salesforce Through API    ${Customer_Number}
+    #Delete The Customer From CRM Through Through API    ${Customer_Number}
 
 
 *** Keywords ***

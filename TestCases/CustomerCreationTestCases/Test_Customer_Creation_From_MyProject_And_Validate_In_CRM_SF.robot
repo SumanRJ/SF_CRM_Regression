@@ -31,8 +31,8 @@ Verify Customer Registration As Homeowner In MyProject
     Make A Get Request To The ES CRM API To Get The Customer Contact Details  ${Customer_Number_MyProject}
     Verify The Customer Contact Details In CRM Matches With Values Created In MyProject Through Customer Creation
     Validate The Customer Contact Details Created In MyProject In Salesforce Through API's    ${Customer_Number_MyProject}
-    Delete The Customer From Salesforce Through API    ${Customer_Number_MyProject}
-    Delete The Customer From CRM Through Through API   ${Customer_Number_MyProject}
+    #Delete The Customer From Salesforce Through API    ${Customer_Number_MyProject}
+    #Delete The Customer From CRM Through Through API   ${Customer_Number_MyProject}
 
 
 
@@ -47,8 +47,8 @@ Verify Customer Registration As Pro In MyProject
     Make A Get Request To The ES CRM API To Get The Customer Contact Details  ${Customer_Number_MyProject}
     Verify The Customer Contact Details In CRM Matches With Values Created In MyProject Through Customer Creation
     Validate The Customer Contact Details Created In MyProject In Salesforce Through API's    ${Customer_Number_MyProject}
-    Delete The Customer From Salesforce Through API    ${Customer_Number_MyProject}
-    Delete The Customer From CRM Through Through API   ${Customer_Number_MyProject}
+    #Delete The Customer From Salesforce Through API    ${Customer_Number_MyProject}
+    #Delete The Customer From CRM Through Through API   ${Customer_Number_MyProject}
 
 
 *** Keywords ***

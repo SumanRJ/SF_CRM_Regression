@@ -41,8 +41,8 @@ Verify Customer Registration Through IME API
     Make A Get Request To The ES CRM API To Get The Customer Contact Details  ${Customer_Number_IME}
     Verify The Customer Contact Details In CRM Matches With Values Created Through IME API
     Validate The Customer Contact Details Created Through IME API In Salesforce Through API's    ${Customer_Number_IME}
-    Delete The Customer From Salesforce Through API    ${Customer_Number_IME}
-    Delete The Customer From CRM Through Through API   ${Customer_Number_IME}
+    #Delete The Customer From Salesforce Through API    ${Customer_Number_IME}
+    #Delete The Customer From CRM Through Through API   ${Customer_Number_IME}
 
 *** Keywords ***
 

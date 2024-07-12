@@ -79,8 +79,8 @@ TC4: Verify Customer Update From Ecomm Design Appointment-Scenario 4
     Update Customer Data And Schedule Appointment In Ecomm Design Appointment    ${Cust_Data_Update_Dict}
     Validate The Customer Data In CRM After The Customer Is Updated In Ecomm Design Appointment-Scenario 4  ${Customer_Number_Pro}  ${Cust_Data_Create_Dict}  ${Cust_Data_Update_Dict}
     Validate The Customer Data In SF After The Customer Is Updated In Ecomm Design Appointment-Scenario 4  ${Customer_Number_Pro}  ${Cust_Data_Create_Dict}  ${Cust_Data_Update_Dict}
-    Delete The Customer From CRM Through Through API    ${Customer_Number_Pro}
-    Delete The Customer From Salesforce Through API    ${Customer_Number_Pro}
+    #Delete The Customer From CRM Through Through API    ${Customer_Number_Pro}
+    #Delete The Customer From Salesforce Through API    ${Customer_Number_Pro}
 
 TC5: Verify Customer Update From Ecomm Design Appointment-Scenario 5
     [Documentation]  Existing customer is available in CRM/SF with customer type as homeowner with email id ,phone number and email opted in

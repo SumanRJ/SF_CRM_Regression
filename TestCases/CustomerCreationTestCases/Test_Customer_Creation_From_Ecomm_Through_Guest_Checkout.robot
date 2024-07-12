@@ -34,8 +34,8 @@ Verify Customer Registration As Homeowner In Ecomm Through Guest Checkout
     Make A Get Request To ES CRM API TO Get Contact Details By Email  ${Cust_Email_Id_Ecomm}
     Verify The Customer Contact Details In CRM Matches With Values Created In Ecomm Through Guest Checkout
     Validate The Customer Contact Details Created Through Guest Checkout In Ecomm In Salesforce Through API's    ${Customer_Number_CRM}
-    Delete The Customer From Salesforce Through API    ${Customer_Number_CRM}
-    Delete The Customer From CRM Through Through API   ${Customer_Number_CRM}
+    #Delete The Customer From Salesforce Through API    ${Customer_Number_CRM}
+    #Delete The Customer From CRM Through Through API   ${Customer_Number_CRM}
 
 Verify Customer Registration As Pro In Ecomm Through Guest Checkout
     [Documentation]  Register A New Customer As Pro In Ecomm Through Guest Checkout And Verify The Details In CRM And Salesforce Through API's
@@ -47,8 +47,8 @@ Verify Customer Registration As Pro In Ecomm Through Guest Checkout
     Make A Get Request To ES CRM API TO Get Contact Details By Email  ${Cust_Email_Id_Ecomm}
     Verify The Customer Contact Details In CRM Matches With Values Created In Ecomm Through Guest Checkout
     Validate The Customer Contact Details Created Through Guest Checkout In Ecomm In Salesforce Through API's    ${Customer_Number_CRM}
-    Delete The Customer From Salesforce Through API    ${Customer_Number_CRM}
-    Delete The Customer From CRM Through Through API   ${Customer_Number_CRM}
+    #Delete The Customer From Salesforce Through API    ${Customer_Number_CRM}
+    #Delete The Customer From CRM Through Through API   ${Customer_Number_CRM}
 
 *** Keywords ***
 

@@ -42,8 +42,8 @@ Verify Customer Registration As Homeowner In Ecomm Through Design Scheduler
     Make A Get Request To ES CRM API TO Get Contact Details By Email  ${Cust_Email_Id_Ecomm}
     Verify The Customer Contact Details In CRM Matches With Values Created In Ecomm Through Design Services
     Validate The Customer Contact Details Created In Ecomm Through Design Scheduler In Salesforce Through API's    ${Customer_Number_CRM}
-    Delete The Customer From Salesforce Through API    ${Customer_Number_CRM}
-    Delete The Customer From CRM Through Through API   ${Customer_Number_CRM}
+    #Delete The Customer From Salesforce Through API    ${Customer_Number_CRM}
+    #Delete The Customer From CRM Through Through API   ${Customer_Number_CRM}
 
 Verify Customer Registration As Pro In Ecomm Through Design Scheduler
     [Documentation]  Register a new customer as Pro In Ecomm Through Design Scheduler and verify the details in CRM and Salesforce Through API's
@@ -56,8 +56,8 @@ Verify Customer Registration As Pro In Ecomm Through Design Scheduler
     Make A Get Request To ES CRM API TO Get Contact Details By Email  ${Cust_Email_Id_Ecomm}
     Verify The Customer Contact Details In CRM Matches With Values Created In Ecomm Through Design Services
     Validate The Customer Contact Details Created In Ecomm Through Design Scheduler In Salesforce Through API's    ${Customer_Number_CRM}
-    Delete The Customer From Salesforce Through API    ${Customer_Number_CRM}
-    Delete The Customer From CRM Through Through API   ${Customer_Number_CRM}
+    #Delete The Customer From Salesforce Through API    ${Customer_Number_CRM}
+    #Delete The Customer From CRM Through Through API   ${Customer_Number_CRM}
 
 TC3: Verify Customer Contact Creation Through Contractor Section From Design Appointment
     [Documentation]  Automate Contact creation through contractor section from design appointment.

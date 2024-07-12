@@ -29,8 +29,8 @@ Verify Customer Creation Through Third Party PickUp
     Make A Get Request To ES CRM API TO Get Contact Details By Email  ${Post_Request_Body_TPP['email']}
     Validate The Contact Created Through Third Party Pickup In CRM   ${Post_Request_Body_TPP}
     Validate The Contact Created Through Third Party Pickup In SF   ${Customer_Number_CRM}  ${Post_Request_Body_TPP}
-    Delete The Customer From CRM Through Through API    ${Customer_Number_CRM}
-    Delete The Customer From Salesforce Through API  ${Customer_Number_CRM}
+    #Delete The Customer From CRM Through Through API    ${Customer_Number_CRM}
+    #Delete The Customer From Salesforce Through API  ${Customer_Number_CRM}
 
 Verify Customer Registration From Contact Us Form In Ecomm
     [Documentation]  Automate Customer registration flow through contact us form on website

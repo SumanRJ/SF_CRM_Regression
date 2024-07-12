@@ -42,8 +42,8 @@ Verify Customer Update For Homeowner Through IME API-Scenario1
     Make A Get Request To The ES CRM API To Get The Customer Contact Details  ${Customer_Number_MyProject}
     Verify The Customer Contact Details In CRM Matches With Values Updated Through IME API    ${Cust_Data_Create_Dict}
     Validate The Customer Contact Details Updated Through IME API In Salesforce Through API's   ${Customer_Number_MyProject}   ${Cust_Data_Create_Dict}
-    Delete The Customer From CRM Through Through API    ${Customer_Number_MyProject}
-    Delete The Customer From Salesforce Through API    ${Customer_Number_MyProject}
+    #Delete The Customer From CRM Through Through API    ${Customer_Number_MyProject}
+    #Delete The Customer From Salesforce Through API    ${Customer_Number_MyProject}
 
 Verify Customer Update For Homeowner Through IME API-Scenario2
     [Documentation]  Existing customer is available in CRM/SF with customer type as Homeowner , update email id. Validate in CRM/SF that contact with email should not be  updated. Also email preferences and customer type should not be updated.

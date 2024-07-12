@@ -38,8 +38,8 @@ Verify Adding Marketing Preferences For A Homeowner Customer And Validating Pref
     Make A Get Request To The ES CRM API To Get The Customer Contact Details    ${Customer_Number_HO}
     Validate The Customer Data And Preferences In CRM  ${Cust_Data_Create_Dict}
     Validate The Customer Data And Customer Preferences In Salesforce For The Contact  ${Customer_Number_HO}  ${Cust_Data_Create_Dict}
-    Delete The Customer From Salesforce Through API    ${Customer_Number_HO}
-    Delete The Customer From CRM Through Through API  ${Customer_Number_HO}
+    #Delete The Customer From Salesforce Through API    ${Customer_Number_HO}
+    #Delete The Customer From CRM Through Through API  ${Customer_Number_HO}
 
 
 
@@ -64,8 +64,8 @@ Verify Adding Marketing Preferences And PPR Prferences For A Pro PPR Enrolled Cu
     Validate The Customer Contact Details In CRM For The Customer Created In Ecomm And Enrolled In PPR  ${Cust_Data_Create_Dict}
     Set To Dictionary  ${Cust_Data_Create_Dict}   LastUpdatedSystem=Website - Preference Center
     Validate The Customer Contact Details In SF For The Customer Created In Ecomm And Enrolled In PPR    ${Customer_Number}  ${Cust_Data_Create_Dict}
-    Delete The Customer From Salesforce Through API    ${Customer_Number}
-    Delete The Customer From CRM Through Through API    ${Customer_Number}
+    #Delete The Customer From Salesforce Through API    ${Customer_Number}
+    #Delete The Customer From CRM Through Through API    ${Customer_Number}
 
 Verify Updating Marketing Preferences And PPR Prferences For A Pro PPR Enrolled Customer From Salesforce And Validating Preferences In CRM And Ecomm
     [Documentation]  Create an ecomm PPR Enrolled account,Validate preferences(Marketing, ppr flags) in ecomm, CRM and SF.

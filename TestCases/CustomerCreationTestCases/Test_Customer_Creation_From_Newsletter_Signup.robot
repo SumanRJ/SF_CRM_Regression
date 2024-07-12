@@ -32,8 +32,8 @@ Verify Customer Registration As Homeowner In Ecomm Through Newsletter Signup
     Make A Get Request To ES CRM API TO Get Contact Details By Email  ${Cust_Email_Id_Ecomm}
     Verify The Customer Contact Details In CRM Matches With Values Created In Ecomm Through Newsletter Signup
     Validate The Customer Contact Details Created In Ecomm In Salesforce Through API's    ${Customer_Number_CRM}
-    Delete The Customer From Salesforce Through API    ${Customer_Number_CRM}
-    Delete The Customer From CRM Through Through API   ${Customer_Number_CRM}
+    #Delete The Customer From Salesforce Through API    ${Customer_Number_CRM}
+    #Delete The Customer From CRM Through Through API   ${Customer_Number_CRM}
 
 Verify Customer Registration As Pro In Ecomm Through Newsletter Signup
     [Documentation]  Register A New Customer As Pro In Ecomm Through Newsletter Signup And Verify The Details In CRM And Salesforce Through API's

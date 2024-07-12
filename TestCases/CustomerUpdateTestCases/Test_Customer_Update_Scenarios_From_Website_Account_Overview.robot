@@ -111,8 +111,8 @@ Verify Customer Updates For Homeowner Contact To Pro With Email Opt In
     ${Customer_Number} =  Get The Customer Number Of The Customer From The Response
     Validate The Customer Data In CRM After The Customer Is Updated In Ecomm Account Overview Page  ${Cust_Data_Update_Dict}
     Validate The Customer Data In SF After The Customer Is Updated In Ecomm Account Overview Page  ${Customer_Number}  ${Cust_Data_Update_Dict}
-    Delete The Customer From Salesforce Through API    ${Customer_Number}
-    Delete The Customer From CRM Through Through API  ${Customer_Number}
+    #Delete The Customer From Salesforce Through API    ${Customer_Number}
+    #Delete The Customer From CRM Through Through API  ${Customer_Number}
 
 *** Keywords ***
 
