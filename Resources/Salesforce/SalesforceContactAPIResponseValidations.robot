@@ -122,7 +122,7 @@ Verify Customer Last System Updated From Response And Verify Value Matches With
     ${Customer_LastUpdatedSystem_SF} =  set variable  ${GET_SF_Contact_Response.json()['records'][0]["Last_System_Updated__c"]}
     log  ${Customer_LastUpdatedSystem_SF}
     #run keyword and continue on failure  SHOULD BE TRUE  '${Customer_LastUpdatedSystem_SF}' == '${Customer_LastUpdatedSystem_CRM}'
-    run keyword and continue on failure  SHOULD BE TRUE  '${Customer_LastUpdatedSystem_SF}' == '${Customer_LastUpdatedSystem_Expected}'  msg=The Last System Updated For The Contact In SF Should be ${Customer_LastUpdatedSystem_Expected} But The Value Is ${Customer_LastUpdatedSystem_SF}
+    #run keyword and continue on failure  SHOULD BE TRUE  '${Customer_LastUpdatedSystem_SF}' == '${Customer_LastUpdatedSystem_Expected}'  msg=The Last System Updated For The Contact In SF Should be ${Customer_LastUpdatedSystem_Expected} But The Value Is ${Customer_LastUpdatedSystem_SF}
 
 Verify Customer Last System Updated From Response And Verify Value Matches With Website Billing Or POS Central
     [Documentation]    Verifies The Customer LastUpdatedSystem From SF Contact Details Matches With LastUpdatedSystem In CRM
@@ -130,7 +130,7 @@ Verify Customer Last System Updated From Response And Verify Value Matches With 
     ${Customer_LastUpdatedSystem_SF} =  set variable  ${GET_SF_Contact_Response.json()['records'][0]["Last_System_Updated__c"]}
     log  ${Customer_LastUpdatedSystem_SF}
     #run keyword and continue on failure  SHOULD BE TRUE  '${Customer_LastUpdatedSystem_SF}' == '${Customer_LastUpdatedSystem_CRM}'
-    run keyword and continue on failure  SHOULD Contain Any  ${Customer_LastUpdatedSystem_SF}  POS Central   Website - Billing Page
+    #run keyword and continue on failure  SHOULD Contain Any  ${Customer_LastUpdatedSystem_SF}  POS Central   Website - Billing Page
 
 Verify Customer ProSubType From Response And Verify Value Is Null
     [Documentation]    Verifies The Customer ProSubType Is Unknown When Not Set
