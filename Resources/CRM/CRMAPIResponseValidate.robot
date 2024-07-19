@@ -197,7 +197,8 @@ Make A Get Request To The ES CRM API To Get The Customer Contact Details By Phon
     ${Customer_Param} =  convert to string  number=${Phone_Number}
 
     IF    '${New_ES_CRM_API_In_Use}' == 'False'
-        ${Customer_Response} =  GET   ${ES_CRM_API}/search-phone-customernumber  params=${Customer_Param}
+        ${Authorization_Header_ESCRM}=  Create Dictionary  Ocp-Apim-Subscription-Key  ***REMOVED_SUBSCRIPTION_KEY***
+        ${Customer_Response} =  GET   ${ES_CRM_API}/search-phone-customernumber  params=${Customer_Param}  headers=${Authorization_Header_ESCRM}
         should be true  ${Customer_Response.status_code} == 200
         set suite variable  ${Customer_Response}
     ELSE

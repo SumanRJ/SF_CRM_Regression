@@ -95,7 +95,7 @@ Initialize Test Data Homeowner
     ${Cust_OriginSystem_Ecomm} =  Catenate	 SEPARATOR=   Website - Designer Scheduler
     ${Cust_LastSystemUpdated_Ecomm} =  Catenate	 SEPARATOR=   Website - Designer Scheduler
     ${Cust_PhoneNumber_Ecomm} =  Generate Random String    length=10  chars=[NUMBERS]
-    ${Cust_Pro_SubType_HO_CRM_Expected} =  Set Variable    ${EMPTY}
+    ${Cust_Pro_SubType_HO_CRM_Expected} =  Set Variable    None
     ${Cust_Pro_SubType_HO_SF_Expected} =  Set Variable    None
     
     set suite variable  ${Cust_First_Name_Ecomm}

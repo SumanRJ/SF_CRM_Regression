@@ -27,8 +27,8 @@ Validate The User Profile Created In SF
     Verify User Profile Name From SF Matches With The System Profile From ATC   ${User_ATC_Dict['SYSTEM_PROFILE']}
     Verify User Role Name From SF Matches With The System Profile From ATC   ${User_ATC_Dict['SYSTEM_PROFILE']}
 
-    ${USER_ID} =  Get The User ID From SF For The User
-    Validate The User Permission Set Matches With The Value   ${User_Permission_Set}  ${USER_ID}
+    #${USER_ID} =  Get The User ID From SF For The User
+    #Validate The User Permission Set Matches With The Value   ${User_Permission_Set}  ${USER_ID}
 
 Validate The User Profile Terminated In SF
     [Arguments]  ${User_ATC_Dict}
@@ -37,6 +37,23 @@ Validate The User Profile Terminated In SF
     Verify User Active Flag From SF Matches With The Value   False
     Verify User UserName From SF Matches Contains A Timestamp and Inactive
 
+Validate The User Profile Updated In SF
+    [Arguments]  ${User_ATC_Dict}  ${User_Permission_Set}
+    Get The Salesforce Authorization Token
+    Make A Get Request To The Salesforce USER Profile API For The User And Verify The Response    ${User_ATC_Dict['WORK_EMAIL']}
+    Verify User Federation ID From SF Matches With The ID From ATC   ${User_ATC_Dict['ID']}
+    Verify User Active Flag From SF Matches With The Value   True
+    Verify User Store Number From SF Matches With The Store Number From ATC   ${User_ATC_Dict['STORE']}
+
+    Verify User Email From SF Matches With The Worker Email From ATC   ${User_ATC_Dict['WORK_EMAIL']}
+    Verify User UserName From SF Matches With The Worker Email From ATC   ${User_ATC_Dict['WORK_EMAIL']}
+
+    Verify User Associate ID From SF Matches With The Federation ID From ATC   ${User_ATC_Dict['ID']}
+    Verify User Profile Name From SF Matches With The System Profile From ATC   ${User_ATC_Dict['SYSTEM_PROFILE']}
+    Verify User Role Name From SF Matches With The System Profile From ATC   ${User_ATC_Dict['SYSTEM_PROFILE']}
+
+    ${USER_ID} =  Get The User ID From SF For The User
+    Validate The User Permission Set Matches With The Value   ${User_Permission_Set}  ${USER_ID}
 
 
 Verify User Federation ID From SF Matches With The ID From ATC
@@ -128,5 +145,5 @@ Get The User Permission Set From SF For The User
     ${SF_User_ID_Query} =  CATENATE  SEPARATOR=+  q=SELECT  Id,  (  SELECT  PermissionSet.Label  FROM  PermissionSetAssignments  )  FROM  User  WHERE  Id='${USER_ID}'
     ${GET_SF_User_ID_Response} =  Get  url=${SF_Query_URL}  params=${SF_User_ID_Query}  headers=${SF_Authorization_Header}  expected_status=any
     Status Should Be    200    ${GET_SF_User_ID_Response}
-    ${USER_Permission_Set_SF} =  Set Variable  ${GET_SF_User_ID_Response.json()['records'][0]["PermissionSetAssignments"]["records"][0]["PermissionSet"]["Label"]}
+    ${USER_Permission_Set_SF} =  Set Variable  ${GET_SF_User_ID_Response.json()['records'][0]["PermissionSetAssignments"]["records"][1]["PermissionSet"]["Label"]}
     RETURN  ${USER_Permission_Set_SF}

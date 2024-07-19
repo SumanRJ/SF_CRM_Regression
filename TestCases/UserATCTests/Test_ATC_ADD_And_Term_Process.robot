@@ -28,6 +28,7 @@ Validate Automate ATC process ADD And Term Process
     Validate If The Input Directory Exists On The Remote Server  ${SFTP_Remote_Input_File}
     ${Renamed_File_CSV} =  Rename File With CSV Extension In Current Folder
     ${CSV_Table} =  Get The CSV Table From The CSV File  ./TestCases/UserATCTests/${Renamed_File_CSV}
+    Update CSV Row For Action Column  ${CSV_Table}  0  ./TestCases/UserATCTests/${Renamed_File_CSV}  ADD
     Update CSV Row For Federation ID Worker Username and Email  ${CSV_Table}  0  ./TestCases/UserATCTests/${Renamed_File_CSV}
     ${User_Profile_Dict} =  Read Specific Row From CSV File  ${CSV_Table}    0
     Upload File To SFTP Server  ./TestCases/UserATCTests/${Renamed_File_CSV}   /in/${Renamed_File_CSV}
@@ -43,9 +44,40 @@ Validate Automate ATC process ADD And Term Process
     ${Renamed_File_CSV} =  Rename File With CSV Extension In Current Folder
     Upload File To SFTP Server  ./TestCases/UserATCTests/${Renamed_File_CSV}   /in/${Renamed_File_CSV}
     Sleep    10 s
-    Validate The User Profile Terminated In SF   ${User_Profile_Dict}
+    Connect To My PostgreSQL Database And Select The SF ATC Schema
+    Validate The User Profile Terminated In SF  ${User_Profile_Dict_Term}
 
-    
+Validate Automate ATC Update Process
+    [Documentation]  Validate ATC update process
+    [Tags]  ATC_Update
+
+    Open The SFTP Server  ${HOST}  ${PORT}  ${USERNAME}   ${PASSWORD}
+    Validate If The Input Directory Exists On The Remote Server  ${SFTP_Remote_Input_File}
+    ${Renamed_File_CSV} =  Rename File With CSV Extension In Current Folder
+    ${CSV_Table} =  Get The CSV Table From The CSV File  ./TestCases/UserATCTests/${Renamed_File_CSV}
+
+    Log   Add a User Profile
+
+    Update CSV Row For Action Column  ${CSV_Table}  0  ./TestCases/UserATCTests/${Renamed_File_CSV}  ADD
+    Update CSV Row For System Profile    ${CSV_Table}  0  ./TestCases/UserATCTests/${Renamed_File_CSV}  Pro Team|Store User - Read Only
+    Update CSV Row For Federation ID Worker Username and Email   ${CSV_Table}  0  ./TestCases/UserATCTests/${Renamed_File_CSV}
+    ${User_Profile_Dict} =  Read Specific Row From CSV File  ${CSV_Table}    0
+    ${User_Permission_Set} =  Get The Permission Sets For The User Job Code   ${User_Profile_Dict['JOB_CODE']}
+    Upload File To SFTP Server  ./TestCases/UserATCTests/${Renamed_File_CSV}   /in/${Renamed_File_CSV}
+    #Close Connection On The SFTP Server
+    Sleep    10 s
+    Validate The User Profile Created In SF   ${User_Profile_Dict}   ${User_Permission_Set}
+    Connect To My PostgreSQL Database And Select The SF ATC Schema
+    Validate The User Profile Record From The ATC Request Table   ${User_Profile_Dict}
+
+    Log   Update The User Profile
+    Update CSV Row For Action Column  ${CSV_Table}  0  ./TestCases/UserATCTests/${Renamed_File_CSV}  CHANGE
+    Update CSV Row For System Profile    ${CSV_Table}  0  ./TestCases/UserATCTests/${Renamed_File_CSV}  Design Team|Designer
+    ${User_Profile_Dict_Update} =  Read Specific Row From CSV File  ${CSV_Table}    0
+    ${Renamed_File_CSV} =  Rename File With CSV Extension In Current Folder
+    Upload File To SFTP Server  ./TestCases/UserATCTests/${Renamed_File_CSV}   /in/${Renamed_File_CSV}
+    Sleep    10 s
+    Validate The User Profile Updated In SF   ${User_Profile_Dict_Update}  ${User_Permission_Set}
 
 
 

@@ -13,7 +13,8 @@ Make A Get Request To The ES CRM API To Get The Customer Contact Details Created
 
     ${Customer_Param} =  convert to string  customerNumber=${Customer_Number_Ecomm}
     IF    '${New_ES_CRM_API_In_Use}' == 'False'
-        ${Customer_Response} =  GET   ${ES_CRM_API}/search-customernumber  params=${Customer_Param}
+        ${Authorization_Header_ESCRM}=  Create Dictionary  Ocp-Apim-Subscription-Key  ***REMOVED_SUBSCRIPTION_KEY***
+        ${Customer_Response} =  GET   ${ES_CRM_API}/search-customernumber  params=${Customer_Param}  headers=${Authorization_Header_ESCRM}
         should be true  ${Customer_Response.status_code} == 200
         set suite variable  ${Customer_Response}
     ELSE
@@ -32,7 +33,8 @@ Make A Get Request To ES CRM API TO Get Contact Details By Email
     ${Customer_Param} =  convert to string  email=${Customer_Email_Parsed}
 
     IF    '${New_ES_CRM_API_In_Use}' == 'False'
-        ${Customer_Response} =  GET   ${ES_CRM_API}/search-email  params=${Customer_Param}
+        ${Authorization_Header_ESCRM}=  Create Dictionary  Ocp-Apim-Subscription-Key  ***REMOVED_SUBSCRIPTION_KEY***
+        ${Customer_Response} =  GET   ${ES_CRM_API}/search-email  params=${Customer_Param}  headers=${Authorization_Header_ESCRM}
         should be true  ${Customer_Response.status_code} == 200
         set suite variable  ${Customer_Response}
     ELSE
@@ -49,7 +51,8 @@ Make A Get Request To The ES CRM API To Get The Customer Contact Details
     ${Customer_Param} =  convert to string  customerNumber=${Customer_Number}
 
     IF    '${New_ES_CRM_API_In_Use}' == 'False'
-        ${Customer_Response} =  GET   ${ES_CRM_API}/search-customernumber  params=${Customer_Param}
+        ${Authorization_Header_ESCRM}=  Create Dictionary  Ocp-Apim-Subscription-Key  ***REMOVED_SUBSCRIPTION_KEY***
+        ${Customer_Response} =  GET   ${ES_CRM_API}/search-customernumber  params=${Customer_Param}  headers=${Authorization_Header_ESCRM}
         should be true  ${Customer_Response.status_code} == 200
         set suite variable  ${Customer_Response}
     ELSE
@@ -367,7 +370,8 @@ Delete The Customer From CRM Through Through API
     should be true  ${Delete_customer_response.status_code} == 200
 
     IF    '${New_ES_CRM_API_In_Use}' == 'False'
-        ${Delete_customer_response} =  DELETE   ${ES_CRM_API}/delete-customer  params=${customer_param}
+        ${Authorization_Header_ESCRM}=  Create Dictionary  Ocp-Apim-Subscription-Key  ***REMOVED_SUBSCRIPTION_KEY***
+        ${Delete_customer_response} =  DELETE   ${ES_CRM_API}/delete-customer  params=${customer_param}  headers=${Authorization_Header_ESCRM}
         should be true  ${Delete_customer_response.status_code} == 200
     ELSE
         ${Authorization_Header_ESCRM}=  Create Dictionary  Ocp-Apim-Subscription-Key  ***REMOVED_SUBSCRIPTION_KEY***

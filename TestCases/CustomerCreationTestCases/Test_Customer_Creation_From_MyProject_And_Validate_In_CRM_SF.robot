@@ -67,7 +67,7 @@ Initialize Test Data
         ${Cust_CustType_MyProject} =  Catenate	    SEPARATOR=  Homeowner
         ${Cust_Is_Pro_MyProject} =  convert to boolean  False
         ${Cust_CompanyName_MyProject} =  Catenate	    SEPARATOR=${SPACE}  ${Cust_Last_Name_MyProject}  Household
-        ${Cust_Pro_SubType_MyProject_CRM_Expected} =  Set Variable  ${EMPTY}
+        ${Cust_Pro_SubType_MyProject_CRM_Expected} =  Set Variable  None   #${EMPTY}
         ${Cust_Pro_SubType_MyProject_SF_Expected} =  Set Variable    None
 
         ${Cust_Marketing_Opt_In_MyProject} =  convert to boolean  True

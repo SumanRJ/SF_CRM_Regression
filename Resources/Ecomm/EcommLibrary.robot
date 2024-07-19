@@ -477,3 +477,28 @@ Register A Customer In Ecomm Through Contact Us Form
     Enter Comments On Contact Form  ${Customer_Data_Dict['Comments']}
     Click Submit Button On Contact Form
 
+Change The Store On The Account
+    [Arguments]  ${Store_Name}  ${Store_Number}
+
+    Click Element    css=.b-store_finder-control
+    Sleep    3 s
+    ${Store_Name_App} =  Get Element Attribute    css=.m-default .b-store_details-name  innerHTML
+    ${Store_Name_App} =  Strip String  ${Store_Name_App}
+    IF    '${Store_Name_App}' == '${Store_Name}'
+         Press Keys   NONE   ESC
+    ELSE
+        #Click Element    css=.b-store_finder-control  css=.b-store_details-find_text
+        Click Element    css=.b-store_details-find_text
+        Click Element    id=dwfrm_storeLocator_search
+        Input Text    id=dwfrm_storeLocator_search    ${Store_Number}
+        Click Element    xpath=//button[@name='search']
+        Sleep    5 s
+        IF  '${Store_Number}' == '30144'
+            Click Element  xpath=//div[@id='106']/div/div/div[2]/button
+        END
+        IF  '${Store_Number}' == '30076'
+            Click Element  xpath=//div[@id='130']/div/div/div[2]/button
+        END
+        Sleep    9 s
+    END
+
