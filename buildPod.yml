@@ -11,7 +11,7 @@ spec:
       args:
         - 999999
       image: fdazregistry.azurecr.io/floordecor/testers/robot-selenium-chrome-standalone:latest
-      imagePullPolicy: IfNotPresent
+      imagePullPolicy: Always
       name: robot-selenium-chrome-standalone
       resources:
         limits:
