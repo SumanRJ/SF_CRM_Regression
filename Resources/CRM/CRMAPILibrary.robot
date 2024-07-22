@@ -5,24 +5,19 @@ Library          RequestsLibrary
 Resource         CRMAPIResponseValidate.robot
 
 *** Variables ***
-${ES_CRM_API}                  https://crm-elasticsearch-services.api-dev.floordecor.com/crm/es/
+${ES_CRM_API}                  http://crm-elasticsearch-services.api-dev.floordecor.com/crm/es/
 ${New_ES_CRM_API_In_Use}       False
 ${New_ES_CRM_API}              https://api-dev.flooranddecor.com/crm-elasticsearch-services/v1/es
+
 *** Keywords ***
 Make A Get Request To The ES CRM API To Get The Customer Contact Details Created In Ecomm
 
-    ${Customer_Param} =  convert to string  customerNumber=${Customer_Number_Ecomm}
-    IF    '${New_ES_CRM_API_In_Use}' == 'False'
-        ${Authorization_Header_ESCRM}=  Create Dictionary  Ocp-Apim-Subscription-Key  ***REMOVED_SUBSCRIPTION_KEY***
-        ${Customer_Response} =  GET   ${ES_CRM_API}/search-customernumber  params=${Customer_Param}  headers=${Authorization_Header_ESCRM}
-        should be true  ${Customer_Response.status_code} == 200
-        set suite variable  ${Customer_Response}
-    ELSE
-        ${Authorization_Header_ESCRM}=  Create Dictionary  Ocp-Apim-Subscription-Key  ***REMOVED_SUBSCRIPTION_KEY***
-        ${Customer_Response} =  GET   ${New_ES_CRM_API}/search-customernumber  params=${Customer_Param}  headers=${Authorization_Header_ESCRM}
-        should be true  ${Customer_Response.status_code} == 200
-        set suite variable  ${Customer_Response}
-    END
+     ${Customer_Param} =  convert to string  customerNumber=${Customer_Number_Ecomm}
+     ${Authorization_Header_ESCRM}=  Create Dictionary  Ocp-Apim-Subscription-Key  ***REMOVED_SUBSCRIPTION_KEY***
+     ${Customer_Response} =  GET   ${New_ES_CRM_API}/search-customernumber  params=${Customer_Param}  headers=${Authorization_Header_ESCRM}
+     should be true  ${Customer_Response.status_code} == 200
+     set suite variable  ${Customer_Response}
+    #END
 
     
 Make A Get Request To ES CRM API TO Get Contact Details By Email
@@ -31,37 +26,21 @@ Make A Get Request To ES CRM API TO Get Contact Details By Email
 
     ${Customer_Email_Parsed} =	Replace String	${Customer_Email}	@	%40
     ${Customer_Param} =  convert to string  email=${Customer_Email_Parsed}
+    ${Authorization_Header_ESCRM}=  Create Dictionary  Ocp-Apim-Subscription-Key  ***REMOVED_SUBSCRIPTION_KEY***
+    ${Customer_Response} =  GET   ${New_ES_CRM_API}/search-email  params=${Customer_Param}  headers=${Authorization_Header_ESCRM}
+    should be true  ${Customer_Response.status_code} == 200
+    set suite variable  ${Customer_Response}
 
-    IF    '${New_ES_CRM_API_In_Use}' == 'False'
-        ${Authorization_Header_ESCRM}=  Create Dictionary  Ocp-Apim-Subscription-Key  ***REMOVED_SUBSCRIPTION_KEY***
-        ${Customer_Response} =  GET   ${ES_CRM_API}/search-email  params=${Customer_Param}  headers=${Authorization_Header_ESCRM}
-        should be true  ${Customer_Response.status_code} == 200
-        set suite variable  ${Customer_Response}
-    ELSE
-        ${Authorization_Header_ESCRM}=  Create Dictionary  Ocp-Apim-Subscription-Key  ***REMOVED_SUBSCRIPTION_KEY***
-        ${Customer_Response} =  GET   ${New_ES_CRM_API}/search-email  params=${Customer_Param}  headers=${Authorization_Header_ESCRM}
-        should be true  ${Customer_Response.status_code} == 200
-        set suite variable  ${Customer_Response}
-    END
-    
 Make A Get Request To The ES CRM API To Get The Customer Contact Details
     [Documentation]  Sends A Get Request To The ES CRM Search CustomerNumber API And Returns The Response Object.
     [Arguments]     ${Customer_Number}
     
     ${Customer_Param} =  convert to string  customerNumber=${Customer_Number}
+    ${Authorization_Header_ESCRM}=  Create Dictionary  Ocp-Apim-Subscription-Key  ***REMOVED_SUBSCRIPTION_KEY***
+    ${Customer_Response} =  GET   ${New_ES_CRM_API}/search-customernumber  params=${Customer_Param}  headers=${Authorization_Header_ESCRM}
+    should be true  ${Customer_Response.status_code} == 200
+    set suite variable  ${Customer_Response}
 
-    IF    '${New_ES_CRM_API_In_Use}' == 'False'
-        ${Authorization_Header_ESCRM}=  Create Dictionary  Ocp-Apim-Subscription-Key  ***REMOVED_SUBSCRIPTION_KEY***
-        ${Customer_Response} =  GET   ${ES_CRM_API}/search-customernumber  params=${Customer_Param}  headers=${Authorization_Header_ESCRM}
-        should be true  ${Customer_Response.status_code} == 200
-        set suite variable  ${Customer_Response}
-    ELSE
-        ${Authorization_Header_ESCRM}=  Create Dictionary  Ocp-Apim-Subscription-Key  ***REMOVED_SUBSCRIPTION_KEY***
-        ${Customer_Response} =  GET   ${New_ES_CRM_API}/search-customernumber  params=${Customer_Param}  headers=${Authorization_Header_ESCRM}
-        should be true  ${Customer_Response.status_code} == 200
-        set suite variable  ${Customer_Response}
-    END
-    
 Verify The Customer Contact Details In CRM Matches With Values Created In Cto Connect
     [Documentation]  The Customer Details Created In Cto Connect Are Verified In CRM For The Customer Number Passed
     [Arguments]    ${Customer_Number}  
@@ -366,15 +345,6 @@ Delete The Customer From CRM Through Through API
     [Arguments]    ${Customer_Number}
     
     ${customer_param} =  convert to string  customerNumber=${Customer_Number}
-    ${Delete_customer_response} =  DELETE   ${ES_CRM_API}/delete-customer  params=${customer_param}
-    should be true  ${Delete_customer_response.status_code} == 200
-
-    IF    '${New_ES_CRM_API_In_Use}' == 'False'
-        ${Authorization_Header_ESCRM}=  Create Dictionary  Ocp-Apim-Subscription-Key  ***REMOVED_SUBSCRIPTION_KEY***
-        ${Delete_customer_response} =  DELETE   ${ES_CRM_API}/delete-customer  params=${customer_param}  headers=${Authorization_Header_ESCRM}
-        should be true  ${Delete_customer_response.status_code} == 200
-    ELSE
-        ${Authorization_Header_ESCRM}=  Create Dictionary  Ocp-Apim-Subscription-Key  ***REMOVED_SUBSCRIPTION_KEY***
-        ${Customer_Response} =  DELETE   ${New_ES_CRM_API}/delete-customer  params=${Customer_Param}  headers=${Authorization_Header_ESCRM}
-        should be true  ${Delete_customer_response.status_code} == 200
-    END
+    ${Authorization_Header_ESCRM}=  Create Dictionary  Ocp-Apim-Subscription-Key  ***REMOVED_SUBSCRIPTION_KEY***
+    ${Customer_Response} =  DELETE   ${New_ES_CRM_API}/delete-customer  params=${Customer_Param}  headers=${Authorization_Header_ESCRM}
+    should be true  ${Customer_Response.status_code} == 200
