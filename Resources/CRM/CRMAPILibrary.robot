@@ -5,7 +5,7 @@ Library          RequestsLibrary
 Resource         CRMAPIResponseValidate.robot
 
 *** Variables ***
-${ES_CRM_API}                  http://fd-dcwebcon1-dev.floordecor.com:8090/es
+${ES_CRM_API}                  https://crm-elasticsearch-services.api-dev.floordecor.com/crm/es/
 ${New_ES_CRM_API_In_Use}       False
 ${New_ES_CRM_API}              https://api-dev.flooranddecor.com/crm-elasticsearch-services/v1/es
 *** Keywords ***
