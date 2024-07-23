@@ -163,6 +163,8 @@ Select Available Date From Calendar
 
 Select Available Time From Calendar
     #Wait Until Element Is Visible    id:time-select    timeout=15 s
+    #${Select_Time}    Get WebElement         id:time-select
+    #Execute Javascript    arguments[0].index = 1;     ARGUMENTS    ${Select_Time}
     Sleep    3 s
     Click Element  //span[contains(text(),'Select your option')]
     Sleep    3 seconds
@@ -187,9 +189,14 @@ Select Available Time From Calendar
          Click Element    //div[contains(text(),'8:30am-9:30am')]
          Return From Keyword
     END
-    ${Option4_Count} =  SeleniumLibrary.Get Element Count    //div[contains(text(),'9am-10am')]
+    ${Option4_Count} =  SeleniumLibrary.Get Element Count    //div[contains(text(),'9:00am-10:00am')]
     IF    ${Option4_Count} == 1
-         Click Element    //div[contains(text(),'9am-10am')]
+         Click Element    //div[contains(text(),'9:00am-10:00am')]
+         Return From Keyword
+    END
+	${Option4_Count} =  SeleniumLibrary.Get Element Count    //div[contains(text(),'10:15am-11:15am')]
+	IF    ${Option4_Count} == 1
+         Click Element    //div[contains(text(),'10:15am-11:15am')]
          Return From Keyword
     END
     ${Option4_Count} =  SeleniumLibrary.Get Element Count    //div[contains(text(),'9:15am-10:15am')]
@@ -202,10 +209,6 @@ Select Available Time From Calendar
          Click Element    //div[contains(text(),'9:30am-10:30am')]
          Return From Keyword
     END
-    #Get
-    #${Select_Time}    Get WebElement         id:time-select
-    #Execute Javascript    arguments[0].index = 1;     ARGUMENTS    ${Select_Time}
-
 
 Click Submit To Confirm The Time
     ${Confirm_Time_Button}    Get WebElement         id:ds-cal-submit-btn

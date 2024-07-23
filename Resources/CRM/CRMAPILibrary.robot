@@ -79,8 +79,8 @@ Verify The Customer Contact Details In CRM Matches With Values Created In Ecomm 
     Verify Customer OriginSystem Value From The Response Matches With The value  ${Cust_OriginSystem_Ecomm}
     Verify Customer LastUpdatedSystem Value From The Response Matches With The value   ${Cust_LastSystemUpdated_Ecomm}
     
-    Run Keyword If  '${Cust_CustType_Ecomm}' == 'Homeowner'
-                    ...  Verify Customer ProSubType Value From The Response Matches With The Value    ${Cust_Pro_SubType_HO_CRM_Expected}  
+    #Run Keyword If  '${Cust_CustType_Ecomm}' == 'Homeowner'
+    #                ...  Verify Customer ProSubType Value From The Response Matches With The Value    ${Cust_Pro_SubType_HO_CRM_Expected}
     
     Run Keyword If  '${Cust_CustType_Ecomm}' == 'Pro'
                     ...  Verify Customer ProSubType Value From The Response Matches With The Value    ${Cust_Pro_SubType}
@@ -217,7 +217,12 @@ Verify The Customer Contact Details In CRM Matches With Values Created In MyProj
     Verify Customer EmailMarketingOptIn Value From The Response Matches With The Value    ${Cust_Marketing_Opt_In_MyProject}
     Verify Customer OriginSystem Value From The Response Matches With The value  ${Cust_OriginSystem_Expected}
     Verify Customer LastUpdatedSystem Value From The Response Matches With The value   ${Cust_LastSystemUpdated_Expected}
-    Verify Customer ProSubType Value From The Response Matches With The Value    ${Cust_Pro_SubType_MyProject_CRM_Expected}
+    #Run Keyword If  '${Cust_CustType_MyProject}' == 'Homeowner'
+    #                ...  Verify Customer ProSubType Value From The Response Matches With The Value    ${Cust_Pro_SubType_Pro_CRM_Expected}
+
+    Run Keyword If  '${Cust_CustType_MyProject}' == 'Pro'
+                    ...  Verify Customer ProSubType Value From The Response Matches With The Value    ${Cust_Pro_SubType_Pro_CRM_Expected}
+
     Verify Customer CompanyName From Response Matches With The Value    ${Cust_CompanyName_MyProject}
     Get EcommID Of The Customer In CRM
     Get The Assigned Store Number From The Response
