@@ -167,6 +167,12 @@ TC7 : Verify Opportunity Validation On Sale Creation With Greater Than $100
     [Tags]  Opportunity_RegularSale_GreaterThanHundredDollors  Smoke_Suite  Regression_Update
 
     Initialize Test Data    MyProject_Quote_Opportunity
+    #Open The Staging Ecomm
+    #Register A Customer From Account Registration Page  ${Cust_Data_Create_Dict}
+    #${Customer_Number_HO} =  Get The Customer Number From Account Overview Page
+    #Make A Get Request To ES CRM API TO Get Contact Details By Email    ${Cust_Data_Create_Dict['Email']}
+    #${Customer_Number_MyProject} =  Get The Customer Number Of The Customer From The Response
+
     Open The MyProject App
     Login Into MyProject    ${MY_Project_Username}    ${MY_Project_Password}    ${MY_Project_Store}
     Register A New Customer Through My Project  ${Cust_Data_Create_Dict}

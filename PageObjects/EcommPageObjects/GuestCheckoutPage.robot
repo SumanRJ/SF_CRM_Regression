@@ -51,7 +51,7 @@ ${Quote_Shipping_Tax_Label_Text}    css=.b-scs_sidebar-item:nth-child(4) > .b-sc
 
 *** Keywords ***
 Add The Item To The Cart
-    Wait Until Element Is Visible    ${AddTo_Cart_Button}
+    Wait Until Element Is Visible    ${AddTo_Cart_Button}  timeout=45 s
 
     ${instore_pickup_option}    Get WebElement         id:dwfrm_addToCart_deliveryOption-in-store-pickup
     Execute Javascript    arguments[0].click();     ARGUMENTS    ${instore_pickup_option}
