@@ -43,8 +43,8 @@ TC1: Verify Trusted System For MyProject
     Make A Get Request To ES CRM API TO Get Contact Details By Email    ${Cust_Data_Create_Dict['Email']}
     ${Customer_Number_Pro} =  Get The Customer Number Of The Customer From The Response
     Update The Customer On MyProject  ${Customer_Number_Pro}  ${Cust_Data_Update_Dict}
+    Sleep    18 s
     Validate The Customer Data In CRM After The Customer Is Updated In MyProject  ${Customer_Number_Pro}  ${Cust_Data_Update_Dict}
-    Sleep    30 s
     Validate The Customer Data In SF After The Customer Is Updated In MyProject  ${Customer_Number_Pro}  ${Cust_Data_Update_Dict}
     #Delete The Customer From Salesforce Through API    ${Customer_Number_Pro}
     #Delete The Customer From CRM Through Through API    ${Customer_Number_Pro}
@@ -56,12 +56,12 @@ TC2: Verify Trusted System For Ecomm Account Page Update
     Initialize Test Data  Test_WebAccountUpdate_HO
     Open The Staging Ecomm
     Register A Customer From Account Registration Page  ${Cust_Data_Create_Dict}
-    Sleep    30 seconds
+    Sleep    15 seconds
     Make A Get Request To ES CRM API TO Get Contact Details By Email    ${Cust_Data_Create_Dict['Email']}
     ${Customer_Number} =  Get The Customer Number Of The Customer From The Response
     Update The Customer Personal Details On The Account Edit Page  ${Cust_Data_Update_Dict}
     Logout From Ecomm
-    Sleep    45 seconds
+    Sleep    18 seconds
     Make A Get Request To The ES CRM API To Get The Customer Contact Details    ${Customer_Number}
     Validate The Customer Data In CRM After The Customer Is Updated In Ecomm Account Overview Page  ${Cust_Data_Update_Dict}
     Validate The Customer Data In SF After The Customer Is Updated In Ecomm Account Overview Page  ${Customer_Number}  ${Cust_Data_Update_Dict}
@@ -79,7 +79,7 @@ TC3: Verify Trusted System For Web Guest Checkout
     Sleep    15 s
     Make A Get Request To ES CRM API TO Get Contact Details By Email    ${Cust_Data_Create_Dict['Email']}
     ${Customer_Number} =  Get The Customer Number Of The Customer From The Response
-    Sleep  15 seconds
+    Sleep  18 seconds
     Open The Staging Ecomm
     Register A Customer In Ecomm Website Through Guest Checkout  ${Cust_Data_Update_Dict}
     Make A Get Request To The ES CRM API To Get The Customer Contact Details    ${Customer_Number}

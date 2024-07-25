@@ -40,8 +40,8 @@ Verify Customer Update For Homeowner Customer In MyProject
     Make A Get Request To ES CRM API TO Get Contact Details By Email    ${Cust_Data_Create_Dict['Email']}
     ${Customer_Number_HO} =  Get The Customer Number Of The Customer From The Response
     Update The Customer On MyProject  ${Customer_Number_HO}  ${Cust_Data_Update_Dict}
+    Sleep    15 s
     Validate The Customer Data In CRM After The Customer Is Updated In MyProject  ${Customer_Number_HO}  ${Cust_Data_Update_Dict}
-    Sleep    10 s
     Validate The Customer Data In SF After The Customer Is Updated In MyProject  ${Customer_Number_HO}  ${Cust_Data_Update_Dict}
     #Delete The Customer From Salesforce Through API    ${Customer_Number_HO}
     #Delete The Customer From CRM Through Through API  ${Customer_Number_HO}
@@ -58,8 +58,8 @@ Verify Customer Update For Pro Customer In MyProject
     Make A Get Request To ES CRM API TO Get Contact Details By Email    ${Cust_Data_Create_Dict['Email']}
     ${Customer_Number_Pro} =  Get The Customer Number Of The Customer From The Response
     Update The Customer On MyProject  ${Customer_Number_Pro}  ${Cust_Data_Update_Dict}
+    Sleep    18 s
     Validate The Customer Data In CRM After The Customer Is Updated In MyProject  ${Customer_Number_Pro}  ${Cust_Data_Update_Dict}
-    Sleep    10 s
     Validate The Customer Data In SF After The Customer Is Updated In MyProject  ${Customer_Number_Pro}  ${Cust_Data_Update_Dict}
     #Delete The Customer From Salesforce Through API    ${Customer_Number_Pro}
     #Delete The Customer From CRM Through Through API    ${Customer_Number_Pro}

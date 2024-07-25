@@ -218,10 +218,10 @@ Verify The Customer Contact Details In CRM Matches With Values Created In MyProj
     Verify Customer OriginSystem Value From The Response Matches With The value  ${Cust_OriginSystem_Expected}
     Verify Customer LastUpdatedSystem Value From The Response Matches With The value   ${Cust_LastSystemUpdated_Expected}
     #Run Keyword If  '${Cust_CustType_MyProject}' == 'Homeowner'
-    #                ...  Verify Customer ProSubType Value From The Response Matches With The Value    ${Cust_Pro_SubType_Pro_CRM_Expected}
+    #                ...  Verify Customer ProSubType Value From The Response Matches With The Value    ${Cust_Pro_SubType_MyProject_CRM_Expected}
 
     Run Keyword If  '${Cust_CustType_MyProject}' == 'Pro'
-                    ...  Verify Customer ProSubType Value From The Response Matches With The Value    ${Cust_Pro_SubType_Pro_CRM_Expected}
+                    ...  Verify Customer ProSubType Value From The Response Matches With The Value    ${Cust_Pro_SubType_MyProject_CRM_Expected}
 
     Verify Customer CompanyName From Response Matches With The Value    ${Cust_CompanyName_MyProject}
     Get EcommID Of The Customer In CRM
