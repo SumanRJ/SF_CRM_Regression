@@ -27,8 +27,8 @@ Validate The User Profile Created In SF
     Verify User Profile Name From SF Matches With The System Profile From ATC   ${User_ATC_Dict['SYSTEM_PROFILE']}
     Verify User Role Name From SF Matches With The System Profile From ATC   ${User_ATC_Dict['SYSTEM_PROFILE']}
 
-    #${USER_ID} =  Get The User ID From SF For The User
-    #Validate The User Permission Set Matches With The Value   ${User_Permission_Set}  ${USER_ID}
+    ${USER_ID} =  Get The User ID From SF For The User
+    Validate The User Permission Set Matches With The Value   ${User_Permission_Set}  ${USER_ID}
 
 Validate The User Profile Terminated In SF
     [Arguments]  ${User_ATC_Dict}
@@ -145,5 +145,16 @@ Get The User Permission Set From SF For The User
     ${SF_User_ID_Query} =  CATENATE  SEPARATOR=+  q=SELECT  Id,  (  SELECT  PermissionSet.Label  FROM  PermissionSetAssignments  )  FROM  User  WHERE  Id='${USER_ID}'
     ${GET_SF_User_ID_Response} =  Get  url=${SF_Query_URL}  params=${SF_User_ID_Query}  headers=${SF_Authorization_Header}  expected_status=any
     Status Should Be    200    ${GET_SF_User_ID_Response}
-    ${USER_Permission_Set_SF} =  Set Variable  ${GET_SF_User_ID_Response.json()['records'][0]["PermissionSetAssignments"]["records"][1]["PermissionSet"]["Label"]}
-    RETURN  ${USER_Permission_Set_SF}
+    ${USER_Permission_Set_SF_1} =  Set Variable  ${GET_SF_User_ID_Response.json()['records'][0]["PermissionSetAssignments"]["records"][0]["PermissionSet"]["Label"]}
+    ${USER_Permission_Set_SF_2} =  Set Variable  ${GET_SF_User_ID_Response.json()['records'][0]["PermissionSetAssignments"]["records"][1]["PermissionSet"]["Label"]}
+
+    ${Str_USER_Permission_Set_SF_1} =	Replace String	${USER_Permission_Set_SF_1} 	${SPACE}	${EMPTY}
+    ${Str_USER_Permission_Set_SF_2} =	Replace String	${USER_Permission_Set_SF_2} 	${SPACE}	${EMPTY}
+
+    ${USER_Permission_Set_SF_1_Flag} =  Evaluate    '${Str_USER_Permission_Set_SF_1}'.isalpha()
+    Log  ${USER_Permission_Set_SF_1_Flag}
+    IF    ${USER_Permission_Set_SF_1_Flag}
+         RETURN  ${USER_Permission_Set_SF_1}
+    END
+
+    RETURN  ${USER_Permission_Set_SF_2}

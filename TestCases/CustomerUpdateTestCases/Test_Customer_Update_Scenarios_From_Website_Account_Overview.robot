@@ -72,8 +72,8 @@ Verify Customer Updates For Pro Contact With Email Opt In
     ${Customer_Number_Pro} =  Get The Customer Number Of The Customer From The Response
     Validate The Customer Data In CRM After The Customer Is Updated In Ecomm Account Overview Page  ${Cust_Data_Update_Dict}
     Validate The Customer Data In SF After The Customer Is Updated In Ecomm Account Overview Page  ${Customer_Number_Pro}  ${Cust_Data_Update_Dict}
-    Delete The Customer From Salesforce Through API    ${Customer_Number_Pro}
-    Delete The Customer From CRM Through Through API  ${Customer_Number_Pro}
+    #Delete The Customer From Salesforce Through API    ${Customer_Number_Pro}
+    #Delete The Customer From CRM Through Through API  ${Customer_Number_Pro}
 
 Verify Customer Updates For Pro Contact With Email Opt Out
     [Documentation]  Existing customer is available in CRM/SF with customer type as Pro and email opted out.
@@ -92,8 +92,8 @@ Verify Customer Updates For Pro Contact With Email Opt Out
     #Make A Get Request To The ES CRM API To Get The Customer Contact Details    ${Customer_Number_Pro}
     Validate The Customer Data In CRM After The Customer Is Updated In Ecomm Account Overview Page  ${Cust_Data_Update_Dict}
     Validate The Customer Data In SF After The Customer Is Updated In Ecomm Account Overview Page  ${Customer_Number_Pro}  ${Cust_Data_Update_Dict}
-    Delete The Customer From Salesforce Through API    ${Customer_Number_Pro}
-    Delete The Customer From CRM Through Through API  ${Customer_Number_Pro}
+    #Delete The Customer From Salesforce Through API    ${Customer_Number_Pro}
+    #Delete The Customer From CRM Through Through API  ${Customer_Number_Pro}
 
 Verify Customer Updates For Homeowner Contact To Pro With Email Opt In
     [Documentation]  Existing customer is available in CRM/SF with customer type as Homeowner and email opted in.
