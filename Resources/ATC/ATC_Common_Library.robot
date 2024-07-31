@@ -94,18 +94,18 @@ Update CSV Row For Federation ID Worker Username and Email
 
 
     Log To Console    Updating the row...
-    Set Table Cell    ${table}    ${Row_Int}    ID    KG099823
-    Set Table Cell    ${table}    ${Row_Int}    WORKDAY_USERNAME     KG099823
-    Set Table Cell    ${table}    ${Row_Int}    WORK_EMAIL     Kalen.Gilbreath2@flooranddecor.com
+    Set Table Cell    ${table}    ${Row_Int}    ID    KG099833
+    Set Table Cell    ${table}    ${Row_Int}    WORKDAY_USERNAME     KG099833
+    Set Table Cell    ${table}    ${Row_Int}    WORK_EMAIL     Kalen.Gilbreath13@flooranddecor.com
 
 
     Log To Console    Saving the updated table back to CSV...
     Write Table To CSV    ${table}    ${CSV_FILE}
     Log To Console    Updated CSV file saved successfully.
 
-Update CSV Row For System Profile
+Update CSV Row For System Profile And Job Code
     [Documentation]    Updates a specific row in the CSV file based on the ID
-    [Arguments]  ${Table}   ${row_index}   ${CSV_FILE}  ${SYSTEM_PROFILE}
+    [Arguments]  ${Table}   ${row_index}   ${CSV_FILE}  ${SYSTEM_PROFILE}  ${Job_Code}
 
     Log To Console    Finding the row to update...
     ${Row_Int}=    Convert To Integer    ${row_index}
@@ -113,6 +113,7 @@ Update CSV Row For System Profile
 
     Log To Console    Updating the row...
     Set Table Cell    ${table}    ${Row_Int}    SYSTEM_PROFILE   ${SYSTEM_PROFILE}
+    Set Table Cell    ${table}    ${Row_Int}    JOB_CODE   ${Job_Code}
 
 
     Log To Console    Saving the updated table back to CSV...

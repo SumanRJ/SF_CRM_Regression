@@ -59,24 +59,29 @@ Validate Automate ATC Update Process
     Log   Add a User Profile
 
     Update CSV Row For Action Column  ${CSV_Table}  0  ./TestCases/UserATCTests/${Renamed_File_CSV}  ADD
-    Update CSV Row For System Profile    ${CSV_Table}  0  ./TestCases/UserATCTests/${Renamed_File_CSV}  Pro Team|Store User - Read Only
+    Update CSV Row For System Profile And Job Code  ${CSV_Table}  0  ./TestCases/UserATCTests/${Renamed_File_CSV}  Pro Team|Store User - Read Only   STR052R
     Update CSV Row For Federation ID Worker Username and Email   ${CSV_Table}  0  ./TestCases/UserATCTests/${Renamed_File_CSV}
     ${User_Profile_Dict} =  Read Specific Row From CSV File  ${CSV_Table}    0
     ${User_Permission_Set} =  Get The Permission Sets For The User Job Code   ${User_Profile_Dict['JOB_CODE']}
     Upload File To SFTP Server  ./TestCases/UserATCTests/${Renamed_File_CSV}   /in/${Renamed_File_CSV}
     #Close Connection On The SFTP Server
-    Sleep    10 s
+    Sleep    15 s
     Validate The User Profile Created In SF   ${User_Profile_Dict}   ${User_Permission_Set}
     Connect To My PostgreSQL Database And Select The SF ATC Schema
     Validate The User Profile Record From The ATC Request Table   ${User_Profile_Dict}
 
     Log   Update The User Profile
+
+
     Update CSV Row For Action Column  ${CSV_Table}  0  ./TestCases/UserATCTests/${Renamed_File_CSV}  CHANGE
-    Update CSV Row For System Profile    ${CSV_Table}  0  ./TestCases/UserATCTests/${Renamed_File_CSV}  Design Team|Designer
+    Update CSV Row For System Profile And Job Code    ${CSV_Table}  0  ./TestCases/UserATCTests/${Renamed_File_CSV}  Design Team|Designer  STR030R
     ${User_Profile_Dict_Update} =  Read Specific Row From CSV File  ${CSV_Table}    0
     ${Renamed_File_CSV} =  Rename File With CSV Extension In Current Folder
     Upload File To SFTP Server  ./TestCases/UserATCTests/${Renamed_File_CSV}   /in/${Renamed_File_CSV}
     Sleep    10 s
+    ${User_Profile_Dict} =  Read Specific Row From CSV File  ${CSV_Table}    0
+    ${User_Permission_Set} =  Get The Permission Sets For The User Job Code   ${User_Profile_Dict['JOB_CODE']}
+
     Validate The User Profile Updated In SF   ${User_Profile_Dict_Update}  ${User_Permission_Set}
 
 
