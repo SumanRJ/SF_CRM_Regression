@@ -146,12 +146,12 @@ Click On InStore
 Select Available Date From Calendar
 
     Sleep  3 s
-    ${Calendar_Date_NextMonth_Button}    Get WebElement    ${Next_Month_Button}
-    Execute Javascript    arguments[0].click();     ARGUMENTS    ${Calendar_Date_NextMonth_Button}
-    Sleep  3 s
+    #${Calendar_Date_NextMonth_Button}    Get WebElement    ${Next_Month_Button}
+    #Execute Javascript    arguments[0].click();     ARGUMENTS    ${Calendar_Date_NextMonth_Button}
+    #Sleep  3 s
     ${Bln_Available_Date_Not_Found} =  Convert To Boolean    True
     ${Current_Day} =  Evaluate    '{dt.day}'.format(dt=datetime.datetime.now())    modules=datetime
-    ${Current_Day_Int} =  Convert To Integer    0
+    ${Current_Day_Int} =  Convert To Integer    ${Current_Day}
     ${Next_Day_Int} =  Evaluate  ${Current_Day_Int} + 1
 
     WHILE  ${Bln_Available_Date_Not_Found}
