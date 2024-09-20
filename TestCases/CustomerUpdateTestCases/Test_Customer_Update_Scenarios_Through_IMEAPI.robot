@@ -21,7 +21,7 @@ Suite Teardown        Cleanup Resources
 
 ${BROWSER}                                     Chrome
 ${IME_URL}                                      https://fdazapidev.azure-api.net/ime-customer-feed-service/v1.0.0/customer/update
-${My_Project_URL}                              https://myproject-qa.app-dev.floordecor.com/login
+#${My_Project_URL}                              https://myproject-qa.app-dev.floordecor.com/login
 ${MY_Project_Username}      102
 ${MY_Project_Password}      102
 ${MY_Project_Store}         104

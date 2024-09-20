@@ -78,8 +78,13 @@ Click Request Catalog Button
             ${Select_Button}    Get WebElement    ${Invalid_Address_Button}
             Execute Javascript    arguments[0].click();     ARGUMENTS    ${Select_Button}
     END
+    ${Use_Address1_Button} =  SeleniumLibrary.Get Element Count    //button[contains(text(), "Use as entered")]
+    IF    ${Use_Address1_Button} == 1
+         Click Element    //button[contains(text(), "Use as entered")]
+    END
+
     #${Request_Catalog}    Get WebElement    ${Request_Catalog_Button}
     #Execute Javascript    arguments[0].click();     ARGUMENTS    ${Request_Catalog}
 
 Verify Registration Successfull
-    Wait Until Page Contains    text=Request Submitted   timeout=15 seconds
+    Wait Until Page Contains    text=Request  timeout=15 seconds

@@ -17,7 +17,9 @@ Resource    ../../PageObjects/MyProjectPageObjects/FulfillmentScreen.robot
 Resource    ../../PageObjects/MyProjectPageObjects/StakeHoldersScreen.robot
 
 *** Variables ***
-${ROBOT_CI}         False
+
+${ROBOT_CI}          False
+${My_Project_URL}    https://myproject.app-qa.floordecor.com/login
 
 *** Keywords ***
 
