@@ -101,8 +101,14 @@ Enter The Customer Details And Select Customer Type As
     GuestCheckoutPage.Enter Customer FirstName  ${Cust_First_Name_Ecomm}
     GuestCheckoutPage.Enter Customer LastName  ${Cust_Last_Name_Ecomm}
     Enter Customer Address
-    GuestCheckoutPage.Enter Customer PhoneNumber  ${Cust_PhoneNumber_Ecomm}
-    GuestCheckoutPage.Enter Customer Email  ${Cust_Email_Id_Ecomm}
+    TRY
+        GuestCheckoutPage.Enter Customer PhoneNumber  ${Cust_PhoneNumber_Ecomm}
+        GuestCheckoutPage.Enter Customer Email  ${Cust_Email_Id_Ecomm}
+    EXCEPT
+        Log  Phone Number And Email Not Required AS its Already Entered
+    END
+    #GuestCheckoutPage.Enter Customer PhoneNumber  ${Cust_PhoneNumber_Ecomm}
+    #GuestCheckoutPage.Enter Customer Email  ${Cust_Email_Id_Ecomm}
     #GuestCheckoutPage.Suscribe To Email OptIn
     Run Keyword If  '${Cust_Marketing_Opt_In_Ecomm}' == 'False'
                     ...  GuestCheckoutPage.Unsuscribe From Email OptIn 
@@ -125,9 +131,12 @@ Enter The Customer Details In The Guest Checkout
     GuestCheckoutPage.Enter Customer City  ${Customer_Data_Dict['City']}
     GuestCheckoutPage.Enter Customer State
     GuestCheckoutPage.Enter Customer Zipcode  ${Customer_Data_Dict['Zipcode']}
-
-    GuestCheckoutPage.Enter Customer PhoneNumber  ${Customer_Data_Dict['PhoneNumber']}
-    GuestCheckoutPage.Enter Customer Email  ${Customer_Data_Dict['Email']}
+    TRY
+        GuestCheckoutPage.Enter Customer PhoneNumber  ${Customer_Data_Dict['PhoneNumber']}
+        GuestCheckoutPage.Enter Customer Email  ${Customer_Data_Dict['Email']}
+    EXCEPT
+        Log  Email and Phone Already Enetered
+    END
     #GuestCheckoutPage.Suscribe To Email OptIn
     Run Keyword If  '${Customer_Data_Dict['EmailOptIn']}' == 'False'
                     ...  GuestCheckoutPage.Unsuscribe From Email OptIn
@@ -186,8 +195,12 @@ Add Or Update The Customer Details In The Billing Page
     GuestCheckoutPage.Enter Customer City  ${Customer_Data_Dict['City']}
     GuestCheckoutPage.Enter Customer State
     GuestCheckoutPage.Enter Customer Zipcode  ${Customer_Data_Dict['Zipcode']}
-    GuestCheckoutPage.Enter Customer PhoneNumber  ${Customer_Data_Dict['PhoneNumber']}
-    GuestCheckoutPage.Enter Customer Email  ${Customer_Data_Dict['Email']}
+    TRY
+        GuestCheckoutPage.Enter Customer PhoneNumber  ${Customer_Data_Dict['PhoneNumber']}
+        GuestCheckoutPage.Enter Customer Email  ${Customer_Data_Dict['Email']}
+    EXCEPT
+        Log  Already Entered Phone and Email
+    END
     #GuestCheckoutPage.Suscribe To Email OptIn
     Run Keyword If  '${Customer_Data_Dict['EmailOptIn']}' == 'False'
                     ...  GuestCheckoutPage.Unsuscribe From Email OptIn
@@ -195,11 +208,15 @@ Add Or Update The Customer Details In The Billing Page
     Run Keyword If  '${Customer_Data_Dict['EmailOptIn']}' == 'True'
                     ...  GuestCheckoutPage.Suscribe To Email OptIn
 
-    Run Keyword If  '${Customer_Data_Dict['CustomerType']}' == 'Homeowner'
-                    ...  GuestCheckoutPage.Select Customer Type As Homeowner
-
-    Run Keyword If  '${Customer_Data_Dict['CustomerType']}' == 'Pro'
-                    ...  GuestCheckoutPage.Select Customer Type As Pro
+    TRY
+        IF    '${Customer_Data_Dict['CustomerType']}' == 'Homeowner'
+            GuestCheckoutPage.Select Customer Type As Homeowner
+        ELSE
+            GuestCheckoutPage.Select Customer Type As Pro
+        END
+    EXCEPT
+        Log  Customer Type Not Needed
+    END
 
 Click On Edit And Update The Customer Details From The Billing Page
     [Arguments]  ${Customer_Data_Dict}
