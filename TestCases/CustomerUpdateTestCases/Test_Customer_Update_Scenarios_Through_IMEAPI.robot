@@ -20,7 +20,6 @@ Suite Teardown        Cleanup Resources
 *** Variables ***
 
 ${BROWSER}                                     Chrome
-${IME_URL}                                      https://fdazapidev.azure-api.net/ime-customer-feed-service/v1.0.0/customer/update
 #${My_Project_URL}                              https://myproject-qa.app-dev.floordecor.com/login
 ${MY_Project_Username}      102
 ${MY_Project_Password}      102
@@ -37,7 +36,7 @@ Verify Customer Update For Homeowner Through IME API-Scenario1
     Login Into MyProject    ${MY_Project_Username}  ${MY_Project_Password}  ${MY_Project_Store}
     Register A New Customer Through My Project   ${Cust_Data_Create_Dict}
     ${Customer_Number_MyProject} =  Get The Customer Number From MyProject
-    Make The Post Request To The IME API Endpoint For Customer Update  ${IME_URL}  ${Post_Body_IME_API}
+    Make The Post Request To The IME API Endpoint For Customer Update   ${Post_Body_IME_API}
     Sleep    5s
     Make A Get Request To The ES CRM API To Get The Customer Contact Details  ${Customer_Number_MyProject}
     Verify The Customer Contact Details In CRM Matches With Values Updated Through IME API    ${Cust_Data_Create_Dict}
@@ -53,7 +52,7 @@ Verify Customer Update For Homeowner Through IME API-Scenario2
     Login Into MyProject    ${MY_Project_Username}  ${MY_Project_Password}  ${MY_Project_Store}
     Register A New Customer Through My Project   ${Cust_Data_Create_Dict}
     ${Customer_Number_MyProject} =  Get The Customer Number From MyProject
-    Make The Post Request To The IME API Endpoint For Customer Update  ${IME_URL}  ${Post_Body_IME_API}
+    Make The Post Request To The IME API Endpoint For Customer Update  ${Post_Body_IME_API}
     Sleep    5s
     Make A Get Request To The ES CRM API To Get The Customer Contact Details  ${Customer_Number_MyProject}
     Verify The Customer Contact Details In CRM Matches With Values Updated Through IME API  ${Cust_Data_Create_Dict}

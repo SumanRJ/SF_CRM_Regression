@@ -22,7 +22,6 @@ ${MY_Project_Username}              102
 ${MY_Project_Password}              102
 ${MY_Project_Store}                 104
 ${ECOMM_URL}                        https://storefront:***REMOVED_ECOMM_PASSWORD***@staging-web-flooranddecor.demandware.net/s/floor-decor/account
-${IME_URL}                          https://fdazapidev.azure-api.net/ime-customer-feed-service/v1.0.0/customer/update
 
 
 *** Test Cases ***
@@ -30,7 +29,7 @@ ${IME_URL}                          https://fdazapidev.azure-api.net/ime-custome
 Verify MOPO Myproject SB quote Checkout flow
     [Documentation]  Create an Contact,project, and quote with Fulfillment as Pickup later from myproject app.
     ...  Checkout quote on website.Validate quote details and transaction details in SF .Validate quote details on checkout page.
-    [Tags]  MyProject_MOPO_SB_Quote
+    [Tags]  MyProject_MOPO_SB_Quote  Regression_Update
     Initialize Test Data    MyProject_Quote_Opportunity
     Open The MyProject App
     Login Into MyProject    ${MY_Project_Username}    ${MY_Project_Password}    ${MY_Project_Store}
@@ -154,7 +153,7 @@ Verify MOPO IME Quote Checkout flow
     ...  Validate quote details on checkout page.
     [Tags]  IME_MOPO_QUOTE
     Initialize Post Data For Customer Creation To Send The Post Request For The IME API
-    Make The Post Request To The IME API Endpoint For Customer Creation  ${IME_URL}  ${Post_Body_IME_API}
+    Make The Post Request To The IME API Endpoint For Customer Creation    ${Post_Body_IME_API}
     ${Customer_Number_IME} =  Get The Customer Number From The IME Post Response
     Sleep    30 s
     Create IME Quote With Specific SKU   ${Customer_Number_IME}

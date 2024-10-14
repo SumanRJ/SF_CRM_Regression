@@ -30,7 +30,6 @@ ${ECOMM_URL}                                   https://storefront:***REMOVED_ECO
 ${MY_Project_Username}                         102
 ${MY_Project_Password}                         102
 ${MY_Project_Store}                            104
-${IME_URL}                                      https://fdazapidev.azure-api.net/ime-customer-feed-service/v1.0.0/customer/update
 
 *** Test Cases ***
 
@@ -67,7 +66,7 @@ TC15: Verify Trusted System For IME API For A HO Contact With Blank Email Id
     [Tags]  test_trustedsystem_IMEAPI_HO_1
     Initialize Test Data  IMEAPI_HO_Email_Blank
     ${Customer_Number} =    Create A New Customer On MyProject   ${Cust_Data_Create_Dict}
-    Make The Post Request To The IME API Endpoint For Customer Update  ${IME_URL}  ${Post_Body_IME_API}
+    Make The Post Request To The IME API Endpoint For Customer Update  ${Post_Body_IME_API}
     Sleep    15s
     Make A Get Request To The ES CRM API To Get The Customer Contact Details  ${Customer_Number}
     Verify The Customer Contact Details In CRM Matches With Values Updated Through IME API    ${Cust_Data_Expected_Dict}
@@ -81,7 +80,7 @@ TC16: Verify Trusted System For IME API For A HO Contact With Blank Phone Number
 
     Initialize Test Data  IMEAPI_HO_Phone_Blank
     ${Customer_Number} =    Create A New Customer On MyProject   ${Cust_Data_Create_Dict}
-    Make The Post Request To The IME API Endpoint For Customer Update  ${IME_URL}  ${Post_Body_IME_API}
+    Make The Post Request To The IME API Endpoint For Customer Update  ${Post_Body_IME_API}
     Sleep    15s
     Make A Get Request To The ES CRM API To Get The Customer Contact Details  ${Customer_Number}
     Verify The Customer Contact Details In CRM Matches With Values Updated Through IME API    ${Cust_Data_Expected_Dict}
@@ -95,7 +94,7 @@ TC17: Verify Trusted System For IME API For A HO Contact Without Any Blank Value
 
     Initialize Test Data  IMEAPI_HO_Without_Blank
     ${Customer_Number} =    Create A New Customer On MyProject   ${Cust_Data_Create_Dict}
-    Make The Post Request To The IME API Endpoint For Customer Update  ${IME_URL}  ${Post_Body_IME_API}
+    Make The Post Request To The IME API Endpoint For Customer Update   ${Post_Body_IME_API}
     Sleep    15s
     Make A Get Request To The ES CRM API To Get The Customer Contact Details  ${Customer_Number}
     Verify The Customer Contact Details In CRM Matches With Values Updated Through IME API    ${Cust_Data_Expected_Dict}

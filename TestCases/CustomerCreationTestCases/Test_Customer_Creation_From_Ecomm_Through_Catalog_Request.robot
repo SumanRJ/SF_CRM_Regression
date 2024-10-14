@@ -14,7 +14,6 @@ Suite Teardown        Close All Browsers
 
 ${BROWSER}                                     Chrome
 #${ECOMM_URL}                                   https://staging-web-flooranddecor.demandware.net/
-${IME_URL}                                     https://fdazapidev.azure-api.net/ime-customer-feed-service/v1.0.0/customer/update
 ${ECOMM_URL}                                   https://storefront:***REMOVED_ECOMM_PASSWORD***@staging-web-flooranddecor.demandware.net/s/floor-decor/account
 *** Test Cases ***
 
@@ -35,7 +34,7 @@ Verify Customer Registration Through IME API
     [Documentation]  Register A New Customer By Making A Post Request Through IME API And Verify Details IN CRM And SF
     [Tags]    IME_Cust_Registration  Regression_Customer_Creation  Smoke_Suite  Regression_Update  CRM_Regression
     Initialize Post Data For Customer Creation To Send The Post Request For The IME API
-    Make The Post Request To The IME API Endpoint For Customer Creation  ${IME_URL}  ${Post_Body_IME_API}
+    Make The Post Request To The IME API Endpoint For Customer Creation  ${Post_Body_IME_API}
     ${Customer_Number_IME} =  Get The Customer Number From The IME Post Response
     Sleep    10 s
     Make A Get Request To The ES CRM API To Get The Customer Contact Details  ${Customer_Number_IME}

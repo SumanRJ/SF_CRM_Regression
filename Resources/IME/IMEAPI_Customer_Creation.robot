@@ -5,7 +5,7 @@ Resource    ../CRM/CRMAPIResponseValidate.robot
 Resource    ../Salesforce/SalesforceContactAPI.robot
 
 *** Variables ***
-${IME_URL}              https://fdazapidev.azure-api.net/ime-customer-feed-service/v1.0.0/customer/update
+${IME_URL}                  https://api-dev.flooranddecor.com/ime-customer-feed-service/v1/customer/update
 
 *** Keywords ***
 
@@ -55,17 +55,17 @@ Initialize Post Data For Customer Creation To Send The Post Request For The IME 
     Log  ${Post_Body_IME_API['firstName']}
 
 Make The Post Request To The IME API Endpoint For Customer Creation
-    [Arguments]  ${URL}     ${Json_Post_Body}
+    [Arguments]   ${Json_Post_Body}
 
     ${Authorization_Header_IME}=  Create Dictionary  Ocp-Apim-Subscription-Key  ***REMOVED_SUBSCRIPTION_KEY***
-    ${Post_Response_IME} =  POST    url=${URL}  json=${Json_Post_Body}  headers=${Authorization_Header_IME}
+    ${Post_Response_IME} =  POST    url=${IME_URL}   json=${Json_Post_Body}  headers=${Authorization_Header_IME}
     Status Should Be    201     ${Post_Response_IME}
     Set Test Variable    ${Post_Response_IME}
 
 Make The Post Request To The IME API Endpoint For Customer Update
-    [Arguments]  ${URL}     ${Json_Post_Body}
+    [Arguments]     ${Json_Post_Body}
     ${Authorization_Header_IME}=  Create Dictionary  Ocp-Apim-Subscription-Key  ***REMOVED_SUBSCRIPTION_KEY***
-    ${Post_Response_IME} =  POST    url=${URL}  json=${Json_Post_Body}  headers=${Authorization_Header_IME}
+    ${Post_Response_IME} =  POST    url=${IME_URL}  json=${Json_Post_Body}  headers=${Authorization_Header_IME}
     Status Should Be  ok     ${Post_Response_IME}
     Set Test Variable    ${Post_Response_IME}
 

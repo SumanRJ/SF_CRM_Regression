@@ -67,7 +67,7 @@ TC3: Validate Automate Stakeholder Update In Myproject And Validate in SF
     [Documentation]  Create a stakeholder pro without phone number during Add process in myproject.
     ...  Now edit the stakeholder page and add the phone number for pro. Now in SF validate if the phone number data
     ...  updated on opportunity contact role.
-    [Tags]  TC3
+    [Tags]  TC3  Regression_Update
     Initialize Test Data    MyProject_Opportunity
     Open The MyProject App
     Login Into MyProject    ${MY_Project_Username}    ${MY_Project_Password}    ${MY_Project_Store}
@@ -89,7 +89,7 @@ TC3: Validate Automate Stakeholder Update In Myproject And Validate in SF
 
 TC4: Validate Automate Stakeholder Delete In Myproject And Validate In SF
     [Documentation]  Automate Stakeholder delete in Myproject and validate in SF
-    [Tags]  TC4
+    [Tags]  TC4  Regression_Update
     Initialize Test Data    MyProject_Opportunity
     Open The MyProject App
     Login Into MyProject    ${MY_Project_Username}    ${MY_Project_Password}    ${MY_Project_Store}

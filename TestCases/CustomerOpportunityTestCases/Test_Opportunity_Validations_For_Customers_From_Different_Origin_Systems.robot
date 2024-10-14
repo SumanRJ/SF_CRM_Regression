@@ -131,7 +131,7 @@ TC5: Verify Opportunity For A Contact With IME Quote
    [Tags]  Opportunity_IME_Quote  Regression_Customer_Opportunity  Smoke_Suite  Regression_Update
 
     Initialize Post Data For Customer Creation To Send The Post Request For The IME API
-    Make The Post Request To The IME API Endpoint For Customer Creation  ${IME_URL}  ${Post_Body_IME_API}
+    Make The Post Request To The IME API Endpoint For Customer Creation    ${Post_Body_IME_API}
     ${Customer_Number_IME} =  Get The Customer Number From The IME Post Response
     ${Quote_Id}=  Create IME Quote with generic and specific SKU's using API  ${Customer_Number_IME}
     sleep  60s
@@ -162,7 +162,7 @@ TC6 : Verify Opportunity Validation On MyProject Creation
     Sleep  45 s
     Validate Opportunity For The Customer With MyProject In Salesforce Through API  ${Customer_Number_MyProject}  ${Project_Id}
 
-TC7 : Verify Opportunity Validation On Sale Creation With Greater Than $100
+TC7 : Verify Opportunity Validation On Sale Creation With Greater Than $200
     [Documentation]  Create a Regular sale with greater than $100 through API  and validate project opportunity updated with stage as installation.
     [Tags]  Opportunity_RegularSale_GreaterThanHundredDollors  Smoke_Suite  Regression_Update
 
@@ -190,7 +190,7 @@ TC7 : Verify Opportunity Validation On Sale Creation With Greater Than $100
     ${Project_Quote_Body} =  Intialize Post Data For Quote Creation  ${Project_Id}  ${Project_Area_Id}  ${CreatedBy_User}
     ${Project_Quote_Response} =  Create The Quote For The Project  ${Project_CreateQuote_API}  ${Project_Quote_Body}  ${Authorization_Header_MyProject}
     ${Project_QuoteId} =  Get Quote Id From The Response  ${Project_Quote_Response}
-    Initialize Regular Sale Data  ${Customer_Number_MyProject}  125  ${Project_QuoteId}
+    Initialize Regular Sale Data  ${Customer_Number_MyProject}  225  ${Project_QuoteId}
     Get The Salesforce Authorization Token
     Post The Sale Data Through API  ${Post_Body_Sale_Data}
     Validate Opportunity For The Customer With Regular Sale Greater Than $100 In Salesforce Through API  ${Customer_Number_MyProject}
