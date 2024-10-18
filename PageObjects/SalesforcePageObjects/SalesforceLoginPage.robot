@@ -8,7 +8,8 @@ ${Salesforce_Password_Text}             id:password
 ${Salesforce_Login_Button}              id:Login
 ${Salesforce_Console_Switch_Button}     id:tsidButton
 ${Salesforce_Sales_Link}                link:Sales
-
+${Dev_Salesforce_URL}                   https://flooranddecor--devint.sandbox.my.salesforce.com/
+${BROWSER}                              Chrome
 
 
 
@@ -19,17 +20,29 @@ Open Chrome And Navigate To The Salesforce Dev Site
     MAXIMIZE BROWSER WINDOW
     page should contain  Username
 
-Enter UserName
-    input text  ${Salesforce_Username_Text}  ${SF_USERNAME}
+Enter Devint SF UserName
+    [Arguments]  ${Username}
+    input text  ${Salesforce_Username_Text}  ${Username}
 
-Enter Password
+Enter Devint SF Password
+    [Arguments]  ${SF_PASSWORD}
     input password  ${Salesforce_Password_Text}  ${SF_PASSWORD}
 
-Click On Login
+Click On Devint SF Login
     click element  ${Salesforce_Login_Button}
 
 Check Salesforce Classic Page Is Displayed
-    wait until page contains  Switch to Lightning Experience  timeout=20 seconds
+
+     TRY
+        wait until page contains  Switch to Lightning Experience  timeout=12 seconds
+    EXCEPT
+        Click Element    xpath=//button/div/span/div/span
+        Sleep     3 s
+        Click Link    link=Switch to Salesforce Classic
+        wait until page contains  Switch to Lightning Experience  timeout=12 seconds
+    FINALLY
+        Log  Salesforce In Classic Mode
+    END
 
 Click On Sales Console
     ${console} =  get text  ${Salesforce_Console_Switch_Button}

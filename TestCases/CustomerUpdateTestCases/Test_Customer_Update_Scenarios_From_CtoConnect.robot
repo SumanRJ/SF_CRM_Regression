@@ -15,11 +15,11 @@ Force Tags              c_to_connect
 
 *** Variables ***
 #${My_Project_URL}           https://myproject-qa.app-dev.floordecor.com/login
-${BROWSER}                  Chrome
+#${BROWSER}                  Chrome
 ${MY_Project_Username}      102
 ${MY_Project_Password}      102
 ${MY_Project_Store}         104
-${ECOMM_URL}                https://storefront:***REMOVED_ECOMM_PASSWORD***@staging-web-flooranddecor.demandware.net/s/floor-decor/account
+#${ECOMM_URL}                https://storefront:***REMOVED_ECOMM_PASSWORD***@staging-web-flooranddecor.demandware.net/s/floor-decor/account
 
 *** Test Cases ***
 

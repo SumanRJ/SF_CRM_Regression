@@ -20,7 +20,7 @@ Resource    ../../PageObjects/MyProjectPageObjects/StakeHoldersScreen.robot
 
 ${ROBOT_CI}          False
 ${My_Project_URL}    https://myproject.app-qa.floordecor.com/login
-
+${BROWSER}           Chrome
 *** Keywords ***
 
 Open The MyProject App

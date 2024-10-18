@@ -11,7 +11,7 @@ Suite Teardown  Close All Browsers
 *** Variables ***
 
 #${My_Project_URL}                   https://myproject-qa.app-dev.floordecor.com/login
-${BROWSER}                          Chrome
+#${BROWSER}                          Chrome
 ${MY_Project_Username}              102
 ${MY_Project_Password}              102
 ${MY_Project_Store}                 104 Dallas

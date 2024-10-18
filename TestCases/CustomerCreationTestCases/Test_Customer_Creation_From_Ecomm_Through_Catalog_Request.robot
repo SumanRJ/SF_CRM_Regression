@@ -12,14 +12,12 @@ Suite Teardown        Close All Browsers
 
 *** Variables ***
 
-${BROWSER}                                     Chrome
-#${ECOMM_URL}                                   https://staging-web-flooranddecor.demandware.net/
-${ECOMM_URL}                                   https://storefront:***REMOVED_ECOMM_PASSWORD***@staging-web-flooranddecor.demandware.net/s/floor-decor/account
+
 *** Test Cases ***
 
 Verify Customer Registration As Homeowner In Ecomm Through Catalog Request
     [Documentation]  Register A New Customer As Homeowner In Ecomm Through Catalog Request And Verify The Details In CRM And Salesforce Through API's
-    [Tags]    test_homeowner  Regression_Ecomm  Smoke_Suite
+    [Tags]    test_homeowner  Regression_Ecomm  Smoke_Suite  CRM_Regression
 
     Initialize Test Data Homeowner
     Open The Staging Ecomm

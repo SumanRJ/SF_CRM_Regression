@@ -10,13 +10,14 @@ ${SF_Query_URL}             https://flooranddecor--devint.sandbox.my.salesforce.
 *** Keywords ***
 
 Login TO Salesforce
+    [Arguments]  ${Username}  ${Password}
 
     #OPEN BROWSER  ${ECOMM_URL}  ${BROWSER}  alias=chrome
     #Set Selenium Implicit Wait	20 seconds
     Open Chrome And Navigate To The Salesforce Dev Site
-    Enter UserName
-    Enter Password
-    Click On Login
+    Enter Devint SF UserName  ${Username}
+    Enter Devint SF Password  ${Password}
+    Click On Devint SF Login
     Check Salesforce Classic Page Is Displayed
     Click On Sales Console
 
@@ -46,3 +47,15 @@ Logout From Salesforce
     Click On The User Profile
     Click The Logout Link
     Verify Salesforce Login Page Is Displayed
+
+Search For The Contact In Salesforce
+    [Arguments]  ${Customer_Data_Dict}
+    Sleep     3 s
+    Enter Customer Number Or Email In Search   ${Customer_Data_Dict['Email']}
+    Click Search Button
+    Sleep    5 s
+    Click On The Contact Link  ${Customer_Data_Dict['FirstName']} ${Customer_Data_Dict['LastName']}
+    Sleep    10 s
+
+Enroll C2P In SF Through C2P Link on Contact
+    Log  Pass

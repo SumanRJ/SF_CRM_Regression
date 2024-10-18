@@ -24,10 +24,15 @@ ${Salesforce_User_Logout}                       link:Logout
 Enter Customer Number In Search
     input text  ${Salesforce_Contact_Search_Text}  ${Customer_Number_Ecomm}
 
+Enter Customer Number Or Email In Search
+    [Arguments]  ${Customer_ID_Email}
+    input text  ${Salesforce_Contact_Search_Text}  ${Customer_ID_Email}
+
 Click Search Button
     click button  ${Salesforce_Contact_Search_Button}
 
 Click On The Contact Link
+    [Arguments]  ${Cust_Name_Ecomm}
     click link  link:${Cust_Name_Ecomm}
 
 Get Customer Details In View

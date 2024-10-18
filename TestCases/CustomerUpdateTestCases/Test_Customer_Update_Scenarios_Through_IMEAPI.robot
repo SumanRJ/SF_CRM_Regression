@@ -19,7 +19,7 @@ Suite Teardown        Cleanup Resources
 
 *** Variables ***
 
-${BROWSER}                                     Chrome
+#${BROWSER}                                     Chrome
 #${My_Project_URL}                              https://myproject-qa.app-dev.floordecor.com/login
 ${MY_Project_Username}      102
 ${MY_Project_Password}      102

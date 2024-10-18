@@ -34,8 +34,8 @@ ${expected_SKU1}                    100080639
 
 ${expected_rb_projectname}          MyProject_RB_Project_13
 ${Project_MultiRooms_API}           https://fdazapidev.azure-api.net/universal-project-service/v1/create-project-multi-rooms
-${ECOMM_URL}                        https://storefront:***REMOVED_ECOMM_PASSWORD***@staging-web-flooranddecor.demandware.net/s/floor-decor/account
-${BROWSER}                          Chrome
+#${ECOMM_URL}                        https://storefront:***REMOVED_ECOMM_PASSWORD***@staging-web-flooranddecor.demandware.net/s/floor-decor/account
+#${BROWSER}                          Chrome
 #${My_Project_URL}                   https://myproject-qa.app-dev.floordecor.com/login
 ${MY_Project_Username}              102
 ${MY_Project_Password}              102

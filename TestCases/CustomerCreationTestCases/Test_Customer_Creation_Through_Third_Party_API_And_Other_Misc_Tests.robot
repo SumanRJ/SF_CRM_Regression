@@ -6,6 +6,7 @@ Resource    ../../Resources/Salesforce/SalesforceContactAPI.robot
 Resource    ../../Resources/CRM/CRMAPILibrary.robot
 Resource    ../../Resources/Salesforce/SalesforceDeleteCustomerAPI.robot
 Resource    ../../Resources/Ecomm/EcommLibrary.robot
+Resource    ../../Resources/Salesforce/SalesforceLibrary.robot
 
 Suite Setup           Initialize Suite Variables
 Suite Teardown        Close All Browsers
@@ -13,8 +14,8 @@ Suite Teardown        Close All Browsers
 *** Variables ***
 
 ${TPP_URL}                                    https://flooranddecor--devint.sandbox.my.salesforce.com/services/apexrest/v1/thirdPartyPickup
-${BROWSER}                                    Chrome
-${ECOMM_URL}                                  https://storefront:***REMOVED_ECOMM_PASSWORD***@staging-web-flooranddecor.demandware.net/s/floor-decor/account
+#${BROWSER}                                    Chrome
+#${ECOMM_URL}                                  https://storefront:***REMOVED_ECOMM_PASSWORD***@staging-web-flooranddecor.demandware.net/s/floor-decor/account
 
 *** Test Cases ***
 
@@ -60,6 +61,20 @@ Verify Automate Invite to pay flag in SF
     Make A Get Request To ES CRM API TO Get Contact Details By Email    ${Cust_Create_Salesforce_Dict['Email']}
     Validate The Invite To Pay Flag In CRM Matches With The Value  True
     Validate The Invite To Pay Flag In SF Matches With The Value  ${Customer_Number}  True
+
+Validate Automate C2P Enrollment In SF When Fraud Flag Is False
+    [Documentation]  Automate C2P Enrollment in SF when Fraud flag is false
+    [Tags]  C2P
+    Initialize Test Data  Salesforce_Contact_Creation
+    Create A Contact In Salesforce  ${Cust_Create_Salesforce_Dict}
+    Sleep    15 s
+    Make A Get Request To ES CRM API TO Get Contact Details By Email    ${Cust_Create_Salesforce_Dict['Email']}
+    ${Customer_Number} =  Get The Customer Number Of The Customer From The Response
+    Validate The Customer Creation Data In ES CRM  ${Cust_CRM_Expected_Dict}
+    Validate The Confirm2Pay Eligible Flag In CRM Matches With The Value  False
+    Login TO Salesforce  madhava.krishna@flooranddecor.com   Salesforce@8
+    Search For The Contact In Salesforce   ${Cust_SF_Dict}
+    Enroll C2P In SF Through C2P Link on Contact
 
 *** Keywords ***
 
@@ -119,6 +134,13 @@ Initialize Test Data
                              ...    CustomerType            Homeowner
 
         Set Test Variable    ${Cust_CRM_Expected_Dict}
+
+         &{Cust_SF_Dict} =  Create Dictionary
+                             ...    FirstName               ${Cust_First_Name}
+                             ...    LastName                ${Cust_Last_Name}
+                             ...    Email                   ${Cust_Email_Id}
+
+         Set Test Variable    ${Cust_SF_Dict}
 
         ${Cust_InviteToPayFlag_Updated} =  Convert To Boolean    True
 

@@ -23,13 +23,13 @@ Test Teardown        Cleanup Resources
 
 *** Variables ***
 
-${BROWSER}                                     Chrome
-${ECOMM_URL}                                   https://storefront:***REMOVED_ECOMM_PASSWORD***@staging-web-flooranddecor.demandware.net/s/floor-decor/account
+#${BROWSER}                                     Chrome
+#${ECOMM_URL}                                   https://storefront:***REMOVED_ECOMM_PASSWORD***@staging-web-flooranddecor.demandware.net/s/floor-decor/account
 #${My_Project_URL}                              https://myproject-qa.app-dev.floordecor.com/login
 ${MY_Project_Username}                         102
 ${MY_Project_Password}                         102
 ${MY_Project_Store}                            104
-${ECOMM_URL_WITHOUT_CREDS}                      https://staging-web-flooranddecor.demandware.net/on/demandware.store/Sites-floor-decor-Site/default/Home-Show
+#${ECOMM_URL_WITHOUT_CREDS}                      https://staging-web-flooranddecor.demandware.net/on/demandware.store/Sites-floor-decor-Site/default/Home-Show
 *** Test Cases ***
 
 TC1: Verify Trusted System For MyProject

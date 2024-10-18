@@ -9,7 +9,7 @@ Resource        ../../PageObjects/EcommPageObjects/GuestCheckoutPage.robot
 Resource    ../../PageObjects/EcommPageObjects/ContactUsPage.robot
 
 *** Variables ***
-${ECOMM_URL_WITHOUT_CREDS}                      https://staging-web-flooranddecor.demandware.net/on/demandware.store/Sites-floor-decor-Site/default/Home-Show
+${ECOMM_URL_WITHOUT_CREDS}                      https://xdn-stg.flooranddecor.com/
 
 
 *** Keywords ***

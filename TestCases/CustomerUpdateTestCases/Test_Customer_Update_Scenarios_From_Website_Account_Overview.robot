@@ -13,8 +13,8 @@ Suite Teardown        Cleanup Resources
 
 *** Variables ***
 
-${BROWSER}                                    Chrome
-${ECOMM_URL}                                  https://storefront:***REMOVED_ECOMM_PASSWORD***@staging-web-flooranddecor.demandware.net/s/floor-decor/account
+#${BROWSER}                                    Chrome
+#${ECOMM_URL}                                  https://storefront:***REMOVED_ECOMM_PASSWORD***@staging-web-flooranddecor.demandware.net/s/floor-decor/account
 
 *** Test Cases ***
 

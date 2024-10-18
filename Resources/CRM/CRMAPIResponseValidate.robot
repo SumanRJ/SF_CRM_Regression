@@ -174,6 +174,12 @@ Validate The Invite To Pay Flag In CRM Matches With The Value
     log  ${Invite_To_Pay_Flag_CRM}
     run keyword and continue on failure  Should Be Equal As Strings  ${Invite_To_Pay_Flag_CRM}  ${Invite_To_Pay_Flag}  ignore_case=True  msg=The Customer Invite2PayFlag Should Be ${Invite_To_Pay_Flag} But The Value From CRM Is ${Invite_To_Pay_Flag_CRM}
 
+Validate The Confirm2Pay Eligible Flag In CRM Matches With The Value
+    [Arguments]  ${Confirm_To_Pay_Flag}
+    ${Confirm_To_Pay_Flag_CRM} =  set variable  ${Customer_Response.json()[0]['confirm2PayEligible']}
+    log  ${Confirm_To_Pay_Flag_CRM}
+    run keyword and continue on failure  Should Be Equal As Strings  ${Confirm_To_Pay_Flag_CRM}  ${Confirm_To_Pay_Flag}  ignore_case=True  msg=The Customer confirm2PayFlag Should Be ${Confirm_To_Pay_Flag} But The Value From CRM Is ${Confirm_To_Pay_Flag_CRM}
+
 Verify Customer PPRMarketingOptIn Value From The Response Matches With The Value
     [Arguments]  ${PPR_OptIn_Flag}
     ${Customer_PPROptIn_CRM} =  set variable  ${Customer_Response.json()[0]['preferences']['pprEmailOptIn']}

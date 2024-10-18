@@ -19,9 +19,9 @@ Test Teardown        Close All Browsers
 
 *** Variables ***
 
-${BROWSER}                                     Chrome
-${ECOMM_URL}                                   https://storefront:***REMOVED_ECOMM_PASSWORD***@staging-web-flooranddecor.demandware.net/s/floor-decor/account
-${ECOMM_URL_WITHOUT_CREDS}                     https://staging-web-flooranddecor.demandware.net
+#${BROWSER}                                     Chrome
+#${ECOMM_URL}                                   https://storefront:***REMOVED_ECOMM_PASSWORD***@staging-web-flooranddecor.demandware.net/s/floor-decor/account
+#${ECOMM_URL_WITHOUT_CREDS}                     https://staging-web-flooranddecor.demandware.net
 
 
 *** Test Cases ***
