@@ -185,6 +185,12 @@ Validate The Invite To Pay Flag In SF Matches With The Value
     Make A Get Request To The Salesforce Contact API For The Ecomm Customer And Verify The Response     ${Customer_Number}
     Verify Invite To Pay Flag From Response Matches With The Value  ${Invite_To_Pay_Flag}
 
+Validate The Confirm To Pay Flag In SF Matches With The Value
+    [Arguments]  ${Customer_Number}  ${Confirm_To_Pay_Flag}
+    Get The Salesforce Authorization Token
+    Make A Get Request To The Salesforce Contact API For The Ecomm Customer And Verify The Response     ${Customer_Number}
+    Verify Confirm To Pay Flag From Response Matches With The Value  ${Confirm_To_Pay_Flag}
+
 Validate The Customer Created From MyProject Stakeholder Data In SF
     [Arguments]  ${Customer_Number}  ${Customer_Data_Dict}
     Get The Salesforce Authorization Token
@@ -395,7 +401,7 @@ Make A Get Request To The Salesforce Contact API For The Ecomm Customer And Veri
     [Documentation]    Sends A Get Request To The SalesForce Query URL By Passing A Contact Query And Verifies Response Is Successfull
     [Arguments]    ${Customer_Number}
     #${SF_Query_URL} =  set variable            https://flooranddecor--devint.my.salesforce.com/services/data/v50.0/query/
-    ${SF_Contact_Query} =  CATENATE  SEPARATOR=+  q=SELECT  Name,  Email,  Phone,  Customer_Type__c,  Company_Name_Migration__c,  Company_Name__c,  Primary_Store_Number__c,  Preferred_Store_Number__c,  PRO__c,  ecommID__c,  Last_System_Updated__c,  Origin_System__c,  Type_of_Pro__c,  Lead__c,  Contact_Lead_Stage__c,  LeadSource,  Mailing_Address_1__c,  Lowercase_State__c,  Invite2Pay_Eligible__c  FROM  Contact  WHERE  CUSTOMERNUMBER__c='${Customer_Number}'
+    ${SF_Contact_Query} =  CATENATE  SEPARATOR=+  q=SELECT  Name,  Email,  Phone,  Customer_Type__c,  Company_Name_Migration__c,  Company_Name__c,  Primary_Store_Number__c,  Preferred_Store_Number__c,  PRO__c,  ecommID__c,  Last_System_Updated__c,  Origin_System__c,  Type_of_Pro__c,  Lead__c,  Contact_Lead_Stage__c,  LeadSource,  Mailing_Address_1__c,  Lowercase_State__c,  Invite2Pay_Eligible__c,  Confirm2Pay_Eligible__c  FROM  Contact  WHERE  CUSTOMERNUMBER__c='${Customer_Number}'
     ${GET_SF_Contact_Response} =  Get  url=${SF_Query_URL}  params=${SF_Contact_Query}  headers=${SF_Authorization_Header}  expected_status=any
     Status Should Be    200    ${GET_SF_Contact_Response}
     set suite variable  ${GET_SF_Contact_Response}

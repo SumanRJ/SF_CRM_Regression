@@ -58,4 +58,15 @@ Search For The Contact In Salesforce
     Sleep    10 s
 
 Enroll C2P In SF Through C2P Link on Contact
-    Log  Pass
+    Click On C2P Enroll Link
+    Switch Window  New
+    Sleep     5 s
+    Click On Confirm2Pay CheckBox
+    Click On Submit Button To Enroll Confirm To Pay
+    Sleep    10 s
+
+Validate Error Message For C2P Enrollemnt In SF For The Contact With Fraud Flag Set To True
+    Click On C2P Enroll Link
+    Switch Window  New
+    Sleep     5 s
+    Verify C2P Enrollemnt Error Message

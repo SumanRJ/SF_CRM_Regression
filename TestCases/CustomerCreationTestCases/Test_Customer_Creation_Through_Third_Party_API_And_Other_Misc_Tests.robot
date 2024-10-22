@@ -67,14 +67,54 @@ Validate Automate C2P Enrollment In SF When Fraud Flag Is False
     [Tags]  C2P
     Initialize Test Data  Salesforce_Contact_Creation
     Create A Contact In Salesforce  ${Cust_Create_Salesforce_Dict}
-    Sleep    15 s
+    Sleep    30 s
     Make A Get Request To ES CRM API TO Get Contact Details By Email    ${Cust_Create_Salesforce_Dict['Email']}
     ${Customer_Number} =  Get The Customer Number Of The Customer From The Response
     Validate The Customer Creation Data In ES CRM  ${Cust_CRM_Expected_Dict}
-    Validate The Confirm2Pay Eligible Flag In CRM Matches With The Value  False
-    Login TO Salesforce  madhava.krishna@flooranddecor.com   Salesforce@8
+    Validate The Invite To Pay Flag In CRM Matches With The Value  False
+
+    Login TO Salesforce  qaautomation@flooranddecor.com.devint   y<L-m5[\\08]:123123
     Search For The Contact In Salesforce   ${Cust_SF_Dict}
     Enroll C2P In SF Through C2P Link on Contact
+
+    Validate The Confirm To Pay Flag In SF Matches With The Value  ${Customer_Number}  True
+    Make A Get Request To The ES CRM API To Get The Customer Contact Details  ${Customer_Number}
+    Validate The Invite To Pay Flag In CRM Matches With The Value  True
+
+    Update The Customer Contact Details In SF  ${Customer_Number}  ${Cust_FraudFlag_True_Update_Body_SF}
+    Sleep    15 s
+    Validate The Confirm To Pay Flag In SF Matches With The Value  ${Customer_Number}  False
+    Make A Get Request To The ES CRM API To Get The Customer Contact Details  ${Customer_Number}
+    Validate The Invite To Pay Flag In CRM Matches With The Value  False
+
+Validate Automate C2P Enrollment In SF When Fraud Flag Is True
+    [Documentation]  Automate C2P Enrollment in SF when Fraud flag is True
+    [Tags]  C2PF
+    Initialize Test Data  Salesforce_Contact_Creation
+    Create A Contact In Salesforce  ${Cust_Create_Salesforce_Dict_FraudFlag_True}
+    Sleep    30 s
+    Make A Get Request To ES CRM API TO Get Contact Details By Email    ${Cust_Create_Salesforce_Dict_FraudFlag_True['Email']}
+    ${Customer_Number} =  Get The Customer Number Of The Customer From The Response
+
+    Validate The Customer Creation Data In ES CRM  ${Cust_CRM_Expected_Dict}
+    Validate The Invite To Pay Flag In CRM Matches With The Value  False
+
+    Login TO Salesforce  qaautomation@flooranddecor.com.devint   y<L-m5[\\08]:123123
+    Search For The Contact In Salesforce   ${Cust_SF_Dict}
+    Validate Error Message For C2P Enrollemnt In SF For The Contact With Fraud Flag Set To True
+
+    Update The Customer Contact Details In SF  ${Customer_Number}  ${Cust_FraudFlag_False_Update_Body_SF}
+    Sleep    15 s
+
+    Enroll C2P In SF Through C2P Link on Contact
+    Validate The Confirm To Pay Flag In SF Matches With The Value  ${Customer_Number}  True
+    Make A Get Request To The ES CRM API To Get The Customer Contact Details  ${Customer_Number}
+    Validate The Invite To Pay Flag In CRM Matches With The Value  True
+
+
+
+
+
 
 *** Keywords ***
 
@@ -147,8 +187,30 @@ Initialize Test Data
         &{Cust_Update_Body_SF} =  Create Dictionary
                                   ...  Invite2Pay_Eligible__c      ${Cust_InviteToPayFlag_Updated}
 
+        ${Cust_FraudFlag_True} =  Convert To Boolean    True
 
-        Set Test Variable    ${Cust_Update_Body_SF}
+        &{Cust_FraudFlag_True_Update_Body_SF} =  Create Dictionary
+                                  ...  Fraud__c      ${Cust_FraudFlag_True}
+
+        Set Test Variable    ${Cust_FraudFlag_True_Update_Body_SF}
+
+        &{Cust_Create_Salesforce_Dict_FraudFlag_True} =  Create Dictionary
+                             ...    firstName               ${Cust_First_Name}
+                             ...    lastName                ${Cust_Last_Name}
+                             ...    Email                   ${Cust_Email_Id}
+                             ...    Phone                   9${Cust_PhoneNumber}
+                             ...    Customer_Type__c        Homeowner
+                             ...    Fraud__c                ${Cust_FraudFlag_True}
+
+        Set Test Variable    ${Cust_Create_Salesforce_Dict_FraudFlag_True}
+
+        ${Cust_FraudFlag_False} =  Convert To Boolean    False
+        &{Cust_FraudFlag_False_Update_Body_SF} =  Create Dictionary
+                                  ...  Fraud__c      ${Cust_FraudFlag_False}
+
+        Set Test Variable    ${Cust_FraudFlag_False_Update_Body_SF}
+
+
     END
 
 Initialize Post Data For Third Party Pickup

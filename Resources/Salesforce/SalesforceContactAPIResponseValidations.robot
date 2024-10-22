@@ -21,6 +21,12 @@ Verify Invite To Pay Flag From Response Matches With The Value
     log  ${Customer_InviteToPay_SF}
     run keyword and continue on failure  Should Be Equal As Strings  ${Customer_InviteToPay_SF}  ${Invite_To_Pay_Flag}  msg=The Expected Invite2Pay Flag From SF Should Be ${Invite_To_Pay_Flag} But The Actual Value Is ${Customer_InviteToPay_SF}  ignore_case=True
 
+Verify Confirm To Pay Flag From Response Matches With The Value
+    [Arguments]  ${Confirm_To_Pay_Flag}
+    ${Customer_ConfirmToPay_SF} =  set variable  ${GET_SF_Contact_Response.json()['records'][0]["Confirm2Pay_Eligible__c"]}
+    log  ${Customer_ConfirmToPay_SF}
+    run keyword and continue on failure  Should Be Equal As Strings  ${Customer_ConfirmToPay_SF}  ${Confirm_To_Pay_Flag}  msg=The Expected Invite2Pay Flag From SF Should Be ${Confirm_To_Pay_Flag} But The Actual Value Is ${Customer_ConfirmToPay_SF}  ignore_case=True
+
 Verify Customer Store Name From Response Matches With The Name
     [Documentation]    Verifies The Customer Store Name From SF Contact Details Matches With Customer Store
     [Arguments]    ${Cust_Store_Name_InternalDS}

@@ -26,7 +26,7 @@ Enter Devint SF UserName
 
 Enter Devint SF Password
     [Arguments]  ${SF_PASSWORD}
-    input password  ${Salesforce_Password_Text}  ${SF_PASSWORD}
+    input text  ${Salesforce_Password_Text}  ${SF_PASSWORD}
 
 Click On Devint SF Login
     click element  ${Salesforce_Login_Button}

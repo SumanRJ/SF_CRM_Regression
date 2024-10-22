@@ -29,15 +29,41 @@ Enter Customer Number Or Email In Search
     input text  ${Salesforce_Contact_Search_Text}  ${Customer_ID_Email}
 
 Click Search Button
+    Sleep     3 s
     click button  ${Salesforce_Contact_Search_Button}
 
 Click On The Contact Link
     [Arguments]  ${Cust_Name_Ecomm}
-    click link  link:${Cust_Name_Ecomm}
+    TRY
+       click link  link:${Cust_Name_Ecomm} 
+    EXCEPT
+       Sleep    5 s
+       Click Element    xpath=//input[@id='secondSearchButton']
+       Sleep    3 s
+       click link  link:${Cust_Name_Ecomm}
+    END
+    
+
+Click On C2P Enroll Link
+    Click Element    xpath=//input[@name='confirm2pay_enroll']
+    Sleep    5 s
+
+Click On Confirm2Pay CheckBox
+    Run Keyword And Continue On Failure    Page Should Contain    By marking this Contact as eligible for Confirm2Pay, your store is accepting any fraud or chargeback risk related to this Contact using Confirm2Pay
+    Click Element  xpath=//label/span
+    
+Verify C2P Enrollemnt Error Message
+    Run Keyword And Continue On Failure    Page Should Contain    Unable to enroll - This customer is not eligible for Confirm2Pay. If you have any questions, please email C2P@flooranddecor.com
+    Close Window
+    Switch Window  Main
+
+Click On Submit Button To Enroll Confirm To Pay
+    Click Element    xpath=//button[@type='Submit']
 
 Get Customer Details In View
     Scroll Element Into View  ${Salesforce_Contact_CustType_Text}
     Capture Page Screenshot  Salesforce_Customer_Details.png
+    Close Window
 
 Get Customer Name And Verify Value Matches With The Ecomm
     ${Customer_Name_Salesforce} =  get text  ${Salesforce_Contact_CustName_Text}
