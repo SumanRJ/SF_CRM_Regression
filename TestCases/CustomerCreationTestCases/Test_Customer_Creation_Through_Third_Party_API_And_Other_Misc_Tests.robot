@@ -64,7 +64,7 @@ Verify Automate Invite to pay flag in SF
 
 Validate Automate C2P Enrollment In SF When Fraud Flag Is False
     [Documentation]  Automate C2P Enrollment in SF when Fraud flag is false
-    [Tags]  C2P
+    [Tags]  C2P  Regression_Update  CRM_Regression
     Initialize Test Data  Salesforce_Contact_Creation
     Create A Contact In Salesforce  ${Cust_Create_Salesforce_Dict}
     Sleep    30 s
@@ -89,7 +89,7 @@ Validate Automate C2P Enrollment In SF When Fraud Flag Is False
 
 Validate Automate C2P Enrollment In SF When Fraud Flag Is True
     [Documentation]  Automate C2P Enrollment in SF when Fraud flag is True
-    [Tags]  C2PF
+    [Tags]  C2PF  Regression_Update  CRM_Regression
     Initialize Test Data  Salesforce_Contact_Creation
     Create A Contact In Salesforce  ${Cust_Create_Salesforce_Dict_FraudFlag_True}
     Sleep    30 s
