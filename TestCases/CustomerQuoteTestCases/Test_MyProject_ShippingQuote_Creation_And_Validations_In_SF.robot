@@ -7,7 +7,7 @@ Resource             ../../Resources/MyProject/ProjectRoomsAPI.robot
 Resource             ../../Resources/MyProject/MyprojectQuoteAPI.robot
 Resource             ../../Resources/MyProject/QuoteLineItemsAPI.robot
 Resource             ../../Resources/MyProject/ProjectFulfillmentAPI.robot
-Resource    ../../Resources/MyProject/MyProjectCommonFunctions.robot
+Resource              ../../Resources/MyProject/MyProjectCommonFunctions.robot
 
 Test Setup           Initialize Test Setup
 

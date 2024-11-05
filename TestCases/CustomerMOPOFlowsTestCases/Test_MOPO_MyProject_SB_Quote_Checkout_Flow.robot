@@ -41,7 +41,7 @@ Verify MOPO Myproject SB quote Checkout flow
     #Create SB Fulfillment Type For The Quote
     Sleep    30 s
     ${Quote_Details_Dict} =  Get The Quote Details From MyProject APP
-    Set To Dictionary  ${Quote_Details_Dict}   FulfillmentName=Pickup at: 106 Kennesaw  FulfillmentDeliveryType=PICKUP_LATER
+    Set To Dictionary  ${Quote_Details_Dict}   FulfillmentName=Pickup at: 104 Dallas  FulfillmentDeliveryType=PICKUP_LATER
     Validate The Quote Details In SF  ${Quote_Details_Dict}
     Validate The Quote Line Item Details In SF  ${Quote_Details_Dict}
     Validate The Quote Fulfillment Details In SF  ${Quote_Details_Dict}
@@ -62,8 +62,7 @@ Verify MOPO Myproject TakeWith quote Checkout flow
     Register A New Customer Through My Project  ${Cust_Data_Create_Dict}
     ${Customer_Number_MyProject} =  Get The Customer Number From MyProject
     Create New Project For The Customer
-    Create New Quote For The Customer
-    Create TakeWith Fulfillment Type For The Quote
+    Create A New Quote For The Customer  Take With
     Sleep    30 s
     ${Quote_Details_Dict} =  Get The Quote Details From MyProject APP
     Set To Dictionary  ${Quote_Details_Dict}   FulfillmentName=Take With
@@ -85,11 +84,10 @@ Verify MOPO Myproject Remote Buy quote Checkout flow
     Register A New Customer Through My Project  ${Cust_Data_Create_Dict}
     ${Customer_Number_MyProject} =  Get The Customer Number From MyProject
     Create New Project For The Customer
-    Create A New Quote For The Customer  Remote Buy
-    #Create TakeWith Fulfillment Type For The Quote
+    Create A Remote Buy Quote For The Customer  30144  106
     Sleep    36 s
     ${Quote_Details_Dict} =  Get The Quote Details From MyProject APP
-    Set To Dictionary  ${Quote_Details_Dict}   FulfillmentName=Pickup at: 130 Roswell   FulfillmentDeliveryType=PICKUP_LATER
+    Set To Dictionary  ${Quote_Details_Dict}   FulfillmentName=Pickup at: 106 Kennesaw   FulfillmentDeliveryType=PICKUP_LATER
     Validate The Quote Details In SF  ${Quote_Details_Dict}
     Validate The Quote Line Item Details In SF  ${Quote_Details_Dict}
     Validate The Quote Fulfillment Details In SF  ${Quote_Details_Dict}
@@ -113,7 +111,7 @@ Verify MOPO Myproject SB Multi SKU Quote Checkout flow
     Create A New Quote With Multi SKU For The Customer  Storage Buy  100512250  100268952
     Sleep    36 s
     ${Quote_Details_Dict} =  Get The Multi SKU Quote Details From MyProject APP
-    Set To Dictionary  ${Quote_Details_Dict}   FulfillmentName=Pickup at: 106 Kennesaw  FulfillmentDeliveryType=PICKUP_LATER
+    Set To Dictionary  ${Quote_Details_Dict}   FulfillmentName=Pickup at: 104 Dallas  FulfillmentDeliveryType=PICKUP_LATER
     Validate The Quote Details In SF  ${Quote_Details_Dict}
     Validate The First Quote Line Item Details In SF  ${Quote_Details_Dict}
     Validate The Second Quote Line Item Details In SF  ${Quote_Details_Dict}

@@ -217,3 +217,4 @@ Verify Sample Flag From The Sale Line Item Matches With The Value
     log  ${SaleLineItem_SampleFlag_SF}
     Run Keyword And Continue On Failure  Should Be Equal As Strings  ${SaleLineItem_SampleFlag_SF}  ${Expected_Sample_Flag}  ignore_case=True
 
+

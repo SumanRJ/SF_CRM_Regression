@@ -19,9 +19,15 @@ Input square feet
     Sleep    1
 
 Input eaches
-    Scroll Element Into View    //ion-label[contains(text(),'fulfillments')]
+    Scroll Element Into View    //ion-label[contains(text(),'Fulfillments')]
     Sleep    1
     Input Text    //input[@name='eaches']    ${eaches}
+
+Input Quantity  
+    [Arguments]  ${quantity}
+    Scroll Element Into View    //ion-label[contains(text(),'Fulfillments')]
+    Sleep    1
+    Input Text    //input[@name='eaches']    ${quantity}
 
 Click Add to Quote button
 
@@ -59,19 +65,25 @@ Click View New SKU button
     Sleep    1
 
 Select Fulfillment Type As Remote Buy And Select A Different Store
+    [Arguments]  ${Zipcode}  ${Store_Number}
     Sleep    3 s
-    #Click Element    (//ion-radio[@id='undefined'])[3]
-    ${Remote_Buy}    Get WebElement    (//ion-radio[@id='undefined'])[3]
-    Execute Javascript    arguments[0].click();     ARGUMENTS    ${Remote_Buy}
-    
+    ${Storage_Buy}    Get WebElement    //ion-radio[@value="PICKUP_LATER"]
+    Execute Javascript    arguments[0].click();     ARGUMENTS    ${Storage_Buy}
+
     Sleep    3 s
-    ${Remote_Buy_Link}    Get WebElement    xpath=//*[@id="add-remotebuy-link"]
+    ${Remote_Buy_Link}    Get WebElement    xpath=//*[@id="change-store-link"]
     Execute Javascript    arguments[0].click();     ARGUMENTS    ${Remote_Buy_Link}
 
     Sleep    3 s
     #Click Element    xpath=//ion-card-content
-    ${Select_first_store}    Get WebElement    xpath=//ion-card[3]/ion-card-content/div/div/p[2]
-    Execute Javascript    arguments[0].click();     ARGUMENTS    ${Select_first_store}
+    Input Text    xpath=//input[@name='zipCode']    ${Zipcode}
+
+    ${Search_Btn}    Get WebElement    xpath=//ion-button[@id='zip-code-search-btn']
+    Execute Javascript    arguments[0].click();     ARGUMENTS    ${Search_Btn}
+
+
+    ${Select_store_required}    Get WebElement    xpath=//ion-row[@id='store-card-row-${Store_Number}']/ion-col/div/p
+    Execute Javascript    arguments[0].click();     ARGUMENTS    ${Select_store_required}
     
     Sleep    3 s
     ${confirm_button}    Get WebElement    xpath=//*[@id="modal-action-button"]
@@ -81,18 +93,23 @@ Select Fulfillment Type As Storage Buy
 
     Sleep    3 s
     #Click Element    (//ion-radio[@id='undefined'])[3]
-    ${Storage_Buy}    Get WebElement    (//ion-radio[@id='undefined'])[3]
+    ${Storage_Buy}    Get WebElement    //ion-radio[@value="PICKUP_LATER"]
     Execute Javascript    arguments[0].click();     ARGUMENTS    ${Storage_Buy}
 
     Sleep    3 s
-    Click Element    xpath=//ion-card-content
-    ${Select_Same_store}    Get WebElement    xpath=//ion-card[2]/ion-card-content/div/div/p[2]
-    Execute Javascript    arguments[0].click();     ARGUMENTS    ${Select_Same_store}
+    #Click Element    xpath=//ion-card-content
+    #${Select_Same_store}    Get WebElement    xpath=//ion-card[2]/ion-card-content/div/div/p[2]
+    #Execute Javascript    arguments[0].click();     ARGUMENTS    ${Select_Same_store}
 
+    #Sleep    3 s
+    #${confirm_button}    Get WebElement    xpath=//*[@id="modal-action-button"]
+    #Execute Javascript    arguments[0].click();     ARGUMENTS    ${confirm_button}
+
+Select Fulfillment Type As Take With
     Sleep    3 s
-    ${confirm_button}    Get WebElement    xpath=//*[@id="modal-action-button"]
-    Execute Javascript    arguments[0].click();     ARGUMENTS    ${confirm_button}
-
+    ${Take_With}    Get WebElement    xpath=//ion-radio[@value='TAKEWITH']
+    Execute Javascript    arguments[0].click();     ARGUMENTS    ${Take_With}
+    Sleep    3 s
 
 Select Fulfillment Type As Storage Buy For The Second SKU
 
@@ -113,7 +130,7 @@ Select Fulfillment Type As Shipping And Enter The Shipping Address
 
     Sleep    3 s
     #Click Element    (//ion-radio[@id='undefined'])[3]
-    ${Shipping}    Get WebElement    (//ion-radio[@id='undefined'])[2]
+    ${Shipping}    Get WebElement    xpath=//ion-radio[@value='SHIPPING']
     Execute Javascript    arguments[0].click();     ARGUMENTS    ${Shipping}
     Click Next To Enter Shipping Details
     Enter Shipping Address1  ${Shipping_Data_Dict["Address1"]}
@@ -124,3 +141,7 @@ Select Fulfillment Type As Shipping And Enter The Shipping Address
     Sleep    9 s
     Click On Save Button To Confirm The Shipping
     Sleep    3 s
+    
+Click Save And Update button
+    Click Element    id=add-product-button
+    Sleep    8 s

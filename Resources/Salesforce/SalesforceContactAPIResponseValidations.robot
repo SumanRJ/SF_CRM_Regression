@@ -250,3 +250,18 @@ Verify Customer Address1 Value From Response Matches With The Value
     log  ${Contact_Address1_SF}
     #run keyword and continue on failure  SHOULD BE TRUE  ${Contact_LeadSource_SF} == ${Lead_Flag}
     Run Keyword And Continue On Failure  Should Be Equal As Strings  ${Contact_Address1_SF}  ${Address1}  ignore_case=True  msg=The Address1 For The Contact In SF Should Be ${Address1} But The Value Is ${Contact_Address1_SF}
+
+
+Validate Transaction Total Amount In SF Matches With The POS Value
+    [Arguments]  ${GET_SF_POS_Sale_Response}  ${POS_Transaction_Total}
+    ${SaleTransaction_Amount_SF} =  set variable  ${GET_SF_POS_Sale_Response.json()['records'][0]["CSTAMT__c"]}
+    log  ${SaleTransaction_Amount_SF}
+    ${POS_Transaction_Total_String} =  Replace String    ${POS_Transaction_Total}  ,  ${EMPTY}
+    ${POS_Transaction_Total_Number} =  Convert To Number    ${POS_Transaction_Total_String}
+    Run Keyword And Continue On Failure  Should Be Equal As Numbers  ${SaleTransaction_Amount_SF}  ${POS_Transaction_Total_Number}
+
+Validate Transaction Customer Number In SF Matches With The POS Value
+    [Arguments]  ${GET_SF_POS_Sale_Response}  ${POS_Customer_Number}
+    ${SaleTransaction_Customer_Number_SF} =  set variable  ${GET_SF_POS_Sale_Response.json()['records'][0]["CSCUST__c"]}
+    log  ${SaleTransaction_Customer_Number_SF}
+    Run Keyword And Continue On Failure  Should Be Equal As Strings  ${SaleTransaction_Customer_Number_SF}  ${POS_Customer_Number}

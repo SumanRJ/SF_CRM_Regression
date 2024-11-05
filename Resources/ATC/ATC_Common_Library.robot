@@ -40,8 +40,8 @@ Validate If The Input Directory Exists On The Remote Server
 Get The CSV Table From The CSV File
     [Arguments]  ${Path_To_CSV_File}
     ${CSV_Table} =  Read CSV File  ${Path_To_CSV_File}
-    Read Specific Column From CSV File  ${CSV_Table}    ID
-    ${User_Profile_Dict} =  Read Specific Row From CSV File  ${CSV_Table}    0
+    #Read Specific Column From CSV File  ${CSV_Table}    ID
+    #${User_Profile_Dict} =  Read Specific Row From CSV File  ${CSV_Table}    0
     RETURN  ${CSV_Table}
 
 Upload File To SFTP Server

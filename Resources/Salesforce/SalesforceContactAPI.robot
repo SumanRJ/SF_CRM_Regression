@@ -373,6 +373,14 @@ Validate The Customer Data And Customer Preferences In Salesforce For The Contac
     Verify Customer Marketing Email Opt In Value From Response And Verify The Value Matches With  ${Customer_Number}    ${Cust_Data_Dict['EmailOptIn']}
     Verify Customer Company Name From Response And Verify Value Matches With    ${Cust_Data_Dict['CompanyName']}
 
+Validate The POS Sale Transaction In Saleforce
+    [Arguments]  ${POS_Sale_Row_Dict}
+    Get The Salesforce Authorization Token
+    ${GET_SF_POS_Sale_Response} =  Make A Get Request To The Salesforce Sale Object API For The POS Transaction Sale Details    ${POS_Sale_Row_Dict['${SPACE}Transaction #${SPACE}${SPACE}']}
+    Validate Transaction Total Amount In SF Matches With The POS Value   ${GET_SF_POS_Sale_Response}  ${POS_Sale_Row_Dict['Transaction Total']}
+    IF    '${POS_Sale_Row_Dict['Customer ID']}' != '${EMPTY}'
+        Validate Transaction Customer Number In SF Matches With The POS Value  ${GET_SF_POS_Sale_Response}  ${POS_Sale_Row_Dict['Customer ID']}
+    END
 
 Get The Salesforce Authorization Token
     [Documentation]    Creates a SalesForce Authorization Token And Sets The SF_Authorization_Header As A Global Variable
@@ -396,6 +404,15 @@ Get The Salesforce Authorization Token
     set global variable  ${SF_Authorization_Header}
     RETURN    ${SF_Authorization_Header}
     
+Make A Get Request To The Salesforce Sale Object API For The POS Transaction Sale Details
+    [Arguments]  ${Transaction_Number_POS}
+
+    ${Transaction_Number_POS_Value} =  Strip String    ${Transaction_Number_POS}
+    ${SF_POS_Sale_Query} =  CATENATE  SEPARATOR=+  q=SELECT  CSCUST__c,  CSTAMT__c  FROM  JDA_Sale__c  WHERE  POSTRANSACTION__c='${Transaction_Number_POS_Value}'
+    ${GET_SF_POS_Sale_Response} =  Get  url=${SF_Query_URL}  params=${SF_POS_Sale_Query}  headers=${SF_Authorization_Header}  expected_status=any
+    Status Should Be    200    ${GET_SF_POS_Sale_Response}
+    RETURN  ${GET_SF_POS_Sale_Response}
+
 
 Make A Get Request To The Salesforce Contact API For The Ecomm Customer And Verify The Response
     [Documentation]    Sends A Get Request To The SalesForce Query URL By Passing A Contact Query And Verifies Response Is Successfull

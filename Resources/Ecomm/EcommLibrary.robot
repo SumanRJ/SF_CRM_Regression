@@ -480,8 +480,14 @@ Register A Customer In Ecomm Through Contact Us Form
 Change The Store On The Account
     [Arguments]  ${Store_Name}  ${Store_Number}
 
-    Click Element    css=.b-store_finder-control
-    Sleep    3 s
+    TRY
+       Click Element    css=.b-store_finder-control
+       Sleep    3 s
+    EXCEPT
+        Press Keys  NONE   ESC
+        Click Element    css=.b-store_finder-control
+        Sleep    3 s
+    END
     ${Store_Name_App} =  Get Element Attribute    css=.m-default .b-store_details-name  innerHTML
     ${Store_Name_App} =  Strip String  ${Store_Name_App}
     IF    '${Store_Name_App}' == '${Store_Name}'
