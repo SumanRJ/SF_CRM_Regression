@@ -27,7 +27,7 @@ ${MY_Project_Store}                 104
 
 Verify Automate Myproject Quote Update and validation
     [Documentation]  Automate Myproject Quote Update and validation
-    [Tags]  Quote_Creation
+    [Tags]  Quote_Creation  Regression_Update
 
     Initialize Test Data    MyProject_Quote_Create_Dict
     Open The MyProject App

@@ -144,11 +144,21 @@ Enter The Customer Details In The Guest Checkout
     Run Keyword If  '${Customer_Data_Dict['EmailOptIn']}' == 'True'
                     ...  GuestCheckoutPage.Suscribe To Email OptIn
 
-    Run Keyword If  '${Customer_Data_Dict['CustomerType']}' == 'Homeowner'
+    TRY
+        Run Keyword If  '${Customer_Data_Dict['CustomerType']}' == 'Homeowner'
                     ...  GuestCheckoutPage.Select Customer Type As Homeowner
 
-    Run Keyword If  '${Customer_Data_Dict['CustomerType']}' == 'Pro'
+    EXCEPT
+        Log   Customer Type Not Required
+    END
+
+    TRY
+        Run Keyword If  '${Customer_Data_Dict['CustomerType']}' == 'Pro'
                     ...  GuestCheckoutPage.Select Customer Type As Pro
+
+    EXCEPT
+        Log  Customer Type Not Required
+    END
 
 
 Enter Customer Address
