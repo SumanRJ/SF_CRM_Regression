@@ -6,6 +6,10 @@ Library    String
 ${addJobName}   //ion-router-link[@class='quote-project-banner__job-name-link md ion-activatable hydrated']
 
 *** Keywords ***
+
+Click On The Quote SKU To Update
+    Click Element    xpath=//ion-col/ion-row/ion-col
+
 Verify Quote Screen
     Wait Until Element Is Visible    //ion-title[contains(text(),'Quote')]
     Log    User has navigated to the Quote Overview screen
@@ -110,6 +114,11 @@ Get The SKU Price On One Each
     ${Each_Price} =  Split String    ${Each_Price}  Each
     ${Each_Price_Value} =  Fetch From Right  ${Each_Price}[0]  $
     RETURN  ${Each_Price_Value}
+
+Get The SKU Qty For The Line Item
+    ${SKU_Qty} =  Get Element Attribute    //*[@id="lineitem-quantity"]  innerHTML
+    ${SKU_Qty} =  Fetch From Left  ${SKU_Qty}  ${SPACE}EA
+    RETURN  ${SKU_Qty}
 
 Get The Second SKU Price On One Each
     ${Each_Price} =  Get Element Attribute    (//*[@id="product-price"])[2]  innerHTML

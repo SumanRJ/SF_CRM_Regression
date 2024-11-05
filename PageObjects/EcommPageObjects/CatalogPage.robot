@@ -3,8 +3,8 @@ Documentation    All Objects Related To The Catalog Page Are Located Here
 Library               SeleniumLibrary
 
 *** Variables ***
-${Catalog_Customer_FirstName_Text}                   id=dwfrm_catalogrequest_firstname
-${Catalog_Customer_LastName_Text}                    id=dwfrm_catalogrequest_lastname
+${Catalog_Customer_FirstName_Text}                   id=dwfrm_catalogrequest_firstName
+${Catalog_Customer_LastName_Text}                    id=dwfrm_catalogrequest_lastName
 ${Catalog_Customer_Address1_Text}                    id=dwfrm_catalogrequest_address1
 ${Catalog_Customer_City_Text}                        id=dwfrm_catalogrequest_city
 ${Catalog_Customer_State_ListValue}                  id=dwfrm_catalogrequest_states_state

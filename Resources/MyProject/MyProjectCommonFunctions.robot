@@ -219,6 +219,24 @@ Create New Quote For The Customer
     CalculateQuantityScreen.Click Add to Quote button
     QuoteScreen.Verify Quote Screen
 
+Create A Remote Buy Quote For The Customer
+    [Arguments]  ${RemoteBuy_Store_Zipcode}    ${RemoteBuy_Store_Num}
+    ProjectDetailsScreen.Click Create New Quote button
+    CreateNewQuoteScreen.Verify Create New Quote screen
+    CreateNewQuoteScreen.Click on the Create Quote button
+    QuoteScreen.Verify Quote Screen
+    QuoteScreen.Click Add Product button
+    BrowseProductsScreen.Verify Browse Products screen
+    BrowseProductsScreen.Search for a product
+    BrowseProductsScreen.Click Search Result
+    CalculateQuantityScreen.Verify Calculate Quantity screen
+    CalculateQuantityScreen.Input eaches
+    CalculateQuantityScreen.Select Fulfillment Type As Remote Buy And Select A Different Store  ${RemoteBuy_Store_Zipcode}  ${RemoteBuy_Store_Num}
+    CalculateQuantityScreen.Click Add to Quote button
+    QuoteScreen.Verify Quote Screen
+    Sleep    5 s
+    QuoteScreen.Click Estimate Total And Taxes
+
 Create A New Quote For The Customer
     [Arguments]  ${Quote_Type}
     ProjectDetailsScreen.Click Create New Quote button
@@ -228,6 +246,45 @@ Create A New Quote For The Customer
     QuoteScreen.Click Add Product button
     BrowseProductsScreen.Verify Browse Products screen
     BrowseProductsScreen.Search for a product
+    BrowseProductsScreen.Click Search Result
+    CalculateQuantityScreen.Verify Calculate Quantity screen
+    CalculateQuantityScreen.Input eaches
+    IF    '${Quote_Type}' == 'Remote Buy'
+        CalculateQuantityScreen.Select Fulfillment Type As Remote Buy And Select A Different Store  30144  106
+    END
+    IF    '${Quote_Type}' == 'Storage Buy'
+        CalculateQuantityScreen.Select Fulfillment Type As Storage Buy
+    END
+    IF    '${Quote_Type}' == 'Take With'
+        CalculateQuantityScreen.Select Fulfillment Type As Take With
+    END
+
+    CalculateQuantityScreen.Click Add to Quote button
+    QuoteScreen.Verify Quote Screen
+    Sleep    5 s
+    QuoteScreen.Click Estimate Total And Taxes
+
+Update The Quote For The Customer
+    [Arguments]  ${Quote_Type}
+    Click On The Quote SKU To Update
+    CalculateQuantityScreen.Input Quantity  15
+    IF    '${Quote_Type}' == 'Remote Buy'
+        CalculateQuantityScreen.Select Fulfillment Type As Remote Buy And Select A Different Store
+    END
+    IF    '${Quote_Type}' == 'Storage Buy'
+        CalculateQuantityScreen.Select Fulfillment Type As Storage Buy
+    END
+    CalculateQuantityScreen.Click Save And Update button
+    QuoteScreen.Verify Quote Screen
+    Sleep    5 s
+    QuoteScreen.Click Estimate Total And Taxes
+
+Add Another Product To The Existing Quote
+    [Arguments]  ${Quote_Type}  ${SKU_Number2}
+    QuoteScreen.Click Add Product button
+    BrowseProductsScreen.Verify Browse Products screen
+    BrowseProductsScreen.Verify Browse Products screen
+    BrowseProductsScreen.Search for a product With SKU  ${SKU_Number2}
     BrowseProductsScreen.Click Search Result
     CalculateQuantityScreen.Verify Calculate Quantity screen
     CalculateQuantityScreen.Input eaches
@@ -255,7 +312,7 @@ Create A New Quote With A SKU And Fullfillment Type For The Customer
     CalculateQuantityScreen.Verify Calculate Quantity screen
     CalculateQuantityScreen.Input eaches
     IF    '${Quote_Type}' == 'Remote Buy'
-        CalculateQuantityScreen.Select Fulfillment Type As Remote Buy And Select A Different Store
+        CalculateQuantityScreen.Select Fulfillment Type As Remote Buy And Select A Different Store  30144  106
     END
     IF    '${Quote_Type}' == 'Storage Buy'
         CalculateQuantityScreen.Select Fulfillment Type As Storage Buy
@@ -281,7 +338,7 @@ Create A New Quote With Multi SKU For The Customer
     CalculateQuantityScreen.Verify Calculate Quantity screen
     CalculateQuantityScreen.Input eaches
     IF    '${Quote_Type}' == 'Remote Buy'
-        CalculateQuantityScreen.Select Fulfillment Type As Remote Buy And Select A Different Store
+        CalculateQuantityScreen.Select Fulfillment Type As Remote Buy And Select A Different Store  30144  106
     END
     IF    '${Quote_Type}' == 'Storage Buy'
         CalculateQuantityScreen.Select Fulfillment Type As Storage Buy
@@ -296,10 +353,10 @@ Create A New Quote With Multi SKU For The Customer
     CalculateQuantityScreen.Verify Calculate Quantity screen
     CalculateQuantityScreen.Input eaches
     IF    '${Quote_Type}' == 'Remote Buy'
-        CalculateQuantityScreen.Select Fulfillment Type As Remote Buy And Select A Different Store
+        CalculateQuantityScreen.Select Fulfillment Type As Remote Buy And Select A Different Store  30144  106
     END
     IF    '${Quote_Type}' == 'Storage Buy'
-        CalculateQuantityScreen.Select Fulfillment Type As Storage Buy For The Second SKU
+        CalculateQuantityScreen.Select Fulfillment Type As Storage Buy
     END
     CalculateQuantityScreen.Click Add to Quote button
     QuoteScreen.Verify Quote Screen
@@ -356,7 +413,7 @@ Get The Quote Details From MyProject APP
     ${SKU_Description} =  Get The SKU Desc From The Quote Screen
     ${SKU_Total_Price} =  Get The Total Price For The SKU On The Quote
     ${SKU_Each_Price} =  Get The SKU Price On One Each
-
+    ${SKU_Qty} =  Get The SKU Qty For The Line Item
     ${Quote_SubTotal} =  Get The SubTotal On The Order For the Quote
     ${Quote_Tax} =  Get The Tax On The Order For the Quote
     ${Quote_Total_With_Tax} =  Get The Total Price With Tax For The Quote
@@ -376,7 +433,7 @@ Get The Quote Details From MyProject APP
                                  ...    QuoteFullfillmentStore  ${Quote_Fullfillment_Store_Num}
                                  ...    SKUNumber               ${SKU_Number}
                                  ...    SKUDescription          ${SKU_Description}
-                                 ...    SKUQuantity             10
+                                 ...    SKUQuantity             ${SKU_Qty}
                                  ...    SKUTotalPrice           ${SKU_Total_Price}
                                  ...    SKUEachPrice            ${SKU_Each_Price}
 
@@ -390,6 +447,7 @@ Get The Multi SKU Quote Details From MyProject APP
     ${SKU_Description} =  Get The SKU Desc From The Quote Screen
     ${SKU_Total_Price} =  Get The Total Price For The SKU On The Quote
     ${SKU_Each_Price} =  Get The SKU Price On One Each
+    ${SKU_Qty} =  Get The SKU Qty For The Line Item
 
     ${SKU_Number2} =  Get The Second SKU Number From The Quote Screen
     ${SKU_Description2} =  Get The Second SKU Desc From The Quote Screen
@@ -415,7 +473,7 @@ Get The Multi SKU Quote Details From MyProject APP
                                  ...    QuoteFullfillmentStore  ${Quote_Fullfillment_Store_Num}
                                  ...    SKUNumber               ${SKU_Number}
                                  ...    SKUDescription          ${SKU_Description}
-                                 ...    SKUQuantity             10
+                                 ...    SKUQuantity             ${SKU_Qty}
                                  ...    SKUTotalPrice           ${SKU_Total_Price}
                                  ...    SKUEachPrice            ${SKU_Each_Price}
                                  ...    SKUNumber2              ${SKU_Number2}

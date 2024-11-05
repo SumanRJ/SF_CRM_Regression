@@ -1,0 +1,105 @@
+*** Settings ***
+Documentation  ALl The Tests Related To The Myproject Quote Creation And Updated Are Located Here
+
+Library     SeleniumLibrary
+Library     Collections
+Resource    ../../Resources/MyProject/MyProjectCommonFunctions.robot
+Resource    ../../Resources/Salesforce/SalesforceOpportunityAPI.robot
+Resource    ../../Resources/Salesforce/SalesforceQuoteAPI.robot
+Resource    ../../Resources/Ecomm/EcommLibrary.robot
+Resource    ../../Resources/Ecomm/GuestCheckoutLibrary.robot
+Resource    ../../Resources/IME/IMEAPI_Customer_Creation.robot
+Resource    ../../Resources/IME/IMEAPI_Quote_Creation.robot
+
+
+Suite Setup     Intialize Setup
+#Suite Teardown  Close All Browsers
+
+*** Variables ***
+
+
+${MY_Project_Username}              102
+${MY_Project_Password}              102
+${MY_Project_Store}                 104
+
+
+*** Test Cases ***
+
+Verify Automate Myproject Quote Update and validation
+    [Documentation]  Automate Myproject Quote Update and validation
+    [Tags]  Quote_Creation
+
+    Initialize Test Data    MyProject_Quote_Create_Dict
+    Open The MyProject App
+    Login Into MyProject    ${MY_Project_Username}    ${MY_Project_Password}    ${MY_Project_Store}
+    Register A New Customer Through My Project  ${Cust_Data_Create_Dict}
+    ${Customer_Number_MyProject} =  Get The Customer Number From MyProject
+    Create New Project For The Customer
+    Create A New Quote For The Customer  Storage Buy
+    Sleep    30 s
+    ${Quote_Details_Dict} =  Get The Quote Details From MyProject APP
+    Set To Dictionary  ${Quote_Details_Dict}   FulfillmentName=Pickup at: 104 Dallas  FulfillmentDeliveryType=PICKUP_LATER
+    Validate The Quote Details In SF  ${Quote_Details_Dict}
+    Validate The Quote Line Item Details In SF  ${Quote_Details_Dict}
+    Update The Quote For The Customer  Storage Buy
+    Sleep    18 s
+    Add Another Product To The Existing Quote  Storage Buy  100268952
+    Sleep    30 s
+    ${Quote_Details_Dict} =  Get The Multi SKU Quote Details From MyProject APP
+    Set To Dictionary  ${Quote_Details_Dict}   FulfillmentName=Pickup at: 104 Dallas  FulfillmentDeliveryType=PICKUP_LATER
+    Validate The Quote Details In SF  ${Quote_Details_Dict}
+    Validate The First Quote Line Item Details In SF  ${Quote_Details_Dict}
+    Validate The Second Quote Line Item Details In SF  ${Quote_Details_Dict}
+
+
+    #Validate The Quote Fulfillment Details In SF  ${Quote_Details_Dict}
+
+*** Keywords ***
+
+Intialize Setup
+    ${Implicit_Wait_Time} =  Set Selenium Implicit Wait  15 seconds
+    set suite variable  ${Implicit_Wait_Time}
+
+Initialize Test Data
+    [Arguments]  ${Scenario}
+
+    IF    '${Scenario}' == 'MyProject_Quote_Create_Dict'
+            ${Authorization_Header_MyProject}=  Create Dictionary  Ocp-Apim-Subscription-Key  ***REMOVED_SUBSCRIPTION_KEY***
+            Set Test Variable    ${Authorization_Header_MyProject}
+
+            ${CreatedBy_User}=       Create Dictionary
+                                 ...   name        System Administrator
+                                 ...   id          102
+                                 ...   type        ASSOCIATE
+                                 ...   system      MY_PROJECT
+
+            Set Test Variable    ${CreatedBy_User}
+
+            ${Timestamp} =  Evaluate    '{dt.month}{dt.day}{dt.year}{dt.hour}{dt.minute}{dt.second}'.format(dt=datetime.datetime.now())    modules=datetime
+            log  ${Timestamp}
+
+            ${Cust_First_Name} =  Catenate	SEPARATOR=	testFN
+            ${Cust_Last_Name} =  Catenate	SEPARATOR=  testLN
+            ${Cust_Email_Id} =  Catenate	    SEPARATOR=@  testfnts${Timestamp}  test.com
+            ${Cust_Password} =  Catenate	    SEPARATOR=  TestAutomation123!
+            ${Cust_CustType} =  Catenate	    SEPARATOR=  Homeowner
+            ${Cust_Marketing_Opt_In} =  convert to boolean  True
+            ${Cust_PhoneNumber} =  Generate Random String    length=7  chars=[NUMBERS]
+
+
+            &{Cust_Data_Create_Dict} =  Create Dictionary
+                                 ...    FirstName       ${Cust_First_Name}
+                                 ...    LastName        ${Cust_Last_Name}
+                                 ...    Email           ${Cust_Email_Id}
+                                 ...    Password        ${Cust_Password}
+                                 ...    CustomerType    ${Cust_CustType}
+                                 ...    EmailOptIn      ${Cust_Marketing_Opt_In}
+                                 ...    PhoneNumber     214${Cust_PhoneNumber}
+                                 ...    CompanyName     Flooring
+                                 ...    Address1        11700 Luna Road
+                                 ...    City            Dallas
+                                 ...    State           TX
+                                 ...    Zipcode         75234
+
+            Set Test Variable    ${Cust_Data_Create_Dict}
+    END
