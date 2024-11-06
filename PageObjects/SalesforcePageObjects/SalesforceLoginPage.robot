@@ -16,7 +16,12 @@ ${BROWSER}                              Chrome
 
 *** Keywords ***
 Open Chrome And Navigate To The Salesforce Dev Site
-    OPEN BROWSER  ${Dev_Salesforce_URL}  ${BROWSER}  alias=MY_CHROME  	options=add_argument("--no-sandbox"); add_argument('--disable-dev-shm-usage'); add_argument("--disable-popup-blocking"); add_argument("--disable-notifications"); add_argument("--disable-infobars"); add_argument("--disable-geolocation")
+
+    IF    '${ROBOT_CI}' == 'True'
+        OPEN BROWSER  ${Dev_Salesforce_URL}  ${BROWSER}    options=add_argument("--headless"); add_argument("--disable-gpu"); add_argument("window-size=1920,1080"); add_argument("--no-sandbox"); add_argument('--disable-dev-shm-usage'); add_argument("--disable-popup-blocking"); add_argument("--disable-notifications"); add_argument("--disable-infobars"); add_argument("--disable-geolocation"); add_argument("--ignore-certificate-errors"); add_argument("--allow-running-insecure-content"); add_argument("--disable-features=InsecureDownloadWarnings"); add_argument("--disable-web-security"); add_argument("--ignore-ssl-errors=yes"); add_argument("--allow-insecure-localhost"); add_experimental_option('excludeSwitches', ['enable-logging'])
+    ELSE
+        OPEN BROWSER  ${Dev_Salesforce_URL}  ${BROWSER}    options=add_argument("--no-sandbox"); add_argument('--disable-dev-shm-usage'); add_argument("--disable-popup-blocking"); add_argument("--disable-notifications"); add_argument("--disable-infobars"); add_argument("--disable-geolocation"); add_argument("--ignore-certificate-errors"); add_argument("--allow-running-insecure-content"); add_argument("--disable-features=InsecureDownloadWarnings"); add_argument("--disable-web-security"); add_experimental_option('excludeSwitches', ['enable-logging'])
+    END
     MAXIMIZE BROWSER WINDOW
     page should contain  Username
 
