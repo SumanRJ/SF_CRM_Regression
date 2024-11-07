@@ -16,7 +16,8 @@ Suite Teardown        Close All Browsers
 ${TPP_URL}                                    https://flooranddecor--devint.sandbox.my.salesforce.com/services/apexrest/v1/thirdPartyPickup
 #${BROWSER}                                    Chrome
 #${ECOMM_URL}                                  https://storefront:***REMOVED_ECOMM_PASSWORD***@staging-web-flooranddecor.demandware.net/s/floor-decor/account
-
+${SF_Username}                                qaautomation@flooranddecor.com.devint
+${SF_Password}                                y<L-m5[\\08]:123123
 *** Test Cases ***
 
 Verify Customer Creation Through Third Party PickUp
@@ -100,7 +101,7 @@ Validate Automate C2P Enrollment In SF When Fraud Flag Is True
     Validate The Customer Creation Data In ES CRM  ${Cust_CRM_Expected_Dict}
     Validate The Invite To Pay Flag In CRM Matches With The Value  False
 
-    Login TO Salesforce  qaautomation@flooranddecor.com.devint   y<L-m5[\\08]:123123
+    Login TO Salesforce  ${SF_Username}   ${SF_Password}
     Search For The Contact In Salesforce   ${Cust_SF_Dict}
     Validate Error Message For C2P Enrollemnt In SF For The Contact With Fraud Flag Set To True
 
