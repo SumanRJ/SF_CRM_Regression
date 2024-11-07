@@ -27,7 +27,7 @@ Test Teardown        Close All Browsers
 *** Test Cases ***
 Verify Customer Registration As Homeowner In Marketing Model
     [Documentation]  Register a new customer as homeowner and verify the details in CRM and Salesforce Through API's
-    [Tags]    test_homeowner  C_To_Connect  Smoke_Suite  Regression_Update1
+    [Tags]    test_homeowner  C_To_Connect  Smoke_Suite  CRM_Regression
 
     Initialize Test Data Homeowner
     Register Or Update A Customer On New Marketing Model    ${Cust_Data_Create_Dict}
@@ -42,7 +42,7 @@ Verify Customer Registration As Homeowner In Marketing Model
 
 Verify Customer Registration As Pro In Marketing Model
     [Documentation]  Register a new customer as Pro and verify the details in CRM and Salesforce Through API's
-    [Tags]    test_pro  C_To_Connect  Smoke_Suite  Regression_Update1
+    [Tags]    test_pro  C_To_Connect  Smoke_Suite  CRM_Regression
 
     Initialize Test Data Pro
     Register Or Update A Customer On New Marketing Model    ${Cust_Data_Create_Dict}

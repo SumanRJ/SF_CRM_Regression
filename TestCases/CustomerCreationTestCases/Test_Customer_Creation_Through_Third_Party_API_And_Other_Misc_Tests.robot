@@ -48,7 +48,7 @@ Verify Customer Registration From Contact Us Form In Ecomm
 Verify Automate Invite to pay flag in SF
     [Documentation]  Create a contact in Salesforce and validate contact exists in CRM. Validate eligibletopay flag is false in CRM.
     ...  Now Update Invite2Pay Eligible to true in SF then validate the flag is set as True in SF
-    [Tags]  Invite_Pay  Regression_Update  CRM_Regression
+    [Tags]  Invite_Pay
     Initialize Test Data  Salesforce_Contact_Creation
     Create A Contact In Salesforce  ${Cust_Create_Salesforce_Dict}
     Sleep    15 s

@@ -6,7 +6,7 @@ Library    String
 *** Variables ***
 ${AddTo_Cart_Button}                xpath=//button[@name='dwfrm_addToCart_add']
 ${View_Cart_Link}                   css=.b-pdp_added-btns_view
-${Checkout_Link}                    xpath=(//a[contains(text(),'Checkout')])[2]
+${Checkout_Link}                    xpath=(//div[contains(text(),'Checkout')])[2]
 ${Continue_As_Guest_Button}         xpath=//*[@id="dwfrm_loginGuest_guest"]
 ${Billing_Details_Button}           xpath=(//button[contains(text(),'next: billing')])[1]
 ${FirstName_Text}                   id=dwfrm_billingAddressForm_firstName

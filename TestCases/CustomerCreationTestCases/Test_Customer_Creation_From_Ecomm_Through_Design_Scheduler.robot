@@ -30,7 +30,7 @@ ${MY_Project_Store}                            104 Dallas
 *** Test Cases ***
 Verify Customer Registration As Homeowner In Ecomm Through Design Scheduler
     [Documentation]  Register a new customer as homeowner In Ecomm Through Design Scheduler and verify the details in CRM and Salesforce Through API's
-    [Tags]    test_homeowner  Regression_Customer_Creation  Smoke_Suite   CRM_Regression
+    [Tags]    test_homeowner  Regression_Customer_Creation  #Smoke_Suite   CRM_Regression
 
     Initialize Test Data Homeowner
     Open The Staging Ecomm
@@ -43,7 +43,7 @@ Verify Customer Registration As Homeowner In Ecomm Through Design Scheduler
 
 Verify Customer Registration As Pro In Ecomm Through Design Scheduler
     [Documentation]  Register a new customer as Pro In Ecomm Through Design Scheduler and verify the details in CRM and Salesforce Through API's
-    [Tags]    test_pro  Regression_Customer_Creation  Smoke_Suite   CRM_Regression
+    [Tags]    test_pro  Regression_Customer_Creation  #Smoke_Suite   CRM_Regression
 
     Initialize Test Data Pro
     Open The Staging Ecomm
@@ -57,7 +57,7 @@ Verify Customer Registration As Pro In Ecomm Through Design Scheduler
 
 TC3: Verify Customer Contact Creation Through Contractor Section From Design Appointment
     [Documentation]  Automate Contact creation through contractor section from design appointment.
-    [Tags]  TC3  Regression_Customer_Creation  Smoke_Suite   CRM_Regression
+    [Tags]  TC3  Regression_Customer_Creation  #Smoke_Suite   CRM_Regression
 
     Initialize Test Data  Contractor_Scenario
     ${Customer_Number_HO} =    Create A New Customer On MyProject   ${Cust_Data_Create_Dict}
