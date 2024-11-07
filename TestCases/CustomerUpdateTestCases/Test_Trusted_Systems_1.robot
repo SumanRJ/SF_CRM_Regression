@@ -114,7 +114,7 @@ TC5: Verify Trusted System For Website Design Scheduler
     [Documentation]  Existing customer is available in CRM/SF with customer type as pro and email is blank and a phone number.
     ...   create a design appointment with  email id  and same phone number from SF. Update Pro subtype and company name  to different values from values on contact.
     ...  Validate in CRM/SF email, pro subtype and company should be updated.
-    [Tags]  test_trustedsystem_design  CRM_Regression
+    [Tags]  test_trustedsystem_design
     Initialize Test Data  Test_Web_Design_Scheduler_Pro
     ${Customer_Number_Pro} =    Create A New Customer On MyProject   ${Cust_Data_Create_Dict}
     Open The Staging Ecomm
