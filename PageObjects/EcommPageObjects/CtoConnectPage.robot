@@ -85,7 +85,7 @@ Enter Confirm Password
     
 Click Signup Button On Marketing Model
 
-        ${Signup_Button}    Get WebElement    xpath:/html/body/div[6]/div/div/div/div[1]/form/button
+        ${Signup_Button}    Get WebElement    xpath=(//button[contains(text(),'SIGN UP')])[2]
         Execute Javascript    arguments[0].click();     ARGUMENTS    ${Signup_Button}
 
 Enter FirstName In CtoConnect
@@ -117,6 +117,5 @@ Enter Confirm Password In CtoConnect
     Input Password    ${CTO_Password_ConfirmText}    ${Cust_Password}
 
 Click Close Button On Marketing Model
-
-    ${Close_Button}    Get WebElement    xpath:/html/body/div[6]/div/button
-    Execute Javascript    arguments[0].click();     ARGUMENTS    ${Close_Button}
+    Sleep    3 s
+    Press Keys  NONE   ESC

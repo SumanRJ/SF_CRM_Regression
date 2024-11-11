@@ -71,8 +71,14 @@ Checkout The Item And Continue As Guest
 
 Checkout The Item
     #Click Link    ${Checkout_Link}
-    ${Checkout_Click}    Get WebElement         ${Checkout_Link}
-    Execute Javascript    arguments[0].click();     ARGUMENTS    ${Checkout_Click}
+    TRY
+        ${Checkout_Click}    Get WebElement         ${Checkout_Link}
+        Execute Javascript    arguments[0].click();     ARGUMENTS    ${Checkout_Click}
+    EXCEPT
+        ${Checkout_Click}    Get WebElement         xpath=//div[3]/div/div/div[3]/a
+        Execute Javascript    arguments[0].click();     ARGUMENTS    ${Checkout_Click}
+        #Click Link    link:Checkout
+    END
 
 Click Next To Enter Customer Billing Details
     #Click Button    ${Billing_Details_Button}
