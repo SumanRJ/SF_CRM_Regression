@@ -227,7 +227,7 @@ Create A Remote Buy Quote For The Customer
     QuoteScreen.Verify Quote Screen
     QuoteScreen.Click Add Product button
     BrowseProductsScreen.Verify Browse Products screen
-    BrowseProductsScreen.Search for a product
+    BrowseProductsScreen.Search for a product With SKU  100655299
     BrowseProductsScreen.Click Search Result
     CalculateQuantityScreen.Verify Calculate Quantity screen
     CalculateQuantityScreen.Input eaches
@@ -245,7 +245,7 @@ Create A New Quote For The Customer
     QuoteScreen.Verify Quote Screen
     QuoteScreen.Click Add Product button
     BrowseProductsScreen.Verify Browse Products screen
-    BrowseProductsScreen.Search for a product
+    BrowseProductsScreen.Search for a product With SKU  100655299
     BrowseProductsScreen.Click Search Result
     CalculateQuantityScreen.Verify Calculate Quantity screen
     CalculateQuantityScreen.Input eaches
@@ -269,7 +269,7 @@ Update The Quote For The Customer
     Click On The Quote SKU To Update
     CalculateQuantityScreen.Input Quantity  15
     IF    '${Quote_Type}' == 'Remote Buy'
-        CalculateQuantityScreen.Select Fulfillment Type As Remote Buy And Select A Different Store
+        CalculateQuantityScreen.Select Fulfillment Type As Remote Buy And Select A Different Store    $Zipcode    $Store_Number
     END
     IF    '${Quote_Type}' == 'Storage Buy'
         CalculateQuantityScreen.Select Fulfillment Type As Storage Buy

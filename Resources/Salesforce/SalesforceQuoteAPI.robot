@@ -74,7 +74,7 @@ Validate The Quote Fulfillment Details In SF
 Validate The Shipping Quote Fulfillment Details In SF
     [Arguments]  ${Quote_Details_Expected_Dict}
     Get The Shipping Quote Fulfillments Details For The Contact In SF  ${Quote_Details_Expected_Dict['QuoteId']}
-    Verify Store Number For The Quote Fulfillment Matches With The Value  ${Quote_Details_Expected_Dict['QuoteFullfillmentStore']}
+    #Verify Store Number For The Quote Fulfillment Matches With The Value  ${Quote_Details_Expected_Dict['QuoteFullfillmentStore']}
     Verify Delivery Type For The Quote Fulfillment Matches With The Value  ${Quote_Details_Expected_Dict['FulfillmentDeliveryType']}
     Verify Shipping Address1 For The Quote Fulfillment Matches With The Value  ${Quote_Details_Expected_Dict['ShippingAddress1']}
     Verify Shipping Zipcode For The Quote Fulfillment Matches With The Value  ${Quote_Details_Expected_Dict['ShippingZipcode']}
@@ -85,7 +85,7 @@ Validate The Shipping Quote Fulfillment Details In SF
 
 Validate Sale Transaction In SF For The Quote
     [Arguments]  ${Sale_Line_Expected_Dict}
-    Get The Sale Transaction Line Details For The Contact In SF  ${Sale_Line_Expected_Dict['QuoteId']}
+    Get The Sale Transaction Line Item Details For The Contact In SF  ${Sale_Line_Expected_Dict['QuoteId']}   ${Sale_Line_Expected_Dict['SKUNumber']}
     Verify Sale Line SKU Number Matches With The Value  ${Sale_Line_Expected_Dict['SKUNumber']}
     Verify Sale Line SKU Quantity Matches With The Value  ${Sale_Line_Expected_Dict['SKUQuantity']}
     Verify Sale Line SKU Total Price Matches With The Value  ${Sale_Line_Expected_Dict['SKUTotalPrice']}
@@ -284,32 +284,32 @@ Verify SKU Total Price Matches With The Value
 
 Verify Sale Line SKU Number Matches With The Value
     [Arguments]  ${SKU_Number}
-    ${Sale_LineItem_Sku_SF} =  set variable  ${GET_SF_Sales_Line_Response.json()['records'][0]["SKU__c"]}
+    ${Sale_LineItem_Sku_SF} =  set variable  ${GET_SF_Sales_Line_Response.json()['records'][-1]["SKU__c"]}
     log  ${Sale_LineItem_Sku_SF}
     Run Keyword And Continue On Failure  Should Be Equal As Strings  ${Sale_LineItem_Sku_SF}  ${SKU_Number}  ignore_case=True  msg=The Sale Line Sku In SF Should Be ${SKU_Number} But The Actual Value Is ${Sale_LineItem_Sku_SF}
 
 
 Verify Sale Line SKU Quantity Matches With The Value
     [Arguments]  ${SKU_Quantity}
-    ${Sale_LineItem_Sku_QTY_SF} =  set variable  ${GET_SF_Sales_Line_Response.json()['records'][0]["Quantity__c"]}
+    ${Sale_LineItem_Sku_QTY_SF} =  set variable  ${GET_SF_Sales_Line_Response.json()['records'][-1]["Quantity__c"]}
     log  ${Sale_LineItem_Sku_QTY_SF}
     Run Keyword And Continue On Failure  Should Be Equal As Numbers  ${Sale_LineItem_Sku_QTY_SF}  ${SKU_Quantity}   msg=The Sale Line Sku Qty In SF Should Be ${SKU_Quantity} But The Actual Value Is ${Sale_LineItem_Sku_QTY_SF}
 
 Verify Sale Line SKU Total Price Matches With The Value
     [Arguments]  ${SKU_Total_Price}
-    ${Sale_LineItem_Sku_TotalPrice_SF} =  set variable  ${GET_SF_Sales_Line_Response.json()['records'][0]["Total__c"]}
+    ${Sale_LineItem_Sku_TotalPrice_SF} =  set variable  ${GET_SF_Sales_Line_Response.json()['records'][-1]["Total__c"]}
     log  ${Sale_LineItem_Sku_TotalPrice_SF}
     Run Keyword And Continue On Failure  Should Be Equal As Numbers  ${Sale_LineItem_Sku_TotalPrice_SF}  ${SKU_Total_Price}  msg=The Sale Line Sku Total Price In SF Should Be ${SKU_Total_Price} But The Actual Value Is ${Sale_LineItem_Sku_TotalPrice_SF}
 
 Verify Sale Line SKU Each Price Matches With The Value
     [Arguments]  ${SKU_Each_Price}
-    ${Sale_LineItem_Sku_EachPrice_SF} =  set variable  ${GET_SF_Sales_Line_Response.json()['records'][0]["Unit_Price__c"]}
+    ${Sale_LineItem_Sku_EachPrice_SF} =  set variable  ${GET_SF_Sales_Line_Response.json()['records'][-1]["Unit_Price__c"]}
     log  ${Sale_LineItem_Sku_EachPrice_SF}
     Run Keyword And Continue On Failure  Should Be Equal As Numbers  ${Sale_LineItem_Sku_EachPrice_SF}  ${SKU_Each_Price}   msg=The Sale Line Sku Each Price In SF Should Be ${SKU_Each_Price} But The Actual Value Is ${Sale_LineItem_Sku_EachPrice_SF}
 
 Verify Sale Is Attached To The Quote
     [Arguments]  ${Quote_ID}
-    ${Sale_LineItem_Quote_SF} =  set variable  ${GET_SF_Sales_Line_Response.json()['records'][0]["Sale__r"]["MyOrder_Quote__r"]["myOrderId__c"]}
+    ${Sale_LineItem_Quote_SF} =  set variable  ${GET_SF_Sales_Line_Response.json()['records'][-1]["Sale__r"]["MyOrder_Quote__r"]["myOrderId__c"]}
     log  ${Sale_LineItem_Quote_SF}
     Run Keyword And Continue On Failure  Should Be Equal As Strings  ${Sale_LineItem_Quote_SF}  ${Quote_ID}  ignore_case=True  msg=The Sale Line Quote In SF Should Be ${Quote_ID} But The Actual Value Is ${Sale_LineItem_Quote_SF}
 

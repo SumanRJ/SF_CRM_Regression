@@ -20,7 +20,7 @@ Suite Setup     Intialize Setup
 #${BROWSER}                          Chrome
 ${MY_Project_Username}              102
 ${MY_Project_Password}              102
-${MY_Project_Store}                 104
+${MY_Project_Store}                 106
 #${ECOMM_URL}                        https://storefront:***REMOVED_ECOMM_PASSWORD***@staging-web-flooranddecor.demandware.net/s/floor-decor/account
 
 
@@ -41,13 +41,13 @@ Verify MOPO Myproject SB quote Checkout flow
     #Create SB Fulfillment Type For The Quote
     Sleep    30 s
     ${Quote_Details_Dict} =  Get The Quote Details From MyProject APP
-    Set To Dictionary  ${Quote_Details_Dict}   FulfillmentName=Pickup at: 104 Dallas  FulfillmentDeliveryType=PICKUP_LATER
+    Set To Dictionary  ${Quote_Details_Dict}   FulfillmentName=Pickup at: 106 Kennesaw  FulfillmentDeliveryType=PICKUP_LATER
     Validate The Quote Details In SF  ${Quote_Details_Dict}
     Validate The Quote Line Item Details In SF  ${Quote_Details_Dict}
     Validate The Quote Fulfillment Details In SF  ${Quote_Details_Dict}
     Validate The Checkout Page In Ecomm  ${Website_Cart_URL}  ${Quote_Details_Dict}
     Place The Order From The Checkout Page  ${Cust_Data_Create_Dict}
-    Sleep    90 s
+    Sleep    320 s
     Validate Sale Transaction In SF For The Quote  ${Quote_Details_Dict}
     #Validate Opportunity For The Customer With Quote Created From MyProject App  ${Customer_Number_MyProject}
 
@@ -70,7 +70,7 @@ Verify MOPO Myproject TakeWith quote Checkout flow
     Validate The Quote Line Item Details In SF  ${Quote_Details_Dict}
     Validate The Checkout Page In Ecomm  ${Website_Cart_URL}  ${Quote_Details_Dict}
     Place The Order From The Checkout Page  ${Cust_Data_Create_Dict}
-    Sleep    60 s
+    Sleep    360 s
     Validate Sale Transaction In SF For The Quote  ${Quote_Details_Dict}
     #Validate Opportunity For The Customer With Quote Created From MyProject App  ${Customer_Number_MyProject}
 
@@ -84,16 +84,16 @@ Verify MOPO Myproject Remote Buy quote Checkout flow
     Register A New Customer Through My Project  ${Cust_Data_Create_Dict}
     ${Customer_Number_MyProject} =  Get The Customer Number From MyProject
     Create New Project For The Customer
-    Create A Remote Buy Quote For The Customer  30144  106
+    Create A Remote Buy Quote For The Customer  75234  104
     Sleep    36 s
     ${Quote_Details_Dict} =  Get The Quote Details From MyProject APP
-    Set To Dictionary  ${Quote_Details_Dict}   FulfillmentName=Pickup at: 106 Kennesaw   FulfillmentDeliveryType=PICKUP_LATER
+    Set To Dictionary  ${Quote_Details_Dict}   FulfillmentName=Pickup at: 104 Dallas   FulfillmentDeliveryType=PICKUP_LATER
     Validate The Quote Details In SF  ${Quote_Details_Dict}
     Validate The Quote Line Item Details In SF  ${Quote_Details_Dict}
     Validate The Quote Fulfillment Details In SF  ${Quote_Details_Dict}
     Validate The Checkout Page In Ecomm  ${Website_Cart_URL}  ${Quote_Details_Dict}
     Place The Order From The Checkout Page  ${Cust_Data_Create_Dict}
-    Sleep    90 s
+    Sleep    400 s
     Validate Sale Transaction In SF For The Quote  ${Quote_Details_Dict}
 
 
@@ -108,17 +108,17 @@ Verify MOPO Myproject SB Multi SKU Quote Checkout flow
     ${Customer_Number_MyProject} =  Get The Customer Number From MyProject
     Create New Project For The Customer
     #Create A New Quote For The Customer  Storage Buy
-    Create A New Quote With Multi SKU For The Customer  Storage Buy  100512250  100268952
+    Create A New Quote With Multi SKU For The Customer  Storage Buy  100655299  100268952
     Sleep    36 s
     ${Quote_Details_Dict} =  Get The Multi SKU Quote Details From MyProject APP
-    Set To Dictionary  ${Quote_Details_Dict}   FulfillmentName=Pickup at: 104 Dallas  FulfillmentDeliveryType=PICKUP_LATER
+    Set To Dictionary  ${Quote_Details_Dict}   FulfillmentName=Pickup at: 106 Kennesaw  FulfillmentDeliveryType=PICKUP_LATER
     Validate The Quote Details In SF  ${Quote_Details_Dict}
     Validate The First Quote Line Item Details In SF  ${Quote_Details_Dict}
     Validate The Second Quote Line Item Details In SF  ${Quote_Details_Dict}
     Validate The Quote Fulfillment Details In SF  ${Quote_Details_Dict}
     Validate The Multi Sku Checkout Page In Ecomm  ${Website_Cart_URL}  ${Quote_Details_Dict}
     Place The Order From The Checkout Page  ${Cust_Data_Create_Dict}
-    Sleep    90 s
+    Sleep    720 s
     Validate Sale Transaction In SF For The Quote  ${Quote_Details_Dict}
     Validate The Second Sale Line Item Transaction In SF For The Quote  ${Quote_Details_Dict}
 
@@ -136,14 +136,13 @@ Verify MOPO Myproject Shipping Quote Checkout flow
     Create A New Quote With A SKU And Fullfillment Type For The Customer  Shipping  100268952  ${Cust_Data_Create_Dict}
     Sleep    36 s
     ${Quote_Details_Dict} =  Get The Shipping Quote Details From MyProject APP
-    Set To Dictionary  ${Quote_Details_Dict}   FulfillmentName=Shipping: 104 Dallas
+    Set To Dictionary  ${Quote_Details_Dict}   FulfillmentName=Shipping: 106 Kennesaw
     Validate The Shipping Quote Details In SF  ${Quote_Details_Dict}
     Validate The Quote Line Item Details In SF  ${Quote_Details_Dict}
     Validate The Shipping Quote Fulfillment Details In SF  ${Quote_Details_Dict}
     Validate The Shipping Quote Checkout Page In Ecomm  ${Website_Cart_URL}  ${Quote_Details_Dict}
-    Set To Dictionary  ${Cust_Data_Create_Dict}   State=Texas
     Place The Shipping Order From The Checkout Page  ${Cust_Data_Create_Dict}
-    Sleep    300 s
+    Sleep    420 s
     Validate Sale Transaction In SF For The Quote  ${Quote_Details_Dict}
 
 Verify MOPO IME Quote Checkout flow
@@ -199,10 +198,10 @@ Initialize Test Data
                                  ...    EmailOptIn      ${Cust_Marketing_Opt_In}
                                  ...    PhoneNumber     214${Cust_PhoneNumber}
                                  ...    CompanyName     Flooring
-                                 ...    Address1        11700 Luna Road
-                                 ...    City            Dallas
-                                 ...    State           TX
-                                 ...    Zipcode         75234
+                                 ...    Address1        590 Cobb Ave NW
+                                 ...    City            Kennesaw
+                                 ...    State           GA
+                                 ...    Zipcode         30144
 
             Set Test Variable    ${Cust_Data_Create_Dict}
     END

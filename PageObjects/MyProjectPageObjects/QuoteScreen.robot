@@ -72,13 +72,20 @@ Click Estimate Total And Taxes
     #Click Link    partial link:Estimate
     #Click Element    //*[@id="main"]/div/ion-content/ion-grid/ion-row[8]/ion-col/a
     Sleep    4 s
-    ${Estimate_Taxes}    Get WebElement    //*[@id="main"]/div/ion-content/ion-grid/ion-row[8]/ion-col/a
-    Execute Javascript    arguments[0].click();     ARGUMENTS    ${Estimate_Taxes}
-
+    TRY
+       ${Estimate_Taxes}    Get WebElement    //*[@id="main"]/div/ion-content/ion-grid/ion-row[8]/ion-col/a
+       Execute Javascript    arguments[0].click();     ARGUMENTS    ${Estimate_Taxes}
+    EXCEPT
+       ${Estimate_Taxes}    Get WebElement    //*[@id='main']/div/ion-content/ion-grid/ion-row[9]/ion-col/a
+       Execute Javascript    arguments[0].click();     ARGUMENTS    ${Estimate_Taxes}
+    END
+    Sleep    7 s
+    
 Click Estimate Shipping And Taxes
     Sleep    4 s
     ${Estimate_Shipping_Taxes}    Get WebElement    //*[@id="main"]/div/ion-content/ion-grid/ion-row[8]/ion-col/a
     Execute Javascript    arguments[0].click();     ARGUMENTS    ${Estimate_Shipping_Taxes}
+    Sleep    7 s
 
 Get The OrderId From The Quote Screen
     ${Quote_OrderID} =  Get Element Attribute    //*[@id="quote-reference-id"]  innerHTML

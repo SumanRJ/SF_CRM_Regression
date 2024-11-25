@@ -3,10 +3,14 @@ Documentation   POC To Validate POS Sale Transactions In SF
 
 Resource    ../../Resources/ATC/ATC_Common_Library.robot
 Resource    ../../Resources/Salesforce/SalesforceContactAPI.robot
+Library    OperatingSystem
+Library    Process
 
 *** Variables ***
 ${POS_CSV_Dir}           ./TestCases/UserATCTests
-
+${POS_COMPUTER_NAME}    FD-DSPOS-106
+${POS_USERNAME}         FLOORDECOR\\posadmin
+${POS_PASSWORD}         eO87Q2K9F6@TI:GNc_E?E2Qt
 
 *** Test Cases ***
 
@@ -25,3 +29,14 @@ Validate POS Sale Tranactions From Ranorex Execution Output CSV File
         Log  ${POS_Sale_Row['Transaction Total']}
         Validate The POS Sale Transaction In Saleforce   ${POS_Sale_Row}
     END
+
+Automate Validation of sale transaction in SF with POS(Renorex) sale transaction data
+    [Documentation]  Automate Validation of sale transaction in SF with POS(Renorex) sale transaction data
+    [Tags]  SaleAbove200
+    Connect To The Remote POS Desktop
+
+*** Keywords ***
+
+Connect To The Remote POS Desktop
+    Run        cmdkey /generic:TERMSRV/${POS_COMPUTER_NAME} /user:${POS_USERNAME} /pass:${POS_PASSWORD}
+    Run         mstsc /v:${POS_COMPUTER_NAME}

@@ -66,8 +66,8 @@ Place The Order From The Checkout Page
 Place The Shipping Order From The Checkout Page
     [Arguments]  ${Customer_Data_Dict}
     Checkout The Item And Continue As Guest
+    Enter The Customer Shipping Details In The Guest Checkout  ${Customer_Data_Dict}
     Click Next To Confirm Shipping Details And Enter Customer Billing Details
-    Enter The Customer Details In The Guest Checkout  ${Customer_Data_Dict}
     Enter The Customer Billing Details And Place The Order  ${Customer_Data_Dict['FirstName']}
     Verify Order Is Placed Successfully
     Sleep  45 seconds
@@ -122,6 +122,22 @@ Enter The Customer Details And Select Customer Type As
     Run Keyword If  '${Cust_CustType_Ecomm}' == 'Pro'
                     ...  GuestCheckoutPage.Select Customer Type As Pro 
 
+Enter The Customer Shipping Details In The Guest Checkout
+    [Arguments]  ${Customer_Data_Dict}
+    GuestCheckoutPage.Enter Shipping Customer FirstName  ${Customer_Data_Dict['FirstName']}
+    GuestCheckoutPage.Enter Shipping Customer LastName  ${Customer_Data_Dict['LastName']}
+
+    GuestCheckoutPage.Enter Shipping Customer Address1  ${Customer_Data_Dict['Address1']}
+    GuestCheckoutPage.Enter Shipping Customer City  ${Customer_Data_Dict['City']}
+    GuestCheckoutPage.Enter Shipping Customer State  ${Customer_Data_Dict['State']}
+    GuestCheckoutPage.Enter Shipping Customer Zipcode  ${Customer_Data_Dict['Zipcode']}
+    TRY
+        GuestCheckoutPage.Enter Shipping Customer PhoneNumber  ${Customer_Data_Dict['PhoneNumber']}
+    EXCEPT
+        Log  Email and Phone Already Enetered
+    END
+    #GuestCheckoutPage.Suscribe To Email OptIn
+
 Enter The Customer Details In The Guest Checkout
     [Arguments]  ${Customer_Data_Dict}
     GuestCheckoutPage.Enter Customer FirstName  ${Customer_Data_Dict['FirstName']}
@@ -129,7 +145,7 @@ Enter The Customer Details In The Guest Checkout
 
     GuestCheckoutPage.Enter Customer Address1  ${Customer_Data_Dict['Address1']}
     GuestCheckoutPage.Enter Customer City  ${Customer_Data_Dict['City']}
-    GuestCheckoutPage.Enter Customer State
+    GuestCheckoutPage.Enter Customer State  ${Customer_Data_Dict['State']}
     GuestCheckoutPage.Enter Customer Zipcode  ${Customer_Data_Dict['Zipcode']}
     TRY
         GuestCheckoutPage.Enter Customer PhoneNumber  ${Customer_Data_Dict['PhoneNumber']}

@@ -341,7 +341,13 @@ Validate The Checkout Page In Ecomm
     [Arguments]  ${Checkout_URL}  ${Quote_Details_Dict}
     Open The Staging Ecomm
     Go To    ${Checkout_URL}
-    Sleep    5 s
+    Sleep    10 s
+
+    TRY
+        Click Link    link:Return To Cart
+    EXCEPT
+        Log  Already on Checkout Page
+    END
     Capture Page Screenshot   ECOMM_CHECOUT_Page.png
     ${Quote_Id_Ecomm_Checkout} =  Get The QuoteID From The Checkout Page
     Run Keyword And Continue On Failure    Should Be Equal As Strings    ${Quote_Id_Ecomm_Checkout}   ${Quote_Details_Dict['QuoteId']}  ignore_case=True
@@ -378,6 +384,12 @@ Validate The Shipping Quote Checkout Page In Ecomm
     Open The Staging Ecomm
     Go To    ${Checkout_URL}
     Sleep    5 s
+    TRY
+        Click Link    link:Return To Cart
+        Sleep    10 s
+    EXCEPT
+        Log  Already on Checkout Page
+    END
     Capture Page Screenshot   ECOMM_CHECOUT_Page.png
     ${Quote_Id_Ecomm_Checkout} =  Get The QuoteID From The Checkout Page
     Run Keyword And Continue On Failure    Should Be Equal As Strings    ${Quote_Id_Ecomm_Checkout}   ${Quote_Details_Dict['QuoteId']}  ignore_case=True
@@ -412,11 +424,18 @@ Validate The Shipping Quote Checkout Page In Ecomm
     ${Quote_GrandTotal_Ecomm_Checkout} =  Get The Quote Grand Total From The Checkout Page
     Run Keyword And Continue On Failure    Should Be Equal As Numbers    ${Quote_GrandTotal_Ecomm_Checkout}   ${Quote_Details_Dict['QuoteGrandTotal']}
 
+
 Validate The Multi Sku Checkout Page In Ecomm
     [Arguments]  ${Checkout_URL}  ${Quote_Details_Dict}
     Open The Staging Ecomm
     Go To    ${Checkout_URL}
-    Sleep    5 s
+    Sleep    10 s
+    TRY
+        Click Link    link:Return To Cart
+    EXCEPT
+        Log  Already on Checkout Page
+    END
+
     Capture Page Screenshot   ECOMM_CHECOUT_Page.png
     ${Quote_Id_Ecomm_Checkout} =  Get The QuoteID From The Checkout Page
     Run Keyword And Continue On Failure    Should Be Equal As Strings    ${Quote_Id_Ecomm_Checkout}   ${Quote_Details_Dict['QuoteId']}  ignore_case=True

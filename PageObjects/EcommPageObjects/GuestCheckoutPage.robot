@@ -32,22 +32,22 @@ ${Expiry_Year_ListValue}            name=dwfrm_creditCard_creditCardFields_expir
 ${Security_Code_Text}               id=dwfrm_creditCard_creditCardFields_securityCode
 ${Place_Order_Button}               id=dwfrm_billingAddressOptions_next
 ${Order_Confirmation_Title}         css=.b-checkout_confirmation-title
-${Quote_Id_Label_Text}              css=.b-scs_quotes-block_1 > .b-scs_quotes-block_prh:nth-child(1) > .b-scs_quotes-value
-${Quote_Associate_Label_Text}       xpath=//div[2]/p[2]/span
+${Quote_Id_Label_Text}              xpath=(//section/div[2]/div/div/span)[1]
+${Quote_Associate_Label_Text}       xpath=(//section/div[2]/div/div/span)[2]
 ${SKU_Number_Label_Text}            css=.m-sku
 ${SKU_Desc_Label_Text}              css=.b-store_item-title_link
-${SKU_Qty_Label_Text}               xpath=//div/input
+${SKU_Qty_Label_Text}               xpath=(//div/input)[1]
 ${SKU_Each_Price_Label_Text}        css=.m-price
 ${SKU_TotalPrice_Label_Text}        css=.b-store_item-subtotal_price
 ${Quote_SubTotal_Label_Text}        css=.m-subtotal > .b-scs_sidebar-value
-${Quote_Tax_Label_Text}             css=.b-scs_sidebar-item:nth-child(3) > .b-scs_sidebar-value
+${Quote_Tax_Label_Text}             css=.b-scs_sidebar-item:nth-child(4) > .b-scs_sidebar-value
 ${Quote_GrandTotal_Label_Text}      css=.b-scs_sidebar-total_price
 ${SKU_2_Number_Label_Text}          css=.b-store_item:nth-child(4) .m-sku
 ${SKU_2_Desc_Label_Text}            css=.b-store_item:nth-child(4) .b-store_item-title_text
 ${SKU_2_Qty_Label_Text}             css=.b-store_item:nth-child(4) .b-qty_selector-value
 ${SKU_2_Each_Price_Label_Text}      css=.b-store_item:nth-child(4) .m-price
 ${SKU_2_TotalPrice_Label_Text}      css=.b-store_item:nth-child(4) .b-store_item-subtotal_price
-${Quote_Shipping_Tax_Label_Text}    css=.b-scs_sidebar-item:nth-child(4) > .b-scs_sidebar-value
+${Quote_Shipping_Tax_Label_Text}    css=div.b-scs_sidebar-item.m-dropdown > span.b-scs_sidebar-value
 
 *** Keywords ***
 Add The Item To The Cart
@@ -88,8 +88,10 @@ Click Next To Enter Customer Billing Details
     #capture page screenshot  Ecomm_GuestCheckOutHO_CustomerDetails.png
 
 Click Next To Confirm Shipping Details And Enter Customer Billing Details
-    Sleep    3 s
-    Click Element    (//span[contains(text(),'next: billing')])[1]
+    Sleep    5 s
+    ${Billing_Details_Button_Next}    Get WebElement    id=dwfrm_addressOptions_next
+    Execute Javascript    arguments[0].click();     ARGUMENTS    ${Billing_Details_Button_Next}
+
     Sleep    3 s
     ${Use_Address_Button} =  SeleniumLibrary.Get Element Count    //button[contains(text(), "Use This Address")]
     IF    ${Use_Address_Button} == 1
@@ -134,12 +136,12 @@ Enter Customer City
     Input Text    ${Customer_City_Text}    ${Cust_City}
 
 Enter Customer State
-    
+    [Arguments]  ${State}
     #Scroll Element Into View    ${Customer_Zipcode_Text}
     #Wait Until Element Is Visible    ${Customer_State_ListValue}   timeout=20 seconds 
     #Select From List By Label    ${Customer_State_ListValue}    ${Cust_State_Ecomm} 
     ${Select_State_List}    Get WebElement         ${Customer_State_ListValue}
-    Execute Javascript    arguments[0].value = 'TX';     ARGUMENTS    ${Select_State_List}
+    Execute Javascript    arguments[0].value = '${State}';     ARGUMENTS    ${Select_State_List}
     #ARGUMENTS    ${Select_State_List}
    
 Enter Customer Zipcode
@@ -343,3 +345,41 @@ Get The Second SKU Total Price From The Checkout Page
     ${SKU_TotalPrice} =  Get Text  ${SKU_2_TotalPrice_Label_Text}
     ${SKU_TotalPrice_Value} =  Fetch From Right  ${SKU_TotalPrice}  $
     RETURN  ${SKU_TotalPrice_Value}
+
+Enter Shipping Customer FirstName
+    [Arguments]  ${Cust_First_Name}
+    Input Text    id=dwfrm_addressForm_firstName    ${Cust_First_Name}
+
+Enter Shipping Customer LastName
+    [Arguments]  ${Cust_Last_Name}
+    Input Text    id=dwfrm_addressForm_lastName    ${Cust_Last_Name}
+
+Enter Shipping Customer Address1
+    [Arguments]  ${Cust_Address1}
+    Input Text    id=dwfrm_addressForm_address1    ${Cust_Address1}
+
+Enter Shipping Customer City
+    [Arguments]  ${Cust_City}
+    Input Text    id=dwfrm_addressForm_city    ${Cust_City}
+
+Enter Shipping Customer State
+    [Arguments]  ${State}
+    #Scroll Element Into View    ${Customer_Zipcode_Text}
+    #Wait Until Element Is Visible    ${Customer_State_ListValue}   timeout=20 seconds
+    #Select From List By Label    ${Customer_State_ListValue}    ${Cust_State_Ecomm}
+    Sleep    5 s
+    TRY
+        Select From List By Value    name=dwfrm_addressForm_states_state   ${State}
+    EXCEPT
+        ${Select_State_List}    Get WebElement     name=dwfrm_addressForm_states_state
+        Execute Javascript    arguments[0].value = '${State}';     ARGUMENTS    ${Select_State_List}
+    END
+
+
+Enter Shipping Customer Zipcode
+    [Arguments]  ${Cust_Zipcode}
+    Input Text    id=dwfrm_addressForm_postalCode    ${Cust_Zipcode}
+
+Enter Shipping Customer PhoneNumber
+    [Arguments]  ${Cust_PhoneNumber}
+    Input Text    id=dwfrm_addressForm_phone    ${Cust_PhoneNumber}
