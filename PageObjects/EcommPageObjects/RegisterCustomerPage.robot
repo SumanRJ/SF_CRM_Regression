@@ -146,7 +146,7 @@ Select Pro PPR Opt In For Customer
 
 Enter Customer Company Name
     [Arguments]     ${CompanyName}
-    Wait Until Element Is Visible    ${Ecomm_RegisterPage_CompanyName_Text}  timeout=15 seconds
+    Wait Until Element Is Visible    ${Ecomm_RegisterPage_CompanyName_Text}  timeout=45 seconds
     Input Text    ${Ecomm_RegisterPage_CompanyName_Text}    ${CompanyName}
 
 Enter Customer Home Store

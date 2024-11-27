@@ -77,7 +77,7 @@ Initialize Test Data Homeowner
     ${Cust_Address1_Ecomm} =  Generate Random String    length=10  chars=[NUMBERS][LETTERS]
     ${Cust_City_Ecomm} =  Set Variable    Dallas
     ${Cust_Zipcode_Ecomm} =  Set Variable    75234
-    ${Cust_State_Ecomm} =  Set Variable    Texas
+    ${Cust_State_Ecomm} =  Set Variable    TX
     
 
     

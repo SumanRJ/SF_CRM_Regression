@@ -180,7 +180,7 @@ Enter The Customer Details In The Guest Checkout
 Enter Customer Address
     GuestCheckoutPage.Enter Customer Address1  ${Cust_Address1_Ecomm}
     GuestCheckoutPage.Enter Customer City  ${Cust_City_Ecomm}
-    GuestCheckoutPage.Enter Customer State
+    GuestCheckoutPage.Enter Customer State  ${Cust_State_Ecomm}
     GuestCheckoutPage.Enter Customer Zipcode  ${Cust_Zipcode_Ecomm}
 
 Enter The Customer Billing Details And Place The Order

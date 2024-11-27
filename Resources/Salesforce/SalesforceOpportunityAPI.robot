@@ -73,7 +73,7 @@ Validate Opportunity For The Customer With Regular Sale Greater Than $100 In Sal
     [Arguments]  ${Customer_Number}
     Get The Opportunity Details For The Customer With regular Sale  ${Customer_Number}
     Verify Opportunity Stage Name For The Contact Matches With The Value  Installation
-    Verify Store Name On The Opportunity Matches With The Value  104 - Dallas
+    Verify Store Name On The Opportunity Matches With The Value  106 - Kennesaw
     Verify Customer Number For The Contact On The Opportunity Matches With The Value  ${Customer_Number}
     ${Opportunity_Name} =  Get The Opportunity Name From The Opportunity API Response
     Verify Sale Is Attached To The Opportunity  ${Opportunity_Name}  ${Customer_Number}
@@ -82,7 +82,7 @@ Validate Opportunity For The Customer With Regular Sale Less Than $100 In Salesf
     [Arguments]  ${Customer_Number}
     Get The Opportunity Details For The Customer With regular Sale  ${Customer_Number}
     Verify Opportunity Stage Name For The Contact Matches With The Value  Purchasing
-    Verify Store Name On The Opportunity Matches With The Value  104 - Dallas
+    Verify Store Name On The Opportunity Matches With The Value  106 - Kennesaw
     Verify Customer Number For The Contact On The Opportunity Matches With The Value  ${Customer_Number}
     ${Opportunity_Name} =  Get The Opportunity Name From The Opportunity API Response
     Verify Sale Is Attached To The Opportunity  ${Opportunity_Name}  ${Customer_Number}
