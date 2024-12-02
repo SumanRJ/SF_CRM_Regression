@@ -54,9 +54,10 @@ Verify Contact Role Is Created On Contact Opportunity For A Contact Created Thro
     Open The Staging Ecomm
     Register A Customer In Ecomm Through Catalog Request As Homeowner  ${Cust_Data_Create_Dict}
     Register A Customer In Ecomm Website Through Guest Checkout Along With Third Party Pickup Details  ${Cust_Data_GuestCheckout_Dict}  ${Third_Party_Pickup_Dict}
-    #Sleep    30 seconds
+    Sleep    45 seconds
 
-    #Validate Contact Role On The Opportunity For The Contact  ${Cust_Contact_Role_Expected_Dict}
+    Validate Contact Role On The Opportunity For The Contact  ${Cust_Contact_Role_Expected_Dict}
+
 Verify Contact Roles Are Created On Opportunity When A New Contact With Contratcor Info Is Created Through Website Design Appointment
     [Documentation]  Validate contact role on contact opportunity when contact is created from design appointment with contractor info
     [Tags]    Contact_Role_Opportunity_DA

@@ -63,6 +63,7 @@ Create IME Quote With Specific SKU
 Create IME Quote with generic and specific SKU's using API
    [Arguments]  ${customernumber}
    ${expected_QuoteId}=    Generate Random String    length=6  chars=[NUMBERS]
+   ${int_quantity} =  Convert To Integer    10
    ${expected_quote_result}=  Convert To String  IME${expected_QuoteId}
    log  ${expected_QuoteId}
    log  ${expected_quote_result}
@@ -71,14 +72,14 @@ Create IME Quote with generic and specific SKU's using API
     ${sku1}=   Create Dictionary
     ...   sku   ${expected_sku}
     ...   description   Mix Aran Stone Anti-Slip Porce
-    ...   qty   10
-    ...   boxQty   ${expected_boxqty_specific}
+    ...   qty   ${int_quantity}
+    ...   boxQty   ${int_quantity}
     ...   uom   sq.ft
     ...   isGeneric   0
     ${sku2}=   Create Dictionary
     ...   sku   ${expected_genericsku}
     ...   description   4 Paint Grade Baseboard
-    ...   qty   10
+    ...   qty   ${int_quantity}
     ...   uom   sticks
     ...   isGeneric   1
     ${products}  Create List   ${sku1}   ${sku2}

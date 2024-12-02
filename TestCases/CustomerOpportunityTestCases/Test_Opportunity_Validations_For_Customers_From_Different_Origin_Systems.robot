@@ -133,6 +133,7 @@ TC5: Verify Opportunity For A Contact With IME Quote
     Initialize Post Data For Customer Creation To Send The Post Request For The IME API
     Make The Post Request To The IME API Endpoint For Customer Creation    ${Post_Body_IME_API}
     ${Customer_Number_IME} =  Get The Customer Number From The IME Post Response
+    Sleep    20 s
     ${Quote_Id}=  Create IME Quote with generic and specific SKU's using API  ${Customer_Number_IME}
     sleep  60s
     Validate Opportunity For The Customer With IME Quote In Salesforce Through API  ${Customer_Number_IME}  ${Quote_Id}
