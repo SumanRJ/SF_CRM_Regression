@@ -240,7 +240,7 @@ Verify Order Is Placed Successfully
 
 
 Click On Someone Else
-    ${Someone_else_radiobtn}    Get WebElement    id:dwfrm_checkoutPickUpShipments_shipments_i0_pickupPersonType_1
+    ${Someone_else_radiobtn}    Get WebElement    xpath=/html/body/div[1]/main/div[1]/div[2]/section[2]/div/form/section[2]/a
     Execute Javascript    arguments[0].click();     ARGUMENTS    ${Someone_else_radiobtn}
 
     #Click Element    id:dwfrm_checkoutPickUpShipments_shipments_i0_pickupPersonType_1
@@ -260,6 +260,10 @@ Enter Third Party Email
 Enter Third Party Phone
     [Arguments]  ${Phone}
     Input Text    id:dwfrm_checkoutPickUpShipments_shipments_i0_pickupPersonPhone    ${Phone}
+
+Click ADD Button For TPP Pickup
+    ${Add_TPP}    Get WebElement    xpath=(//button[contains(text(),'ADD')])[1]
+    Execute Javascript    arguments[0].click();     ARGUMENTS    ${Add_TPP}
 
 Get The QuoteID From The Checkout Page
     ${Quote_Id} =  Get Text  ${Quote_Id_Label_Text}

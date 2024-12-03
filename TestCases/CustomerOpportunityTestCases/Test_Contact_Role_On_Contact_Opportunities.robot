@@ -55,7 +55,6 @@ Verify Contact Role Is Created On Contact Opportunity For A Contact Created Thro
     Register A Customer In Ecomm Through Catalog Request As Homeowner  ${Cust_Data_Create_Dict}
     Register A Customer In Ecomm Website Through Guest Checkout Along With Third Party Pickup Details  ${Cust_Data_GuestCheckout_Dict}  ${Third_Party_Pickup_Dict}
     Sleep    45 seconds
-
     Validate Contact Role On The Opportunity For The Contact  ${Cust_Contact_Role_Expected_Dict}
 
 Verify Contact Roles Are Created On Opportunity When A New Contact With Contratcor Info Is Created Through Website Design Appointment
@@ -273,6 +272,8 @@ Initialize Test Data
                                      ...    permissions              ${Permission_List}
                                      ...    phoneNumber              ${Stakeholder_PhoneNumber}
                                      ...    role                     INSTALLER
+                                     ...    lastUpdatedSystem        MyProject - Add Customer Page
+
             Set Test Variable    ${Stakeholder_Info_Dict}
 
             &{Cust_Contact_Role_Expected_Dict} =  Create Dictionary
@@ -357,6 +358,7 @@ Initialize Test Data
                                      ...    permissions              ${Permission_List}
                                      ...    phoneNumber              ${Stakeholder_PhoneNumber}
                                      ...    role                     INSTALLER
+                                     ...    lastUpdatedSystem        MyProject - Add Customer Page
             Set Test Variable    ${Stakeholder_Info_Dict}
 
             &{Cust_Contact_Role_Expected_Dict} =  Create Dictionary
@@ -435,6 +437,18 @@ Initialize Test Data
                                 ...     Email=tpp${Cust_Email_Id}
 
         Set Test Variable    ${Third_Party_Pickup_Dict}
+
+        &{Cust_Contact_Role_Expected_Dict} =  Create Dictionary
+                                                  ...    FirstName       ${Cust_First_Name}
+                                                  ...    LastName        ${Cust_Last_Name}
+                                                  ...    Email           ${Cust_Email_Id}
+                                                  ...    CompanyName     ${Cust_Last_Name} household
+                                                  ...    PhoneNumber     ${Cust_PhoneNumber}
+                                                  ...    Role            Primary
+                                                  ...    IsPrimaryFlag   True
+                                                  ...    OriginSource    Salesforce
+
+        Set Test Variable    ${Cust_Contact_Role_Expected_Dict}
     END
 
 Initialize Suite Variables

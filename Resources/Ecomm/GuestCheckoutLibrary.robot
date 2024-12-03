@@ -78,6 +78,8 @@ Register A Customer In Ecomm Website Through Guest Checkout Along With Third Par
     Click On The Sku Item
     Add The Item To The Cart
     Checkout The Item And Continue As Guest
+    Enter The Purchaser Details In The Checkout Page  ${Customer_Data_Dict}
+    Click On The Pickup Details Button
     Enter The Third Party Pickup Details  ${TPP_Data_Dict}
     Click Next To Enter Customer Billing Details
     Enter The Customer Details In The Guest Checkout  ${Customer_Data_Dict}
@@ -92,7 +94,7 @@ Enter The Third Party Pickup Details
     Enter Third Party LastName  ${Third_Party_Pickup_Dict['LastName']}
     Enter Third Party Email  ${Third_Party_Pickup_Dict['Email']}
     Enter Third Party Phone  ${Third_Party_Pickup_Dict['PhoneNumber']}
-
+    Click ADD Button For TPP Pickup
 
 Enter The Customer Details And Select Customer Type As
     [Documentation]   Enter The Customer Details In The Checkout Page
@@ -219,7 +221,7 @@ Add Or Update The Customer Details In The Billing Page
     GuestCheckoutPage.Enter Customer LastName  ${Customer_Data_Dict['LastName']}
     GuestCheckoutPage.Enter Customer Address1  ${Customer_Data_Dict['Address1']}
     GuestCheckoutPage.Enter Customer City  ${Customer_Data_Dict['City']}
-    GuestCheckoutPage.Enter Customer State
+    GuestCheckoutPage.Enter Customer State  ${Customer_Data_Dict['State']}
     GuestCheckoutPage.Enter Customer Zipcode  ${Customer_Data_Dict['Zipcode']}
     TRY
         GuestCheckoutPage.Enter Customer PhoneNumber  ${Customer_Data_Dict['PhoneNumber']}
