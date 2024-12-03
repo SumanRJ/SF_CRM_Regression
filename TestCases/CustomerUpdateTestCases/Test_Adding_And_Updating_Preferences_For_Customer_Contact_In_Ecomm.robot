@@ -52,14 +52,14 @@ Verify Adding Marketing Preferences And PPR Prferences For A Pro PPR Enrolled Cu
     Register A Pro Customer And Enroll In PPR From Account Registration Page  ${Cust_Data_Create_Dict}
     #${Customer_Number} =    Get The Customer Number From Account Overview Page
     Add Or Update Marketing Preferences For The Contact In Ecomm    ${Cust_Data_Create_Dict}
-    Sleep    15 s
+    Sleep    30 s
     Make A Get Request To ES CRM API TO Get Contact Details By Email    ${Cust_Data_Create_Dict['Email']}
     Validate The Customer Contact Details In CRM For The Customer Created In Ecomm And Enrolled In PPR  ${Cust_Data_Create_Dict}
     ${Customer_Number} =  Get The Customer Number Of The Customer From The Response
     Validate The Customer Contact Details In SF For The Customer Created In Ecomm And Enrolled In PPR    ${Customer_Number}  ${Cust_Data_Create_Dict}
     Set To Dictionary  ${Cust_Data_Create_Dict}   EmailOptIn=${EmailOptIn_Updated}  PPRMarketingOptIn=${Cust_PPRMarketingOptIn_Updated}
     Add Or Update Marketing Preferences For The Contact In Ecomm    ${Cust_Data_Create_Dict}
-    Sleep    15 s
+    Sleep    30 s
     Make A Get Request To The ES CRM API To Get The Customer Contact Details    ${Customer_Number}
     Validate The Customer Contact Details In CRM For The Customer Created In Ecomm And Enrolled In PPR  ${Cust_Data_Create_Dict}
     Set To Dictionary  ${Cust_Data_Create_Dict}   LastUpdatedSystem=Website - Preference Center
