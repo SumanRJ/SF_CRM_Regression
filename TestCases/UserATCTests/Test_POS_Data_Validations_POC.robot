@@ -7,17 +7,18 @@ Resource    ../../Resources/Salesforce/SalesforceContactAPI.robot
 #Library    Process
 Library   SSHLibrary
 *** Variables ***
-${POS_CSV_Dir}           ./TestCases/UserATCTests
+${POS_CSV_Dir}            \\corp-server1\\public\\AutomationTestReport\\Reports_from_2024\\December\\ConnectedCustomerQA
+${POS_CSV_File}          Part_1a_TransInfo10282024081627.csv
 ${POS_COMPUTER_NAME}    FD-DSPOS-106
 ${POS_USERNAME}         FLOORDECOR\\posadmin
 ${POS_PASSWORD}         eO87Q2K9F6@TI:GNc_E?E2Qt
 
 *** Test Cases ***
 
-Validate POS Sale Tranactions From Ranorex Execution Output CSV File
-    [Documentation]  Each POS Sale Transaction From The CSV File Is Validated in SF
-    [Tags]  POS
-    ${CSV_Table} =  Get The CSV Table From The CSV File  ${POS_CSV_Dir}/Part_1a_TransInfo10282024081627.csv
+Automate Validation of sale transaction in SF with POS(Renorex) sale transaction data
+    [Documentation]  Automate Validation of sale transaction in SF with POS(Renorex) sale transaction data
+    [Tags]  SaleAbove200
+    ${CSV_Table} =  Get The CSV Table From The CSV File  ${POS_CSV_Dir}\\${POS_CSV_File}
     #${row}=    Get Table Row    ${table}    ${row_int}
     Log  ${CSV_Table.size}
     #Log Many    ${row}
