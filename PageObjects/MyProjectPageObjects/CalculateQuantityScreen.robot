@@ -29,6 +29,18 @@ Input Quantity
     Sleep    1
     Input Text    //input[@name='eaches']    ${quantity}
 
+Get The SKU Each Price From The Quote Page
+    ${Product_Price} =  Get Element Attribute    //*[@id="product-price"]    innerHTML
+    ${SKU_Price} =  Fetch From Left    ${Product_Price}    ${SPACE}Each
+    ${SKU_EACH_Price} =  Fetch From Right    ${SKU_Price}    $
+    RETURN  ${SKU_EACH_Price}
+
+Input SKU Override Price
+    [Arguments]  ${Override_Price}
+    Scroll Element Into View    xpath=//ion-segment-button[contains(.,'Product Notes')]
+    Sleep    3 s
+    Input Text    css=#price-override > .native-input    ${Override_Price}
+
 Click Add to Quote button
 
     Scroll Element Into View    //ion-button[contains(text(),'Add To Quote')]

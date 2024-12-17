@@ -47,6 +47,14 @@ Validate The Quote Line Item Details In SF
     Verify SKU Quantity Matches With The Value  ${Quote_Details_Expected_Dict['SKUQuantity']}
     Verify SKU Total Price Matches With The Value  ${Quote_Details_Expected_Dict['SKUTotalPrice']}
 
+Validate The Quote Line Item Price Override Details In SF
+    [Arguments]  ${Quote_Details_Dict}
+    ${Fulfillment_Id} =  Get The Fullfillment Id For The Quote Line Item  ${Quote_Details_Dict['QuoteId']}  ${Quote_Details_Dict['FulfillmentName']}
+    ${Quote_LineItem_Number} =  Get The Quote Line Item Number From SF  ${Fulfillment_Id}
+    ${SF_Quote_PriceOverride_Response} =  Get The Quote Line Item Price Override Details In SF   ${Quote_LineItem_Number}
+    Verify New Price On The Quote Line Item Matches With The Value  ${SF_Quote_PriceOverride_Response}  ${Quote_Details_Dict['SKUEachPriceNew']}
+    Verify Overridden Price On The Quote Line Item Matches With The Value  ${SF_Quote_PriceOverride_Response}  ${Quote_Details_Dict['SKUEachPrice']}
+
 Validate The First Quote Line Item Details In SF
     [Arguments]  ${Quote_Details_Expected_Dict}
     ${Fulfillment_Id} =  Get The Fullfillment Id For The Quote Line Item  ${Quote_Details_Expected_Dict['QuoteId']}  ${Quote_Details_Expected_Dict['FulfillmentName']}
@@ -80,9 +88,6 @@ Validate The Shipping Quote Fulfillment Details In SF
     Verify Shipping Zipcode For The Quote Fulfillment Matches With The Value  ${Quote_Details_Expected_Dict['ShippingZipcode']}
     Verify Shipping Carrier For The Quote Fulfillment Matches With The Value  ${Quote_Details_Expected_Dict['ShippingCarrier']}
 
-
-
-
 Validate Sale Transaction In SF For The Quote
     [Arguments]  ${Sale_Line_Expected_Dict}
     Get The Sale Transaction Line Item Details For The Contact In SF  ${Sale_Line_Expected_Dict['QuoteId']}   ${Sale_Line_Expected_Dict['SKUNumber']}
@@ -100,6 +105,22 @@ Validate The Second Sale Line Item Transaction In SF For The Quote
     Verify Sale Line SKU Total Price Matches With The Value  ${Sale_Line_Expected_Dict['SKUTotalPrice2']}
     Verify Sale Line SKU Each Price Matches With The Value  ${Sale_Line_Expected_Dict['SKUEachPrice2']}
     Verify Sale Is Attached To The Quote  ${Sale_Line_Expected_Dict['QuoteId']}
+
+Get The Quote Line Item Price Override Details In SF
+    [Arguments]  ${Quote_LineItem_Number}
+    ${SF_Authorization_Header} =  Get The Salesforce Authorization Token
+    ${SF_Quote_PriceOverride_Query} =  CATENATE  SEPARATOR=+  q=SELECT  New_Price__c,  Overriden_Price__c  FROM  Quote_Price_Override__c  WHERE  Quote_Line_Item__r.LineNumber='${Quote_LineItem_Number}'
+    ${SF_Quote_PriceOverride_Response} =  Get  url=${SF_Query_URL}  params=${SF_Quote_PriceOverride_Query}  headers=${SF_Authorization_Header}  expected_status=any
+    Status Should Be    200    ${SF_Quote_PriceOverride_Response}
+    RETURN   ${SF_Quote_PriceOverride_Response}
+
+Get The Quote Line Item Number From SF
+    [Arguments]  ${Fulfillment_Id}
+    ${SF_Authorization_Header} =  Get The Salesforce Authorization Token
+    ${SF_Quote_LineNumber_Query} =  CATENATE  SEPARATOR=+  q=SELECT  LineNumber  FROM  QuoteLineItem  WHERE  Fulfillment_Id__c='${Fulfillment_Id}'
+    ${SF_Quote_LineNumber_Response} =  Get  url=${SF_Query_URL}  params=${SF_Quote_LineNumber_Query}  headers=${SF_Authorization_Header}  expected_status=any
+    Status Should Be    200    ${SF_Quote_LineNumber_Response}
+    RETURN   ${SF_Quote_LineNumber_Response.json()['records'][0]["LineNumber"]}
 
 Get The Sale Transaction Line Details For The Contact In SF
     [Arguments]  ${Quote_ID}
@@ -345,3 +366,16 @@ Verify Shipping Carrier For The Quote Fulfillment Matches With The Value
     log  ${Quote_Shipping_Carrier_SF}
     Run Keyword And Continue On Failure  Should Be Equal As Strings  ${Quote_Shipping_Carrier_SF}  ${ShippingCarrier}  ignore_case=True  msg=The Shipping Carrier For Quote In SF Should Be ${ShippingCarrier} But The Actual Value Is ${Quote_Shipping_Carrier_SF}
 
+Verify New Price On The Quote Line Item Matches With The Value
+    [Arguments]  ${SF_Quote_PriceOverride_Response}  ${SKUEachPriceNew}
+    ${Quote_LineItemOverride_SkuNewPrice_SF} =  set variable  ${SF_Quote_PriceOverride_Response.json()['records'][0]["New_Price__c"]}
+    log  ${Quote_LineItemOverride_SkuNewPrice_SF}
+    ${SKUEachPriceNew_Value} =  Convert To Number     ${SKUEachPriceNew}
+    Run Keyword And Continue On Failure  Should Be Equal As Numbers  ${Quote_LineItemOverride_SkuNewPrice_SF}  ${SKUEachPriceNew_Value}   msg=The Sku New Price In SF Should Be ${SKUEachPriceNew} But The Actual Value Is ${Quote_LineItemOverride_SkuNewPrice_SF}
+
+Verify Overridden Price On The Quote Line Item Matches With The Value
+    [Arguments]  ${SF_Quote_PriceOverride_Response}  ${SKUEachPrice}
+    ${Quote_LineItemOverride_SkuOverriddenPrice_SF} =  set variable  ${SF_Quote_PriceOverride_Response.json()['records'][0]["Overriden_Price__c"]}
+    log  ${Quote_LineItemOverride_SkuOverriddenPrice_SF}
+    ${SKUEachPriceOriginal_Value} =  Convert To Number     ${SKUEachPrice}
+    Run Keyword And Continue On Failure  Should Be Equal As Numbers  ${Quote_LineItemOverride_SkuOverriddenPrice_SF}  ${SKUEachPriceOriginal_Value}   msg=The Sku New Price In SF Should Be ${SKUEachPrice} But The Actual Value Is ${Quote_LineItemOverride_SkuOverriddenPrice_SF}

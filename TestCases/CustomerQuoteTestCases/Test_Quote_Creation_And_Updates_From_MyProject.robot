@@ -50,9 +50,30 @@ Verify Automate Myproject Quote Update and validation
     Validate The Quote Details In SF  ${Quote_Details_Dict}
     Validate The First Quote Line Item Details In SF  ${Quote_Details_Dict}
     Validate The Second Quote Line Item Details In SF  ${Quote_Details_Dict}
-
-
     #Validate The Quote Fulfillment Details In SF  ${Quote_Details_Dict}
+
+Validate Automate Price Override On Quote For A Product In Myproject And Validate Override Price In SF
+    [Documentation]  Automate  Price override on Quote for a product in myproject and validate override price in SF
+    [Tags]  Quote_Price_Override
+    Initialize Test Data    MyProject_Quote_Create_Dict
+    Open The MyProject App
+    Login Into MyProject    ${MY_Project_Username}    ${MY_Project_Password}    ${MY_Project_Store}
+    Register A New Customer Through My Project  ${Cust_Data_Create_Dict}
+    ${Customer_Number_MyProject} =  Get The Customer Number From MyProject
+    Create New Project For The Customer
+    Create A New Quote For The Customer  Storage Buy
+    Sleep    30 s
+    ${Quote_Details_Dict} =  Get The Quote Details From MyProject APP
+    Set To Dictionary  ${Quote_Details_Dict}   FulfillmentName=Pickup at: 104 Dallas  FulfillmentDeliveryType=PICKUP_LATER
+    Validate The Quote Details In SF  ${Quote_Details_Dict}
+    Validate The Quote Line Item Details In SF  ${Quote_Details_Dict}
+    ${SKU_NEW_Price} =  Override The Price For SKU On The Quote
+    Sleep    30 s
+    ${Quote_Details_Dict} =  Get The Quote Details From MyProject APP
+    Set To Dictionary  ${Quote_Details_Dict}   FulfillmentName=Pickup at: 104 Dallas  FulfillmentDeliveryType=PICKUP_LATER  SKUEachPriceNew=${SKU_NEW_Price}
+    Validate The Quote Line Item Details In SF  ${Quote_Details_Dict}
+    Validate The Quote Line Item Price Override Details In SF  ${Quote_Details_Dict}
+    Log To Console    Done
 
 *** Keywords ***
 

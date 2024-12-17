@@ -264,6 +264,19 @@ Create A New Quote For The Customer
     Sleep    5 s
     QuoteScreen.Click Estimate Total And Taxes
 
+Override The Price For SKU On The Quote
+     Click On The Quote SKU To Update
+     Sleep    10 s
+     ${SKU_Each_Price} =  Get The SKU Each Price From The Quote Page
+     ${SKU_Each_Price} =  Convert To Number    ${SKU_Each_Price}
+     ${SKU_Each_Price_Overide} =  Evaluate    ${SKU_Each_Price} + 1.00
+     Input SKU Override Price  ${SKU_Each_Price_Overide}
+     CalculateQuantityScreen.Click Save And Update button
+     QuoteScreen.Verify Quote Screen
+     Sleep    5 s
+     QuoteScreen.Click Estimate Total And Taxes
+     RETURN  ${SKU_Each_Price_Overide}
+
 Update The Quote For The Customer
     [Arguments]  ${Quote_Type}
     Click On The Quote SKU To Update

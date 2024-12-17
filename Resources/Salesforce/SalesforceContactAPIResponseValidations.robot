@@ -256,7 +256,9 @@ Validate Transaction Total Amount In SF Matches With The POS Value
     [Arguments]  ${GET_SF_POS_Sale_Response}  ${POS_Transaction_Total}
     ${SaleTransaction_Amount_SF} =  set variable  ${GET_SF_POS_Sale_Response.json()['records'][0]["CSTAMT__c"]}
     log  ${SaleTransaction_Amount_SF}
-    ${POS_Transaction_Total_String} =  Replace String    ${POS_Transaction_Total}  ,  ${EMPTY}
+    ${POS_Transaction_Total_String} =  Replace String    ${POS_Transaction_Total}  $  ${EMPTY}
+    ${POS_Transaction_Total_String} =  Replace String    ${POS_Transaction_Total_String}  ,  ${EMPTY}
+
     ${POS_Transaction_Total_Number} =  Convert To Number    ${POS_Transaction_Total_String}
     Run Keyword And Continue On Failure  Should Be Equal As Numbers  ${SaleTransaction_Amount_SF}  ${POS_Transaction_Total_Number}
 
@@ -265,3 +267,39 @@ Validate Transaction Customer Number In SF Matches With The POS Value
     ${SaleTransaction_Customer_Number_SF} =  set variable  ${GET_SF_POS_Sale_Response.json()['records'][0]["CSCUST__c"]}
     log  ${SaleTransaction_Customer_Number_SF}
     Run Keyword And Continue On Failure  Should Be Equal As Strings  ${SaleTransaction_Customer_Number_SF}  ${POS_Customer_Number}
+
+Validate Line Item SKU From SF Matches With The POS Value
+    [Arguments]  ${GET_SF_POS_Sale_LineItem_Response}   ${Product_Number}
+    ${SaleTransaction_LineItem_SKUNumber_SF} =  set variable  ${GET_SF_POS_Sale_LineItem_Response.json()['records'][0]["SKU__c"]}
+    log  ${SaleTransaction_LineItem_SKUNumber_SF}
+    Run Keyword And Continue On Failure  Should Be Equal As Strings  ${SaleTransaction_LineItem_SKUNumber_SF}  ${Product_Number}
+
+Validate Line Item Qty From SF Matches With The POS Value
+    [Arguments]  ${GET_SF_POS_Sale_LineItem_Response}   ${Qty}
+    ${SaleTransaction_LineItem_Qty_SF} =  set variable  ${GET_SF_POS_Sale_LineItem_Response.json()['records'][0]["Quantity__c"]}
+    log  ${SaleTransaction_LineItem_Qty_SF}
+    ${POS_QTY_Num} =  Convert To Number    ${Qty}
+    Run Keyword And Continue On Failure  Should Be Equal As Numbers  ${SaleTransaction_LineItem_Qty_SF}  ${POS_QTY_Num}
+
+Validate Line Item Unit Price From SF Matches With The POS Value
+    [Arguments]  ${GET_SF_POS_Sale_LineItem_Response}   ${Price}
+    ${SaleTransaction_LineItem_UnitPrice_SF} =  set variable  ${GET_SF_POS_Sale_LineItem_Response.json()['records'][0]["Unit_Price__c"]}
+    log  ${SaleTransaction_LineItem_UnitPrice_SF}
+
+    ${POS_Transaction_LineItem_UnitPrice_String} =  Replace String    ${Price}  $  ${EMPTY}
+    ${POS_Transaction_LineItem_UnitPrice_String} =  Replace String    ${POS_Transaction_LineItem_UnitPrice_String}  ,  ${EMPTY}
+
+    ${POS_Transaction_LineItem_UnitPrice_Number} =  Convert To Number    ${POS_Transaction_LineItem_UnitPrice_String}
+    Run Keyword And Continue On Failure  Should Be Equal As Numbers  ${SaleTransaction_LineItem_UnitPrice_SF}  ${POS_Transaction_LineItem_UnitPrice_Number}
+
+
+Validate Line Item SubTotal From SF Matches With The POS Value
+    [Arguments]  ${GET_SF_POS_Sale_LineItem_Response}   ${Subtotal}
+    ${SaleTransaction_LineItem_SubTotalPrice_SF} =  set variable  ${GET_SF_POS_Sale_LineItem_Response.json()['records'][0]["Total__c"]}
+    log  ${SaleTransaction_LineItem_SubTotalPrice_SF}
+
+    ${POS_Transaction_LineItem_SubTotal_String} =  Replace String    ${Subtotal}  $  ${EMPTY}
+    ${POS_Transaction_LineItem_SubTotal_String} =  Replace String    ${POS_Transaction_LineItem_SubTotal_String}  ,  ${EMPTY}
+
+    ${POS_Transaction_LineItem_SubTotal_Number} =  Convert To Number    ${POS_Transaction_LineItem_SubTotal_String}
+    Run Keyword And Continue On Failure  Should Be Equal As Numbers  ${SaleTransaction_LineItem_SubTotalPrice_SF}  ${POS_Transaction_LineItem_SubTotal_Number}
