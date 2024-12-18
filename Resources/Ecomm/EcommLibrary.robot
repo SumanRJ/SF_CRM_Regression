@@ -312,7 +312,7 @@ Register A Customer In Ecomm Through Newsletter Signup
     HomePage.Verify Customer Signed Up Successfully
     Sleep    10 s
 
-Register A Customer In Ecomm Through Catalog Request As Homeowner
+Register A Customer In Ecomm Through Catalog Request
    [Documentation]  Register Customer As Homeowner Through Catalog Request
    [Arguments]  ${Customer_Data_Dict}
    #Open The Staging Ecomm
@@ -327,7 +327,16 @@ Register A Customer In Ecomm Through Catalog Request As Homeowner
    CatalogPage.Enter Customer Zipcode     ${Customer_Data_Dict['Zipcode']}
    CatalogPage.Enter Customer Email       ${Customer_Data_Dict['Email']}
    CatalogPage.Enter Customer PhoneNumber  ${Customer_Data_Dict['PhoneNumber']}
-   CatalogPage.Click On The Homeowner Radio Btn
+   IF    '${Customer_Data_Dict['CustomerType']}' == 'Homeowner'
+       CatalogPage.Click On The Homeowner Radio Btn
+   ELSE
+       CatalogPage.Click On The Pro Radio Btn
+       CatalogPage.Enter Customer CompanyName    ${Customer_Data_Dict['CompanyName']}
+       CatalogPage.Enter Customer ProSubtype    ${Customer_Data_Dict['ProSubType']}
+
+
+   END
+
    IF    '${Customer_Data_Dict['EmailOptIn']}' == 'True'
        CatalogPage.Click Email OptIn For The Customer
    ELSE
@@ -335,7 +344,9 @@ Register A Customer In Ecomm Through Catalog Request As Homeowner
    END
    CatalogPage.Click Request Catalog Button
    CatalogPage.Verify Registration Successfull
-   Sleep    15 seconds
+   Sleep    30 seconds
+
+
 
 Validate The Checkout Page In Ecomm
     [Arguments]  ${Checkout_URL}  ${Quote_Details_Dict}

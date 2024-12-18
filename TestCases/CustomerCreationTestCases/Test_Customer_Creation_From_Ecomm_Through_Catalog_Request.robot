@@ -19,12 +19,26 @@ Verify Customer Registration As Homeowner In Ecomm Through Catalog Request
     [Documentation]  Register A New Customer As Homeowner In Ecomm Through Catalog Request And Verify The Details In CRM And Salesforce Through API's
     [Tags]    test_homeowner  Regression_Ecomm  Smoke_Suite  CRM_Regression
 
-    Initialize Test Data Homeowner
+    Initialize Test Data
     Open The Staging Ecomm
-    Register A Customer In Ecomm Through Catalog Request As Homeowner  ${Cust_Data_Create_Dict}
-    Make A Get Request To ES CRM API TO Get Contact Details By Email  ${Cust_Email_Id_Ecomm}
-    Verify The Customer Contact Details In CRM Matches With Values Created In Ecomm Through Catalog Request
-    Validate The Customer Contact Details Created Through Catalog Request In Ecomm In Salesforce Through API's    ${Customer_Number_CRM}
+    Register A Customer In Ecomm Through Catalog Request   ${Cust_Data_Create_Dict_Homeowner}
+    Make A Get Request To ES CRM API TO Get Contact Details By Email  ${Cust_Data_Create_Dict_Homeowner['Email']}
+    Verify The Customer Contact Details In CRM Matches With Values Created In Ecomm Through Catalog Request  ${Cust_Data_Create_Dict_Homeowner}
+    Validate The Customer Contact Details Created Through Catalog Request In Ecomm In Salesforce Through API's    ${Customer_Number_CRM}  ${Cust_Data_Create_Dict_Homeowner}
+    Delete The Customer From Salesforce Through API    ${Customer_Number_CRM}
+    Delete The Customer From CRM Through Through API   ${Customer_Number_CRM}
+
+Verify Customer Registration As Pro In Ecomm Through Catalog Request
+    [Documentation]  Register A New Customer As Pro In Ecomm Through Catalog Request And Verify The Details In CRM And Salesforce Through API's
+    [Tags]    test_pro  Regression_Ecomm  Smoke_Suite  CRM_Regression
+
+    Initialize Test Data
+    Open The Staging Ecomm
+    Register A Customer In Ecomm Through Catalog Request   ${Cust_Data_Create_Dict_Pro}
+    Make A Get Request To ES CRM API TO Get Contact Details By Email  ${Cust_Data_Create_Dict_Pro['Email']}
+    Verify The Customer Contact Details In CRM Matches With Values Created In Ecomm Through Catalog Request    ${Cust_Data_Create_Dict_Pro}
+    sleep  15s
+    Validate The Customer Contact Details Created Through Catalog Request In Ecomm In Salesforce Through API's    ${Customer_Number_CRM}  ${Cust_Data_Create_Dict_Pro}
     Delete The Customer From Salesforce Through API    ${Customer_Number_CRM}
     Delete The Customer From CRM Through Through API   ${Customer_Number_CRM}
 
@@ -38,12 +52,12 @@ Verify Customer Registration Through IME API
     Make A Get Request To The ES CRM API To Get The Customer Contact Details  ${Customer_Number_IME}
     Verify The Customer Contact Details In CRM Matches With Values Created Through IME API
     Validate The Customer Contact Details Created Through IME API In Salesforce Through API's    ${Customer_Number_IME}
-    #Delete The Customer From Salesforce Through API    ${Customer_Number_IME}
-    #Delete The Customer From CRM Through Through API   ${Customer_Number_IME}
+    Delete The Customer From Salesforce Through API    ${Customer_Number_IME}
+    Delete The Customer From CRM Through Through API   ${Customer_Number_IME}
 
 *** Keywords ***
 
-Initialize Test Data Homeowner
+Initialize Test Data
 
     ${Timestamp} =  Evaluate    '{dt.month}{dt.day}{dt.year}{dt.hour}{dt.minute}{dt.second}'.format(dt=datetime.datetime.now())    modules=datetime
     log  ${Timestamp}
@@ -85,7 +99,7 @@ Initialize Test Data Homeowner
     Set Suite Variable  ${Cust_Zipcode_Ecomm}
     Set Suite Variable  ${Cust_State_Ecomm}
 
-    &{Cust_Data_Create_Dict} =  Create Dictionary
+    &{Cust_Data_Create_Dict_Homeowner} =  Create Dictionary
                              ...    FirstName       ${Cust_First_Name_Ecomm}
                              ...    LastName        ${Cust_Last_Name_Ecomm}
                              ...    Email           ${Cust_Email_Id_Ecomm}
@@ -98,9 +112,33 @@ Initialize Test Data Homeowner
                              ...    City            ${Cust_City_Ecomm}
                              ...    State           ${Cust_State_Ecomm}
                              ...    Zipcode         ${Cust_Zipcode_Ecomm}
+                             ...    IsPro           ${Cust_Is_Pro_Ecomm}
+                             ...    OriginSystem     ${Cust_OriginSystem_Ecomm}
+                             ...    LastUpdatedSystem   ${Cust_LastSystemUpdated_Ecomm}
+                             ...    ProSubType        None
 
 
-    Set Test Variable    ${Cust_Data_Create_Dict}
+    Set Test Variable    ${Cust_Data_Create_Dict_Homeowner}
+
+    &{Cust_Data_Create_Dict_Pro} =  Create Dictionary
+                             ...    FirstName       ProFirst
+                             ...    LastName        ProLast
+                             ...    Email           Pro${Cust_Email_Id_Ecomm}
+                             ...    CustomerType    Pro
+                             ...    CompanyName     ProTestCompany
+                             ...    EmailOptIn      ${Cust_Marketing_Opt_In_Ecomm}
+                             ...    PhoneNumber     ${Cust_PhoneNumber_Ecomm}
+                             ...    Address1        ${Cust_Address1_Ecomm}
+                             ...    City            ${Cust_City_Ecomm}
+                             ...    State           ${Cust_State_Ecomm}
+                             ...    Zipcode         ${Cust_Zipcode_Ecomm}
+                             ...    ProSubType      Installer
+                             ...    IsPro           True
+                             ...    OriginSystem      ${Cust_OriginSystem_Ecomm}
+                             ...    LastUpdatedSystem   ${Cust_LastSystemUpdated_Ecomm}
+
+
+    Set Test Variable    ${Cust_Data_Create_Dict_Pro}
 
 Initialize Suite Variables
 

@@ -14,6 +14,8 @@ ${Catalog_Customer_Email_Text}                       id=dwfrm_catalogrequest_ema
 ${Catalog_Email_OptIn_Checkbox}                      id=dwfrm_catalogrequest_addToEmailList
 ${Request_Catalog_Button}                            name=dwfrm_catalogrequest_request
 ${Invalid_Address_Button}                            //*[@id="address-confirm-container"]/div[2]/div[3]/div/button
+${Catalog_Customer_CompanyName_Text}                 id=dwfrm_catalogrequest_companyName
+${Catalog_Customer_ProSubtype_ListValue}             id=dwfrm_catalogrequest_proSubtype
 
 *** Keywords ***
 Enter Customer First Name
@@ -56,6 +58,22 @@ Click On The Homeowner Radio Btn
     #Click Element    id:profile_homeowner
     ${Request_Catalog_Homeowner}    Get WebElement    id:dwfrm_catalogrequest_userType_Homeowner
     Execute Javascript    arguments[0].click();     ARGUMENTS    ${Request_Catalog_Homeowner}
+
+Click On The Pro Radio Btn
+    #Click Element    id:profile_pro
+    ${Request_Catalog_Pro}   Get WebElement    id:dwfrm_catalogrequest_userType_Pro
+    Execute Javascript    arguments[0].click();     ARGUMENTS    ${Request_Catalog_Pro}
+
+Enter Customer CompanyName
+    [Arguments]  ${Cust_CompanyName_Ecomm}
+    Input Text    ${Catalog_Customer_CompanyName_Text}    ${Cust_CompanyName_Ecomm}
+
+Enter Customer ProSubtype
+    [Arguments]  ${Cust_ProSubtype_Ecomm}
+    Sleep    3 s
+    ${Select_ProSubtype_List}    Get WebElement         ${Catalog_Customer_ProSubtype_ListValue}
+    Execute Javascript    arguments[0].value = '${Cust_ProSubtype_Ecomm}';     ARGUMENTS    ${Select_ProSubtype_List}
+
 
 
 Click Email OptIn For The Customer
