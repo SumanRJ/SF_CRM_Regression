@@ -1,5 +1,6 @@
 *** Settings ***
 Library    SeleniumLibrary
+Library    String
 
 *** Variables ***
 ${addNewButton}     //ion-button[@id='modal-add-new-action-button']
@@ -125,3 +126,16 @@ Check if Use Previous Stakeholder modal is visible
        Log    Button not visible
 
   END
+
+Click On Rooms Tab
+    Click Element    //*[@id="tab-button-Rooms/Areas"]
+
+Get The Project Room Type From The Project Screen
+    ${Project_RoomType} =  Get Element Attribute    //*[@id="main"]/div/ion-content/ion-grid/ion-row[4]/ion-col/div/div[2]/ion-item[1]/ion-label[2]    innerHTML
+    ${Project_RoomType} =  Strip String  ${Project_RoomType}
+    RETURN  ${Project_RoomType}
+
+Get The Project Area Type From The Project Screen
+    ${Project_AreType} =  Get Element Attribute    //*[@id="main"]/div/ion-content/ion-grid/ion-row[4]/ion-col/div/div[2]/ion-item[2]/ion-label[2]    innerHTML
+    ${Project_AreType} =  Strip String  ${Project_AreType}
+    RETURN  ${Project_AreType}

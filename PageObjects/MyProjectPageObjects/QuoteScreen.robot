@@ -92,6 +92,12 @@ Get The OrderId From The Quote Screen
     ${Quote_OrderID} =  Strip String  ${Quote_OrderID}
     RETURN  ${Quote_OrderID}
 
+Get The ProjectReferenceId From The Quote Screen
+    ${Project_RefID} =  Get Element Attribute    //*[@id="project-reference-id"]  innerHTML
+    ${Project_RefID} =  Strip String  ${Project_RefID}
+    RETURN  ${Project_RefID}
+
+
 Get The SKU Number From The Quote Screen
     ${SKU_Number_Text} =  Get Element Attribute    //*[@id="sku-number"]  innerHTML
     ${SKU_Number_List} =  Split String    ${SKU_Number_Text}  :
