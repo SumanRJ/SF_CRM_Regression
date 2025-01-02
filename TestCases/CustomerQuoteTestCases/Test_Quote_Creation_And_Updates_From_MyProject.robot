@@ -54,7 +54,7 @@ Verify Automate Myproject Quote Update and validation
 
 Validate Automate Price Override On Quote For A Product In Myproject And Validate Override Price In SF
     [Documentation]  Automate  Price override on Quote for a product in myproject and validate override price in SF
-    [Tags]  Quote_Price_Override
+    [Tags]  Quote_Price_Override   Regression_Update
     Initialize Test Data    MyProject_Quote_Create_Dict
     Open The MyProject App
     Login Into MyProject    ${MY_Project_Username}    ${MY_Project_Password}    ${MY_Project_Store}
@@ -74,6 +74,7 @@ Validate Automate Price Override On Quote For A Product In Myproject And Validat
     Validate The Quote Line Item Details In SF  ${Quote_Details_Dict}
     Validate The Quote Line Item Price Override Details In SF  ${Quote_Details_Dict}
     Log To Console    Done
+
 
 *** Keywords ***
 

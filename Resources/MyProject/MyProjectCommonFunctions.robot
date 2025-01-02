@@ -539,3 +539,18 @@ Get The Shipping Quote Details From MyProject APP
                                  ...    FulfillmentDeliveryType  Shipping
 
     RETURN  ${Quote_Details_Dict}
+
+Get The Project Details From The Overview Page
+
+    ${MyProject_ReferenceID} =  Get The ProjectReferenceId From The Quote Screen
+    Click On Rooms Tab
+    ${Project_RoomType} =  Get The Project Room Type From The Project Screen
+    ${Project_AreaType} =  Get The Project Area Type From The Project Screen
+
+    &{Project_Details_Dict} =  Create Dictionary
+                                 ...    ProjectReferenceId      ${MyProject_ReferenceID}
+                                 ...    ProjectRoomType         ${Project_RoomType}
+                                 ...    ProjectRoomAreaType         ${Project_AreaType}
+
+
+    RETURN  ${Project_Details_Dict}

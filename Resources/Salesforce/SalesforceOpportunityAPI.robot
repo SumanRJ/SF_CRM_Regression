@@ -69,6 +69,18 @@ Validate Opportunity For The Customer With MyProject In Salesforce Through API
     ${Opportunity_Name} =  Get The Opportunity Name From The Opportunity API Response
     Verify Project Id From The Opportunity Matches With The Value  ${Project_Id}
 
+Validate Project Room And Area From The Opportunity In SF
+    [Arguments]  ${Customer_Number}  ${Project_Details_Dict}
+    Get The Opportunity Details For The Customer With MyProject  ${Customer_Number}
+    Verify Opportunity Stage Name For The Contact Matches With The Value  shopping
+    Verify Customer Number For The Contact On The Opportunity Matches With The Value  ${Customer_Number}
+    Verify Project Reference Id From The Opportunity Matches With The Value  ${Project_Details_Dict['ProjectReferenceId']}
+    ${Project_Id} =  Get The Project Id From The Project Opportunity In SF
+    ${Project_Room_Details_Dict_SF} =  Get The Project Room Details From Room Object In SF  ${Project_Id}
+    ${Project_Area_Details_Dict_SF} =  Get The Project Area Details From Area Object In SF  ${Project_Id}
+    Run Keyword And Continue On Failure    Should Be Equal As Strings   ${Project_Room_Details_Dict_SF['ProjectRoomType']}   ${Project_Details_Dict['ProjectRoomType']}   ignore_case=True
+    Run Keyword And Continue On Failure    Should Be Equal As Strings   ${Project_Area_Details_Dict_SF['ProjectRoomAreaType']}   ${Project_Details_Dict['ProjectRoomAreaType']}   ignore_case=True
+
 Validate Opportunity For The Customer With Regular Sale Greater Than $100 In Salesforce Through API
     [Arguments]  ${Customer_Number}
     Get The Opportunity Details For The Customer With regular Sale  ${Customer_Number}
@@ -193,10 +205,52 @@ Get The Opportunity Details For The Customer With IME Quote
 Get The Opportunity Details For The Customer With MyProject
     [Arguments]  ${Customer_Number}
     ${SF_Authorization_Header} =  Get The Salesforce Authorization Token
-    ${SF_Opportunity_Contact_Query} =  CATENATE  SEPARATOR=+  q=SELECT  Name,  Id,  StageName,  Project_Customer__r.CUSTOMERNUMBER__c,  Project_Id__c  FROM  Opportunity  WHERE  Project_Customer__r.CUSTOMERNUMBER__c='${Customer_Number}'
+    ${SF_Opportunity_Contact_Query} =  CATENATE  SEPARATOR=+  q=SELECT  Name,  Id,  StageName,  Project_Customer__r.CUSTOMERNUMBER__c,  Project_Id__c,  My_Project_Reference_Id__c  FROM  Opportunity  WHERE  Project_Customer__r.CUSTOMERNUMBER__c='${Customer_Number}'
     ${GET_SF_Opportunity_Response} =  Get  url=${SF_Query_URL}  params=${SF_Opportunity_Contact_Query}  headers=${SF_Authorization_Header}  expected_status=any
     Status Should Be    200    ${GET_SF_Opportunity_Response}
     Set Test Variable    ${GET_SF_Opportunity_Response}
+
+Get The Project Room Details From Room Object In SF
+    [Arguments]  ${Project_Id}
+    ${SF_Opportunity_ProjectRoom_Query} =  CATENATE  SEPARATOR=+  q=SELECT  Type__c,  Id,  Active__c,  Room_Id__c,  Status__c,  Project_Id__c  FROM  Project_Room__c  WHERE  Project_Id__c='${Project_Id}'
+    ${GET_SF_Opportunity_Room_Response} =  Get  url=${SF_Query_URL}  params=${SF_Opportunity_ProjectRoom_Query}  headers=${SF_Authorization_Header}  expected_status=any
+    Status Should Be    200    ${GET_SF_Opportunity_Room_Response}
+    ${Project_Opportunity_RoomType_SF} =  set variable  ${GET_SF_Opportunity_Room_Response.json()['records'][0]["Type__c"]}
+    log  ${Project_Opportunity_RoomType_SF}
+
+    ${Project_Opportunity_RoomId_SF} =  set variable  ${GET_SF_Opportunity_Room_Response.json()['records'][0]["Room_Id__c"]}
+    log  ${Project_Opportunity_RoomId_SF}
+
+    ${Project_Opportunity_RoomActiveFlag_SF} =  set variable  ${GET_SF_Opportunity_Room_Response.json()['records'][0]["Active__c"]}
+    log  ${Project_Opportunity_RoomActiveFlag_SF}
+
+     &{Project_Room_Details_Dict_SF} =  Create Dictionary
+                                 ...    ProjectRoomId           ${Project_Opportunity_RoomId_SF}
+                                 ...    ProjectRoomType         ${Project_Opportunity_RoomType_SF}
+                                 ...    ProjectRoomActiveFlag   ${Project_Opportunity_RoomActiveFlag_SF}
+
+    RETURN  ${Project_Room_Details_Dict_SF}
+
+Get The Project Area Details From Area Object In SF
+    [Arguments]  ${Project_Id}
+    ${SF_Opportunity_ProjectRoomArea_Query} =  CATENATE  SEPARATOR=+  q=SELECT  Type__c,  Id,  Active__c,  Area_Id__c,  Status__c,  Project_Id__c  FROM  Project_Room_Area__c  WHERE  Project_Id__c='${Project_Id}'
+    ${GET_SF_Opportunity_RoomArea_Response} =  Get  url=${SF_Query_URL}  params=${SF_Opportunity_ProjectRoomArea_Query}  headers=${SF_Authorization_Header}  expected_status=any
+    Status Should Be    200    ${GET_SF_Opportunity_RoomArea_Response}
+    ${Project_Opportunity_RoomAreaType_SF} =  set variable  ${GET_SF_Opportunity_RoomArea_Response.json()['records'][0]["Type__c"]}
+    log  ${Project_Opportunity_RoomAreaType_SF}
+
+    ${Project_Opportunity_RoomAreaId_SF} =  set variable  ${GET_SF_Opportunity_RoomArea_Response.json()['records'][0]["Area_Id__c"]}
+    log  ${Project_Opportunity_RoomAreaId_SF}
+
+    ${Project_Opportunity_RoomAreaActiveFlag_SF} =  set variable  ${GET_SF_Opportunity_RoomArea_Response.json()['records'][0]["Active__c"]}
+    log  ${Project_Opportunity_RoomAreaActiveFlag_SF}
+
+     &{Project_RoomArea_Details_Dict_SF} =  Create Dictionary
+                                 ...    ProjectRoomAreaId       ${Project_Opportunity_RoomAreaId_SF}
+                                 ...    ProjectRoomAreaType     ${Project_Opportunity_RoomAreaType_SF}
+                                 ...    ProjectRoomActiveFlag   ${Project_Opportunity_RoomAreaActiveFlag_SF}
+
+    RETURN  ${Project_RoomArea_Details_Dict_SF}
 
 Get The Opportunity Details For The Customer With Regular Sale
     [Arguments]  ${Customer_Number}
@@ -236,7 +290,7 @@ Verify Quote Is Attached To The Opportunity
     Set Test Variable    ${GET_SF_Opportunity_Quote_Response}
     Verify Opportunity Name For The Quote Matches With The Value  ${Quote_Opportunity_Name}
 
- Verify IME Quote Is Attached To The Opportunity
+Verify IME Quote Is Attached To The Opportunity
     [Arguments]  ${Quote_Id}  ${Quote_Opportunity_Name}
     ${SF_Authorization_Header} =  Get The Salesforce Authorization Token
     ${SF_Opportunity_Quote_Query} =  CATENATE  SEPARATOR=+  q=SELECT  Opportunity.Name,  Contact.CUSTOMERNUMBER__c  FROM  Quote  WHERE  myOrderId__c='${Quote_Id}'
@@ -290,6 +344,16 @@ Verify Project Id From The Opportunity Matches With The Value
     log  ${Contact_Opportunity_Project_Id_SF}
     Run Keyword And Continue On Failure  Should Be Equal As Strings  ${Contact_Opportunity_Project_Id_SF}  ${Project_Id}  ignore_case=True  msg=The ProjectId On Opportunity In SF Should Be ${Project_Id} But The Actual Value Is ${Contact_Opportunity_Project_Id_SF}
 
+Get The Project Id From The Project Opportunity In SF
+    ${Contact_Opportunity_Project_Id_SF} =  set variable  ${GET_SF_Opportunity_Response.json()['records'][0]["Project_Id__c"]}
+    log  ${Contact_Opportunity_Project_Id_SF}
+    RETURN  ${Contact_Opportunity_Project_Id_SF}
+
+Verify Project Reference Id From The Opportunity Matches With The Value
+    [Arguments]  ${ProjectReferenceId}
+    ${Contact_Opportunity_Project_RefId_SF} =  set variable  ${GET_SF_Opportunity_Response.json()['records'][0]["My_Project_Reference_Id__c"]}
+    log  ${Contact_Opportunity_Project_RefId_SF}
+    Run Keyword And Continue On Failure  Should Be Equal As Strings  ${Contact_Opportunity_Project_RefId_SF}  ${ProjectReferenceId}  ignore_case=True  msg=The ProjectId On Opportunity In SF Should Be ${ProjectReferenceId} But The Actual Value Is ${Contact_Opportunity_Project_RefId_SF}
 
 Validate Opportunity Details Created Through Internal Designer Schedular In Salesforce Through API's for Internal DS
     [Documentation]    The Opportunity Details Created For The Customer In The Internal Designer Schedular Are Verified In SF For The Customer Number Passed

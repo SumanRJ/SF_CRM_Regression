@@ -34,6 +34,22 @@ Verify MyProject Quote Creation From MyProject App And Validating Project Opport
     Sleep    15 s
     Validate Opportunity For The Customer With Quote Created From MyProject App  ${Customer_Number_MyProject}
 
+Validate Automate Updating Project from Myproject and validate data in SF on project opportunity
+    [Documentation]  Automate Updating Project from Myproject and validate data in SF on project opportunity
+    [Tags]  MyProject_APP_Update
+    Initialize Test Data    MyProject_Quote_Opportunity
+    Open The MyProject App
+    Login Into MyProject    ${MY_Project_Username}    ${MY_Project_Password}    ${MY_Project_Store}
+    Register A New Customer Through My Project  ${Cust_Data_Create_Dict}
+    ${Customer_Number_MyProject} =  Get The Customer Number From MyProject
+    Create New Project For The Customer
+    ${Project_Details_Dict} =  Get The Project Details From The Overview Page
+    Sleep    30 s
+    Validate Project Room And Area From The Opportunity In SF  ${Customer_Number_MyProject}  ${Project_Details_Dict}
+
+
+
+
 
 
 
