@@ -123,7 +123,7 @@ Initialize Test Data
         ${Cust_Address1} =  Generate Random String    length=10  chars=[NUMBERS][LETTERS]
         ${Cust_City} =  Set Variable    Dallas
         ${Cust_Zipcode} =  Set Variable    75234
-        ${Cust_State_Ecomm} =  Set Variable    Texas
+        ${Cust_State_Ecomm} =  Set Variable    TX
         ${Cust_Marketing_Opt_In_Updated} =  convert to boolean  True
         ${Cust_CustType_Updated} =  Catenate	    SEPARATOR=  Pro
         ${Cust_PhoneNumber_Updated} =  Generate Random String    length=7  chars=[NUMBERS]
@@ -140,6 +140,7 @@ Initialize Test Data
                              ...    Address1        ${Cust_Address1}
                              ...    City            ${Cust_City}
                              ...    Zipcode         ${Cust_Zipcode}
+                             ...    State           ${Cust_State_Ecomm}
 
         &{Cust_Data_Expected_Dict} =  Create Dictionary
                              ...    FirstName       ${Cust_First_Name}
@@ -262,6 +263,8 @@ Initialize Test Data
                              ...    Address1        ${Cust_Address1}
                              ...    City            ${Cust_City}
                              ...    Zipcode         ${Cust_Zipcode}
+                             ...    State           TX
+
 
         &{Cust_Data_Expected_Dict} =  Create Dictionary
                              ...    FirstName       ${Cust_First_Name}

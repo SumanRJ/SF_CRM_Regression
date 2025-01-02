@@ -20,9 +20,9 @@ ${CheckOut_Customer_Email_Text}     xpath://*[@id="dwfrm_billingEmailForm_email"
 ${Email_OptIn_Checkbox_Checkout}             id=dwfrm_billingEmailForm_addToEmailList
 ${Ho_Radio_Btn}                     id=dwfrm_billingEmailForm_fieldUserType_Homeowner
 ${P_Radio_Btn}                      id=dwfrm_billingEmailForm_fieldUserType_Professional
-${Credit_Card_Number}               4012000033330026   #6011000991200035
+${Credit_Card_Number}               4012000033330026  #6011000991200035
 ${Credit_Card_ExpiryMonth}          12
-${Credit_Card_ExpiryYear}           2025
+${Credit_Card_ExpiryYear}           2027
 ${Credit_Card_CVV}                  999
 
 ${Credit_Number_Text}               id=dwfrm_creditCard_creditCardFields_cardNumber
