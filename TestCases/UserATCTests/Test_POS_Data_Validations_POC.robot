@@ -7,7 +7,7 @@ Resource    ../../Resources/Salesforce/SalesforceContactAPI.robot
 #Library    Process
 Library   SSHLibrary
 *** Variables ***
-${POS_CSV_Dir}            \\corp-server1\\public\\AutomationTestReport\\Reports_from_2024\\December\\ConnectedCustomerQA
+${POS_CSV_Dir}           P:\\AutomationTestReport\\Reports_from_2024\\December\\ConnectedCustomerQA
 ${POS_CSV_File}          CC_TransInfo12062024035551.csv
 ${POS_COMPUTER_NAME}    FD-DSPOS-106
 ${POS_USERNAME}         FLOORDECOR\\posadmin

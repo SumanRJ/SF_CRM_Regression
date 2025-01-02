@@ -135,16 +135,16 @@ Verify The Customer Contact Details In CRM Matches With Values Created In Ecomm 
 
 Verify The Customer Contact Details In CRM Matches With Values Created In Ecomm Through Catalog Request
     [Documentation]  The Customer Details Created In ECOMM Through Catalog Request Are Verified In CRM For The Customer Email Passed
-
-    Verify FirstName LastName From The Response Matches With The Values    ${Cust_First_Name_Ecomm}    ${Cust_Last_Name_Ecomm}
-    Verify Email From The Response Matches With The Value    ${Cust_Email_Id_Ecomm}
-    Verify CustomerType From The Response Matches With The Value    ${Cust_CustType_Ecomm}
-    Verify IsPro Value From The Response Matches With The Value    ${Cust_Is_Pro_Ecomm}
-    Verify Customer EmailMarketingOptIn Value From The Response Matches With The Value    ${Cust_Marketing_Opt_In_Ecomm}
-    Verify Customer OriginSystem Value From The Response Matches With The value  ${Cust_OriginSystem_Ecomm}
-    Verify Customer LastUpdatedSystem Value From The Response Matches With The value   ${Cust_LastSystemUpdated_Ecomm}
-    Verify Customer ProSubType Value From The Response Matches With The Value    ${Cust_Pro_SubType_CRM_Expected}
-    Verify Customer CompanyName From Response Matches With The Value    ${Cust_CompanyName_Expected}
+    [Arguments]  ${Cust_Data_Dict}
+    Verify FirstName LastName From The Response Matches With The Values    ${Cust_Data_Dict['FirstName']}    ${Cust_Data_Dict['LastName']}
+    Verify Email From The Response Matches With The Value    ${Cust_Data_Dict['Email']}
+    Verify CustomerType From The Response Matches With The Value    ${Cust_Data_Dict['CustomerType']}
+    Verify IsPro Value From The Response Matches With The Value    ${Cust_Data_Dict['IsPro']}
+    Verify Customer EmailMarketingOptIn Value From The Response Matches With The Value    ${Cust_Data_Dict['EmailOptIn']}
+    Verify Customer OriginSystem Value From The Response Matches With The value  ${Cust_Data_Dict['OriginSystem']}
+    Verify Customer LastUpdatedSystem Value From The Response Matches With The value   ${Cust_Data_Dict['LastUpdatedSystem']}
+    Verify Customer ProSubType Value From The Response Matches With The Value    ${Cust_Data_Dict['ProSubType']}
+    Verify Customer CompanyName From Response Matches With The Value    ${Cust_Data_Dict['CompanyName']}
     Get EcommID Of The Customer In CRM
     Get The Customer Number Of The Customer From The Response
     Get The Assigned Store Number From The Response

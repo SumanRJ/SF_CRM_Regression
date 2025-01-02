@@ -115,21 +115,21 @@ Validate The Customer Contact Details Created In CtoConnect In Salesforce Throug
 
 Validate The Customer Contact Details Created Through Catalog Request In Ecomm In Salesforce Through API's
     [Documentation]    The Customer Details Created For The Customer In The Ecomm Through Catalog Request Are Verified In SF For The Customer Number Passed
-    [Arguments]    ${Customer_Number}
+    [Arguments]    ${Customer_Number}  ${Customer_Data_Dict}
     Get The Salesforce Authorization Token
     Make A Get Request To The Salesforce Contact API For The Ecomm Customer Created Through Ecomm Catalog Request And Verify The Response     ${Customer_Number}
-    Verify Customer Name From Response Matches With The Name  ${Cust_Name_Ecomm}
-    Verify Customer Email From Response And Verify Value Matches With    ${Cust_Email_Id_Ecomm}
-    Verify Customer Type From Response And Verify Value Matches With    ${Cust_CustType_Ecomm}
+    Verify Customer Name From Response Matches With The Name  ${Customer_Data_Dict['FirstName']} ${Customer_Data_Dict['LastName']}
+    Verify Customer Email From Response And Verify Value Matches With    ${Customer_Data_Dict['Email']}
+    Verify Customer Type From Response And Verify Value Matches With    ${Customer_Data_Dict['CustomerType']}
     Verify Customer EcommID From Response And Verify Value Matches With CRM    ${Customer_EcommId_CRM}
-    Verify Customer IsPro From Response And Verify Value Matches With  ${Cust_Is_Pro_Ecomm}
-    Verify Customer Origin System From Response And Verify Value Matches With    ${Cust_OriginSystem_Ecomm}
-    Verify Customer Marketing Email Opt In Value From Response And Verify The Value Matches With  ${Customer_Number}    ${Cust_Marketing_Opt_In_Ecomm}
-    Verify Customer Last System Updated From Response And Verify Value Matches With    ${Cust_LastSystemUpdated_Ecomm}
-    Verify Customer ProSubType From Response And Verify Value Matches With  ${Cust_Pro_SubType_SF_Expected}
-    Verify Customer Company Name From Response And Verify Value Matches With    ${Cust_CompanyName_Expected}
+    Verify Customer IsPro From Response And Verify Value Matches With  ${Customer_Data_Dict['IsPro']}
+    Verify Customer Origin System From Response And Verify Value Matches With    ${Customer_Data_Dict['OriginSystem']}
+    Verify Customer Marketing Email Opt In Value From Response And Verify The Value Matches With  ${Customer_Number}    ${Customer_Data_Dict['EmailOptIn']}
+    Verify Customer Last System Updated From Response And Verify Value Matches With    ${Customer_Data_Dict['LastUpdatedSystem']}
+    Verify Customer ProSubType From Response And Verify Value Matches With  ${Customer_Data_Dict['ProSubType']}
+    Verify Customer Company Name From Response And Verify Value Matches With    ${Customer_Data_Dict['CompanyName']}
     Verify Customer Primary Store Number Value From Response And Verify The Value Matches With    ${Customer_AssignedStore_CRM}
-    Verify Customer PhoneNumber From Response Matches With  ${Cust_PhoneNumber_Ecomm}
+    Verify Customer PhoneNumber From Response Matches With  ${Customer_Data_Dict['PhoneNumber']}
 
 Validate The Customer Contact Details Updated Through Catalog Request In Ecomm In Salesforce Through API's
     [Documentation]    The Customer Details Updated For The Customer In The Ecomm Through Catalog Request Are Verified In SF For The Customer Number Passed
