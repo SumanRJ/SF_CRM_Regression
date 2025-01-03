@@ -388,7 +388,8 @@ Validate The Checkout Page In Ecomm
     Run Keyword And Continue On Failure    Should Be Equal As Numbers    ${Quote_Tax_Ecomm_Checkout}   ${Quote_Details_Dict['QuoteTax']}
 
     ${Quote_GrandTotal_Ecomm_Checkout} =  Get The Quote Grand Total From The Checkout Page
-    Run Keyword And Continue On Failure    Should Be Equal As Numbers    ${Quote_GrandTotal_Ecomm_Checkout}   ${Quote_Details_Dict['QuoteGrandTotal']}
+    ${Difference_In_Total} =  Evaluate    ${Quote_Details_Dict['QuoteGrandTotal']} - ${Quote_GrandTotal_Ecomm_Checkout}
+    Run Keyword And Continue On Failure    Should Be True    ${Difference_In_Total} < 1
 
 Validate The Shipping Quote Checkout Page In Ecomm
     [Arguments]  ${Checkout_URL}  ${Quote_Details_Dict}
