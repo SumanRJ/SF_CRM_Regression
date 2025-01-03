@@ -36,7 +36,7 @@ Verify Customer Creation Through Third Party PickUp
 
 Verify Customer Registration From Contact Us Form In Ecomm
     [Documentation]  Automate Customer registration flow through contact us form on website
-    [Tags]  Contact_Us
+    [Tags]  Contact_Us  CRM_Regression
     Initialize Test Data  Contact_Us_Form
     Open The Staging Ecomm
     Register A Customer In Ecomm Through Contact Us Form   ${Cust_Data_ContactForm_Dict}
