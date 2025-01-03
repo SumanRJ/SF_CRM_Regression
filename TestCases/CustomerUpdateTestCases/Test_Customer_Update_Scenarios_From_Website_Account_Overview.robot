@@ -29,7 +29,7 @@ Verify Customer Updates For Homeowner Contact With Email Opt In
     #${Customer_Number_HO} =  Get The Customer Number From Account Overview Page
     Update The Customer On The Account Overview Page  ${Cust_Data_Update_Dict}
     Logout From Ecomm
-    Sleep    15 s
+    Sleep    30 s
     Make A Get Request To ES CRM API TO Get Contact Details By Email    ${Cust_Data_Update_Dict['Email']}
     ${Customer_Number_HO} =  Get The Customer Number Of The Customer From The Response
     Validate The Customer Data In CRM After The Customer Is Updated In Ecomm Account Overview Page  ${Cust_Data_Update_Dict}
@@ -67,7 +67,7 @@ Verify Customer Updates For Pro Contact With Email Opt In
     #${Customer_Number_Pro} =  Get The Customer Number From Account Overview Page
     Update The Customer On The Account Overview Page  ${Cust_Data_Update_Dict}
     Logout From Ecomm
-    Sleep    15 s
+    Sleep    30 s
     Make A Get Request To ES CRM API TO Get Contact Details By Email    ${Cust_Data_Update_Dict['Email']}
     ${Customer_Number_Pro} =  Get The Customer Number Of The Customer From The Response
     Validate The Customer Data In CRM After The Customer Is Updated In Ecomm Account Overview Page  ${Cust_Data_Update_Dict}

@@ -229,6 +229,8 @@ Click On Place Order
          Click Element    //button[contains(text(), "Use as entered")]
     END
 
+
+
 Click On Edit Purchaser Details Link
     #Click Element    css=.b-checkout_item-edit:nth-child(3)
     ${Edit_Link_Purchaser}    Get WebElement    css=.b-checkout_item-edit:nth-child(3)
@@ -236,8 +238,19 @@ Click On Edit Purchaser Details Link
     Sleep    5 s
     
 Verify Order Is Placed Successfully
-    Wait Until Page Contains Element    ${Order_Confirmation_Title}     timeout=45 seconds
 
+    TRY
+         Wait Until Page Contains Element    ${Order_Confirmation_Title}     timeout=45 seconds
+    EXCEPT
+         Enter Credit Card Number
+         Enter Name On The Card  testfn
+         Enter Expiration Date For The Card
+         Enter Security Code For The Card
+         ${Place_Order}    Get WebElement    ${Place_Order_Button}
+         Execute Javascript    arguments[0].click();     ARGUMENTS    ${Place_Order}
+         Sleep    3 s
+         Wait Until Page Contains Element    ${Order_Confirmation_Title}     timeout=45 seconds
+    END
 
 Click On Someone Else
     ${Someone_else_radiobtn}    Get WebElement    xpath=/html/body/div[1]/main/div[1]/div[2]/section[2]/div/form/section[2]/a

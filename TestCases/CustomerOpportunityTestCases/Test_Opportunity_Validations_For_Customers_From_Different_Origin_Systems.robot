@@ -60,7 +60,7 @@ ${MY_Project_Store}                 104 Dallas
 TC1: Verify Opportunity And Design Appointment For A Customer With A Design Appointment
     [Documentation]  From website when a design appointment is created,
     ...  Validate data on Opportunity  is created when no opportunity exists and append the design appointment when already a project exists in SF.
-    [Tags]  Opportunity_Design  Regression_Customer_Opportunity  Smoke_Suite  Regression_Update
+    [Tags]  Opportunity_Design  Regression_Customer_Opportunity  Smoke_Suite
     Initialize Test Data  Customer_Data_HO
     Open The Staging Ecomm
     Add Customer Data And Schedule Appointment In Ecomm Design Appointment    ${Cust_Data_Create_Dict}
@@ -76,14 +76,14 @@ TC2: Verify Opportunity A For A Customer Created From A Catalog Request
     Initialize Test Data  Customer_Data_HO
     Open The Staging Ecomm
     Set To Dictionary  ${Cust_Data_Create_Dict}  State=TX
-    Register A Customer In Ecomm Through Catalog Request As Homeowner  ${Cust_Data_Create_Dict}
+    Register A Customer In Ecomm Through Catalog Request  ${Cust_Data_Create_Dict}
     Make A Get Request To ES CRM API TO Get Contact Details By Email    ${Cust_Data_Create_Dict['Email']}
     ${Customer_Number_HO} =  Get The Customer Number Of The Customer From The Response
     Validate Opportunity For The Customer Created From Catalog Request In Salesforce Through API  ${Customer_Number_HO}
 
 TC3 : Verify Opportunity Validation On MyProject Quote
     [Documentation]  Create A Myproject Quote And Validate Opportunity On The Quote
-    [Tags]  MyProject_Opportunity_Quote  Regression_Customer_Opportunity  Smoke_Suite  Regression_Update
+    [Tags]  MyProject_Opportunity_Quote  Regression_Customer_Opportunity  Smoke_Suite
 
 
     Initialize Test Data    MyProject_Quote_Opportunity

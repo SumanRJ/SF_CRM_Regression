@@ -52,7 +52,7 @@ Verify Contact Role Is Created On Contact Opportunity For A Contact Created Thro
     [Tags]  Contact_Role_Opportunity_TPP  Regression_Update
     Initialize Test Data  Test_Web_Guest_Checkout_HO
     Open The Staging Ecomm
-    Register A Customer In Ecomm Through Catalog Request As Homeowner  ${Cust_Data_Create_Dict}
+    Register A Customer In Ecomm Through Catalog Request  ${Cust_Data_Create_Dict}
     Register A Customer In Ecomm Website Through Guest Checkout Along With Third Party Pickup Details  ${Cust_Data_GuestCheckout_Dict}  ${Third_Party_Pickup_Dict}
     Sleep    45 seconds
     Validate Contact Role On The Opportunity For The Contact  ${Cust_Contact_Role_Expected_Dict}
