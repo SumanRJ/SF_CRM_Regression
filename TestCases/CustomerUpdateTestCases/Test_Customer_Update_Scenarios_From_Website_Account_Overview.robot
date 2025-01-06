@@ -167,6 +167,7 @@ Initialize Test Data
                              ...    Zipcode         ${Cust_Zipcode}
                              ...    Password        ${Cust_Password}
                              ...    CompanyName     ${Cust_CompanyName}
+                             ...    PrimaryStore    ${Cust_HomeStore}
 
         Set Test Variable    ${Cust_Data_Update_Dict}
     END
@@ -216,6 +217,7 @@ Initialize Test Data
                              ...    Zipcode         ${Cust_Zipcode}
                              ...    Password        ${Cust_Password}
                              ...    CompanyName     ${Cust_CompanyName}
+                             ...    PrimaryStore    ${Cust_HomeStore}
 
         Set Test Variable    ${Cust_Data_Update_Dict}
     END
@@ -273,6 +275,7 @@ Initialize Test Data
                              ...    Password        ${Cust_Password}
                              ...    ProSubType      Property Manager
                              ...    CompanyName     Flooring Inc
+                             ...    PrimaryStore    104
 
         Set Test Variable    ${Cust_Data_Update_Dict}
     END
@@ -331,6 +334,7 @@ Initialize Test Data
                              ...    Password        ${Cust_Password}
                              ...    ProSubType      Property Manager
                              ...    CompanyName     Flooring Inc
+                             ...    PrimaryStore    104
 
         Set Test Variable    ${Cust_Data_Update_Dict}
     END
@@ -378,6 +382,7 @@ Initialize Test Data
                              ...    Password        ${Cust_Password}
                              ...    ProSubType      Property Manager
                              ...    CompanyName     Flooring Inc
+                             ...    PrimaryStore    ${Cust_HomeStore}
 
         Set Test Variable    ${Cust_Data_Update_Dict}
     END

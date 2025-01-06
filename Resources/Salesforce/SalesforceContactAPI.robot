@@ -317,7 +317,7 @@ Validate The Customer Data In SF After The Customer Is Updated In Ecomm Account 
     Verify Customer PhoneNumber From Response Matches With  ${Cust_Data_Dict['PhoneNumber']}
     Verify Customer Type From Response And Verify Value Matches With    ${Cust_Data_Dict['CustomerType']}
     Verify Customer Marketing Email Opt In Value From Response And Verify The Value Matches With  ${Customer_Number}    ${Cust_Data_Dict['EmailOptIn']}
-    Verify Customer Primary Store Number Value From Response And Verify The Value Matches With    ${Cust_Data_Dict['HomeStore']}
+    Verify Customer Primary Store Number Value From Response And Verify The Value Matches With    ${Cust_Data_Dict['PrimaryStore']}
     Verify Customer Company Name From Response And Verify Value Matches With    ${Cust_Data_Dict['CompanyName']}
     IF    '${Cust_Data_Dict['CustomerType']}' == 'Pro'
          Verify Customer ProSubType From Response And Verify Value Matches With    ${Cust_Data_Dict['ProSubType']}
