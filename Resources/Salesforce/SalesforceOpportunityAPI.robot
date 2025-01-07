@@ -141,6 +141,14 @@ Validate Contact Role On The Opportunity For The Contact
     Verify IsPrimary Flag On The Contact Role Matches With The Value  ${Contact_Role_Expected_Data_Dict['IsPrimaryFlag']}
     Verify Origin Source On The Contact Role Matches With The Value  ${Contact_Role_Expected_Data_Dict['OriginSource']}
 
+Validate Opportunity Details Created Through Internal Designer Schedular In Salesforce Through API
+    [Documentation]    The Opportunity Details Created For The Customer In The Ecomm Designer Schedular Are Verified In SF For The Customer Number Passed
+    [Arguments]    ${Customer_Number}
+    Get The Opportunity Details For The Design Appointment Contact   ${Customer_Number}
+    Verify Has Design Appointment Flag On The Opportunity Matches With The Value  True
+    Verify Store Name On The Opportunity Matches With The Value  106 - kennesaw
+    Get The Opportunity Name For The Design Appointment Contact From The Opportunity API Response
+
 Validate Contact Role Is Deleted On The Opportunity For The Contact
     [Arguments]  ${Contact_Role_Expected_Data_Dict}
     Get The Contact Role Details On The Opportunity Through Query API  ${Contact_Role_Expected_Data_Dict['Email']}

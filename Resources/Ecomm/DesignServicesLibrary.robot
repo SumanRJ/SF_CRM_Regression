@@ -2,12 +2,26 @@
 Documentation    All The Keywords Related To The Ecomm Design Services Are Located Here
 
 Resource        ../../PageObjects/EcommPageObjects/DesignServicesPage.robot
-Resource    ../../PageObjects/EcommPageObjects/HomePage.robot
+Resource        ../../PageObjects/EcommPageObjects/HomePage.robot
+Resource        ../../PageObjects/EcommPageObjects/NewDesignServicesPage.robot
+
 
 
 *** Variables ***
 
 *** Keywords ***
+
+Schedule InStore Appointment For A Guest User Through Ecomm Design Scheduler As
+    [Documentation]    Creates Customer In Ecomm Through Design Services
+    [Arguments]    ${Customer_Type}     ${Appointment_Type}
+    Navigate To Design Services Schedule Appointment Page
+    Select The Store For Design Appointment
+    Select Customer Type
+    Select Appointment Type As InStore
+    Select Designer And Select Time
+    Enter Customer Information And Submit The Design Appointment
+    Sleep    60 s
+
 Register A Customer In Ecomm On The Design Scheduler As
     [Documentation]    Creates Customer In Ecomm Through Design Services
     [Arguments]    ${Customer_Type}
@@ -18,9 +32,9 @@ Register A Customer In Ecomm On The Design Scheduler As
     Sleep    60 s
     
 Navigate To Design Services Schedule Appointment Page
-    Click On Design Services Header In The Ecomm Home Page
-    Click On Design Appointment
-    Go To The Schedule Design Appointment Page
+    NewDesignServicesPage.Click On Design Services Header In The Ecomm Home Page
+    NewDesignServicesPage.Click On Design Appointment
+    NewDesignServicesPage.Go To The Schedule Design Appointment Page
     
 Enter The Customer Details In The Design Appointment Page
     Select The Store For Design Appointment
@@ -41,10 +55,11 @@ Enter The Customer Details In The Design Appointment Page
     DesignServicesPage.Click Submit Button
     
 Select The Store For Design Appointment
-    Click On Store Picker Button
-    Enter The Zipcode Of the Store For Design Appointment
-    DesignServicesPage.Click The Search Button
-    Select The First Store From The Search Results
+    NewDesignServicesPage.Click To Enter Zipcode City Or State
+    NewDesignServicesPage.Enter The Zipcode Of the Store For Design Appointment
+    NewDesignServicesPage.Click The Search Button
+    NewDesignServicesPage.Select The Store From The Search Results
+    NewDesignServicesPage.Click On Appointment Type Button
     
 Select Design Appointment InStore And Select Time
     Click On Schedule By Date
@@ -126,3 +141,37 @@ Enter Contractor Details In The Project Details Page
     Enter Contractor Name  ${Contractor_Data_Dict['Name']}
     Enter Contractor Email  ${Contractor_Data_Dict['Email']}
     Enter Contractor Phone Number  ${Contractor_Data_Dict['PhoneNumber']}
+
+Select Customer Type
+    Run Keyword If  '${Cust_CustType_Ecomm}' == 'Homeowner'
+                    ...  NewDesignServicesPage.Select Customer Type As Homeowner
+
+    Run Keyword If  '${Cust_CustType_Ecomm}' == 'Pro'
+                    ...  NewDesignServicesPage.Select Customer Type As Pro
+
+    Run Keyword If  '${Cust_CustType_Ecomm}' == 'Pro'
+                    ...  NewDesignServicesPage.Select ProSubType And Enter The Company Name  ${Cust_Pro_SubType}  ${Cust_CompanyName}
+
+Add Contractor Information
+    Add Contractor Details      ${Contractor_FirstName}    ${Contractor_LastName}     ${Contractor_Email}     ${Contractor_PhoneNumber}     ${Contractor_CompanyName}
+    Click On Save Button
+
+Select Appointment Type As InStore
+       NewDesignServicesPage.Click On Scheduling Button
+
+Select Designer And Select Time
+    Select Designer
+#    Select Available Date From Calendar
+    Sleep    5 seconds
+    Select Available Time From Calendar
+    Click On Your Confirmation Button
+
+Enter Customer Information And Submit The Design Appointment
+    NewDesignServicesPage.Enter Customer FirstName   ${Cust_First_Name_Ecomm}
+    NewDesignServicesPage.Enter Customer LastName    ${Cust_Last_Name_Ecomm}
+    NewDesignServicesPage.Enter Customer Email      ${Cust_Email_Id_Ecomm}
+    Sleep    5 seconds
+    NewDesignServicesPage.Enter Customer PhoneNumber  ${Cust_PhoneNumber_Ecomm}
+    NewDesignServicesPage.Select Contact Time
+    NewDesignServicesPage.Select Marketing Email OptIn Checkbox
+    NewDesignServicesPage.Click Submit Button

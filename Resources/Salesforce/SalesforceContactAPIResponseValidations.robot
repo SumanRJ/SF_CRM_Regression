@@ -303,3 +303,46 @@ Validate Line Item SubTotal From SF Matches With The POS Value
 
     ${POS_Transaction_LineItem_SubTotal_Number} =  Convert To Number    ${POS_Transaction_LineItem_SubTotal_String}
     Run Keyword And Continue On Failure  Should Be Equal As Numbers  ${SaleTransaction_LineItem_SubTotalPrice_SF}  ${POS_Transaction_LineItem_SubTotal_Number}
+
+Verify Cancelled Flag From Response
+    [Documentation]    Verifies Has Design Appointment From SF Opportunity Details Matches With the expected value
+    [Arguments]    ${Cancelled_Flag}
+    ${CancelFlag_SF} =  set variable  ${GET_SF_DesignAppointment_Response.json()['records'][0]["Cancelled__c"]}
+    log  ${CancelFlag_SF}
+    run keyword and continue on failure  SHOULD BE TRUE  '${CancelFlag_SF}' == ${Cancelled_Flag}
+
+Verify Rescheduled Flag From Response
+    [Documentation]    Verifies Has Design Appointment From SF Opportunity Details Matches With the expected value
+    [Arguments]    ${Reschedule_Flag}
+    ${RescheduleFlag_SF} =  set variable  ${GET_SF_DesignAppointment_Response.json()['records'][0]["Rescheduled__c"]}
+    log  ${RescheduleFlag_SF}
+    run keyword and continue on failure  SHOULD BE TRUE  '${RescheduleFlag_SF}' == ${Reschedule_Flag}
+
+Verify Contractor Name From Response Matches With The Name
+    [Documentation]    Verifies The Customer Name From SF Contact Details Matches With Customer Origin System And CRM
+    [Arguments]    ${Contractor_Name_Origin}
+    ${Contractor_Name_SF} =  set variable  ${GET_SF_DesignAppointment_Response.json()['records'][0]["Contractor_Name__c"]}
+    log  ${Contractor_Name_SF}
+    run keyword and continue on failure  SHOULD BE TRUE  '${Contractor_Name_SF}' == '${Contractor_Name_Origin}'  msg=The Expected Customer Name From SF Should Be ${Contractor_Name_Origin} But The Value Is ${Contractor_Name_SF}
+
+Verify Contractor Email From Response And Verify Value Matches With
+    [Documentation]    Verifies The Customer Email From SF Contact Details Matches With Customer Origin System And CRM
+    [Arguments]    ${Contractor_Email_Origin}
+    ${Contractor_Email_SF} =  set variable  ${GET_SF_DesignAppointment_Response.json()['records'][0]["Contractor_Email__c"]}
+    log  ${Contractor_Email_SF}
+    run keyword and continue on failure  SHOULD BE TRUE  '${Contractor_Email_SF}' == '${Contractor_Email_Origin}'  msg=The Expected Customer Email From SF Should Be ${Contractor_Email_Origin} But The Value Is ${Contractor_Email_SF}
+
+Verify Contractor PhoneNumber From Response Matches With
+    [Documentation]    Verifies The Customer PhoneNumber In SF Matches With The Ecomm Phone Number
+    [Arguments]    ${Contractor_PhoneNumber_Expected}
+
+    ${Contractor_PhoneNumber_SF} =  set variable  ${GET_SF_DesignAppointment_Response.json()['records'][0]["Contractor_Phone__c"]}
+    log  ${Contractor_PhoneNumber_SF}
+    IF    '${Contractor_PhoneNumber_SF}' == 'None'
+        Log  The Customer Phone Number Is Blank
+        Run Keyword And Continue On Failure    Should Be True    ${Contractor_PhoneNumber_SF} != None  msg=Customer PhoneNumber Is Blank
+    ELSE
+        ${PhoneNumber_LastFour_Expected} =	Get Substring	${Contractor_PhoneNumber_Expected}	 -4
+        ${PhoneNumber_LastFour_SF} =	Get Substring	${Contractor_PhoneNumber_SF}	 -4
+        run keyword and continue on failure  Should Be Equal As Strings  ${PhoneNumber_LastFour_SF}  ${PhoneNumber_LastFour_Expected}  msg=The Contact PhoneNumber In SF Should Be ${Contractor_PhoneNumber_Expected} But The Actual Value Is ${Contractor_PhoneNumber_SF}
+    END

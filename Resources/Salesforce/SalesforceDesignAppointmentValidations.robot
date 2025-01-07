@@ -98,6 +98,14 @@ Validate The Contractor Data In SF After The Contractor Is Created Through Custo
 
     Verify Contact Lead Stage From The Response And Verify The Value Matches With   ${Cust_Data_Dict['LeadStage']}
 
+Validate The Contractor Data In SF After The Contractor Is Created Through Customer New Ecomm Design Appointment
+    [Arguments]     ${Customer_Number}      ${Contractor_Email}     ${Contractor_PhoneNumber}       ${Contractor_FirstName}      ${Contractor_LastName}     ${Contractor_CompanyName}
+    Get The Salesforce Authorization Token
+    Make A Get Request To The Salesforce Design Appointment API For The Design Appointment Customer And Verify The Contractor Info In The Response    ${Customer_Number}
+    Verify Contractor Name From Response Matches With The Name  ${Contractor_CompanyName}
+    Verify Contractor Email From Response And Verify Value Matches With    ${Contractor_Email}
+    Verify Contractor PhoneNumber From Response Matches With  ${Contractor_PhoneNumber}
+
 Validate The Design Appointment Details In Salesforce Through API
     [Arguments]  ${Customer_Number}
     Make A Get Request To The Salesforce Design Appointment API For The Design Appointment Customer And Verify The Response  ${Customer_Number}
@@ -121,6 +129,17 @@ Validate The Customer Data In SF After The Customer Is Updated In Ecomm Design A
     IF    '${Cust_Data_Dict['CustomerType']}' == 'Pro'
          Verify Customer ProSubType From Response And Verify Value Matches With     ${Cust_Data_Dict['ProSubType']}
     END
+
+Make A Get Request To The Salesforce Design Appointment API For The Design Appointment Customer And Verify The Contractor Info In The Response
+   [Documentation]    Sends A Get Request To The SalesForce Query URL By Passing Customer Number in the Query And Verifies Response Is Successfull
+   [Arguments]    ${Customer_Number}
+
+   ${SF_Authorization_Header} =   Get The Salesforce Authorization Token
+   ${SF_DesignAppointment_Query} =  CATENATE  SEPARATOR=+  q=SELECT  Contractor_Name__c,    Contractor_Email__c,    Contractor_Phone__c  FROM  Design_Appointment__c  WHERE  Customer__r.CUSTOMERNUMBER__c='${Customer_Number}'
+   ${GET_SF_DesignAppointment_Response} =  Get  url=${SF_Query_URL}  params=${SF_DesignAppointment_Query}  headers=${SF_Authorization_Header}  expected_status=any
+   Status Should Be    200    ${GET_SF_DesignAppointment_Response}
+   set suite variable  ${GET_SF_DesignAppointment_Response}
+
 Make A Get Request To The Salesforce Design Appointment API For The Design Appointment Customer And Verify The Response
    [Documentation]    Sends A Get Request To The SalesForce Query URL By Passing Customer Number in the Query And Verifies Response Is Successfull
    [Arguments]    ${Customer_Number}

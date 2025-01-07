@@ -345,6 +345,25 @@ Validate The Customer Data And Preferences In CRM
     Verify Customer EmailMarketingOptIn Value From The Response Matches With The Value    ${Customer_Data_Dict['EmailOptIn']}
     Verify Customer CompanyName From Response Matches With The Value    ${Customer_Data_Dict['CompanyName']}
 
+Verify The Customer Contact Details In CRM Matches With Values Created Through Internal Design Services
+    [Documentation]  The Customer Details Created Through Internal Design ServicesAre Verified In CRM For The Customer Email Passed
+
+    Verify FirstName LastName From The Response Matches With The Values    ${Cust_First_Name_InternalDS}    ${Cust_Last_Name_InternalDS}
+    Verify Email From The Response Matches With The Value    ${Cust_Email_Id_InternalDS}
+    Verify CustomerType From The Response Matches With The Value    ${Cust_CustType_InternalDS}
+    Verify IsPro Value From The Response Matches With The Value    ${Cust_Is_Pro_InternalDS}
+    Verify Customer EmailMarketingOptIn Value From The Response Matches With The Value    ${Cust_Marketing_Opt_In_InternalDS}
+    Verify Customer OriginSystem Value From The Response Matches With The value  ${Cust_OriginSystem_InternalDS}
+
+    Run Keyword If  '${Cust_CustType_InternalDS}' == 'Homeowner'
+                    ...  Verify Customer ProSubType Value From The Response Matches With The Value    ${Cust_Pro_SubType_HO_CRM_Expected}
+
+    Run Keyword If  '${Cust_CustType_InternalDS}' == 'Pro'
+                    ...  Verify Customer ProSubType Value From The Response Matches With The Value    ${Cust_Pro_SubType}
+
+#    Get EcommID Of The Customer In CRM
+    Get The Customer Number Of The Customer From The Response
+
 Delete The Customer From CRM Through Through API
     [Documentation]    Deletes The Customer Number From CRM
     [Arguments]    ${Customer_Number}
