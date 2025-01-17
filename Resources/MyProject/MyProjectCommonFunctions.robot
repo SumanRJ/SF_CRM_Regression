@@ -554,3 +554,9 @@ Get The Project Details From The Overview Page
 
 
     RETURN  ${Project_Details_Dict}
+
+Add New Room And Area To The Project
+    CreateNewProjectScreen.Click Add Room Link
+    CreateNewProjectScreen.Click the Living Room
+    CreateNewProjectScreen.Click the Second Floor Area
+

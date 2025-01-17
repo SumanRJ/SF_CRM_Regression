@@ -23,6 +23,13 @@ Click the Kitchen Room
     Click Element    //ion-label[contains(text(),'Kitchen')]
     Sleep    1
 
+Click Add Room Link
+    Click Element   //ion-router-link/p[contains(text(),'ADD ROOM')]
+
+Click the Living Room
+    Click Element    //ion-label[contains(text(),'Living Room')]
+    Sleep    1
+
 Click the Floor Area
     Wait Until Element Is Visible    (//ion-label[contains(text(),'Floor')])[1]
     Sleep    1
@@ -36,3 +43,6 @@ Click Save New Project
     Sleep    1
     Click Element    //ion-button[@id='save-project-button']
     Sleep    1
+
+Click the Second Floor Area
+    Click Element  (//ion-label[contains(text(),'Floor')])[3]

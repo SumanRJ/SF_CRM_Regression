@@ -134,7 +134,7 @@ Schedule By Designer - Select Time Slot And Duration
 #    Sleep    2
 
 Schedule By Date - Select A Designer
-    Select From List By Label    ${Select_Designer_ByDate}        Celeste Ousley
+    Select From List By Label    ${Select_Designer_ByDate}        Henry Cavill
     Click Button    ${Next_Button}
 
 Submit Appointment

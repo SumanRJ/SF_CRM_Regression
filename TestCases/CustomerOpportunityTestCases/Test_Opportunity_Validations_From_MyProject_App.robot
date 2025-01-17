@@ -1,6 +1,7 @@
 *** Settings ***
 Documentation  ALl The Tests Related To The Myproject APP Are Located Here
 Library    SeleniumLibrary
+Library    Collections
 Resource    ../../Resources/MyProject/MyProjectCommonFunctions.robot
 Resource    ../../Resources/Salesforce/SalesforceOpportunityAPI.robot
 
@@ -46,9 +47,10 @@ Validate Automate Updating Project from Myproject and validate data in SF on pro
     ${Project_Details_Dict} =  Get The Project Details From The Overview Page
     Sleep    30 s
     Validate Project Room And Area From The Opportunity In SF  ${Customer_Number_MyProject}  ${Project_Details_Dict}
-
-
-
+    Add New Room And Area To The Project
+    Set To Dictionary   ${Project_Details_Dict}   ProjectRoomType=living_room  ProjectRoomAreaType=shower_floor
+    Sleep    18 s
+    Validate Project Room And Area From The Opportunity In SF  ${Customer_Number_MyProject}  ${Project_Details_Dict}
 
 
 

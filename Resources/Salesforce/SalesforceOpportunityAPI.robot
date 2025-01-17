@@ -223,13 +223,13 @@ Get The Project Room Details From Room Object In SF
     ${SF_Opportunity_ProjectRoom_Query} =  CATENATE  SEPARATOR=+  q=SELECT  Type__c,  Id,  Active__c,  Room_Id__c,  Status__c,  Project_Id__c  FROM  Project_Room__c  WHERE  Project_Id__c='${Project_Id}'
     ${GET_SF_Opportunity_Room_Response} =  Get  url=${SF_Query_URL}  params=${SF_Opportunity_ProjectRoom_Query}  headers=${SF_Authorization_Header}  expected_status=any
     Status Should Be    200    ${GET_SF_Opportunity_Room_Response}
-    ${Project_Opportunity_RoomType_SF} =  set variable  ${GET_SF_Opportunity_Room_Response.json()['records'][0]["Type__c"]}
+    ${Project_Opportunity_RoomType_SF} =  set variable  ${GET_SF_Opportunity_Room_Response.json()['records'][-1]["Type__c"]}
     log  ${Project_Opportunity_RoomType_SF}
 
-    ${Project_Opportunity_RoomId_SF} =  set variable  ${GET_SF_Opportunity_Room_Response.json()['records'][0]["Room_Id__c"]}
+    ${Project_Opportunity_RoomId_SF} =  set variable  ${GET_SF_Opportunity_Room_Response.json()['records'][-1]["Room_Id__c"]}
     log  ${Project_Opportunity_RoomId_SF}
 
-    ${Project_Opportunity_RoomActiveFlag_SF} =  set variable  ${GET_SF_Opportunity_Room_Response.json()['records'][0]["Active__c"]}
+    ${Project_Opportunity_RoomActiveFlag_SF} =  set variable  ${GET_SF_Opportunity_Room_Response.json()['records'][-1]["Active__c"]}
     log  ${Project_Opportunity_RoomActiveFlag_SF}
 
      &{Project_Room_Details_Dict_SF} =  Create Dictionary
@@ -244,13 +244,13 @@ Get The Project Area Details From Area Object In SF
     ${SF_Opportunity_ProjectRoomArea_Query} =  CATENATE  SEPARATOR=+  q=SELECT  Type__c,  Id,  Active__c,  Area_Id__c,  Status__c,  Project_Id__c  FROM  Project_Room_Area__c  WHERE  Project_Id__c='${Project_Id}'
     ${GET_SF_Opportunity_RoomArea_Response} =  Get  url=${SF_Query_URL}  params=${SF_Opportunity_ProjectRoomArea_Query}  headers=${SF_Authorization_Header}  expected_status=any
     Status Should Be    200    ${GET_SF_Opportunity_RoomArea_Response}
-    ${Project_Opportunity_RoomAreaType_SF} =  set variable  ${GET_SF_Opportunity_RoomArea_Response.json()['records'][0]["Type__c"]}
+    ${Project_Opportunity_RoomAreaType_SF} =  set variable  ${GET_SF_Opportunity_RoomArea_Response.json()['records'][-1]["Type__c"]}
     log  ${Project_Opportunity_RoomAreaType_SF}
 
-    ${Project_Opportunity_RoomAreaId_SF} =  set variable  ${GET_SF_Opportunity_RoomArea_Response.json()['records'][0]["Area_Id__c"]}
+    ${Project_Opportunity_RoomAreaId_SF} =  set variable  ${GET_SF_Opportunity_RoomArea_Response.json()['records'][-1]["Area_Id__c"]}
     log  ${Project_Opportunity_RoomAreaId_SF}
 
-    ${Project_Opportunity_RoomAreaActiveFlag_SF} =  set variable  ${GET_SF_Opportunity_RoomArea_Response.json()['records'][0]["Active__c"]}
+    ${Project_Opportunity_RoomAreaActiveFlag_SF} =  set variable  ${GET_SF_Opportunity_RoomArea_Response.json()['records'][-1]["Active__c"]}
     log  ${Project_Opportunity_RoomAreaActiveFlag_SF}
 
      &{Project_RoomArea_Details_Dict_SF} =  Create Dictionary
