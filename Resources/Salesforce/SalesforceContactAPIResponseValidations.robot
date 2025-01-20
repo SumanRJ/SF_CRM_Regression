@@ -274,6 +274,13 @@ Validate Line Item SKU From SF Matches With The POS Value
     log  ${SaleTransaction_LineItem_SKUNumber_SF}
     Run Keyword And Continue On Failure  Should Be Equal As Strings  ${SaleTransaction_LineItem_SKUNumber_SF}  ${Product_Number}
 
+Validate Line Item SKU Sample Flag From SF Matches With The POS Value
+    [Arguments]  ${GET_SF_POS_Sale_LineItem_Response}   ${SampleFlag}
+    ${SaleTransaction_LineItem_SKU_SampleFlag_SF} =  set variable  ${GET_SF_POS_Sale_LineItem_Response.json()['records'][0]["Sample__c"]}
+    log  ${SaleTransaction_LineItem_SKU_SampleFlag_SF}
+    Run Keyword And Continue On Failure  Should Be Equal As Strings  ${SaleTransaction_LineItem_SKU_SampleFlag_SF}  ${SampleFlag}   ignore_case=True
+
+
 Validate Line Item Qty From SF Matches With The POS Value
     [Arguments]  ${GET_SF_POS_Sale_LineItem_Response}   ${Qty}
     ${SaleTransaction_LineItem_Qty_SF} =  set variable  ${GET_SF_POS_Sale_LineItem_Response.json()['records'][0]["Quantity__c"]}
