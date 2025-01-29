@@ -9,7 +9,7 @@ ${AO_Personal_Data_Link}                    link:Personal Data
 ${AO_Customer_Profile_FirstName_Text}       id:dwfrm_profile_customer_firstname
 ${AO_Customer_Number_Label}                 xpath://*[@id="RegistrationForm"]/div[1]/span[2]
 ${AO_MY_Account_Header}                     class:b-header_account-control
-${AO_Customer_Logout_Link}                  link:Log Out
+${AO_Customer_Logout_Link}                  (//span[contains(text(),'Log Out')])[1]
 ${AO_Customer_Store_List}                   name=dwfrm_editProfileForm_store  #id:homeStore
 ${AO_Customer_FirstName_Text}               name=dwfrm_editProfileForm_firstName      #id:dwfrm_profile_customer_firstname
 ${AO_Customer_LastName_Text}                name=dwfrm_editProfileForm_lastName  #id:dwfrm_profile_customer_lastname
@@ -111,7 +111,7 @@ Click On My Account
     Sleep    5 s
 
 Click On Logout
-    click link  ${AO_Customer_Logout_Link}
+    Click Element  ${AO_Customer_Logout_Link}
     
 Verify Ecomm Login Page Is Displayed
     page should contain  Login To My Account
