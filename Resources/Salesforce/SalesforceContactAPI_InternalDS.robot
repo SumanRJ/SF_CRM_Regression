@@ -13,22 +13,21 @@ Resource              SalesforceContactAPIResponseValidations.robot
 
 Validate The Customer Contact Details Created Through Internal Designer Schedular In Salesforce Through API's for Internal DS
     [Documentation]    The Customer Details Created For The Customer In The Internal Designer Schedular Are Verified In SF For The Customer Number Passed
-    [Arguments]    ${Customer_Number}
+    [Arguments]    ${Customer_Number}   ${Cust_Data_Create_Dict}
     Get The Salesforce Authorization Token Internal DS
     Make A Get Request To The Salesforce Contact API For The Internal Designer Schedular Customer And Verify The Response     ${Customer_Number}
-    Verify Customer Name From Response Matches With The Name  ${Cust_Name_InternalDS}
-    Verify Customer Email From Response And Verify Value Matches With    ${Cust_Email_Id_InternalDS}
-    Verify Customer Type From Response And Verify Value Matches With    ${Cust_CustType_InternalDS}
-    Verify Customer IsPro From Response And Verify Value Matches With  ${Cust_Is_Pro_InternalDS}
-    Verify Customer Origin System From Response And Verify Value Matches With    ${Cust_OriginSystem_InternalDS}
-#    Verify Customer Marketing Email Opt In Value From Response And Verify The Value Matches With  ${Customer_Number}    ${Cust_Marketing_Opt_In_InternalDS}
+    Verify Customer Name From Response Matches With The Name  ${Cust_Data_Create_Dict['CustFullName']}
+    Verify Customer Email From Response And Verify Value Matches With    ${Cust_Data_Create_Dict['Email']}
+    Verify Customer Type From Response And Verify Value Matches With    ${Cust_Data_Create_Dict['CustomerType']}
+    Verify Customer IsPro From Response And Verify Value Matches With  ${Cust_Data_Create_Dict['IsPro']}
+    Verify Customer Origin System From Response And Verify Value Matches With    ${Cust_Data_Create_Dict['OriginSystem']}
+    Verify Customer Marketing Email Opt In Value From Response And Verify The Value Matches With  ${Customer_Number}    ${Cust_Data_Create_Dict['EmailOptIn']}
 
-    Run Keyword If  '${Cust_CustType_InternalDS}' == 'Homeowner'
-                    ...      Verify Customer ProSubType From Response And Verify Value Matches With  ${Cust_Pro_SubType_HO_SF_Expected}
+    Run Keyword If  '${Cust_Data_Create_Dict['CustomerType']}' == 'Homeowner'
+                    ...      Verify Customer ProSubType From Response And Verify Value Matches With  ${Cust_Data_Create_Dict['HOSFExpectedProSubtype']}
 
-    Run Keyword If  '${Cust_CustType_InternalDS}' == 'Pro'
-                    ...      Verify Customer ProSubType From Response And Verify Value Matches With  ${Cust_Pro_SubType_Pro_SF_Expected}
-
+    Run Keyword If  '${Cust_Data_Create_Dict['CustomerType']}' == 'Pro'
+                    ...      Verify Customer ProSubType From Response And Verify Value Matches With  ${Cust_Data_Create_Dict['ProSubType']}
 
 #Validate Opportunity Details Created Through Internal Designer Schedular In Salesforce Through API's for Internal DS
 #    [Documentation]    The Opportunity Details Created For The Customer In The Internal Designer Schedular Are Verified In SF For The Customer Number Passed

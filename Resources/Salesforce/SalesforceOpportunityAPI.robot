@@ -53,6 +53,14 @@ Validate Opportunity For The Customer With Sample Sale In Salesforce Through API
     ${Opportunity_Name} =  Get The Opportunity Name From The Opportunity API Response
     Verify Sale Is Attached To The Opportunity  ${Opportunity_Name}  ${Customer_Number}
 
+Validate Opportunity Details For The MyProject Customer With A Sale Created From POS
+    [Arguments]  ${Customer_Number}   ${POS_Sale_Id}
+    Get The Opportunity Details For The Customer With A POS Sale  ${Customer_Number}
+    Verify Opportunity Stage Name For The Contact Matches With The Value  Installation
+    Verify Converted Flag On The Opportunity Matches With The Value  True
+    ${Opportunity_Name} =  Get The Opportunity Name From The Opportunity API Response
+    Verify POS Sale ID Is Attached To The Opportunity  ${Opportunity_Name}  ${POS_Sale_Id}
+
 Validate Opportunity For The Customer With IME Quote In Salesforce Through API
     [Arguments]  ${Customer_Number}  ${Quote_Id}
     Get The Opportunity Details For The Customer With IME Quote  ${Customer_Number}
@@ -202,6 +210,14 @@ Get The Opportunity Details For The Customer With Sample Sale
     Status Should Be    200    ${GET_SF_Opportunity_Response}
     Set Test Variable    ${GET_SF_Opportunity_Response}
 
+Get The Opportunity Details For The Customer With A POS Sale
+    [Arguments]  ${Customer_Number}
+    ${SF_Authorization_Header} =  Get The Salesforce Authorization Token
+    ${SF_Opportunity_Contact_Query} =  CATENATE  SEPARATOR=+  q=SELECT  Name,  Id,  StageName,  Project_Customer__r.CUSTOMERNUMBER__c,  IsConverted__c,  Store_Name__r.Name,  Related_Events__c  FROM  Opportunity  WHERE  Project_Customer__r.CUSTOMERNUMBER__c='${Customer_Number}'
+    ${GET_SF_Opportunity_Response} =  Get  url=${SF_Query_URL}  params=${SF_Opportunity_Contact_Query}  headers=${SF_Authorization_Header}  expected_status=any
+    Status Should Be    200    ${GET_SF_Opportunity_Response}
+    Set Test Variable    ${GET_SF_Opportunity_Response}
+
 Get The Opportunity Details For The Customer With IME Quote
     [Arguments]  ${Customer_Number}
     ${SF_Authorization_Header} =  Get The Salesforce Authorization Token
@@ -277,6 +293,12 @@ Verify Opportunity Stage Name For The Contact Matches With The Value
     #run keyword and continue on failure  SHOULD BE TRUE  ${Contact_LeadSource_SF} == ${Lead_Flag}
     Run Keyword And Continue On Failure  Should Be Equal As Strings  ${Contact_Opportunity_StageName_SF}  ${Expected_Stage_Name}  ignore_case=True  msg=The Opportunity StageName In SF Should Be ${Expected_Stage_Name} But The Actual Value Is ${Contact_Opportunity_StageName_SF}
 
+Verify Converted Flag On The Opportunity Matches With The Value
+    [Arguments]  ${Converted_Flag_Expected}
+    ${ContactSale_Opportunity_ConvertedFlag_SF} =  set variable  ${GET_SF_Opportunity_Response.json()['records'][0]["IsConverted__c"]}
+    log  ${ContactSale_Opportunity_ConvertedFlag_SF}
+    Run Keyword And Continue On Failure  Should Be Equal As Strings  ${ContactSale_Opportunity_ConvertedFlag_SF}  ${Converted_Flag_Expected}  ignore_case=True  msg=The Opportunity Converted Flag In SF Should Be ${Converted_Flag_Expected} But The Actual Value Is ${ContactSale_Opportunity_ConvertedFlag_SF}
+
 Verify Has Design Appointment Flag On The Opportunity Matches With The Value
     [Arguments]  ${Expected_Has_Design_Appointment_Flag}
     ${Contact_Opportunity_HasDesignAppointment_SF} =  set variable  ${GET_SF_Opportunity_Response.json()['records'][0]["Has_Design_Apppointment__c"]}
@@ -315,6 +337,15 @@ Verify Sale Is Attached To The Opportunity
     ${GET_SF_Sale_Response} =  Get  url=${SF_Query_URL}  params=${SF_Sale_Query}  headers=${SF_Authorization_Header}  expected_status=any
     ${Opportunity_Name_From_Sale} =  set variable  ${GET_SF_Sale_Response.json()['records'][0]["Project__r"]["Name"]}
     Run Keyword And Continue On Failure    Should Be Equal As Strings    ${Opportunity_Name_From_Sale}    ${Opportunity_Name}  ignore_case=True  msg=The Opportunity Name From Sale In SF Should Be ${Opportunity_Name} But The Actual Value Is ${Opportunity_Name_From_Sale}
+
+Verify POS Sale ID Is Attached To The Opportunity
+    [Arguments]  ${Opportunity_Name}  ${POS_Sale_Id}
+    ${SF_Authorization_Header} =  Get The Salesforce Authorization Token
+    ${SF_Sale_Query} =  CATENATE  SEPARATOR=+  q=SELECT  Project__r.Name  FROM  JDA_Sale__c  WHERE  POSTRANSACTION__c='${POS_Sale_Id}'
+    ${GET_SF_Sale_Response} =  Get  url=${SF_Query_URL}  params=${SF_Sale_Query}  headers=${SF_Authorization_Header}  expected_status=any
+    ${Opportunity_Name_From_Sale} =  set variable  ${GET_SF_Sale_Response.json()['records'][0]["Project__r"]["Name"]}
+    Run Keyword And Continue On Failure    Should Be Equal As Strings    ${Opportunity_Name_From_Sale}    ${Opportunity_Name}  ignore_case=True  msg=The Opportunity Name From Sale In SF Should Be ${Opportunity_Name} But The Actual Value Is ${Opportunity_Name_From_Sale}
+
 
 Get The Opportunity Name For The Design Appointment Contact From The Opportunity API Response
     ${Contact_Opportunity_Name_SF} =  set variable  ${GET_SF_Opportunity_Response.json()['records'][0]["Name"]}

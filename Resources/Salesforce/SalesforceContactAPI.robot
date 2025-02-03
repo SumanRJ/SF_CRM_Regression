@@ -40,26 +40,26 @@ Validate The Customer Contact Details Created In Ecomm In Salesforce Through API
 
 Validate The Customer Contact Details Created In Ecomm Through Design Scheduler In Salesforce Through API's
     [Documentation]    The Customer Details Created For The Customer In The Ecomm Are Verified In SF For The Customer Number Passed
-    [Arguments]    ${Customer_Number}
+    [Arguments]    ${Cust_Data_Create_Dict}     ${Customer_Number}
     Get The Salesforce Authorization Token
     Make A Get Request To The Salesforce Contact API For The Ecomm Customer And Verify The Response     ${Customer_Number}
-    Verify Customer Name From Response Matches With The Name  ${Cust_Name_Ecomm}
-    Verify Customer Email From Response And Verify Value Matches With    ${Cust_Email_Id_Ecomm}
-    Verify Customer Type From Response And Verify Value Matches With    ${Cust_CustType_Ecomm}
+    Verify Customer Name From Response Matches With The Name  ${Cust_Data_Create_Dict['CustFullName']}
+    Verify Customer Email From Response And Verify Value Matches With    ${Cust_Data_Create_Dict['Email']}
+    Verify Customer Type From Response And Verify Value Matches With    ${Cust_Data_Create_Dict['CustomerType']}
     Verify Customer EcommID From Response And Verify Value Matches With CRM    ${Customer_EcommId_CRM}
-    Verify Customer IsPro From Response And Verify Value Matches With  ${Cust_Is_Pro_Ecomm}
-    Verify Customer Origin System From Response And Verify Value Matches With    ${Cust_OriginSystem_Ecomm}
-    Verify Customer Marketing Email Opt In Value From Response And Verify The Value Matches With  ${Customer_Number}    ${Cust_Marketing_Opt_In_Ecomm}
-    Verify Customer Last System Updated From Response And Verify Value Matches With    ${Cust_LastSystemUpdated_Ecomm}
+    Verify Customer IsPro From Response And Verify Value Matches With  ${Cust_Data_Create_Dict['IsPro']}
+    Verify Customer Origin System From Response And Verify Value Matches With    ${Cust_Data_Create_Dict['OriginSystem']}
+    Verify Customer Marketing Email Opt In Value From Response And Verify The Value Matches With  ${Customer_Number}    ${Cust_Data_Create_Dict['EmailOptIn']}
+    Verify Customer Last System Updated From Response And Verify Value Matches With    ${Cust_Data_Create_Dict['LastUpdatedSystem']}
 
-    Run Keyword If  '${Cust_CustType_Ecomm}' == 'Homeowner'
-                    ...      Verify Customer ProSubType From Response And Verify Value Matches With  ${Cust_Pro_SubType_HO_SF_Expected}
+    Run Keyword If  '${Cust_Data_Create_Dict['CustomerType']}' == 'Homeowner'
+                    ...      Verify Customer ProSubType From Response And Verify Value Matches With  ${Cust_Data_Create_Dict['HOSFExpectedProSubtype']}
 
-    Run Keyword If  '${Cust_CustType_Ecomm}' == 'Pro'
-                    ...      Verify Customer ProSubType From Response And Verify Value Matches With  ${Cust_Pro_SubType_Pro_SF_Expected}
+    Run Keyword If  '${Cust_Data_Create_Dict['CustomerType']}' == 'Pro'
+                    ...      Verify Customer ProSubType From Response And Verify Value Matches With  ${Cust_Data_Create_Dict['PROSFExpectedProSubtype']}
 
-    Verify Customer Company Name From Response And Verify Value Matches With    ${Cust_CompanyName}
-    IF    '${Cust_CustType_Ecomm}' == 'Pro'
+    Verify Customer Company Name From Response And Verify Value Matches With    ${Cust_Data_Create_Dict['CompanyName']}
+    IF    '${Cust_Data_Create_Dict['CustomerType']}' == 'Pro'
          Verify Contact Lead Flag From The Response And Verify The Value Matches With   False
          Verify Contact Lead Stage From The Response And Verify The Value Matches With   	Engaged
     END

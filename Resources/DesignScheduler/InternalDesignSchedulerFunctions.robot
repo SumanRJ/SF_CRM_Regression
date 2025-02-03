@@ -58,19 +58,18 @@ Register A New Customer As Pro
     Schedule By Date - Select A Designer
 
 Register A New Customer As Homeowner With An Appointment
-    [Arguments]     ${First_Name}       ${Last_Name}        ${Phone_Number}     ${Email_Id}     ${Appointment_Type}
+    [Arguments]     ${Cust_Data_Create_Dict}    ${Appointment_Type}
     Choose A Store From The Dropdown
     Click On Schedule Appointment Button
     Click on Create New Customer Link
-    Schedule By Date - Fill Out The Schedule Form For A New Homeowner    ${First_Name}        ${Last_Name}       ${Phone_Number}       ${Email_Id}
+    Schedule By Date - Fill Out The Schedule Form For A New Homeowner    ${Cust_Data_Create_Dict}
     Click On Schedule By Date Internal DS
     Sleep    10s
     Schedule By Date - Select Appointment Type as       ${Appointment_Type}
     Schedule By Date - Select Time Slot And Duration
     Sleep    5s
     Schedule By Date - Select A Designer
-    Submit Appointment
-
+    Submit InStore Appointment
 
 Register A New Customer As Homeowner With In-Home Appointment
     [Arguments]     ${First_Name}       ${Last_Name}        ${Phone_Number}     ${Email_Id}     ${Address_Line1}     ${City}      ${ZipCode}        ${Appointment_Type}
@@ -85,18 +84,6 @@ Register A New Customer As Homeowner With In-Home Appointment
     Schedule By Date - Select Time Slot And Duration
     Schedule By Date - Select A Designer
     Enter Address Details And Submit        ${Address_Line1}    ${City}     ${ZipCode}
-
-Register A New Customer As Homeowner With Schedule By Designer
-    [Arguments]     ${First_Name}       ${Last_Name}        ${Phone_Number}     ${Email_Id}     ${Appointment_Type}
-    Choose A Store From The Dropdown
-    Click On Schedule Appointment Button
-    Click on Create New Customer Link
-    Sleep    5s
-    Schedule By Designer - Fill Out The Schedule Form For A New Homeowner       ${First_Name}        ${Last_Name}       ${Phone_Number}         ${Email_Id}
-    Click on Schedule By Designer Internal DS
-    Schedule By Designer - Select Appointment Type as      ${Appointment_Type}
-    Schedule By Designer - Select A Designer
-    Schedule By Designer - Select Time Slot And Duration
 
 Register A New Customer As Homeowner InHome Appointment With Schedule By Designer
     [Arguments]     ${First_Name}       ${Last_Name}        ${Phone_Number}     ${Email_Id}    ${Address_Line1}    ${City}     ${ZipCode}     ${Appointment_Type}
@@ -123,14 +110,26 @@ Register A New Customer As Pro InHome Appointment With Schedule By Designer
     Schedule By Designer - Select Time Slot And Duration
     Enter Address Details And Submit - By Designer        ${Address_Line1}    ${City}     ${ZipCode}
 
-
-Register A New Customer As Pro With Appointment Through Schedule By Date
-    [Arguments]     ${First_Name}       ${Last_Name}        ${Phone_Number}     ${Email_Id}     ${Cust_CompanyName}     ${Appointment_Type}
+Register A New Customer As Homeowner With Schedule By Designer
+    [Arguments]     ${Cust_Data_Create_Dict}        ${Appointment_Type}
     Choose A Store From The Dropdown
     Click On Schedule Appointment Button
     Click on Create New Customer Link
     Sleep    5s
-    Schedule By Date - Fill Out The Schedule Form For A New Pro    ${First_Name}        ${Last_Name}       ${Phone_Number}       ${Email_Id}        ${Cust_CompanyName}
+    Schedule By Designer - Fill Out The Schedule Form For A New Homeowner       ${Cust_Data_Create_Dict}
+    Click on Schedule By Designer Internal DS
+    Schedule By Designer - Select Appointment Type as      ${Appointment_Type}
+    Schedule By Designer - Select A Designer
+    Schedule By Designer - Select Time Slot And Duration
+    Submit Appointment
+
+Register A New Customer As Pro With Appointment Through Schedule By Date
+    [Arguments]     ${Cust_Data_Create_Dict}     ${Appointment_Type}
+    Choose A Store From The Dropdown
+    Click On Schedule Appointment Button
+    Click on Create New Customer Link
+    Sleep    5s
+    Schedule By Date - Fill Out The Schedule Form For A New Pro     ${Cust_Data_Create_Dict}
     Click On Schedule By Date Internal DS
     Schedule By Date - Select Appointment Type as     ${Appointment_Type}
     Sleep    5s

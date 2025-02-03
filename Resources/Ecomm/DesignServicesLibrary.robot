@@ -13,13 +13,13 @@ Resource        ../../PageObjects/EcommPageObjects/NewDesignServicesPage.robot
 
 Schedule InStore Appointment For A Guest User Through Ecomm Design Scheduler As
     [Documentation]    Creates Customer In Ecomm Through Design Services
-    [Arguments]    ${Customer_Type}     ${Appointment_Type}
+    [Arguments]    ${Cust_Data_Create_Dict}     ${Appointment_Type}
     Navigate To Design Services Schedule Appointment Page
     Select The Store For Design Appointment
-    Select Customer Type
+    Select Customer Type    ${Cust_Data_Create_Dict}
     Select Appointment Type As InStore
     Select Designer And Select Time
-    Enter Customer Information And Submit The Design Appointment
+    Enter Customer Information And Submit The Design Appointment    ${Cust_Data_Create_Dict}
     Sleep    60 s
 
 Register A Customer In Ecomm On The Design Scheduler As
@@ -143,17 +143,20 @@ Enter Contractor Details In The Project Details Page
     Enter Contractor Phone Number  ${Contractor_Data_Dict['PhoneNumber']}
 
 Select Customer Type
-    Run Keyword If  '${Cust_CustType_Ecomm}' == 'Homeowner'
+    [Arguments]     ${Cust_Data_Create_Dict}
+    Run Keyword If  '${Cust_Data_Create_Dict['CustomerType']}' == 'Homeowner'
                     ...  NewDesignServicesPage.Select Customer Type As Homeowner
 
-    Run Keyword If  '${Cust_CustType_Ecomm}' == 'Pro'
+    Run Keyword If  '${Cust_Data_Create_Dict['CustomerType']}' == 'Pro'
                     ...  NewDesignServicesPage.Select Customer Type As Pro
 
-    Run Keyword If  '${Cust_CustType_Ecomm}' == 'Pro'
-                    ...  NewDesignServicesPage.Select ProSubType And Enter The Company Name  ${Cust_Pro_SubType}  ${Cust_CompanyName}
+    Run Keyword If  '${Cust_Data_Create_Dict['CustomerType']}' == 'Pro'
+                    ...  NewDesignServicesPage.Select ProSubType And Enter The Company Name  ${Cust_Data_Create_Dict['ProSubType']}  ${Cust_Data_Create_Dict['CompanyName']}
+    Capture Page Screenshot     ProDetails.png
 
 Add Contractor Information
-    Add Contractor Details      ${Contractor_FirstName}    ${Contractor_LastName}     ${Contractor_Email}     ${Contractor_PhoneNumber}     ${Contractor_CompanyName}
+    [Arguments]     ${Contractor_Data_Dict}
+    Add Contractor Details      ${Contractor_Data_Dict}
     Click On Save Button
 
 Select Appointment Type As InStore
@@ -167,11 +170,12 @@ Select Designer And Select Time
     Click On Your Confirmation Button
 
 Enter Customer Information And Submit The Design Appointment
-    NewDesignServicesPage.Enter Customer FirstName   ${Cust_First_Name_Ecomm}
-    NewDesignServicesPage.Enter Customer LastName    ${Cust_Last_Name_Ecomm}
-    NewDesignServicesPage.Enter Customer Email      ${Cust_Email_Id_Ecomm}
+    [Arguments]     ${Cust_Data_Create_Dict}
+    NewDesignServicesPage.Enter Customer FirstName   ${Cust_Data_Create_Dict['FirstName']}
+    NewDesignServicesPage.Enter Customer LastName    ${Cust_Data_Create_Dict['LastName']}
+    NewDesignServicesPage.Enter Customer Email      ${Cust_Data_Create_Dict['Email']}
     Sleep    5 seconds
-    NewDesignServicesPage.Enter Customer PhoneNumber  ${Cust_PhoneNumber_Ecomm}
+    NewDesignServicesPage.Enter Customer PhoneNumber    ${Cust_Data_Create_Dict['PhoneNumber']}
     NewDesignServicesPage.Select Contact Time
     NewDesignServicesPage.Select Marketing Email OptIn Checkbox
     NewDesignServicesPage.Click Submit Button

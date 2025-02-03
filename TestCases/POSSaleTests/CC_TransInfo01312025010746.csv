@@ -1,0 +1,7 @@
+CC Test Case ID, Transaction #  ,Customer ID, Product number, Description, Sample Item, Price, Qty, Subtotal, Transaction Total,Order Number
+
+1st_non_sample_sale_over_200_w_customer,1011033607069327 ,910008945,100569193,MAR 6X12 THASSOS POL SELECT,False,"$6.50",400,"$2,600.00","2,769.00",
+2nd_sample_sale_over_200_w_customer,1011033607069328 ,132000096,100027960,SAMP Caria Light Honed,True,"$3.00",240,"$720.00","766.80",
+3rd_non_sample_sale_under_200_w_customer,1011033607069329 ,110090098,100011014,PRO GROUTING FLOAT,False,"$12.58",6,"$75.48","80.39",
+4th_New_Created_Homeowner_Sale,1011033607069330 ,910060498,100016005,10in Premium Tile Saw w stand,False,"$999.00",1,"$999.00","1,063.94",
+4th_New_Created_Homeowner_Sale,1011033607069330 ,910060498,100085299,CER 7X20 KIVU  CENIZA,False,"$1.47",15,"$1,021.05","1,087.42",

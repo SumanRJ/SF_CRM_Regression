@@ -53,12 +53,14 @@ Click On Design Services Header In The Ecomm Home Page
     Execute Javascript    arguments[0].click();     ARGUMENTS    ${Design_Services_Nav_Header}
 
 Click On Design Appointment
+    Press Keys   NONE   ESC
     ${Design_Services}    Get WebElement    ${Design_Appointment_Link}
     Execute Javascript    arguments[0].click();     ARGUMENTS    ${Design_Services}
     #Click Link    ${Design_Appointment_Link}
 
 Go To The Schedule Design Appointment Page
     Sleep    5 s
+    Press Keys  NONE   ESC
     Click Element    //*[@id="wrapper"]/div[1]/div[1]/div[2]/a
 
 Click To Enter Zipcode City Or State
@@ -182,6 +184,11 @@ Select Available Date From Calendar
     Execute Javascript    arguments[0].click();     ARGUMENTS    ${Calendar_Date_Button}
 
 Select Available Time From Calendar
+    ${Option1_Count} =  SeleniumLibrary.Get Element Count    //button/p[contains(text(),'4:00')]
+    IF    ${Option1_Count} == 1
+         Click Element    //button/p[contains(text(),'4:00')]
+         Return From Keyword
+    END
     ${Option1_Count} =  SeleniumLibrary.Get Element Count    //button/p[contains(text(),'8:00')]
     IF    ${Option1_Count} == 1
          Click Element    //button/p[contains(text(),'8:00')]
@@ -379,14 +386,15 @@ Select Reschedule Appointment Link
     Click Element    //button[text()='Reschedule Appointment']
 
 Add Contractor Details
-    [Arguments]  ${Contractor_FirstName}    ${Contractor_LastName}     ${Contractor_Email}     ${Contractor_PhoneNumber}    ${Contractor_CompanyName}
-    Input Text     ${DS_ContractorFirstName_Text}    ${Contractor_FirstName}
-    Input Text     ${DS_ContractorLastName_Text}    ${Contractor_LastName}
-    Input Text     ${DS_ContractorEmail}    ${Contractor_Email}
-    Input Text     ${DS_ContractorPhoneNumber}    ${Contractor_PhoneNumber}
-    Input Text     ${DS_ContractorCompany}   ${Contractor_CompanyName}
+    [Arguments]     ${Contractor_Data_Dict}
+    Input Text     ${DS_ContractorFirstName_Text}    ${Contractor_Data_Dict['FirstName']}
+    Input Text     ${DS_ContractorLastName_Text}    ${Contractor_Data_Dict['LastName']}
+    Input Text     ${DS_ContractorEmail}    ${Contractor_Data_Dict['Email']}
+    Input Text     ${DS_ContractorPhoneNumber}    ${Contractor_Data_Dict['PhoneNumber']}
+    Input Text     ${DS_ContractorCompany}   ${Contractor_Data_Dict['CompanyName']}
 
 Click On Save Button
+    Sleep    3 s
     ${Save_Button}     Get WebElement    //button[contains(text(),'Save')]
     Execute Javascript    arguments[0].click();     ARGUMENTS    ${Save_Button}
     Sleep    10 seconds

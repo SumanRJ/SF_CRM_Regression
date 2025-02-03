@@ -70,22 +70,22 @@ Verify The Customer Contact Details From CRM Matches With Values Created In Ecom
     
 Verify The Customer Contact Details In CRM Matches With Values Created In Ecomm Through Design Services
     [Documentation]  The Customer Details Created In ECOMM Through Design ServicesAre Verified In CRM For The Customer Email Passed
-    
-    Verify FirstName LastName From The Response Matches With The Values    ${Cust_First_Name_Ecomm}    ${Cust_Last_Name_Ecomm}
-    Verify Email From The Response Matches With The Value    ${Cust_Email_Id_Ecomm}
-    Verify CustomerType From The Response Matches With The Value    ${Cust_CustType_Ecomm}
-    Verify IsPro Value From The Response Matches With The Value    ${Cust_Is_Pro_Ecomm}
-    Verify Customer EmailMarketingOptIn Value From The Response Matches With The Value    ${Cust_Marketing_Opt_In_Ecomm}
-    Verify Customer OriginSystem Value From The Response Matches With The value  ${Cust_OriginSystem_Ecomm}
-    Verify Customer LastUpdatedSystem Value From The Response Matches With The value   ${Cust_LastSystemUpdated_Ecomm}
-    
-    #Run Keyword If  '${Cust_CustType_Ecomm}' == 'Homeowner'
-    #                ...  Verify Customer ProSubType Value From The Response Matches With The Value    ${Cust_Pro_SubType_HO_CRM_Expected}
-    
-    Run Keyword If  '${Cust_CustType_Ecomm}' == 'Pro'
-                    ...  Verify Customer ProSubType Value From The Response Matches With The Value    ${Cust_Pro_SubType}
-    
-    Verify Customer CompanyName From Response Matches With The Value    ${Cust_CompanyName}
+    [Arguments]     ${Cust_Data_Create_Dict}
+    Verify FirstName LastName From The Response Matches With The Values    ${Cust_Data_Create_Dict['FirstName']}    ${Cust_Data_Create_Dict['LastName']}
+    Verify Email From The Response Matches With The Value    ${Cust_Data_Create_Dict['Email']}
+    Verify CustomerType From The Response Matches With The Value    ${Cust_Data_Create_Dict['CustomerType']}
+    Verify IsPro Value From The Response Matches With The Value    ${Cust_Data_Create_Dict['IsPro']}
+    Verify Customer EmailMarketingOptIn Value From The Response Matches With The Value    ${Cust_Data_Create_Dict['EmailOptIn']}
+    Verify Customer OriginSystem Value From The Response Matches With The value  ${Cust_Data_Create_Dict['OriginSystem']}
+    Verify Customer LastUpdatedSystem Value From The Response Matches With The value   ${Cust_Data_Create_Dict['LastUpdatedSystem']}
+
+    Run Keyword If  '${Cust_Data_Create_Dict['CustomerType']}' == 'Homeowner'
+                    ...  Verify Customer ProSubType Value From The Response Matches With The Value    ${Cust_Data_Create_Dict['HOCRMExpectedProSubtype']}
+
+    Run Keyword If  '${Cust_Data_Create_Dict['CustomerType']}' == 'Pro'
+                    ...  Verify Customer ProSubType Value From The Response Matches With The Value    ${Cust_Data_Create_Dict['ProSubType']}
+
+    Verify Customer CompanyName From Response Matches With The Value    ${Cust_Data_Create_Dict['CompanyName']}
     Get EcommID Of The Customer In CRM
     Get The Customer Number Of The Customer From The Response
 
@@ -347,21 +347,21 @@ Validate The Customer Data And Preferences In CRM
 
 Verify The Customer Contact Details In CRM Matches With Values Created Through Internal Design Services
     [Documentation]  The Customer Details Created Through Internal Design ServicesAre Verified In CRM For The Customer Email Passed
+    [Arguments]     ${Cust_Data_Create_Dict}
 
-    Verify FirstName LastName From The Response Matches With The Values    ${Cust_First_Name_InternalDS}    ${Cust_Last_Name_InternalDS}
-    Verify Email From The Response Matches With The Value    ${Cust_Email_Id_InternalDS}
-    Verify CustomerType From The Response Matches With The Value    ${Cust_CustType_InternalDS}
-    Verify IsPro Value From The Response Matches With The Value    ${Cust_Is_Pro_InternalDS}
-    Verify Customer EmailMarketingOptIn Value From The Response Matches With The Value    ${Cust_Marketing_Opt_In_InternalDS}
-    Verify Customer OriginSystem Value From The Response Matches With The value  ${Cust_OriginSystem_InternalDS}
+    Verify FirstName LastName From The Response Matches With The Values    ${Cust_Data_Create_Dict['FirstName']}    ${Cust_Data_Create_Dict['LastName']}
+    Verify Email From The Response Matches With The Value    ${Cust_Data_Create_Dict['Email']}
+    Verify CustomerType From The Response Matches With The Value    ${Cust_Data_Create_Dict['CustomerType']}
+    Verify IsPro Value From The Response Matches With The Value    ${Cust_Data_Create_Dict['IsPro']}
+    Verify Customer EmailMarketingOptIn Value From The Response Matches With The Value    ${Cust_Data_Create_Dict['EmailOptIn']}
+    Verify Customer OriginSystem Value From The Response Matches With The value  ${Cust_Data_Create_Dict['OriginSystem']}
 
-    Run Keyword If  '${Cust_CustType_InternalDS}' == 'Homeowner'
-                    ...  Verify Customer ProSubType Value From The Response Matches With The Value    ${Cust_Pro_SubType_HO_CRM_Expected}
+    Run Keyword If  '${Cust_Data_Create_Dict['CustomerType']}' == 'Homeowner'
+                    ...  Verify Customer ProSubType Value From The Response Matches With The Value    ${Cust_Data_Create_Dict['HOCRMExpectedProSubtype']}
 
-    Run Keyword If  '${Cust_CustType_InternalDS}' == 'Pro'
-                    ...  Verify Customer ProSubType Value From The Response Matches With The Value    ${Cust_Pro_SubType}
-
-#    Get EcommID Of The Customer In CRM
+    Run Keyword If  '${Cust_Data_Create_Dict['CustomerType']}' == 'Pro'
+                    ...  Verify Customer ProSubType Value From The Response Matches With The Value    ${Cust_Data_Create_Dict['ProSubType']}
+    #    Get EcommID Of The Customer In CRM
     Get The Customer Number Of The Customer From The Response
 
 Delete The Customer From CRM Through Through API

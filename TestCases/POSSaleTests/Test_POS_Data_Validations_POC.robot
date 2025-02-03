@@ -3,16 +3,24 @@ Documentation   POC To Validate POS Sale Transactions In SF
 
 Resource    ../../Resources/ATC/ATC_Common_Library.robot
 Resource    ../../Resources/Salesforce/SalesforceContactAPI.robot
+Resource    ../../Resources/MyProject/MyProjectCommonFunctions.robot
+Resource    ../../Resources/Salesforce/SalesforceOpportunityAPI.robot
 #Library    OperatingSystem
 #Library    Process
 Library   SSHLibrary
+
+Suite Setup     Intialize Setup
+Suite Teardown  Close All Browsers
+
 *** Variables ***
 ${POS_CSV_Dir}           C:\\AutomationTestReport\\Reports_from_2025\\January\\ConnectedCustomerQA
-${POS_CSV_File}          CC_TransInfo01172025025424.csv
+${POS_CSV_File}          CC_TransInfo01312025010746.csv
 ${POS_COMPUTER_NAME}    FD-DSPOS-106
 ${POS_USERNAME}         FLOORDECOR\\posadmin
 ${POS_PASSWORD}         eO87Q2K9F6@TI:GNc_E?E2Qt
-
+${MY_Project_Username}              102
+${MY_Project_Password}              102
+${MY_Project_Store}                 106
 *** Test Cases ***
 
 Automate Validation of sale transaction in SF with POS(Renorex) sale transaction data
@@ -60,5 +68,57 @@ Automate Validation of sale transaction less than $200 in SF from POS
     Validate The POS Sale Transaction Line Item Details In Saleforce   ${POS_Sale_Row_NonSample_Less_200}
 
 
+Automate POS Sale Transaction Validation With Non Sample SKU Greater Than $200 And Sample Less Than $200 In SF
+    [Documentation]  Automate POS Sale transaction validation with non sample SKU greater than $200 and sample less than $200 in SF
+    [Tags]  POS_Project_Sale
+    Initialize Test Data    MyProject_Quote_Opportunity
+    Open The MyProject App
+    Login Into MyProject    ${MY_Project_Username}    ${MY_Project_Password}    ${MY_Project_Store}
+    Register A New Customer Through My Project  ${Cust_Data_Create_Dict}
+    ${Customer_Number} =  Get The Customer Number From MyProject
+    Create New Project For The Customer
+
 *** Keywords ***
+
+Intialize Setup
+    ${Implicit_Wait_Time} =  Set Selenium Implicit Wait  15 seconds
+    set suite variable  ${Implicit_Wait_Time}
+
+Initialize Test Data
+    [Arguments]  ${Scenario}
+
+    IF    '${Scenario}' == 'MyProject_Quote_Opportunity'
+            ${Authorization_Header_MyProject}=  Create Dictionary  Ocp-Apim-Subscription-Key  ***REMOVED_SUBSCRIPTION_KEY***
+            Set Test Variable    ${Authorization_Header_MyProject}
+
+
+            ${Timestamp} =  Evaluate    '{dt.month}{dt.day}{dt.year}{dt.hour}{dt.minute}{dt.second}'.format(dt=datetime.datetime.now())    modules=datetime
+            log  ${Timestamp}
+
+            ${Cust_First_Name} =  Catenate	SEPARATOR=	testFN
+            ${Cust_Last_Name} =  Catenate	SEPARATOR=  testLN
+            ${Cust_Email_Id} =  Catenate	    SEPARATOR=@  testfnts${Timestamp}  test.com
+            ${Cust_Password} =  Catenate	    SEPARATOR=  TestAutomation123!
+            ${Cust_CustType} =  Catenate	    SEPARATOR=  Homeowner
+            ${Cust_Marketing_Opt_In} =  convert to boolean  True
+            ${Cust_PhoneNumber} =  Generate Random String    length=9  chars=[NUMBERS]
+
+
+            &{Cust_Data_Create_Dict} =  Create Dictionary
+                                 ...    FirstName       ${Cust_First_Name}
+                                 ...    LastName        ${Cust_Last_Name}
+                                 ...    Email           ${Cust_Email_Id}
+                                 ...    Password        ${Cust_Password}
+                                 ...    CustomerType    ${Cust_CustType}
+                                 ...    EmailOptIn      ${Cust_Marketing_Opt_In}
+                                 ...    PhoneNumber     9${Cust_PhoneNumber}
+                                 ...    CompanyName     Flooring
+                                 ...    Address1        590 Cobb Ave NW
+                                 ...    City            Kennesaw
+                                 ...    State           GA
+                                 ...    Zipcode         30144
+
+            Set Test Variable    ${Cust_Data_Create_Dict}
+    END
+
 

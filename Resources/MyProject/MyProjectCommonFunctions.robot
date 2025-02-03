@@ -136,6 +136,13 @@ Register A New Customer Through My Project With Address Data
     Click Create Customer On The Add New Customer
     Sleep    5 seconds
 
+Search For The Customer On MyProject
+    [Arguments]  ${Customer_Number}
+    Verify MyProject Welcome Screen
+    Click on the Search Customers, Quotes, Projects button
+    Input Customer into Search Bar  ${Customer_Number}
+    Click on Search Result
+
 Update The Customer On MyProject
     [Arguments]  ${Customer_Number}  ${Customer_Data_Dict}
     Open The MyProject App

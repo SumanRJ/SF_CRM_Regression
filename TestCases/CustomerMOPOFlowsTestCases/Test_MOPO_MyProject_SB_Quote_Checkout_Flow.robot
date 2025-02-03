@@ -12,7 +12,7 @@ Resource    ../../Resources/IME/IMEAPI_Quote_Creation.robot
 
 
 Suite Setup     Intialize Setup
-#Suite Teardown  Close All Browsers
+Suite Teardown  Close All Browsers
 
 *** Variables ***
 

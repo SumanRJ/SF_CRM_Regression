@@ -1,0 +1,4 @@
+CC Test Case ID, Transaction #  ,Customer ID, Product number, Description, Sample Item, Price, Qty, Subtotal, Transaction Total,Order Number
+,,,,,,,,,,
+4th_New_Created_Homeowner_Sale,1011033607069326 ,910060498,100016005,10in Premium Tile Saw w stand,FALSE,$999.00 ,1,$999.00 ,"1,063.94",
+4th_New_Created_Homeowner_Sale,1011033607069326 ,910060498,100085299,CER 7X20 KIVU  CENIZA,FALSE,$1.47 ,15,"$1,021.05 ","1,087.42",

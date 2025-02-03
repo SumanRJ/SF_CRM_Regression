@@ -134,7 +134,7 @@ Schedule By Designer - Select Time Slot And Duration
 #    Sleep    2
 
 Schedule By Date - Select A Designer
-    Select From List By Label    ${Select_Designer_ByDate}        Henry Cavill
+    Select From List By Label    ${Select_Designer_ByDate}        Celeste Ousley
     Click Button    ${Next_Button}
 
 Submit Appointment
@@ -148,46 +148,14 @@ Schedule By Designer - Select A Designer
     Click Button    ${Next_Button}
 
 Schedule By Date - Fill Out The Schedule Form For A New Homeowner
-    [Arguments]     ${First_Name}               ${Last_Name}        ${Phone_Number}         ${Email_Id}
-    Internal DS - Enter Customer FirstName      ${First_Name}
-    Internal DS - Enter Customer LastName       ${Last_Name}
-    Internal DS - Enter Phone Number            ${Phone_Number}
-    Internal DS - Enter Email Field             ${Email_Id}
+    [Arguments]     ${Cust_Data_Create_Dict}
+    Input Text      ${First_Name_Field_ByDate}         ${Cust_Data_Create_Dict['FirstName']}
+    Input Text      ${Last_Name_Field_ByDate}          ${Cust_Data_Create_Dict['LastName']}
+    Input Text      ${Phone_Number_Field_ByDate}       ${Cust_Data_Create_Dict['PhoneNumber']}
+    Input Text      ${Email_Field_ByDate}              ${Cust_Data_Create_Dict['Email']}
     Select From List By Value    ${Customer_Type_ByDate}           string:Homeowner
     Sleep    2
     Click Button    ${Next_Button}
-
-
-Schedule By Designer - Fill Out The Schedule Form For A New Homeowner
-    [Arguments]     ${First_Name}       ${Last_Name}        ${Phone_Number}         ${Email_Id}
-    Input Text      ${First_Name_Field_ByDesigner}         ${First_Name}
-    Input Text      ${Last_Name_Field_ByDesigner}          ${Last_Name}
-    Input Text      ${Phone_Number_Field_ByDesigner}       ${Phone_Number}
-    Input Text      ${Email_Field_ByDesigner}              ${Email_Id}
-    Select From List By Value    ${Customer_Type_ByDesigner}           string:Homeowner
-    Sleep    2
-    Click Button    ${Next_Button}
-    Sleep    2
-    Click Button    ${Next_Button}
-    Sleep    2
-#    Click Button    ${Submit_Button}
-#    Sleep    2
-
-Schedule By Date - Fill Out The Schedule Form For A New Pro
-    [Arguments]     ${First_Name}               ${Last_Name}        ${Phone_Number}         ${Email_Id}        ${CompanyName}
-    Input Text      ${First_Name_Field_ByDate}         ${First_Name}
-    Input Text      ${Last_Name_Field_ByDate}          ${Last_Name}
-    Input Text      ${Phone_Number_Field_ByDate}       ${Phone_Number}
-    Input Text      ${Email_Field_ByDate}              ${Email_Id}
-    Select From List By Value    ${Customer_Type_ByDate}           string:Pro
-    Sleep    2
-    Select From List By Value      ${ProSubtype_Field}         string:Property Manager
-    Sleep    2
-    Input Text      ${CompanyName_Field}        ${CompanyName}
-    Sleep    2
-    Click Button    ${Next_Button}
-    Sleep    2
-
 
 Schedule By Designer - Fill Out The Schedule Form For A New Pro
     [Arguments]     ${First_Name}               ${Last_Name}        ${Phone_Number}         ${Email_Id}         ${CompanyName}
@@ -403,3 +371,39 @@ Enter Contractor Details
     Input Text    //*[@id='myTabContent']/div[1]/form[2]/contractor-info/div[1]/div/input[@placeholder='Contractor Name']       ${Contractor_CompanyName}
     Input Text    //*[@id='myTabContent']/div[1]/form[2]/contractor-info/div[2]/div/input[@placeholder='Contractor Phone']      ${Contractor_PhoneNumber}
     Input Text    //*[@id='myTabContent']/div[1]/form[2]/contractor-info/div[3]/div/input[@placeholder='Contractor Email']    ${Contractor_Email}
+
+Schedule By Designer - Fill Out The Schedule Form For A New Homeowner
+    [Arguments]     ${Cust_Data_Create_Dict}
+    Input Text      ${First_Name_Field_ByDate}         ${Cust_Data_Create_Dict['FirstName']}
+    Input Text      ${Last_Name_Field_ByDate}          ${Cust_Data_Create_Dict['LastName']}
+    Input Text      ${Phone_Number_Field_ByDate}       ${Cust_Data_Create_Dict['PhoneNumber']}
+    Input Text      ${Email_Field_ByDate}              ${Cust_Data_Create_Dict['Email']}
+    Select From List By Value    ${Customer_Type_ByDesigner}           string:Homeowner
+    Sleep    2
+    Click Button    ${Next_Button}
+    Sleep    2
+    Click Button    ${Next_Button}
+    Sleep    2
+#    Click Button    ${Submit_Button}
+#    Sleep    2
+
+Schedule By Date - Fill Out The Schedule Form For A New Pro
+    [Arguments]     ${Cust_Data_Create_Dict}
+    Input Text      ${First_Name_Field_ByDate}         ${Cust_Data_Create_Dict['FirstName']}
+    Input Text      ${Last_Name_Field_ByDate}          ${Cust_Data_Create_Dict['LastName']}
+    Input Text      ${Phone_Number_Field_ByDate}       ${Cust_Data_Create_Dict['PhoneNumber']}
+    Input Text      ${Email_Field_ByDate}              ${Cust_Data_Create_Dict['Email']}
+    Select From List By Value    ${Customer_Type_ByDate}           string:Pro
+    Sleep    2
+    Select From List By Value      ${ProSubtype_Field}         string:Property Manager
+    Sleep    2
+    Input Text      ${CompanyName_Field}        ${Cust_Data_Create_Dict['CompanyName']}
+    Sleep    2
+    Click Button    ${Next_Button}
+    Sleep    2
+
+Submit InStore Appointment
+    Click Button    ${Next_Button}
+    Sleep    2
+    Click Button    ${Submit_Button}
+    Sleep    2

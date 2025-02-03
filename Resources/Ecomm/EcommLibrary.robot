@@ -262,6 +262,7 @@ Get The EmailOptIn Value From Ecomm Preferences
 Logout From Ecomm
 
     AccountOverviewPage.Click On My Account
+    Sleep    5 s
     Click On Logout
     #Verify Ecomm Login Page Is Displayed
     
