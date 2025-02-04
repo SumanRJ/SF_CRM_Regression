@@ -8,7 +8,7 @@ pipeline {
     }
 
     triggers {
-    cron( env.BRANCH_NAME.equals('master') ? 'H 7 * * *' : '')
+    cron( env.BRANCH_NAME.equals('master1111') ? '30 2 * * *' : '')
     }
 
     options {
@@ -43,7 +43,7 @@ pipeline {
         stage('Run Robot Tests'){
             steps{
                 container('robot-selenium-chrome-standalone'){
-                    sh "robot -d test-results -N Regression_Test_Suite --variable ROBOT_CI:True --include CRM_Regression ${params.robotOptions} ${params.testsToRun} "
+                    sh "robot -d test-results -N SF_Regression_Test_Suite --variable ROBOT_CI:True --include Regression_Update ${params.robotOptions} ${params.testsToRun} "
                 }
             }
             post {
