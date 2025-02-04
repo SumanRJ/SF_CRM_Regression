@@ -13,8 +13,8 @@ Suite Setup     Intialize Setup
 Suite Teardown  Close All Browsers
 
 *** Variables ***
-${POS_CSV_Dir}           C:\\AutomationTestReport\\Reports_from_2025\\January\\ConnectedCustomerQA
-${POS_CSV_File}          CC_TransInfo01312025010746.csv
+${POS_CSV_Dir}           C:\\AutomationTestReport\\Reports_from_2025\\February\\ConnectedCustomerQA
+${POS_CSV_File}          CC_TransInfo02032025061950.csv
 ${POS_COMPUTER_NAME}    FD-DSPOS-106
 ${POS_USERNAME}         FLOORDECOR\\posadmin
 ${POS_PASSWORD}         eO87Q2K9F6@TI:GNc_E?E2Qt
@@ -74,9 +74,18 @@ Automate POS Sale Transaction Validation With Non Sample SKU Greater Than $200 A
     Initialize Test Data    MyProject_Quote_Opportunity
     Open The MyProject App
     Login Into MyProject    ${MY_Project_Username}    ${MY_Project_Password}    ${MY_Project_Store}
-    Register A New Customer Through My Project  ${Cust_Data_Create_Dict}
-    ${Customer_Number} =  Get The Customer Number From MyProject
-    Create New Project For The Customer
+    #Register A New Customer Through My Project  ${Cust_Data_Create_Dict}
+    Search For The Customer On MyProject    910060611
+    ${CSV_Table} =  Get The CSV Table From The CSV File  ${POS_CSV_Dir}\\${POS_CSV_File}
+    Log  ${CSV_Table}
+    ${POS_Sale_Row_NonSample_GreaterThan_200} =  Read Specific Row From CSV File  ${CSV_Table}    0
+    ${POS_Sale_Row_Sample_Less_200} =  Read Specific Row From CSV File  ${CSV_Table}    1
+    ${POS_Sale_Id} =  Set Variable  ${POS_Sale_Row_NonSample_GreaterThan_200['${SPACE}Transaction #${SPACE}${SPACE}']}
+    ${POS_Sale_Id} =  Strip String    ${POS_Sale_Id}
+    Validate Opportunity Details For The MyProject Customer With A Sale Created From POS  910060611   ${POS_Sale_Id}
+    Validate The POS Sale Transaction Header Details In Saleforce   ${POS_Sale_Row_Sample_Less_200}
+    Validate The POS Sale Transaction Line Item Details In Saleforce   ${POS_Sale_Row_NonSample_GreaterThan_200}
+    Validate The POS Sale Transaction Sample Line Item Details In Saleforce   ${POS_Sale_Row_Sample_Less_200}
 
 *** Keywords ***
 

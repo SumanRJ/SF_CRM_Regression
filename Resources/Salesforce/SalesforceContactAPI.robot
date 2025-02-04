@@ -392,6 +392,15 @@ Validate The POS Sale Transaction Line Item Details In Saleforce
     Validate Line Item SubTotal From SF Matches With The POS Value  ${GET_SF_POS_Sale_LineItem_Response}   ${POS_Sale_Row_Dict['${SPACE}Subtotal']}
     Validate Line Item SKU Sample Flag From SF Matches With The POS Value  ${GET_SF_POS_Sale_LineItem_Response}   ${POS_Sale_Row_Dict['${SPACE}Sample Item']}
 
+Validate The POS Sale Transaction Sample Line Item Details In Saleforce
+    [Arguments]  ${POS_Sale_Row_Dict}
+    Get The Salesforce Authorization Token
+    ${GET_SF_POS_Sale_LineItem_Response} =  Make A Get Request To The Salesforce Sample Sale Line Item Object API For The POS Transaction Sale Line Item Details    ${POS_Sale_Row_Dict['${SPACE}Transaction #${SPACE}${SPACE}']}
+    Validate Line Item SKU From SF Matches With The POS Value  ${GET_SF_POS_Sale_LineItem_Response}   ${POS_Sale_Row_Dict['${SPACE}Product number']}
+    Validate Line Item Qty From SF Matches With The POS Value  ${GET_SF_POS_Sale_LineItem_Response}   ${POS_Sale_Row_Dict['${SPACE}Qty']}
+    Validate Line Item Unit Price From SF Matches With The POS Value  ${GET_SF_POS_Sale_LineItem_Response}   ${POS_Sale_Row_Dict['${SPACE}Price']}
+    #Validate Line Item SubTotal From SF Matches With The POS Value  ${GET_SF_POS_Sale_LineItem_Response}   ${POS_Sale_Row_Dict['${SPACE}Subtotal']}
+    Validate Line Item SKU Sample Flag From SF Matches With The POS Value  ${GET_SF_POS_Sale_LineItem_Response}   ${POS_Sale_Row_Dict['${SPACE}Sample Item']}
 
 Get The Salesforce Authorization Token
     [Documentation]    Creates a SalesForce Authorization Token And Sets The SF_Authorization_Header As A Global Variable
@@ -432,6 +441,13 @@ Make A Get Request To The Salesforce Sale Line Item Object API For The POS Trans
     Status Should Be    200    ${GET_SF_POS_Sale_LineItem_Response}
     RETURN  ${GET_SF_POS_Sale_LineItem_Response}
 
+Make A Get Request To The Salesforce Sample Sale Line Item Object API For The POS Transaction Sale Line Item Details
+    [Arguments]  ${Transaction_Number_POS}
+    ${Transaction_Number_POS_Value} =  Strip String    ${Transaction_Number_POS}
+    ${SF_POS_Sale_Line_Item_Query} =  CATENATE  SEPARATOR=+  q=SELECT  SKU__c,  Quantity__c,  Unit_Price__c,  Total__c,  Sample__c  FROM  JDA_Line__c  WHERE  Original_Transaction_Number__c='${Transaction_Number_POS_Value}' AND Sample__c=True
+    ${GET_SF_POS_Sale_LineItem_Response} =  Get  url=${SF_Query_URL}  params=${SF_POS_Sale_Line_Item_Query}  headers=${SF_Authorization_Header}  expected_status=any
+    Status Should Be    200    ${GET_SF_POS_Sale_LineItem_Response}
+    RETURN  ${GET_SF_POS_Sale_LineItem_Response}
 
 Make A Get Request To The Salesforce Contact API For The Ecomm Customer And Verify The Response
     [Documentation]    Sends A Get Request To The SalesForce Query URL By Passing A Contact Query And Verifies Response Is Successfull

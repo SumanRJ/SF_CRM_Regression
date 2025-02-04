@@ -58,6 +58,7 @@ Validate Opportunity Details For The MyProject Customer With A Sale Created From
     Get The Opportunity Details For The Customer With A POS Sale  ${Customer_Number}
     Verify Opportunity Stage Name For The Contact Matches With The Value  Installation
     Verify Converted Flag On The Opportunity Matches With The Value  True
+    Verify Store Name On The Opportunity Matches With The Value  106 - Kennesaw
     ${Opportunity_Name} =  Get The Opportunity Name From The Opportunity API Response
     Verify POS Sale ID Is Attached To The Opportunity  ${Opportunity_Name}  ${POS_Sale_Id}
 
