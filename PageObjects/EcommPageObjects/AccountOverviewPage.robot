@@ -5,7 +5,7 @@ Library          String
 
 *** Variables ***
 
-${AO_Personal_Data_Link}                    link:Personal Data
+${AO_Personal_Data_Link}                    (//span[contains(text(),'Personal Data')])[1]
 ${AO_Customer_Profile_FirstName_Text}       id:dwfrm_profile_customer_firstname
 ${AO_Customer_Number_Label}                 xpath://*[@id="RegistrationForm"]/div[1]/span[2]
 ${AO_MY_Account_Header}                     class:b-header_account-control
@@ -26,8 +26,8 @@ ${AO_Customer_Login_PasswordConfirm_Text}      name=dwfrm_editProfileForm_confir
 ${AO_Customer_Type_Radio}                      name=dwfrm_editProfileForm_customerType  #dwfrm_profile_customer_fieldUserType
 ${Account_Overview_Save_Button}             (//button[contains(text(),'SAVE ACCOUNT')])[1]  #name:dwfrm_profile_confirm
 ${Account_Overview_Change_Password_Button}       (//button[contains(text(),'CHANGE PASSWORD')])[1]
-${AO_Email_Preferences_Link}                   link:Email Preferences
-${My_Account_Overview_Link}                 link:Account Overview
+${AO_Email_Preferences_Link}                   (//span[contains(text(),'Email Preferences')])[1]
+${My_Account_Overview_Link}                 (//span[contains(text(),'Account Overview')])[1]
 ${Customer_AccountOverview_EmailOptIn_CheckBox}         id:general_marketing_optin
 ${Customer_Type_HO_RadioButton}                         id:dwfrm_editProfileForm_customerType_Homeowner
 ${Customer_Type_Pro_RadioButton}                        id:dwfrm_editProfileForm_customerType_PRO
@@ -49,19 +49,35 @@ Check If Customer Is On Account Overview Page
     #END
 
 Click On The Personal Data Link
-    click element  ${AO_MY_Account_Header}
+    AccountOverviewPage.Click On My Account
     Sleep    5 s
-    Click link  ${AO_Personal_Data_Link}
+    #Click link  ${AO_Personal_Data_Link}
+    ${Customer_PersonalData_Icon}    Get WebElement         ${AO_Personal_Data_Link}
+    Execute Javascript    arguments[0].click();     ARGUMENTS    ${Customer_PersonalData_Icon}
+    Sleep    5 s
 
 Click On The Email Preferences Link
-    click element  ${AO_MY_Account_Header}
+    AccountOverviewPage.Click On My Account
     Sleep    5 s
-    Click link  ${AO_Email_Preferences_Link}
+    #Click link  ${AO_Email_Preferences_Link}
+    TRY
+       ${Customer_EmailPref_Icon}    Get WebElement         ${AO_Email_Preferences_Link}
+       Execute Javascript    arguments[0].click();     ARGUMENTS    ${Customer_EmailPref_Icon}
+       Sleep    5 s
+    EXCEPT
+        Click On My Account
+        ${Customer_EmailPref_Icon}    Get WebElement         ${AO_Email_Preferences_Link}
+        Execute Javascript    arguments[0].click();     ARGUMENTS    ${Customer_EmailPref_Icon}
+        Sleep    5 s
+    END
 
 Navigate To The Account Overview Page
-    click element  ${AO_MY_Account_Header}
+    AccountOverviewPage.Click On My Account
     Sleep    5 s
-    Click link  ${My_Account_Overview_Link}
+    #Click link  ${My_Account_Overview_Link}
+    ${Customer_AccountOverview_Icon}    Get WebElement         ${My_Account_Overview_Link}
+    Execute Javascript    arguments[0].click();     ARGUMENTS    ${Customer_AccountOverview_Icon}
+    Sleep    5 s
 
 Click On The Preference Customizations Link
     Click Link    link:Click Here for more Preference Customizations
@@ -96,8 +112,6 @@ Click On The Save Marketing Preferences Button
     Execute Javascript    arguments[0].click();     ARGUMENTS    ${Marketing_Preferences}
     Wait Until Page Contains    Saved  timeout=15 seconds
 
-
-
 Get The Customer Number
     wait until element is visible  ${AO_Customer_Profile_FirstName_Text}
     capture page screenshot  Ecomm_Customer_Number.png
@@ -107,12 +121,24 @@ Get The Customer Number
     RETURN    ${Customer_Number_Ecomm}
 
 Click On My Account
-    click element  ${AO_MY_Account_Header}
+    #click element  ${AO_MY_Account_Header}
+    ${Customer_Account_Icon}    Get WebElement         ${AO_MY_Account_Header}
+    Execute Javascript    arguments[0].click();     ARGUMENTS    ${Customer_Account_Icon}
     Sleep    5 s
 
 Click On Logout
-    Click Element  ${AO_Customer_Logout_Link}
-    
+    #Click Element  ${AO_Customer_Logout_Link}
+    TRY
+       ${Customer_Logout_Icon}    Get WebElement         ${AO_Customer_Logout_Link}
+       Execute Javascript    arguments[0].click();     ARGUMENTS    ${Customer_Logout_Icon}
+       Sleep    5 s
+    EXCEPT
+        Click On My Account
+        ${Customer_Logout_Icon}    Get WebElement         ${AO_Customer_Logout_Link}
+        Execute Javascript    arguments[0].click();     ARGUMENTS    ${Customer_Logout_Icon}
+        Sleep    5 s
+    END
+
 Verify Ecomm Login Page Is Displayed
     page should contain  Login To My Account
     
