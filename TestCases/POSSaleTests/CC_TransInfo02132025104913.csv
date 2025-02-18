@@ -1,0 +1,4 @@
+CC Test Case ID, Store Number ,Transaction #  ,Customer ID, Product number, Description, Sample Item, Price, Qty, Subtotal, Transaction Total,Order Number
+,,,,,,,,,,,
+5th_non_samp_under200_w_SAMP_over200,110,1011033607199798 ,910061369,100011014,PRO GROUTING FLOAT,FALSE,$12.58 ,1,$12.58 ,$13.40 ,
+5th_non_samp_under200_w_SAMP_over200,110,1011033607199798 ,910061369,100027960,SAMP Caria Light Honed,TRUE,$3.00 ,70,$222.58 ,237.05,

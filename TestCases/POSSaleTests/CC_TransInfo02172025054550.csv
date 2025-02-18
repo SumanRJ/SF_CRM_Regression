@@ -1,0 +1,3 @@
+CC Test Case ID, Store Number ,Transaction #  ,Customer ID, Product number, Description, Sample Item, Price, Qty, Subtotal, Transaction Total,Order Number
+,,,,,,,,,,,
+6th_NewCustomerSale_nonSamp_over200,110,1011033607239812 ,0101087096,100011014,PRO GROUTING FLOAT,FALSE,$12.58 ,20,$251.60 ,$267.95 ,
