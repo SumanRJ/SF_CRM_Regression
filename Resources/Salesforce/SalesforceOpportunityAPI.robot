@@ -54,11 +54,11 @@ Validate Opportunity For The Customer With Sample Sale In Salesforce Through API
     Verify Sale Is Attached To The Opportunity  ${Opportunity_Name}  ${Customer_Number}
 
 Validate Opportunity Details For The MyProject Customer With A Sale Created From POS
-    [Arguments]  ${Customer_Number}   ${POS_Sale_Id}
+    [Arguments]  ${Customer_Number}   ${POS_Sale_Id}   ${Opportunity_Details_Expected_Dict}
     Get The Opportunity Details For The Customer With A POS Sale  ${Customer_Number}
-    Verify Opportunity Stage Name For The Contact Matches With The Value  Installation
-    Verify Converted Flag On The Opportunity Matches With The Value  True
-    Verify Store Name On The Opportunity Matches With The Value  106 - Kennesaw
+    Verify Opportunity Stage Name For The Contact Matches With The Value  ${Opportunity_Details_Expected_Dict['StageName']}
+    Verify Converted Flag On The Opportunity Matches With The Value  ${Opportunity_Details_Expected_Dict['ConvertedFlag']}
+    Verify Store Name On The Opportunity Matches With The Value  ${Opportunity_Details_Expected_Dict['OpportunityStore']}
     ${Opportunity_Name} =  Get The Opportunity Name From The Opportunity API Response
     Verify POS Sale ID Is Attached To The Opportunity  ${Opportunity_Name}  ${POS_Sale_Id}
 

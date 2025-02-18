@@ -17,6 +17,27 @@
             </Attribute>
           </value>
         </entry>
+        <entry key="\TestCases\POSSaleTests\CC_TransInfo02132025100053.csv">
+          <value>
+            <Attribute>
+              <option name="separator" value="," />
+            </Attribute>
+          </value>
+        </entry>
+        <entry key="\TestCases\POSSaleTests\CC_TransInfo02132025104913.csv">
+          <value>
+            <Attribute>
+              <option name="separator" value="," />
+            </Attribute>
+          </value>
+        </entry>
+        <entry key="\TestCases\POSSaleTests\CC_TransInfo02172025054550.csv">
+          <value>
+            <Attribute>
+              <option name="separator" value="," />
+            </Attribute>
+          </value>
+        </entry>
         <entry key="\TestCases\UserATCTests\Part_1a_TransInfo10282024081627.csv">
           <value>
             <Attribute>

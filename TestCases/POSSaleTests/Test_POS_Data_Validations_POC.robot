@@ -5,6 +5,7 @@ Resource    ../../Resources/ATC/ATC_Common_Library.robot
 Resource    ../../Resources/Salesforce/SalesforceContactAPI.robot
 Resource    ../../Resources/MyProject/MyProjectCommonFunctions.robot
 Resource    ../../Resources/Salesforce/SalesforceOpportunityAPI.robot
+Resource    ../../Resources/Salesforce/SalesforceLibrary.robot
 #Library    OperatingSystem
 #Library    Process
 Library   SSHLibrary
@@ -14,7 +15,7 @@ Suite Teardown  Close All Browsers
 
 *** Variables ***
 ${POS_CSV_Dir}           C:\\AutomationTestReport\\Reports_from_2025\\February\\ConnectedCustomerQA
-${POS_CSV_File}          CC_TransInfo02032025061950.csv
+${POS_CSV_File}          CC_TransInfo02172025054550.csv
 ${POS_COMPUTER_NAME}    FD-DSPOS-106
 ${POS_USERNAME}         FLOORDECOR\\posadmin
 ${POS_PASSWORD}         eO87Q2K9F6@TI:GNc_E?E2Qt
@@ -25,7 +26,7 @@ ${MY_Project_Store}                 106
 
 Automate Validation of sale transaction in SF with POS(Renorex) sale transaction data
     [Documentation]  Automate Validation of sale transaction in SF with POS(Renorex) sale transaction data
-    [Tags]  SaleAbove200
+    [Tags]  SaleAbove200  CCERP-332
     ${CSV_Table} =  Get The CSV Table From The CSV File  ${POS_CSV_Dir}\\${POS_CSV_File}
     #${row}=    Get Table Row    ${table}    ${row_int}
     Log  ${CSV_Table.size}
@@ -43,7 +44,7 @@ Automate Validation of sale transaction in SF with POS(Renorex) sale transaction
 
 Automate Validation of sale transaction for sample SKU greater than $200 in SF from POS
     [Documentation]  Automate Validation of sale transaction for sample SKU greater than $200 in SF from POS
-    [Tags]  SaleSampleAbove200
+    [Tags]  SaleSampleAbove200  CCERP-93
     ${CSV_Table} =  Get The CSV Table From The CSV File  ${POS_CSV_Dir}\\${POS_CSV_File}
     Log  ${CSV_Table}
     ${POS_Sale_Row_Sample_Above_200} =  Read Specific Row From CSV File  ${CSV_Table}    2
@@ -56,7 +57,7 @@ Automate Validation of sale transaction for sample SKU greater than $200 in SF f
 
 Automate Validation of sale transaction less than $200 in SF from POS
     [Documentation]  Reach out to POS Automation team, to create a non sample sale transaction with amount less than $200 for a customer.
-    [Tags]  SaleNonSampleLess200
+    [Tags]  SaleNonSampleLess200  CCERP-94
     ${CSV_Table} =  Get The CSV Table From The CSV File  ${POS_CSV_Dir}\\${POS_CSV_File}
     Log  ${CSV_Table}
     ${POS_Sale_Row_NonSample_Less_200} =  Read Specific Row From CSV File  ${CSV_Table}    3
@@ -70,11 +71,10 @@ Automate Validation of sale transaction less than $200 in SF from POS
 
 Automate POS Sale Transaction Validation With Non Sample SKU Greater Than $200 And Sample Less Than $200 In SF
     [Documentation]  Automate POS Sale transaction validation with non sample SKU greater than $200 and sample less than $200 in SF
-    [Tags]  POS_Project_Sale
+    [Tags]  POS_Project_Sale  CCERP-342
     Initialize Test Data    MyProject_Quote_Opportunity
     Open The MyProject App
     Login Into MyProject    ${MY_Project_Username}    ${MY_Project_Password}    ${MY_Project_Store}
-    #Register A New Customer Through My Project  ${Cust_Data_Create_Dict}
     Search For The Customer On MyProject    910060611
     ${CSV_Table} =  Get The CSV Table From The CSV File  ${POS_CSV_Dir}\\${POS_CSV_File}
     Log  ${CSV_Table}
@@ -82,10 +82,45 @@ Automate POS Sale Transaction Validation With Non Sample SKU Greater Than $200 A
     ${POS_Sale_Row_Sample_Less_200} =  Read Specific Row From CSV File  ${CSV_Table}    1
     ${POS_Sale_Id} =  Set Variable  ${POS_Sale_Row_NonSample_GreaterThan_200['${SPACE}Transaction #${SPACE}${SPACE}']}
     ${POS_Sale_Id} =  Strip String    ${POS_Sale_Id}
-    Validate Opportunity Details For The MyProject Customer With A Sale Created From POS  910060611   ${POS_Sale_Id}
+    Validate Opportunity Details For The MyProject Customer With A Sale Created From POS  910060611   ${POS_Sale_Id}  ${Oppor_Details_Expected_NonSampleGreaterThan200_Dict}
     Validate The POS Sale Transaction Header Details In Saleforce   ${POS_Sale_Row_Sample_Less_200}
     Validate The POS Sale Transaction Line Item Details In Saleforce   ${POS_Sale_Row_NonSample_GreaterThan_200}
     Validate The POS Sale Transaction Sample Line Item Details In Saleforce   ${POS_Sale_Row_Sample_Less_200}
+
+Automate POS Sale transaction validation with non sample SKU less than $200 and sample greater than $200 in SF
+    [Documentation]   Automate POS Sale transaction validation with non sample SKU less than $200 and sample greater than $200 in SF
+    [Tags]  POS_Project_Sale_Sample  CCERP-343
+    Initialize Test Data    MyProject_Quote_Opportunity
+    Open The MyProject App
+    Login Into MyProject    ${MY_Project_Username}    ${MY_Project_Password}    ${MY_Project_Store}
+    #Register A New Customer Through My Project  ${Cust_Data_Create_Dict}
+    #Create New Project For The Customer
+    Search For The Customer On MyProject    910061369
+    ${CSV_Table} =  Get The CSV Table From The CSV File  ${POS_CSV_Dir}\\${POS_CSV_File}
+    Log  ${CSV_Table}
+    ${POS_Sale_Row_NonSample_LessThan_200} =  Read Specific Row From CSV File  ${CSV_Table}    1
+    ${POS_Sale_Row_Sample_GreaterThan_200} =  Read Specific Row From CSV File  ${CSV_Table}    2
+    ${POS_Sale_Id} =  Set Variable  ${POS_Sale_Row_NonSample_LessThan_200['Transaction #${SPACE}${SPACE}']}
+    ${POS_Sale_Id} =  Strip String    ${POS_Sale_Id}
+    Validate Opportunity Details For The MyProject Customer With A Sale Created From POS  910061369   ${POS_Sale_Id}  ${Oppor_Details_Expected_SampleGreaterThan200_Dict}
+    Validate The POS Sale Transaction Header Details In Saleforce   ${POS_Sale_Row_Sample_GreaterThan_200}
+    Validate The POS Sale Transaction Line Item Details In Saleforce   ${POS_Sale_Row_NonSample_LessThan_200}
+    Validate The POS Sale Transaction Sample Line Item Details In Saleforce   ${POS_Sale_Row_Sample_GreaterThan_200}
+
+Automate point events validation for PRO PPR contact in SF based on POS sale transaction
+    [Documentation]  Automate point events for PRO PPR contact in SF based on POS sale transaction
+    [Tags]  POS_SALE_PPR  CCERP-597
+    Initialize Test Data    POS_SALE_PPREnroll_SF
+    Login TO Salesforce  qaautomation@flooranddecor.com.devint   y<L-m5[\\08]:123123
+    Search For The Contact In Salesforce   ${Cust_SF_Dict}
+    ${CSV_Table} =  Get The CSV Table From The CSV File  ${POS_CSV_Dir}\\${POS_CSV_File}
+    Log  ${CSV_Table}
+    ${POS_Sale_PPR_Row_NonSample_GreaterThan_200} =  Read Specific Row From CSV File  ${CSV_Table}    1
+    ${POS_Sale_Id} =  Set Variable  ${POS_Sale_PPR_Row_NonSample_GreaterThan_200['Transaction #${SPACE}${SPACE}']}
+    Validate The POS Sale Transaction Header Details In Saleforce   ${POS_Sale_PPR_Row_NonSample_GreaterThan_200}
+    Validate The POS Sale Transaction Line Item Details In Saleforce   ${POS_Sale_PPR_Row_NonSample_GreaterThan_200}
+    Validate Point Event Details IN SF For The POS SALE PPR Contact   ${POS_Sale_PPR_Row_NonSample_GreaterThan_200}
+
 
 *** Keywords ***
 
@@ -128,6 +163,32 @@ Initialize Test Data
                                  ...    Zipcode         30144
 
             Set Test Variable    ${Cust_Data_Create_Dict}
+
+            &{Oppor_Details_Expected_NonSampleGreaterThan200_Dict} =  Create Dictionary
+                                 ...    StageName           Installation
+                                 ...    ConvertedFlag       True
+                                 ...    OpportunityStore    106 - Kennesaw
+
+
+            Set Test Variable    ${Oppor_Details_Expected_NonSampleGreaterThan200_Dict}
+
+            &{Oppor_Details_Expected_SampleGreaterThan200_Dict} =  Create Dictionary
+                                 ...    StageName           Shopping
+                                 ...    ConvertedFlag       False
+                                 ...    OpportunityStore    106 - Kennesaw
+
+
+            Set Test Variable    ${Oppor_Details_Expected_SampleGreaterThan200_Dict}
+    END
+
+    IF    '${Scenario}' == 'POS_SALE_PPREnroll_SF'
+            &{Cust_SF_Dict} =  Create Dictionary
+                                 ...    Email           testppr3192172025@test.com
+                                 ...    FirstName       tespropprfn
+                                 ...    LastName        tespropprln
+
+
+            Set Test Variable    ${Cust_SF_Dict}
     END
 
 

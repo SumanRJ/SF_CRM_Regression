@@ -376,31 +376,47 @@ Validate The Customer Data And Customer Preferences In Salesforce For The Contac
 Validate The POS Sale Transaction Header Details In Saleforce
     [Arguments]  ${POS_Sale_Row_Dict}
     Get The Salesforce Authorization Token
-    ${GET_SF_POS_Sale_Response} =  Make A Get Request To The Salesforce Sale Object API For The POS Transaction Sale Details    ${POS_Sale_Row_Dict['${SPACE}Transaction #${SPACE}${SPACE}']}
+    ${GET_SF_POS_Sale_Response} =  Make A Get Request To The Salesforce Sale Object API For The POS Transaction Sale Details    ${POS_Sale_Row_Dict['Transaction #${SPACE}${SPACE}']}
     Validate Transaction Total Amount In SF Matches With The POS Value   ${GET_SF_POS_Sale_Response}  ${POS_Sale_Row_Dict['${SPACE}Subtotal']}
     IF    '${POS_Sale_Row_Dict['Customer ID']}' != '${EMPTY}'
         Validate Transaction Customer Number In SF Matches With The POS Value  ${GET_SF_POS_Sale_Response}  ${POS_Sale_Row_Dict['Customer ID']}
     END
+    Validate Sale Transaction Store Number In SF Matches With The POS Value   ${GET_SF_POS_Sale_Response}  ${POS_Sale_Row_Dict['${SPACE}Store Number${SPACE}']}
+
 
 Validate The POS Sale Transaction Line Item Details In Saleforce
     [Arguments]  ${POS_Sale_Row_Dict}
     Get The Salesforce Authorization Token
-    ${GET_SF_POS_Sale_LineItem_Response} =  Make A Get Request To The Salesforce Sale Line Item Object API For The POS Transaction Sale Line Item Details    ${POS_Sale_Row_Dict['${SPACE}Transaction #${SPACE}${SPACE}']}
+    ${GET_SF_POS_Sale_LineItem_Response} =  Make A Get Request To The Salesforce Sale Line Item Object API For The POS Transaction Sale Line Item Details    ${POS_Sale_Row_Dict['Transaction #${SPACE}${SPACE}']}
     Validate Line Item SKU From SF Matches With The POS Value  ${GET_SF_POS_Sale_LineItem_Response}   ${POS_Sale_Row_Dict['${SPACE}Product number']}
     Validate Line Item Qty From SF Matches With The POS Value  ${GET_SF_POS_Sale_LineItem_Response}   ${POS_Sale_Row_Dict['${SPACE}Qty']}
     Validate Line Item Unit Price From SF Matches With The POS Value  ${GET_SF_POS_Sale_LineItem_Response}   ${POS_Sale_Row_Dict['${SPACE}Price']}
     Validate Line Item SubTotal From SF Matches With The POS Value  ${GET_SF_POS_Sale_LineItem_Response}   ${POS_Sale_Row_Dict['${SPACE}Subtotal']}
     Validate Line Item SKU Sample Flag From SF Matches With The POS Value  ${GET_SF_POS_Sale_LineItem_Response}   ${POS_Sale_Row_Dict['${SPACE}Sample Item']}
+    Validate Line Item Store Number From SF Matches With The POS Value  ${GET_SF_POS_Sale_LineItem_Response}   ${POS_Sale_Row_Dict['${SPACE}Store Number${SPACE}']}
+
 
 Validate The POS Sale Transaction Sample Line Item Details In Saleforce
     [Arguments]  ${POS_Sale_Row_Dict}
     Get The Salesforce Authorization Token
-    ${GET_SF_POS_Sale_LineItem_Response} =  Make A Get Request To The Salesforce Sample Sale Line Item Object API For The POS Transaction Sale Line Item Details    ${POS_Sale_Row_Dict['${SPACE}Transaction #${SPACE}${SPACE}']}
+    ${GET_SF_POS_Sale_LineItem_Response} =  Make A Get Request To The Salesforce Sample Sale Line Item Object API For The POS Transaction Sale Line Item Details    ${POS_Sale_Row_Dict['Transaction #${SPACE}${SPACE}']}
     Validate Line Item SKU From SF Matches With The POS Value  ${GET_SF_POS_Sale_LineItem_Response}   ${POS_Sale_Row_Dict['${SPACE}Product number']}
     Validate Line Item Qty From SF Matches With The POS Value  ${GET_SF_POS_Sale_LineItem_Response}   ${POS_Sale_Row_Dict['${SPACE}Qty']}
     Validate Line Item Unit Price From SF Matches With The POS Value  ${GET_SF_POS_Sale_LineItem_Response}   ${POS_Sale_Row_Dict['${SPACE}Price']}
     #Validate Line Item SubTotal From SF Matches With The POS Value  ${GET_SF_POS_Sale_LineItem_Response}   ${POS_Sale_Row_Dict['${SPACE}Subtotal']}
     Validate Line Item SKU Sample Flag From SF Matches With The POS Value  ${GET_SF_POS_Sale_LineItem_Response}   ${POS_Sale_Row_Dict['${SPACE}Sample Item']}
+    Validate Line Item Store Number From SF Matches With The POS Value  ${GET_SF_POS_Sale_LineItem_Response}   ${POS_Sale_Row_Dict['${SPACE}Store Number${SPACE}']}
+
+Validate Point Event Details IN SF For The POS SALE PPR Contact
+    [Arguments]  ${POS_Sale_Row_Dict}
+    Get The Salesforce Authorization Token
+    ${GET_SF_POS_Sale_PointDetails_LineItem_Response} =  Make A Get Request To The Salesforce Point Event Detail Object To Get The Sale Points Details    ${POS_Sale_Row_Dict['Transaction #${SPACE}${SPACE}']}
+    Validate Point Event Detail Points From SF Matches With The POS Value  ${GET_SF_POS_Sale_PointDetails_LineItem_Response}   ${POS_Sale_Row_Dict['${SPACE}Subtotal']}
+    Validate Point Event Detail Spend Amount From SF Matches With The POS Value  ${GET_SF_POS_Sale_PointDetails_LineItem_Response}   ${POS_Sale_Row_Dict['${SPACE}Subtotal']}
+    Validate Point Event Detail Sale Transaction Number From SF Matches With The POS Value  ${GET_SF_POS_Sale_PointDetails_LineItem_Response}   ${POS_Sale_Row_Dict['Transaction #${SPACE}${SPACE}']}
+    Validate Point Event Detail Customer Number From SF Matches With The POS Value  ${GET_SF_POS_Sale_PointDetails_LineItem_Response}   ${POS_Sale_Row_Dict['Customer ID']}
+    Validate Point Event Detail Store Name From SF Matches With The POS Value  ${GET_SF_POS_Sale_PointDetails_LineItem_Response}   ${POS_Sale_Row_Dict['${SPACE}Store Number${SPACE}']}
+
 
 Get The Salesforce Authorization Token
     [Documentation]    Creates a SalesForce Authorization Token And Sets The SF_Authorization_Header As A Global Variable
@@ -428,7 +444,7 @@ Make A Get Request To The Salesforce Sale Object API For The POS Transaction Sal
     [Arguments]  ${Transaction_Number_POS}
 
     ${Transaction_Number_POS_Value} =  Strip String    ${Transaction_Number_POS}
-    ${SF_POS_Sale_Query} =  CATENATE  SEPARATOR=+  q=SELECT  CSCUST__c,  CSTAMT__c  FROM  JDA_Sale__c  WHERE  POSTRANSACTION__c='${Transaction_Number_POS_Value}'
+    ${SF_POS_Sale_Query} =  CATENATE  SEPARATOR=+  q=SELECT  CSCUST__c,  CSTAMT__c,  CSSTOR__c  FROM  JDA_Sale__c  WHERE  POSTRANSACTION__c='${Transaction_Number_POS_Value}'
     ${GET_SF_POS_Sale_Response} =  Get  url=${SF_Query_URL}  params=${SF_POS_Sale_Query}  headers=${SF_Authorization_Header}  expected_status=any
     Status Should Be    200    ${GET_SF_POS_Sale_Response}
     RETURN  ${GET_SF_POS_Sale_Response}
@@ -436,7 +452,7 @@ Make A Get Request To The Salesforce Sale Object API For The POS Transaction Sal
 Make A Get Request To The Salesforce Sale Line Item Object API For The POS Transaction Sale Line Item Details
     [Arguments]  ${Transaction_Number_POS}
     ${Transaction_Number_POS_Value} =  Strip String    ${Transaction_Number_POS}
-    ${SF_POS_Sale_Line_Item_Query} =  CATENATE  SEPARATOR=+  q=SELECT  SKU__c,  Quantity__c,  Unit_Price__c,  Total__c,  Sample__c  FROM  JDA_Line__c  WHERE  Original_Transaction_Number__c='${Transaction_Number_POS_Value}'
+    ${SF_POS_Sale_Line_Item_Query} =  CATENATE  SEPARATOR=+  q=SELECT  SKU__c,  Quantity__c,  Unit_Price__c,  Total__c,  Sample__c,  Store_Number__c  FROM  JDA_Line__c  WHERE  Original_Transaction_Number__c='${Transaction_Number_POS_Value}'
     ${GET_SF_POS_Sale_LineItem_Response} =  Get  url=${SF_Query_URL}  params=${SF_POS_Sale_Line_Item_Query}  headers=${SF_Authorization_Header}  expected_status=any
     Status Should Be    200    ${GET_SF_POS_Sale_LineItem_Response}
     RETURN  ${GET_SF_POS_Sale_LineItem_Response}
@@ -444,10 +460,18 @@ Make A Get Request To The Salesforce Sale Line Item Object API For The POS Trans
 Make A Get Request To The Salesforce Sample Sale Line Item Object API For The POS Transaction Sale Line Item Details
     [Arguments]  ${Transaction_Number_POS}
     ${Transaction_Number_POS_Value} =  Strip String    ${Transaction_Number_POS}
-    ${SF_POS_Sale_Line_Item_Query} =  CATENATE  SEPARATOR=+  q=SELECT  SKU__c,  Quantity__c,  Unit_Price__c,  Total__c,  Sample__c  FROM  JDA_Line__c  WHERE  Original_Transaction_Number__c='${Transaction_Number_POS_Value}' AND Sample__c=True
+    ${SF_POS_Sale_Line_Item_Query} =  CATENATE  SEPARATOR=+  q=SELECT  SKU__c,  Quantity__c,  Unit_Price__c,  Total__c,  Sample__c,  Store_Number__c  FROM  JDA_Line__c  WHERE  Original_Transaction_Number__c='${Transaction_Number_POS_Value}' AND Sample__c=True
     ${GET_SF_POS_Sale_LineItem_Response} =  Get  url=${SF_Query_URL}  params=${SF_POS_Sale_Line_Item_Query}  headers=${SF_Authorization_Header}  expected_status=any
     Status Should Be    200    ${GET_SF_POS_Sale_LineItem_Response}
     RETURN  ${GET_SF_POS_Sale_LineItem_Response}
+
+Make A Get Request To The Salesforce Point Event Detail Object To Get The Sale Points Details
+    [Arguments]  ${Transaction_Number_POS}
+    ${Transaction_Number_POS_Value} =  Strip String    ${Transaction_Number_POS}
+    ${SF_POS_PointsDetail_Line_Item_Query} =  CATENATE  SEPARATOR=+  q=SELECT  Name,  Points__c,  Sale_Written_Total__c,  SaleLink__c,  Original_Sale_Customer_Number__c,  Store_Name__c,  User_Store_Name__c  FROM  Point_Event__c  WHERE  Sale__r.POSTRANSACTION__c='${Transaction_Number_POS_Value}'
+    ${GET_SF_POS_Sale_PointDetails_LineItem_Response} =  Get  url=${SF_Query_URL}  params=${SF_POS_PointsDetail_Line_Item_Query}  headers=${SF_Authorization_Header}  expected_status=any
+    Status Should Be    200    ${GET_SF_POS_Sale_PointDetails_LineItem_Response}
+    RETURN  ${GET_SF_POS_Sale_PointDetails_LineItem_Response}
 
 Make A Get Request To The Salesforce Contact API For The Ecomm Customer And Verify The Response
     [Documentation]    Sends A Get Request To The SalesForce Query URL By Passing A Contact Query And Verifies Response Is Successfull
