@@ -1,5 +1,6 @@
 *** Settings ***
-Documentation   POC To Validate POS Sale Transactions In SF
+Documentation   Validate POS Sale Transactions Sceanrios In SF. Author: Suman J
+
 
 Resource    ../../Resources/ATC/ATC_Common_Library.robot
 Resource    ../../Resources/Salesforce/SalesforceContactAPI.robot
