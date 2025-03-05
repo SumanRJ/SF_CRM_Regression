@@ -58,3 +58,4 @@ Click On Sales Console
         click link  ${Salesforce_Sales_Link}
         wait for condition  return document.getElementById("tsidLabel").innerHTML == "Sales"
     END
+

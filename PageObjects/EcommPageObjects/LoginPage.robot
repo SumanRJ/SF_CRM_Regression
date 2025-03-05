@@ -13,7 +13,7 @@ ${Login_Button}            (//button[contains(text(),'LOGIN')])[1]
 *** Keywords ***
 
 Click On Login Link
-    Click Link    ${Login_Link}
+    Click Link  ${Login_Link}
 
 Verify Login Page Is Displayed
     Wait Until Page Contains Element    ${Login_Password_Text} 

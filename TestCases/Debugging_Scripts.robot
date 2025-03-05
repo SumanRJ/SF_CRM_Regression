@@ -10,6 +10,7 @@ Library               DateTime
 
 Suite Teardown        Close All Browsers
 Resource    ../Resources/CRM/CRMAPILibrary.robot
+Resource    ../PageObjects/SalesforcePageObjects/SalesforceLoginPage.robot
 
 *** Variables ***
 
@@ -21,19 +22,22 @@ ${MY_Project_Username}                         102
 ${MY_Project_Password}                         102
 ${MY_Project_Store}                            104 Dallas
 
-
-
+${TAX_APi}                                      https://tax-mapping-service-cloud.api-dev.floordecor.com/stores
+${ROBOT_CI}       False
 *** Test Cases ***
 Verify Customer Registration As Homeowner In Ecomm Through Design Scheduler
     [Documentation]  Register a new customer as homeowner In Ecomm Through Design Scheduler and verify the details in CRM and Salesforce Through API's
     [Tags]    test_homeowner  Regression_Customer_Creation  Smoke_Suite   CRM_Regression
 
-
-    Make A Get Request To ES CRM API TO Get Contact Details By Email  testprots722202411922@test.com
-    #Verify The Customer Contact Details In CRM Matches With Values Created In Ecomm Through Design Services
-    #Delete The Customer From Salesforce Through API    ${Customer_Number_CRM}
-    #Delete The Customer From CRM Through Through API   ${Customer_Number_CRM}
-
-
+    Open Chrome And Navigate To The Salesforce Dev Site
+    Enter Devint SF UserName  qaautomation@flooranddecor.com.devint
+    Enter Devint SF Password  y<L-m5[\\08]:123123
+    Click On Devint SF Login
+    Go To    https://flooranddecor--devint.sandbox.lightning.force.com/lightning/r/Case/500TI00000ECDuIYAX/view
+    Sleep    9 s
+    Click Element    xpath=//li[3]/a/span[2]
+    Sleep    5 s
+    Scroll Element Into View    xpath=//*/text()[normalize-space(.)='Details']/parent::*
+    Click Element    xpath=//*/text()[normalize-space(.)='Details']/parent::*
 *** Keywords ***
 

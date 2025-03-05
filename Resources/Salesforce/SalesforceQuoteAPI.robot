@@ -106,6 +106,13 @@ Validate The Second Sale Line Item Transaction In SF For The Quote
     Verify Sale Line SKU Each Price Matches With The Value  ${Sale_Line_Expected_Dict['SKUEachPrice2']}
     Verify Sale Is Attached To The Quote  ${Sale_Line_Expected_Dict['QuoteId']}
 
+Validate Quote Creation And Quote Store Details In SF
+    [Arguments]  ${Cust_Quote_Salesforce_UI_Dict}
+    ${SF_Authorization_Header} =  Get The Salesforce Authorization Token
+    Get The Quote Details Using Quote Name For The Contact In SF  ${Cust_Quote_Salesforce_UI_Dict['QuoteName']}  ${SF_Authorization_Header}
+    Verify Quote Store Matches With The Value  ${Cust_Quote_Salesforce_UI_Dict['QuoteStore']}
+    Verify Quote Order Store Number Matches With The Value  ${Cust_Quote_Salesforce_UI_Dict['QuoteOrderStore']}
+
 Get The Quote Line Item Price Override Details In SF
     [Arguments]  ${Quote_LineItem_Number}
     ${SF_Authorization_Header} =  Get The Salesforce Authorization Token
@@ -142,6 +149,13 @@ Get The Quote Details For The Contact In SF
     [Arguments]  ${Order_Id}
     ${SF_Authorization_Header} =  Get The Salesforce Authorization Token
     ${SF_Quote_Query} =  CATENATE  SEPARATOR=+  q=SELECT  myOrderId__c,  Created_By_System__c,  myoCreatedDate__c,  Associate_ID__c,  Associate_Name__c,  Subtotal,  Tax,  TotalPrice,  GrandTotal,  Store_No__c,  MyOrder_Cart_URL__c  FROM  Quote  WHERE  myOrderId__c='${Order_Id}'
+    ${GET_SF_Quote_Response} =  Get  url=${SF_Query_URL}  params=${SF_Quote_Query}  headers=${SF_Authorization_Header}  expected_status=any
+    Status Should Be    200    ${GET_SF_Quote_Response}
+    Set Test Variable    ${GET_SF_Quote_Response}
+
+Get The Quote Details Using Quote Name For The Contact In SF
+    [Arguments]  ${QuoteName}  ${SF_Authorization_Header}
+    ${SF_Quote_Query} =  CATENATE  SEPARATOR=+  q=SELECT  QuoteNumber,  MyOrder_Store__c,  Store__r.Name  FROM  Quote  WHERE  Name='${QuoteName}'
     ${GET_SF_Quote_Response} =  Get  url=${SF_Query_URL}  params=${SF_Quote_Query}  headers=${SF_Authorization_Header}  expected_status=any
     Status Should Be    200    ${GET_SF_Quote_Response}
     Set Test Variable    ${GET_SF_Quote_Response}
@@ -218,6 +232,19 @@ Verify OrderId Matches With The Value
     log  ${Quote_Order_Id_SF}
     #run keyword and continue on failure  SHOULD BE TRUE  ${Contact_LeadSource_SF} == ${Lead_Flag}
     Run Keyword And Continue On Failure  Should Be Equal As Strings  ${Quote_Order_Id_SF}  ${Order_Id}  ignore_case=True  msg=The Quote OrderId In SF Should Be ${Order_Id} But The Actual Value Is ${Quote_Order_Id_SF}
+
+Verify Quote Store Matches With The Value
+    [Arguments]  ${QuoteStore}
+    ${Quote_Store_SF} =  set variable  ${GET_SF_Quote_Response.json()['records'][0]["Store__r"]["Name"]}
+    log  ${Quote_Store_SF}
+    Run Keyword And Continue On Failure  Should Be Equal As Strings  ${Quote_Store_SF}  ${QuoteStore}  ignore_case=True  msg=The Quote OrderId In SF Should Be ${QuoteStore} But The Actual Value Is ${Quote_Store_SF}
+
+Verify Quote Order Store Number Matches With The Value
+    [Arguments]  ${QuoteOrderStore}
+    ${Quote_Order_Store_Number_SF} =  set variable  ${GET_SF_Quote_Response.json()['records'][0]["MyOrder_Store__c"]}
+    log  ${Quote_Order_Store_Number_SF}
+    Run Keyword And Continue On Failure  Should Be Equal As Strings  ${Quote_Order_Store_Number_SF}  ${QuoteOrderStore}  ignore_case=True  msg=The Quote OrderId In SF Should Be ${QuoteOrderStore} But The Actual Value Is ${Quote_Order_Store_Number_SF}
+
 
 Verify Associate Name Matches With The Value
     [Arguments]  ${Associate_Name}

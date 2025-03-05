@@ -7,9 +7,13 @@ Resource    ../../Resources/CRM/CRMAPILibrary.robot
 Resource    ../../Resources/Salesforce/SalesforceDeleteCustomerAPI.robot
 Resource    ../../Resources/Ecomm/EcommLibrary.robot
 Resource    ../../Resources/Salesforce/SalesforceLibrary.robot
+Resource    ../../Resources/Salesforce/SalesforceQuoteAPI.robot
+Resource    ../../Resources/MyProject/MyProjectCommonFunctions.robot
+Resource    ../../Resources/Salesforce/SalesforceOpportunityAPI.robot
 
 Suite Setup           Initialize Suite Variables
 Suite Teardown        Close All Browsers
+Library    Collections
 
 *** Variables ***
 
@@ -18,6 +22,7 @@ ${TPP_URL}                                    https://flooranddecor--devint.sand
 #${ECOMM_URL}                                  https://storefront:***REMOVED_ECOMM_PASSWORD***@staging-web-flooranddecor.demandware.net/s/floor-decor/account
 ${SF_Username}                                qaautomation@flooranddecor.com.devint
 ${SF_Password}                                y<L-m5[\\08]:123123
+
 *** Test Cases ***
 
 Verify Customer Creation Through Third Party PickUp
@@ -114,7 +119,63 @@ Validate Automate C2P Enrollment In SF When Fraud Flag Is True
     Validate The Invite To Pay Flag In CRM Matches With The Value  True
 
 
+Automate contact creation in SF and validate data in CRM
+    [Documentation]  Automate contact creation in SF and validate data in CRM
+    [Tags]  ERP  CCERP-924
+    Initialize Test Data   Salesforce_UI_Contact_Creation
+    Login TO Salesforce  qaautomation@flooranddecor.com.devint   y<L-m5[\\08]:123123
+    Create A Contact In Salesforce From UI   ${Cust_Create_Salesforce_UI_Dict}
+    Sleep    18 s
+    Make A Get Request To ES CRM API TO Get Contact Details By Email  ${Cust_Create_Salesforce_UI_Dict['Email']}
+    Verify The Customer Contact Details In CRM Matches With The Contact Details From SF UI    ${Cust_Create_Salesforce_UI_Dict}
 
+Automate Assigned store update on contact object in SF and validate updated store data in CRM
+    [Documentation]  Automate Assigned store update on contact object in SF and validate updated store data in CRM
+    [Tags]  ERP  CCERP-925
+    Initialize Test Data   Salesforce_UI_Contact_PreferredStore_Update
+    Login TO Salesforce  qaautomation@flooranddecor.com.devint   y<L-m5[\\08]:123123
+    Create A Contact In Salesforce From UI   ${Cust_Create_Salesforce_UI_Dict}
+    Sleep    15 s
+    Make A Get Request To ES CRM API TO Get Contact Details By Email  ${Cust_Create_Salesforce_UI_Dict['Email']}
+    ${Customer_Number} =  Get The Customer Number Of The Customer From The Response
+    Verify The Customer Contact Details In CRM Matches With The Contact Details From SF UI    ${Cust_Create_Salesforce_UI_Dict}
+    Update The Customer Contact Details In SF  ${Customer_Number}  ${Cust_Update_Body_SF}
+    Set To Dictionary    ${Cust_Create_Salesforce_UI_Dict}    PreferredStore=241 - Mckinney
+    Sleep    15 s
+    Make A Get Request To ES CRM API TO Get Contact Details By Email  ${Cust_Create_Salesforce_UI_Dict['Email']}
+    Verify The Customer Contact Details In CRM Matches With The Contact Details From SF UI    ${Cust_Create_Salesforce_UI_Dict}
+
+Automate creation of Myproject Quote in SF and validate store details on Quote
+    [Documentation]  Automate creation of Myproject Quote in SF and validate store details on Quote
+    [Tags]  ERP  CCERP-929  Regression
+    Initialize Test Data   Salesforce_UI_Quote_Creation
+    Login TO Salesforce  qaautomation@flooranddecor.com.devint   y<L-m5[\\08]:123123
+    Create A Quote In Salesforce From UI   ${Cust_Quote_Create_Salesforce_UI_Dict}
+    Sleep    15 s
+    Validate Quote Creation And Quote Store Details In SF   ${Cust_Quote_Create_Salesforce_UI_Dict}
+
+Automate Project Opportunity Creation In SF And Validate Store Details On Opportunity
+    [Documentation]  Automate Project Opportunity creation in SF and validate store details on opportunity
+    [Tags]  ERP  CCERP-596
+    Initialize Test Data  SF_UI_Project_Opportunity_Creation
+    Open The Staging Ecomm
+    Register A Customer From Account Registration Page  ${Cust_Data_Create_Dict}
+    Sleep    15 seconds
+    Make A Get Request To ES CRM API TO Get Contact Details By Email    ${Cust_Data_Create_Dict['Email']}
+    ${Customer_Number} =  Get The Customer Number Of The Customer From The Response
+    Login TO Salesforce  qaautomation@flooranddecor.com.devint   y<L-m5[\\08]:123123
+    Create A Project Opportunity In Salesforce From UI   ${Cust_Project_Oppor_Creation_Salesforce_UI_Dict}
+    Sleep    10 s
+    Validate Project Opportunity Details Created From Salesforce UI  ${Customer_Number}   ${Cust_Project_Oppor_Creation_Salesforce_UI_Dict}
+
+Automate Creation Of Commercial Opportunity In SF And Validate Store Details On Opportunity
+    [Documentation]  Create Commercial Opportunity in SF and validate store details on opportunity
+    [Tags]  ERP  CCERP-926
+    Initialize Test Data  SF_UI_Project_Opportunity_Creation
+    Login TO Salesforce  qaautomation@flooranddecor.com.devint   y<L-m5[\\08]:123123
+    Create A Outside Commercial Project Opportunity In Salesforce From UI   ${OutsideCommercial_Oppor_Creation_Salesforce_UI_Dict}
+    Sleep    10 s
+    Validate Outside Commercial Opportunity Details Created From Salesforce UI  ${OutsideCommercial_Oppor_Creation_Salesforce_UI_Dict}
 
 
 
@@ -150,6 +211,92 @@ Initialize Test Data
         Set Test Variable    ${Cust_Data_Expected_Dict}
     END
 
+    IF  '${Scenario}' == 'SF_UI_Project_Opportunity_Creation'
+
+        ${Cust_PhoneNumber} =  Generate Random String    length=7  chars=[NUMBERS]
+        &{Cust_Data_Create_Dict} =  Create Dictionary
+                             ...    FirstName       testsffn${Timestamp}
+                             ...    LastName        testsfln
+                             ...    Email           testsfln${Timestamp}@test.com
+                             ...    Password        TestAutomation123!
+                             ...    CustomerType    Homeowner
+                             ...    EmailOptIn      True
+                             ...    PhoneNumber     469${Cust_PhoneNumber}
+
+        Set Test Variable    ${Cust_Data_Create_Dict}
+
+        &{Cust_Project_Oppor_Creation_Salesforce_UI_Dict} =  Create Dictionary
+                             ...    OpportunityName         mypoppor_test${Timestamp}
+                             ...    FirstName               ${Cust_Data_Create_Dict['FirstName']}
+                             ...    OpportunityStore        104 - Dallas
+                             ...    OpportunityRecordType   Project
+                             ...    OpportunityStage        Shopping
+
+        Set Test Variable    ${Cust_Project_Oppor_Creation_Salesforce_UI_Dict}
+
+        &{OutsideCommercial_Oppor_Creation_Salesforce_UI_Dict} =  Create Dictionary
+                             ...    OpportunityName         oppor_oc_test${Timestamp}
+                             ...    CompanyName             Johnson Flooring Services
+                             ...    OpportunityStore        104 - Dallas
+                             ...    OpportunityRecordType   Outside Commercial
+                             ...    OpportunityStage        Prospecting
+                             ...    OpportunityLeadSource   Referral
+
+        Set Test Variable    ${OutsideCommercial_Oppor_Creation_Salesforce_UI_Dict}
+
+
+    END
+
+    IF  '${Scenario}' == 'Salesforce_UI_Contact_Creation'
+
+        &{Cust_Create_Salesforce_UI_Dict} =  Create Dictionary
+                             ...    FirstName               testsfuifn
+                             ...    LastName                testsfuiln
+                             ...    Email                   testsfuifn${Timestamp}@test.com
+                             ...    CustomerType            PRO
+                             ...    CompanyName            Johnson Flooring Services
+                             ...    PrimaryStore            104 - Dallas
+                             ...    PreferredStore          241 - Mckinney
+                             ...    ProSubType              Property Manager
+                             ...    OriginSystem            Salesforce
+
+
+        Set Test Variable    ${Cust_Create_Salesforce_UI_Dict}
+    END
+
+    IF  '${Scenario}' == 'Salesforce_UI_Contact_PreferredStore_Update'
+
+        &{Cust_Create_Salesforce_UI_Dict} =  Create Dictionary
+                             ...    FirstName               testsfuifn
+                             ...    LastName                testsfuiln
+                             ...    Email                   testsfuifn${Timestamp}@test.com
+                             ...    CustomerType            PRO
+                             ...    CompanyName            Johnson Flooring Services
+                             ...    PrimaryStore            104 - Dallas
+                             ...    PreferredStore          104 - Dallas
+                             ...    ProSubType              Property Manager
+                             ...    OriginSystem            Salesforce
+
+
+        Set Test Variable    ${Cust_Create_Salesforce_UI_Dict}
+
+        &{Cust_Update_Body_SF} =  Create Dictionary
+                                  ...  Preferred_Store__c   a0029000001H7Hp
+
+        Set Test Variable    ${Cust_Update_Body_SF}
+
+    END
+
+    IF  '${Scenario}' == 'Salesforce_UI_Quote_Creation'
+
+        &{Cust_Quote_Create_Salesforce_UI_Dict} =  Create Dictionary
+                             ...    QuoteName               mypquote_test${Timestamp}
+                             ...    QuoteStore              104 - Dallas
+                             ...    QuoteOrderStore         104
+                             ...    QuoteRecordType         MyProject Quote
+
+        Set Test Variable    ${Cust_Quote_Create_Salesforce_UI_Dict}
+    END
     IF  '${Scenario}' == 'Salesforce_Contact_Creation'
 
         ${Cust_First_Name} =  Catenate	SEPARATOR=	testFN

@@ -3,6 +3,9 @@ Documentation    All The Keywords Related To The Salesforce is Located Here
 Resource        ../../PageObjects/SalesforcePageObjects/SalesforceContactDetailsPage.robot
 Resource        ../../PageObjects/SalesforcePageObjects/SalesforceLoginPage.robot
 Resource    SalesforceContactAPI.robot
+Resource    ../../PageObjects/SalesforcePageObjects/SalesforceNewContactPage.robot
+Resource    ../../PageObjects/SalesforcePageObjects/SalesforceNewQuotePage.robot
+Resource    ../../PageObjects/SalesforcePageObjects/SalesforceNewOpportunityPage.robot
 
 *** Variables ***
 ${SF_Query_URL}             https://flooranddecor--devint.sandbox.my.salesforce.com/services/data/v50.0/query/
@@ -56,6 +59,56 @@ Search For The Contact In Salesforce
     Sleep    5 s
     Click On The Contact Link  ${Customer_Data_Dict['FirstName']} ${Customer_Data_Dict['LastName']}
     Sleep    10 s
+
+Create A Contact In Salesforce From UI
+    [Arguments]  ${Customer_Data_Dict}
+    Click On Contacts Tab
+    Click On The New Contact Link
+    Enter The FirstName On SF New Contact Page   ${Customer_Data_Dict['FirstName']}
+    Enter The LastName On SF New Contact Page   ${Customer_Data_Dict['LastName']}
+    Enter The Email On SF New Contact Page   ${Customer_Data_Dict['Email']}
+    Enter The Customer Type On SF New Contact Page   ${Customer_Data_Dict['CustomerType']}
+    Enter The Customer ProSubType On SF New Contact Page   ${Customer_Data_Dict['ProSubType']}
+    Enter The Customer Primary Store On SF New Contact Page   ${Customer_Data_Dict['PrimaryStore']}
+    Enter The Customer Preferred Store On SF New Contact Page   ${Customer_Data_Dict['PreferredStore']}
+    Enter The Customer Company Name On SF New Contact Page   ${Customer_Data_Dict['CompanyName']}
+    Click On Save To Create The New Contact On SF UI
+
+Create A Quote In Salesforce From UI
+    [Arguments]  ${Customer_Quote_Data_Dict}
+    Click On Quotes Tab
+    Click On The New Quote Link
+    Select Quote Record Type And Click Continue   ${Customer_Quote_Data_Dict['QuoteRecordType']}
+    Enter Quote Name   ${Customer_Quote_Data_Dict['QuoteName']}
+    Enter Quote Order Store Number   ${Customer_Quote_Data_Dict['QuoteOrderStore']}
+    Enter Quote Store   ${Customer_Quote_Data_Dict['QuoteStore']}
+    Click On Save To Create The New Quote
+    Sleep    5 s
+
+Create A Project Opportunity In Salesforce From UI
+    [Arguments]  ${Cust_Project_Salesforce_UI_Dict}
+    Click On Opportunities Tab
+    Click On The New Opportunity Link
+    Select Opportunity Record Type And Click Continue   ${Cust_Project_Salesforce_UI_Dict['OpportunityRecordType']}
+    Enter Project Customer   ${Cust_Project_Salesforce_UI_Dict['FirstName']}
+    Enter Opportunity Name   ${Cust_Project_Salesforce_UI_Dict['OpportunityName']}
+    Enter Written Date
+    Enter Opportunity Stage  ${Cust_Project_Salesforce_UI_Dict['OpportunityStage']}
+    Enter Opportunity Store  ${Cust_Project_Salesforce_UI_Dict['OpportunityStore']}
+    Click On Save To Create The New Opportunity
+
+Create A Outside Commercial Project Opportunity In Salesforce From UI
+    [Arguments]  ${OutsideCommercial_Oppor_Salesforce_UI_Dict}
+    Click On Opportunities Tab
+    Click On The New Opportunity Link
+    Select Opportunity Record Type And Click Continue   ${OutsideCommercial_Oppor_Salesforce_UI_Dict['OpportunityRecordType']}
+    Enter Opportunity Name   ${OutsideCommercial_Oppor_Salesforce_UI_Dict['OpportunityName']}
+    Enter Opportunity Company Name  ${OutsideCommercial_Oppor_Salesforce_UI_Dict['CompanyName']}
+    Enter Outside Commercial Opportunity Store  ${OutsideCommercial_Oppor_Salesforce_UI_Dict['OpportunityStore']}
+    Enter Outside Commercial Opportunity Written Date
+    Enter Opportunity Stage  ${OutsideCommercial_Oppor_Salesforce_UI_Dict['OpportunityStage']}
+    Enter Opportunity Lead Source  ${OutsideCommercial_Oppor_Salesforce_UI_Dict['OpportunityLeadSource']}
+    Click On Save To Create The New Opportunity
 
 Enroll C2P In SF Through C2P Link on Contact
     Click On C2P Enroll Link

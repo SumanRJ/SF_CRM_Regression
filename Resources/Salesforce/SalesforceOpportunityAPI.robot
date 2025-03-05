@@ -78,6 +78,23 @@ Validate Opportunity For The Customer With MyProject In Salesforce Through API
     ${Opportunity_Name} =  Get The Opportunity Name From The Opportunity API Response
     Verify Project Id From The Opportunity Matches With The Value  ${Project_Id}
 
+Validate Project Opportunity Details Created From Salesforce UI
+    [Arguments]  ${Customer_Number}  ${Cust_Project_Oppor_Salesforce_UI_Dict}
+    Get The Opportunity Details For The Customer With MyProject  ${Customer_Number}
+    Verify Opportunity Stage Name For The Contact Matches With The Value  ${Cust_Project_Oppor_Salesforce_UI_Dict['OpportunityStage']}
+    Verify Customer Number For The Contact On The Opportunity Matches With The Value  ${Customer_Number}
+    Verify Opportunity Store Details For The Contact Matches With The Value  ${Cust_Project_Oppor_Salesforce_UI_Dict['OpportunityStore']}
+    Verify Opportunity Created By For The Contact Matches With The Value  Salesforce
+
+Validate Outside Commercial Opportunity Details Created From Salesforce UI
+    [Arguments]  ${OutsideCommercial_Oppor_Salesforce_UI_Dict}
+    Get The Opportunity Details For Outside Commercial   ${OutsideCommercial_Oppor_Salesforce_UI_Dict['OpportunityName']}
+    Verify Opportunity Name For The Outside Commercial Matches With The Value  ${OutsideCommercial_Oppor_Salesforce_UI_Dict['OpportunityName']}
+    Verify Opportunity Stage Name For The Outside Commercial Matches With The Value  ${OutsideCommercial_Oppor_Salesforce_UI_Dict['OpportunityStage']}
+    Verify Opportunity Store Details For The Outside Commercial Matches With The Value  ${OutsideCommercial_Oppor_Salesforce_UI_Dict['OpportunityStore']}
+    Verify Opportunity Lead Source For The Outside Commercial Matches With The Value  ${OutsideCommercial_Oppor_Salesforce_UI_Dict['OpportunityLeadSource']}
+    Verify Opportunity Written Date For The Outside Commercial
+
 Validate Project Room And Area From The Opportunity In SF
     [Arguments]  ${Customer_Number}  ${Project_Details_Dict}
     Get The Opportunity Details For The Customer With MyProject  ${Customer_Number}
@@ -230,8 +247,16 @@ Get The Opportunity Details For The Customer With IME Quote
 Get The Opportunity Details For The Customer With MyProject
     [Arguments]  ${Customer_Number}
     ${SF_Authorization_Header} =  Get The Salesforce Authorization Token
-    ${SF_Opportunity_Contact_Query} =  CATENATE  SEPARATOR=+  q=SELECT  Name,  Id,  StageName,  Project_Customer__r.CUSTOMERNUMBER__c,  Project_Id__c,  My_Project_Reference_Id__c  FROM  Opportunity  WHERE  Project_Customer__r.CUSTOMERNUMBER__c='${Customer_Number}'
+    ${SF_Opportunity_Contact_Query} =  CATENATE  SEPARATOR=+  q=SELECT  Name,  Id,  StageName,  Project_Customer__r.CUSTOMERNUMBER__c,  Project_Id__c,  My_Project_Reference_Id__c,  Created_By_System__c,  Store_Name__r.Name  FROM  Opportunity  WHERE  Project_Customer__r.CUSTOMERNUMBER__c='${Customer_Number}'
     ${GET_SF_Opportunity_Response} =  Get  url=${SF_Query_URL}  params=${SF_Opportunity_Contact_Query}  headers=${SF_Authorization_Header}  expected_status=any
+    Status Should Be    200    ${GET_SF_Opportunity_Response}
+    Set Test Variable    ${GET_SF_Opportunity_Response}
+
+Get The Opportunity Details For Outside Commercial
+    [Arguments]  ${Opportunity_Name}
+    ${SF_Authorization_Header} =  Get The Salesforce Authorization Token
+    ${SF_Opportunity_OutsideCommercial_Query} =  CATENATE  SEPARATOR=+  q=SELECT  Name,  Id,  StageName,  Store_Name__r.Name,  LeadSource,  CloseDate,  AccountId  FROM  Opportunity  WHERE  Name='${Opportunity_Name}'
+    ${GET_SF_Opportunity_Response} =  Get  url=${SF_Query_URL}  params=${SF_Opportunity_OutsideCommercial_Query}  headers=${SF_Authorization_Header}  expected_status=any
     Status Should Be    200    ${GET_SF_Opportunity_Response}
     Set Test Variable    ${GET_SF_Opportunity_Response}
 
@@ -285,7 +310,33 @@ Get The Opportunity Details For The Customer With Regular Sale
     Status Should Be    200    ${GET_SF_Opportunity_Response}
     Set Test Variable    ${GET_SF_Opportunity_Response}
 
+Verify Opportunity Name For The Outside Commercial Matches With The Value
+    [Arguments]  ${OpportunityName}
+    ${OC_Opportunity_Name_SF} =  set variable  ${GET_SF_Opportunity_Response.json()['records'][0]["Name"]}
+    log  ${OC_Opportunity_Name_SF}
+    Run Keyword And Continue On Failure  Should Be Equal As Strings  ${OC_Opportunity_Name_SF}  ${OpportunityName}  ignore_case=True  msg=The Opportunity StageName In SF Should Be ${OpportunityName} But The Actual Value Is ${OC_Opportunity_Name_SF}
 
+Verify Opportunity Stage Name For The Outside Commercial Matches With The Value
+    [Arguments]  ${OpportunityStage}
+    ${OC_Opportunity_StageName_SF} =  set variable  ${GET_SF_Opportunity_Response.json()['records'][0]["StageName"]}
+    log  ${OC_Opportunity_StageName_SF}
+    Run Keyword And Continue On Failure  Should Be Equal As Strings  ${OC_Opportunity_StageName_SF}  ${OpportunityStage}  ignore_case=True  msg=The Opportunity StageName In SF Should Be ${OpportunityStage} But The Actual Value Is ${OC_Opportunity_StageName_SF}
+
+Verify Opportunity Store Details For The Outside Commercial Matches With The Value
+    [Arguments]  ${OpportunityStore}
+    ${OC_Opportunity_StoreName_SF} =  set variable  ${GET_SF_Opportunity_Response.json()['records'][0]["Store_Name__r"]["Name"]}
+    log  ${OC_Opportunity_StoreName_SF}
+    Run Keyword And Continue On Failure  Should Be Equal As Strings  ${OC_Opportunity_StoreName_SF}  ${OpportunityStore}  ignore_case=True  msg=The Opportunity StoreName In SF Should Be ${OpportunityStore} But The Actual Value Is ${OC_Opportunity_StoreName_SF}
+
+Verify Opportunity Lead Source For The Outside Commercial Matches With The Value
+    [Arguments]  ${OpportunityLeadSource}
+    ${OC_Opportunity_LeadSource_SF} =  set variable  ${GET_SF_Opportunity_Response.json()['records'][0]["LeadSource"]}
+    log  ${OC_Opportunity_LeadSource_SF}
+    Run Keyword And Continue On Failure  Should Be Equal As Strings  ${OC_Opportunity_LeadSource_SF}  ${OpportunityLeadSource}  ignore_case=True  msg=The Opportunity StoreName In SF Should Be ${OpportunityLeadSource} But The Actual Value Is ${OC_Opportunity_LeadSource_SF}
+
+Verify Opportunity Written Date For The Outside Commercial
+    ${OC_Opportunity_ClosedDate_SF} =  set variable  ${GET_SF_Opportunity_Response.json()['records'][0]["CloseDate"]}
+    log  ${OC_Opportunity_ClosedDate_SF}
 
 Verify Opportunity Stage Name For The Contact Matches With The Value
     [Arguments]  ${Expected_Stage_Name}
@@ -293,6 +344,18 @@ Verify Opportunity Stage Name For The Contact Matches With The Value
     log  ${Contact_Opportunity_StageName_SF}
     #run keyword and continue on failure  SHOULD BE TRUE  ${Contact_LeadSource_SF} == ${Lead_Flag}
     Run Keyword And Continue On Failure  Should Be Equal As Strings  ${Contact_Opportunity_StageName_SF}  ${Expected_Stage_Name}  ignore_case=True  msg=The Opportunity StageName In SF Should Be ${Expected_Stage_Name} But The Actual Value Is ${Contact_Opportunity_StageName_SF}
+
+Verify Opportunity Store Details For The Contact Matches With The Value
+    [Arguments]  ${OpportunityStore}
+    ${Contact_Opportunity_StoreName_SF} =  set variable  ${GET_SF_Opportunity_Response.json()['records'][0]["Store_Name__r"]["Name"]}
+    log  ${Contact_Opportunity_StoreName_SF}
+    Run Keyword And Continue On Failure  Should Be Equal As Strings  ${Contact_Opportunity_StoreName_SF}  ${OpportunityStore}  ignore_case=True  msg=The Opportunity StoreName In SF Should Be ${OpportunityStore} But The Actual Value Is ${Contact_Opportunity_StoreName_SF}
+
+Verify Opportunity Created By For The Contact Matches With The Value
+    [Arguments]  ${Created_By_System}
+    ${Contact_Opportunity_CreatedBySystem_SF} =  set variable  ${GET_SF_Opportunity_Response.json()['records'][0]["Created_By_System__c"]}
+    log  ${Contact_Opportunity_CreatedBySystem_SF}
+    Run Keyword And Continue On Failure  Should Be Equal As Strings  ${Contact_Opportunity_CreatedBySystem_SF}  ${Created_By_System}  ignore_case=True  msg=The Opportunity CreatedBySytem In SF Should Be ${Created_By_System} But The Actual Value Is ${Contact_Opportunity_CreatedBySystem_SF}
 
 Verify Converted Flag On The Opportunity Matches With The Value
     [Arguments]  ${Converted_Flag_Expected}

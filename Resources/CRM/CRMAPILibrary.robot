@@ -149,6 +149,17 @@ Verify The Customer Contact Details In CRM Matches With Values Created In Ecomm 
     Get The Customer Number Of The Customer From The Response
     Get The Assigned Store Number From The Response
 
+Verify The Customer Contact Details In CRM Matches With The Contact Details From SF UI
+    [Arguments]  ${Cust_Data_Dict}
+    Verify FirstName LastName From The Response Matches With The Values    ${Cust_Data_Dict['FirstName']}    ${Cust_Data_Dict['LastName']}
+    Verify Email From The Response Matches With The Value    ${Cust_Data_Dict['Email']}
+    Verify CustomerType From The Response Matches With The Value    ${Cust_Data_Dict['CustomerType']}
+    Verify Customer OriginSystem Value From The Response Matches With The Value  ${Cust_Data_Dict['OriginSystem']}
+    Verify Customer PrimaryStore Value From The Response Matches With The Value    ${Cust_Data_Dict['PrimaryStore']}
+    Verify Customer AssignedStore Value From The Response Matches With The Value    ${Cust_Data_Dict['PreferredStore']}
+    Verify Customer ProSubType Value From The Response Matches With The Value    ${Cust_Data_Dict['ProSubType']}
+    Verify Customer CompanyName From Response Matches With The Value    ${Cust_Data_Dict['CompanyName']}
+
 Verify The Customer Contact Details In CRM Matches With Values Updated In Ecomm Through Catalog Request
     [Documentation]  The Customer Details Created In ECOMM Through Catalog Request Are Verified In CRM For The Customer Email Passed
     [Arguments]  ${Customer_Data_Dict}

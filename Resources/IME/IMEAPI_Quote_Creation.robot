@@ -33,18 +33,18 @@ Create IME Quote With Specific SKU
     ${rooms}=  Create List  ${room}
     ${areas}=  Create List  floor
     ${sku1}=   Create Dictionary
-                ...   sku   100268952
-                ...   description   Harbour Island Polished Linear Mosaic
+                ...   sku   911103865
+                ...   description   Mix Aran Stone Anti-Slip Porce
                 ...   qty   10
                 ...   uom   sq.ft
-                ...   boxQty   1
+                ...   boxQty   10
                 ...   isGeneric   0
     ${products}  Create List   ${sku1}
     &{IME_Quote_Json_body}=     Create Dictionary
                                 ...  storeNumber   ${expected_store}
                                 ...  customerId   ${customernumber}
                                 ...  createDate   2023-07-29 19:01:25.107
-                                ...  affiliateId   102
+                                ...  affiliateId   798789
                                 ...  woId       189375211119
                                 ...  quoteId    ${expected_QuoteId}
                                 ...  rooms      ${rooms}

@@ -3,6 +3,27 @@
   <component name="CsvFileAttributes">
     <option name="attributeMap">
       <map>
+        <entry key="\TestCases\POSSaleTests\CC_TransInfo01172025025424.csv">
+          <value>
+            <Attribute>
+              <option name="separator" value="," />
+            </Attribute>
+          </value>
+        </entry>
+        <entry key="\TestCases\POSSaleTests\CC_TransInfo01312025010746.csv">
+          <value>
+            <Attribute>
+              <option name="separator" value="," />
+            </Attribute>
+          </value>
+        </entry>
+        <entry key="\TestCases\POSSaleTests\CC_TransInfo01312025123343.csv">
+          <value>
+            <Attribute>
+              <option name="separator" value="," />
+            </Attribute>
+          </value>
+        </entry>
         <entry key="\TestCases\POSSaleTests\CC_TransInfo02032025035123.csv">
           <value>
             <Attribute>
@@ -38,7 +59,21 @@
             </Attribute>
           </value>
         </entry>
+        <entry key="\TestCases\UserATCTests\CC_TransInfo11182024030344.csv">
+          <value>
+            <Attribute>
+              <option name="separator" value="," />
+            </Attribute>
+          </value>
+        </entry>
         <entry key="\TestCases\UserATCTests\Part_1a_TransInfo10282024081627.csv">
+          <value>
+            <Attribute>
+              <option name="separator" value="," />
+            </Attribute>
+          </value>
+        </entry>
+        <entry key="\TestCases\UserATCTests\sf_atc_2024_06_11_demo_730202412408.csv">
           <value>
             <Attribute>
               <option name="separator" value="," />

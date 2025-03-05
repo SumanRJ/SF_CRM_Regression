@@ -58,6 +58,7 @@ Click On The Sku Item
     
 Scroll To Newsletter Signup
     HomePage.Scroll To Element    ${Newsletter_FirstName_Text}
+    Press Keys   NONE   ESC
     
 Enter FirstName In The Newsletter Signup
     Input Text    ${Newsletter_FirstName_Text}    ${Cust_First_Name_Ecomm}
@@ -106,6 +107,7 @@ Click SignUp Button
     Execute Javascript    arguments[0].click();     ARGUMENTS    ${SignUp_Button}
     
 Verify Customer Signed Up Successfully
+    Press Keys   NONE   ESC
     Wait Until Page Contains    THANK YOU FOR SIGNING UP   timeout=20 seconds
 
 

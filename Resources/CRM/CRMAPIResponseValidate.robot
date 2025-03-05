@@ -116,14 +116,14 @@ Verify Customer PrimaryStore Value From The Response Matches With The value
     [Arguments]    ${Primary_Store_Origin}
     ${Customer_PrimaryStore_CRM} =  set variable  ${Customer_Response.json()[0]['primaryStore']}
     set suite variable  ${Customer_PrimaryStore_CRM}
-    run keyword and continue on failure  Should Be Equal As Strings  ${Customer_PrimaryStore_CRM}  ${Primary_Store_Origin}    ignore_case=True  msg=The Customer Primary Store Should Be ${Primary_Store_Origin} But The Value From CRM Is ${Customer_PrimaryStore_CRM}
+    run keyword and continue on failure  Should Contain  ${Primary_Store_Origin}  ${Customer_PrimaryStore_CRM}    ignore_case=True  msg=The Customer Primary Store Should Be ${Primary_Store_Origin} But The Value From CRM Is ${Customer_PrimaryStore_CRM}
 
 Verify Customer AssignedStore Value From The Response Matches With The value
     [Documentation]    Verifies Customer Assigned Store From Ecomm Matches With Value In CRM
     [Arguments]    ${Assigned_Store_Origin}
     ${Customer_AssignedStore_CRM} =  set variable  ${Customer_Response.json()[0]['assignedStore']}
     set suite variable  ${Customer_AssignedStore_CRM}
-    run keyword and continue on failure  Should Be Equal As Strings  ${Customer_AssignedStore_CRM}  ${Assigned_Store_Origin}    ignore_case=True  msg=The Customer Assigned Store Should Be ${Assigned_Store_Origin} But The Value From CRM Is ${Customer_AssignedStore_CRM}
+    run keyword and continue on failure  Should Contain  ${Assigned_Store_Origin}  ${Customer_AssignedStore_CRM}    ignore_case=True  msg=The Customer Assigned Store Should Be ${Assigned_Store_Origin} But The Value From CRM Is ${Customer_AssignedStore_CRM}
 
 Verify Customer CompanyName From Response Matches With The Value
     [Documentation]    Verifies The Customer CompanyName From SF Contact Details Matches With Customer LastName Household

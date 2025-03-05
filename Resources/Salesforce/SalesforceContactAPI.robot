@@ -417,7 +417,6 @@ Validate Point Event Details IN SF For The POS SALE PPR Contact
     Validate Point Event Detail Customer Number From SF Matches With The POS Value  ${GET_SF_POS_Sale_PointDetails_LineItem_Response}   ${POS_Sale_Row_Dict['Customer ID']}
     Validate Point Event Detail Store Name From SF Matches With The POS Value  ${GET_SF_POS_Sale_PointDetails_LineItem_Response}   ${POS_Sale_Row_Dict['${SPACE}Store Number${SPACE}']}
 
-
 Get The Salesforce Authorization Token
     [Documentation]    Creates a SalesForce Authorization Token And Sets The SF_Authorization_Header As A Global Variable
     
