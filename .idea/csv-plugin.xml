@@ -3,6 +3,13 @@
   <component name="CsvFileAttributes">
     <option name="attributeMap">
       <map>
+        <entry key="\TestCases\POSSaleTests\CC_7th_TestScript.csv">
+          <value>
+            <Attribute>
+              <option name="separator" value="," />
+            </Attribute>
+          </value>
+        </entry>
         <entry key="\TestCases\POSSaleTests\CC_TransInfo01172025025424.csv">
           <value>
             <Attribute>

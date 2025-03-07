@@ -121,7 +121,7 @@ Validate Automate C2P Enrollment In SF When Fraud Flag Is True
 
 Automate contact creation in SF and validate data in CRM
     [Documentation]  Automate contact creation in SF and validate data in CRM
-    [Tags]  ERP  CCERP-924
+    [Tags]  ERP  CCERP-924  TC-11060
     Initialize Test Data   Salesforce_UI_Contact_Creation
     Login TO Salesforce  qaautomation@flooranddecor.com.devint   y<L-m5[\\08]:123123
     Create A Contact In Salesforce From UI   ${Cust_Create_Salesforce_UI_Dict}
@@ -131,7 +131,7 @@ Automate contact creation in SF and validate data in CRM
 
 Automate Assigned store update on contact object in SF and validate updated store data in CRM
     [Documentation]  Automate Assigned store update on contact object in SF and validate updated store data in CRM
-    [Tags]  ERP  CCERP-925
+    [Tags]  ERP  CCERP-925  TC-11063
     Initialize Test Data   Salesforce_UI_Contact_PreferredStore_Update
     Login TO Salesforce  qaautomation@flooranddecor.com.devint   y<L-m5[\\08]:123123
     Create A Contact In Salesforce From UI   ${Cust_Create_Salesforce_UI_Dict}
@@ -147,7 +147,7 @@ Automate Assigned store update on contact object in SF and validate updated stor
 
 Automate creation of Myproject Quote in SF and validate store details on Quote
     [Documentation]  Automate creation of Myproject Quote in SF and validate store details on Quote
-    [Tags]  ERP  CCERP-929  Regression
+    [Tags]  ERP  CCERP-929  Regression  TC-11010
     Initialize Test Data   Salesforce_UI_Quote_Creation
     Login TO Salesforce  qaautomation@flooranddecor.com.devint   y<L-m5[\\08]:123123
     Create A Quote In Salesforce From UI   ${Cust_Quote_Create_Salesforce_UI_Dict}
@@ -156,7 +156,7 @@ Automate creation of Myproject Quote in SF and validate store details on Quote
 
 Automate Project Opportunity Creation In SF And Validate Store Details On Opportunity
     [Documentation]  Automate Project Opportunity creation in SF and validate store details on opportunity
-    [Tags]  ERP  CCERP-596
+    [Tags]  ERP  CCERP-596  TC-11007
     Initialize Test Data  SF_UI_Project_Opportunity_Creation
     Open The Staging Ecomm
     Register A Customer From Account Registration Page  ${Cust_Data_Create_Dict}
@@ -170,7 +170,7 @@ Automate Project Opportunity Creation In SF And Validate Store Details On Opport
 
 Automate Creation Of Commercial Opportunity In SF And Validate Store Details On Opportunity
     [Documentation]  Create Commercial Opportunity in SF and validate store details on opportunity
-    [Tags]  ERP  CCERP-926
+    [Tags]  ERP  CCERP-926  TC-11150
     Initialize Test Data  SF_UI_Project_Opportunity_Creation
     Login TO Salesforce  qaautomation@flooranddecor.com.devint   y<L-m5[\\08]:123123
     Create A Outside Commercial Project Opportunity In Salesforce From UI   ${OutsideCommercial_Oppor_Creation_Salesforce_UI_Dict}

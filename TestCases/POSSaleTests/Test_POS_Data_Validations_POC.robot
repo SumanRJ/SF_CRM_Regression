@@ -27,7 +27,7 @@ ${MY_Project_Store}                 106
 
 Automate Validation of sale transaction in SF with POS(Renorex) sale transaction data
     [Documentation]  Automate Validation of sale transaction in SF with POS(Renorex) sale transaction data
-    [Tags]  SaleAbove200  CCERP-332  ERP
+    [Tags]  SaleAbove200  CCERP-332  ERP  TC-11092
     ${CSV_Table} =  Get The CSV Table From The CSV File  ${POS_CSV_Dir}\\${POS_CSV_File}
     #${row}=    Get Table Row    ${table}    ${row_int}
     Log  ${CSV_Table.size}
@@ -90,7 +90,7 @@ Automate POS Sale Transaction Validation With Non Sample SKU Greater Than $200 A
 
 Automate POS Sale transaction validation with non sample SKU less than $200 and sample greater than $200 in SF
     [Documentation]   Automate POS Sale transaction validation with non sample SKU less than $200 and sample greater than $200 in SF
-    [Tags]  POS_Project_Sale_Sample  CCERP-343  ERP
+    [Tags]  POS_Project_Sale_Sample  CCERP-343  ERP  TC-10646
     Initialize Test Data    MyProject_Quote_Opportunity
     Open The MyProject App
     Login Into MyProject    ${MY_Project_Username}    ${MY_Project_Password}    ${MY_Project_Store}
@@ -110,7 +110,7 @@ Automate POS Sale transaction validation with non sample SKU less than $200 and 
 
 Automate point events validation for PRO PPR contact in SF based on POS sale transaction
     [Documentation]  Automate point events for PRO PPR contact in SF based on POS sale transaction
-    [Tags]  POS_SALE_PPR  CCERP-597  ERP
+    [Tags]  POS_SALE_PPR  CCERP-597  ERP  TC-9257
     Initialize Test Data    POS_SALE_PPREnroll_SF
     Login TO Salesforce  qaautomation@flooranddecor.com.devint   y<L-m5[\\08]:123123
     Search For The Contact In Salesforce   ${Cust_SF_Dict}
