@@ -6,6 +6,7 @@ Resource    SalesforceContactAPI.robot
 Resource    ../../PageObjects/SalesforcePageObjects/SalesforceNewContactPage.robot
 Resource    ../../PageObjects/SalesforcePageObjects/SalesforceNewQuotePage.robot
 Resource    ../../PageObjects/SalesforcePageObjects/SalesforceNewOpportunityPage.robot
+Resource    ../../PageObjects/SalesforcePageObjects/SalesforceNewCompanyPage.robot
 
 *** Variables ***
 ${SF_Query_URL}             https://flooranddecor--devint.sandbox.my.salesforce.com/services/data/v50.0/query/
@@ -109,6 +110,20 @@ Create A Outside Commercial Project Opportunity In Salesforce From UI
     Enter Opportunity Stage  ${OutsideCommercial_Oppor_Salesforce_UI_Dict['OpportunityStage']}
     Enter Opportunity Lead Source  ${OutsideCommercial_Oppor_Salesforce_UI_Dict['OpportunityLeadSource']}
     Click On Save To Create The New Opportunity
+
+Create A Company In Salesforce From UI
+    [Arguments]  ${Company_Creation_Salesforce_UI_Dict}
+    Click On Companies Tab
+    Click On The New Company Link
+    Select Business Record Type And Click Continue   ${Company_Creation_Salesforce_UI_Dict['CompanyRecordType']}
+    Enter Company Name From UI   ${Company_Creation_Salesforce_UI_Dict['CompanyName']}
+    Enter Company Store From UI   ${Company_Creation_Salesforce_UI_Dict['CompanyStore']}
+    Click On Save To Create The New Company
+
+Validate Company Details Created From Salesforce UI
+    [Arguments]  ${Company_Details_Salesforce_UI_Dict}
+    Verify Company Name From UI Matches With The Value  ${Company_Details_Salesforce_UI_Dict['CompanyName']}
+    Verify Company Store From UI Matches With The Value  ${Company_Details_Salesforce_UI_Dict['CompanyStore']}
 
 Enroll C2P In SF Through C2P Link on Contact
     Click On C2P Enroll Link

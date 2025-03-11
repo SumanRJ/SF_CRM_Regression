@@ -15,8 +15,8 @@ Suite Setup     Intialize Setup
 Suite Teardown  Close All Browsers
 
 *** Variables ***
-${POS_CSV_Dir}           C:\\AutomationTestReport\\Reports_from_2025\\February\\ConnectedCustomerQA
-${POS_CSV_File}          CC_TransInfo02172025054550.csv
+${POS_CSV_Dir}           C:\\AutomationTestReport\\Reports_from_2025\\March\\ConnectedCustomerQA
+${POS_CSV_File}          CC_TransInfo03072025112501.csv
 ${POS_COMPUTER_NAME}    FD-DSPOS-106
 ${POS_USERNAME}         FLOORDECOR\\posadmin
 ${POS_PASSWORD}         eO87Q2K9F6@TI:GNc_E?E2Qt
@@ -27,7 +27,7 @@ ${MY_Project_Store}                 106
 
 Automate Validation of sale transaction in SF with POS(Renorex) sale transaction data
     [Documentation]  Automate Validation of sale transaction in SF with POS(Renorex) sale transaction data
-    [Tags]  SaleAbove200  CCERP-332  ERP  TC-11092
+    [Tags]  SaleAbove200    ERP  TC-11092
     ${CSV_Table} =  Get The CSV Table From The CSV File  ${POS_CSV_Dir}\\${POS_CSV_File}
     #${row}=    Get Table Row    ${table}    ${row_int}
     Log  ${CSV_Table.size}
@@ -122,6 +122,18 @@ Automate point events validation for PRO PPR contact in SF based on POS sale tra
     Validate The POS Sale Transaction Line Item Details In Saleforce   ${POS_Sale_PPR_Row_NonSample_GreaterThan_200}
     Validate Point Event Details IN SF For The POS SALE PPR Contact   ${POS_Sale_PPR_Row_NonSample_GreaterThan_200}
 
+Automate Validation of sale transaction with non sample SKU greater than $200 and sample less than $200 in SF from POS for Pro
+    [Documentation]  Automate Validation of sale transaction with non sample SKU greater than $200 and sample less than $200 in SF from POS for Pro
+    [Tags]  ERP  CCERP-332
+    ${CSV_Table} =  Get The CSV Table From The CSV File  ${POS_CSV_Dir}\\${POS_CSV_File}
+    Log  ${CSV_Table}
+    ${POS_Sale_Row_NonSample_GreaterThan_200} =  Read Specific Row From CSV File  ${CSV_Table}    0
+    ${POS_Sale_Row_Sample_Less_200} =  Read Specific Row From CSV File  ${CSV_Table}    1
+    ${POS_Sale_Id} =  Set Variable  ${POS_Sale_Row_NonSample_GreaterThan_200['Transaction #${SPACE}${SPACE}']}
+    ${POS_Sale_Id} =  Strip String    ${POS_Sale_Id}
+    Validate The POS Sale Transaction Header Details In Saleforce   ${POS_Sale_Row_Sample_Less_200}
+    Validate The POS Sale Transaction Line Item Details In Saleforce   ${POS_Sale_Row_NonSample_GreaterThan_200}
+    Validate The POS Sale Transaction Sample Line Item Details In Saleforce   ${POS_Sale_Row_Sample_Less_200}
 
 *** Keywords ***
 

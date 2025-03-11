@@ -66,6 +66,20 @@
             </Attribute>
           </value>
         </entry>
+        <entry key="\TestCases\POSSaleTests\CC_TransInfo03072025112501.csv">
+          <value>
+            <Attribute>
+              <option name="separator" value="," />
+            </Attribute>
+          </value>
+        </entry>
+        <entry key="\TestCases\POSSaleTests\CC_TransInfo03112025101851.csv">
+          <value>
+            <Attribute>
+              <option name="separator" value="," />
+            </Attribute>
+          </value>
+        </entry>
         <entry key="\TestCases\UserATCTests\CC_TransInfo11182024030344.csv">
           <value>
             <Attribute>

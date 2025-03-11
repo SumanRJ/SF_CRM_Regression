@@ -1,0 +1,12 @@
+CC Test Case ID, Store Number ,Transaction #  ,Customer ID, Product number, Description, Sample Item, Price, Qty, Subtotal, Transaction Total,Order Number
+
+1st_non_sample_sale_over_200_w_customer,110,1011033607450200 ,910008945,100569193,MAR 6X12 THASSOS POL SELECT,False,"$6.50",400,"$2,600.00","$2,769.00",
+2nd_sample_sale_over_200_w_customer,110,1011033607450201 ,132000096,100027960,SAMP Caria Light Honed,True,"$3.00",240,"$720.00","$766.80",
+3rd_non_sample_sale_under_200_w_customer,110,1011033607450202 ,110090098,100011014,PRO GROUTING FLOAT,False,"$12.58",6,"$75.48","$80.39",
+4th_New_Created_Homeowner_Sale,110,1011033607450203 ,910044860,100016005,10in Premium Tile Saw w stand,False,"$999.00",1,"$999.00","$1,063.94",
+4th_New_Created_Homeowner_Sale,110,1011033607450203 ,910044860,100027960,SAMP Caria Light Honed,TRUE,"$3.00",6,"$1,017.00","1,083.11",
+5th_non_samp_under200_w_SAMP_over200,110,1011033607450204 ,910044860,100011014,PRO GROUTING FLOAT,False,"$12.58",1,"$12.58","$13.40",
+5th_non_samp_under200_w_SAMP_over200,110,1011033607450204 ,910044860,100027960,SAMP Caria Light Honed,TRUE,"$3.00",70,"$222.58","237.05",
+6th_NewCustomerSale_nonSamp_over200,110,1011033607450205 ,910044860,100011014,PRO GROUTING FLOAT,False,"$12.58",20,"$251.60","$267.95",
+7th_Pro_Non_SAMP_>200&SMAP_<200,110,1011033607450206 ,910044860,100105675,THIN BRICK CASTLE GATE PANEL,False,"$19.82",11,"$218.02","$232.19",
+7th_Pro_Non_SAMP_>200&SMAP_<200,110,1011033607450206 ,910044860,100027960,SAMP Caria Light Honed,TRUE,"$3.00",6,"$236.02","251.36",

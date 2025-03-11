@@ -177,7 +177,14 @@ Automate Creation Of Commercial Opportunity In SF And Validate Store Details On 
     Sleep    10 s
     Validate Outside Commercial Opportunity Details Created From Salesforce UI  ${OutsideCommercial_Oppor_Creation_Salesforce_UI_Dict}
 
-
+Automate Company Creation In SF And Validation Of Store Details On Company
+    [Documentation]  Automate Company Creation In SF And Validation Of Store Details On Company
+    [Tags]  ERP  CCERP-1184  TC-11180
+    Initialize Test Data  SF_UI_Company_Creation
+    Login TO Salesforce  qaautomation@flooranddecor.com.devint   y<L-m5[\\08]:123123
+    Create A Company In Salesforce From UI   ${Company_Creation_Salesforce_UI_Dict}
+    Sleep    10 s
+    Validate Company Details Created From Salesforce UI  ${Company_Creation_Salesforce_UI_Dict}
 
 *** Keywords ***
 
@@ -185,6 +192,16 @@ Initialize Test Data
     [Arguments]  ${Scenario}
 
     ${Timestamp} =  Evaluate    '{dt.month}{dt.day}{dt.year}{dt.hour}{dt.minute}{dt.second}'.format(dt=datetime.datetime.now())    modules=datetime
+
+    IF  '${Scenario}' == 'SF_UI_Company_Creation'
+
+        &{Company_Creation_Salesforce_UI_Dict} =  Create Dictionary
+                             ...    CompanyName               mycompany_test${Timestamp}
+                             ...    CompanyStore              104 - Dallas
+                             ...    CompanyRecordType         Business
+
+        Set Test Variable    ${Company_Creation_Salesforce_UI_Dict}
+    END
 
     IF  '${Scenario}' == 'Contact_Us_Form'
         ${Cust_PhoneNumber_Ecomm} =  Generate Random String    length=10  chars=[NUMBERS]
