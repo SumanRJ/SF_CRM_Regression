@@ -22,6 +22,6 @@ Click Edit Customer
     sleep  3s
 
 Click on the Create New Project button
-    Click Element    //*[@id="create-new-project-button"]/div/ion-button
+    Click Element    //div/ion-button
     Log    Create New Project button has been clicked
     Sleep    1
