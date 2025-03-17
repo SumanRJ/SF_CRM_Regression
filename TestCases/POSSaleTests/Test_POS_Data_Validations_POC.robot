@@ -56,6 +56,19 @@ Automate Validation of sale transaction for sample SKU greater than $200 in SF f
     Validate The POS Sale Transaction Header Details In Saleforce   ${POS_Sale_Row_Sample_Above_200}
     Validate The POS Sale Transaction Line Item Details In Saleforce   ${POS_Sale_Row_Sample_Above_200}
 
+Automate Validation of sale transaction for sample SKU with specific SKU number in SF from POS
+    [Documentation]  Automate Validation of sale transaction for sample SKU with specific SKU number in SF from POS
+    [Tags]   ERP   CCERP-1114   ERP_Bert   TC-11201   SC
+    ${CSV_Table} =  Get The CSV Table From The CSV File  ${POS_CSV_Dir}/${POS_CSV_File}
+    Log  ${CSV_Table}
+    ${POS_Sale_Row_Sample_Specific_SKU} =  Read Specific Row From CSV File  ${CSV_Table}    10
+    Log  ${POS_Sale_Row_Sample_Specific_SKU}
+    Log  ${POS_Sale_Row_Sample_Specific_SKU['Transaction #${SPACE}${SPACE}']}
+    Log  ${POS_Sale_Row_Sample_Specific_SKU['Customer ID']}
+    Log  ${POS_Sale_Row_Sample_Specific_SKU['${SPACE}Transaction Total']}
+    Validate The POS Sale Transaction Header Details In Saleforce   ${POS_Sale_Row_Sample_Specific_SKU}
+    Validate The POS Sale Transaction Line Item Details In Saleforce   ${POS_Sale_Row_Sample_Specific_SKU}
+
 Automate Validation of sale transaction less than $200 in SF from POS
     [Documentation]  Reach out to POS Automation team, to create a non sample sale transaction with amount less than $200 for a customer.
     [Tags]  SaleNonSampleLess200  CCERP-94  ERP
