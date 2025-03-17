@@ -1,6 +1,6 @@
 *** Settings ***
 Documentation   Validate POS Sale Transactions Sceanrios In SF. Author: Suman J
-
+Force Tags      Regression
 
 Resource    ../../Resources/ATC/ATC_Common_Library.robot
 Resource    ../../Resources/Salesforce/SalesforceContactAPI.robot
@@ -44,13 +44,13 @@ Automate Validation of sale transaction in SF with POS(Renorex) sale transaction
     END
 
 Automate Validation of sale transaction for sample SKU greater than $200 in SF from POS
-    [Documentation]  Automate Validation of sale transaction for sample SKU greater than $200 in SF from POS
-    [Tags]  SaleSampleAbove200  CCERP-93  ERP
-    ${CSV_Table} =  Get The CSV Table From The CSV File  ${POS_CSV_Dir}\\${POS_CSV_File}
+    [Documentation]  Automate Validation of sale transaction for sample SKU greater than $200 in SF from POS - SKU Type is SM
+    [Tags]  SaleSampleAbove200  CCERP-93  ERP   CCERP-1113   ERP_Bert   TC-11200   SC
+    ${CSV_Table} =  Get The CSV Table From The CSV File  ${POS_CSV_Dir}/${POS_CSV_File}
     Log  ${CSV_Table}
     ${POS_Sale_Row_Sample_Above_200} =  Read Specific Row From CSV File  ${CSV_Table}    2
     Log  ${POS_Sale_Row_Sample_Above_200}
-    Log  ${POS_Sale_Row_Sample_Above_200['${SPACE}Transaction #${SPACE}${SPACE}']}
+    Log  ${POS_Sale_Row_Sample_Above_200['Transaction #${SPACE}${SPACE}']}
     Log  ${POS_Sale_Row_Sample_Above_200['Customer ID']}
     Log  ${POS_Sale_Row_Sample_Above_200['${SPACE}Transaction Total']}
     Validate The POS Sale Transaction Header Details In Saleforce   ${POS_Sale_Row_Sample_Above_200}
