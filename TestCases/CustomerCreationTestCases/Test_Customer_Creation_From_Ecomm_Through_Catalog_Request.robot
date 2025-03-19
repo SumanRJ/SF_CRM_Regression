@@ -55,6 +55,7 @@ Verify Customer Registration Through IME API
     Delete The Customer From Salesforce Through API    ${Customer_Number_IME}
     Delete The Customer From CRM Through Through API   ${Customer_Number_IME}
 
+
 *** Keywords ***
 
 Initialize Test Data
@@ -108,7 +109,7 @@ Initialize Test Data
                              ...    EmailOptIn      ${Cust_Marketing_Opt_In_Ecomm}
                              ...    PhoneNumber     ${Cust_PhoneNumber_Ecomm}
                              ...    Name            ${Cust_Name_Ecomm}
-                             ...    Address1        ${Cust_Address1_Ecomm}
+                             ...    Address1        11700 Luna Road
                              ...    City            ${Cust_City_Ecomm}
                              ...    State           ${Cust_State_Ecomm}
                              ...    Zipcode         ${Cust_Zipcode_Ecomm}

@@ -186,6 +186,16 @@ Automate Company Creation In SF And Validation Of Store Details On Company
     Sleep    10 s
     Validate Company Details Created From Salesforce UI  ${Company_Creation_Salesforce_UI_Dict}
 
+Automate Abandoned Cart Creation In SF On Contact Object And validate Store Data On Cart Object
+    [Documentation]  Automate Abandoned cart creation in SF on contact object and validate store data on cart object
+    [Tags]  ERP  CCERP-1185
+    Initialize Test Data   Salesforce_UI_Contact_Creation
+    Login TO Salesforce  qaautomation@flooranddecor.com.devint   y<L-m5[\\08]:123123
+    Create A Contact In Salesforce From UI   ${Cust_Create_Salesforce_UI_Dict}
+    Search For The Contact In Salesforce    ${Cust_Create_Salesforce_UI_Dict}
+    Create A Abandoned Cart And Add A Line Item In SF  ${Abandoned_Cart_Dict}
+
+
 *** Keywords ***
 
 Initialize Test Data
@@ -279,6 +289,12 @@ Initialize Test Data
 
 
         Set Test Variable    ${Cust_Create_Salesforce_UI_Dict}
+
+        ${Abandoned_Cart_Dict} =  Create Dictionary
+                                  ...  CartId        test_ac_${Timestamp}
+                                  ...  StoreNumber   104
+                                  ...  LineItemName  test_li_${Timestamp}
+        Set Test Variable    ${Abandoned_Cart_Dict}
     END
 
     IF  '${Scenario}' == 'Salesforce_UI_Contact_PreferredStore_Update'

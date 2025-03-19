@@ -75,6 +75,17 @@ Validate Automate Price Override On Quote For A Product In Myproject And Validat
     Validate The Quote Line Item Price Override Details In SF  ${Quote_Details_Dict}
     Log To Console    Done
 
+Automate Quick Quote Creation From Myproject App And Validate Quote And Store Details In SF
+    [Documentation]  Automate Quick quote creation from myproject app and validate quote and store details in SF
+    [Tags]  ERP  CCERP-1183
+    Initialize Test Data    MyProject_Quote_Create_Dict
+    Open The MyProject App
+    Login Into MyProject    ${MY_Project_Username}    ${MY_Project_Password}    ${MY_Project_Store}
+    Register A New Customer Through My Project  ${Cust_Data_Create_Dict}
+    ${QuoteId} =  Create A Quick Quote From MyProject App
+    Sleep    15 s
+    Set To Dictionary    ${Quote_Data_Dict}  QuoteId=${QuoteId}
+    Validate Quick Quote Details In SF  ${Quote_Data_Dict}
 
 *** Keywords ***
 
@@ -124,4 +135,10 @@ Initialize Test Data
                                  ...    Zipcode         75234
 
             Set Test Variable    ${Cust_Data_Create_Dict}
+
+            &{Quote_Data_Dict} =  Create Dictionary
+                                 ...    StoreNumber       104
+                                 ...    StoreName        104 - Dallas
+
+            Set Test Variable    ${Quote_Data_Dict}
     END

@@ -7,6 +7,7 @@ Resource    ../../PageObjects/SalesforcePageObjects/SalesforceNewContactPage.rob
 Resource    ../../PageObjects/SalesforcePageObjects/SalesforceNewQuotePage.robot
 Resource    ../../PageObjects/SalesforcePageObjects/SalesforceNewOpportunityPage.robot
 Resource    ../../PageObjects/SalesforcePageObjects/SalesforceNewCompanyPage.robot
+Resource    ../../PageObjects/SalesforcePageObjects/SalesforceAbandonedCartsPage.robot
 
 *** Variables ***
 ${SF_Query_URL}             https://flooranddecor--devint.sandbox.my.salesforce.com/services/data/v50.0/query/
@@ -138,3 +139,16 @@ Validate Error Message For C2P Enrollemnt In SF For The Contact With Fraud Flag 
     Switch Window  New
     Sleep     5 s
     Verify C2P Enrollemnt Error Message
+
+Create A Abandoned Cart And Add A Line Item In SF
+    [Arguments]  ${Abandoned_Cart_Dict}
+    Click On Abandoned Carts Link
+    Click On New Abandoned Cart
+    Enter The Cart Id  ${Abandoned_Cart_Dict['CartId']}
+    Enter The Cart Store Number  ${Abandoned_Cart_Dict['StoreNumber']}
+    Click On Save Button In The Abandoned Cart Page
+    Click On The New Abondoned Line Item Link
+    Enter The Abandoned Line Item Name  ${Abandoned_Cart_Dict['LineItemName']}
+    Click On Save Button In The Abandoned Line Item Page
+    Click On The CartID Link  ${Abandoned_Cart_Dict['CartId']}
+    Verify Store Number On The Abandoned Cart  ${Abandoned_Cart_Dict['StoreNumber']}

@@ -23,6 +23,13 @@ Validate The Quote Details In SF
     ${Website_Cart_URL} =  Get Checkout URL From The Website
     Set Test Variable    ${Website_Cart_URL}
 
+Validate Quick Quote Details In SF
+    [Arguments]  ${Quote_Data_Dict}
+    Get The Quote Details For The Contact In SF  ${Quote_Data_Dict['QuoteId']}
+    Verify OrderId Matches With The Value  ${Quote_Data_Dict['QuoteId']}
+    Verify Store Number On The Quote Matches With The Value  ${Quote_Data_Dict['StoreNumber']}
+    Verify Store Name On The Quote Matches With The Value  ${Quote_Data_Dict['StoreName']}
+
 Validate The Shipping Quote Details In SF
     [Arguments]  ${Quote_Details_Expected_Dict}
     Get The Shipping Quote Details For The Contact In SF  ${Quote_Details_Expected_Dict['QuoteId']}
@@ -148,7 +155,7 @@ Get The Sale Transaction Line Item Details For The Contact In SF
 Get The Quote Details For The Contact In SF
     [Arguments]  ${Order_Id}
     ${SF_Authorization_Header} =  Get The Salesforce Authorization Token
-    ${SF_Quote_Query} =  CATENATE  SEPARATOR=+  q=SELECT  myOrderId__c,  Created_By_System__c,  myoCreatedDate__c,  Associate_ID__c,  Associate_Name__c,  Subtotal,  Tax,  TotalPrice,  GrandTotal,  Store_No__c,  MyOrder_Cart_URL__c  FROM  Quote  WHERE  myOrderId__c='${Order_Id}'
+    ${SF_Quote_Query} =  CATENATE  SEPARATOR=+  q=SELECT  myOrderId__c,  Created_By_System__c,  myoCreatedDate__c,  Associate_ID__c,  Associate_Name__c,  Subtotal,  Tax,  TotalPrice,  GrandTotal,  Store_No__c,  Store_Name__c,  MyOrder_Cart_URL__c  FROM  Quote  WHERE  myOrderId__c='${Order_Id}'
     ${GET_SF_Quote_Response} =  Get  url=${SF_Query_URL}  params=${SF_Quote_Query}  headers=${SF_Authorization_Header}  expected_status=any
     Status Should Be    200    ${GET_SF_Quote_Response}
     Set Test Variable    ${GET_SF_Quote_Response}
@@ -245,6 +252,17 @@ Verify Quote Order Store Number Matches With The Value
     log  ${Quote_Order_Store_Number_SF}
     Run Keyword And Continue On Failure  Should Be Equal As Strings  ${Quote_Order_Store_Number_SF}  ${QuoteOrderStore}  ignore_case=True  msg=The Quote OrderId In SF Should Be ${QuoteOrderStore} But The Actual Value Is ${Quote_Order_Store_Number_SF}
 
+Verify Store Number On The Quote Matches With The Value
+    [Arguments]  ${StoreNumber}
+    ${Quote_StoreNumber_SF} =  set variable  ${GET_SF_Quote_Response.json()['records'][0]["Store_No__c"]}
+    log  ${Quote_StoreNumber_SF}
+    Run Keyword And Continue On Failure  Should Be Equal As Strings  ${Quote_StoreNumber_SF}  ${StoreNumber}  ignore_case=True  msg=The Quote Store Number In SF Should Be ${StoreNumber} But The Actual Value Is ${Quote_StoreNumber_SF}
+
+Verify Store Name On The Quote Matches With The Value
+    [Arguments]  ${StoreName}
+    ${Quote_StoreName_SF} =  set variable  ${GET_SF_Quote_Response.json()['records'][0]["Store_Name__c"]}
+    log  ${Quote_StoreName_SF}
+    Run Keyword And Continue On Failure  Should Be Equal As Strings  ${Quote_StoreName_SF}  ${StoreName}  ignore_case=True  msg=The Quote Store Number In SF Should Be ${StoreName} But The Actual Value Is ${Quote_StoreName_SF}
 
 Verify Associate Name Matches With The Value
     [Arguments]  ${Associate_Name}
