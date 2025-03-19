@@ -252,3 +252,7 @@ Enter Shipping Zipcode
 Click On Save Button To Confirm The Shipping
     Sleep    2 s
     Click Element    //*[@id="address-modal-save"]
+
+Click On Quotes Tab
+    Sleep    2 s
+    Click Element    //*[@id="quotes-tab-button"]

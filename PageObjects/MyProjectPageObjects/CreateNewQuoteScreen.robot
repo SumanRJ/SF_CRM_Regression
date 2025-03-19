@@ -12,3 +12,8 @@ Click on the Create Quote button
     Sleep    1
     Click Element    (//ion-button[contains(text(),'Create Quote')])[1]
     Sleep    1
+
+Click On The Create New Quote Button
+    Sleep    1
+    Click Element    (//ion-button[contains(text(),'Create New Quote')])[1]
+    Sleep    1

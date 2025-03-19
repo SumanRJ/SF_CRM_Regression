@@ -24,10 +24,11 @@ Open Chrome And Navigate To The Salesforce Dev Site
     END
     MAXIMIZE BROWSER WINDOW
     page should contain  Username
+    Set Selenium Implicit Wait    15 s
 
 Enter Devint SF UserName
     [Arguments]  ${Username}
-    input text  ${Salesforce_Username_Text}  ${Username}
+    Input Text  ${Salesforce_Username_Text}  ${Username}
 
 Enter Devint SF Password
     [Arguments]  ${SF_PASSWORD}
@@ -38,7 +39,7 @@ Click On Devint SF Login
 
 Check Salesforce Classic Page Is Displayed
 
-     TRY
+    TRY
         wait until page contains  Switch to Lightning Experience  timeout=12 seconds
     EXCEPT
         Click Element    xpath=//button/div/span/div/span

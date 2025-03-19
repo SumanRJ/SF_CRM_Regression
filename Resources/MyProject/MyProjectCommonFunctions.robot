@@ -271,6 +271,14 @@ Create A New Quote For The Customer
     Sleep    5 s
     QuoteScreen.Click Estimate Total And Taxes
 
+Create A Quick Quote From MyProject App
+    QuoteScreen.Click On Quotes Tab
+    CreateNewQuoteScreen.Click On The Create New Quote Button
+    Sleep    3 s
+    Capture Page Screenshot   Quote_Details_MyProject.png
+    ${MyProject_OrderID} =  Get The OrderId From The Quote Screen
+    RETURN  ${MyProject_OrderID}
+
 Override The Price For SKU On The Quote
      Click On The Quote SKU To Update
      Sleep    10 s
