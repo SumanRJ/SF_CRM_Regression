@@ -77,7 +77,7 @@ Validate Automate Price Override On Quote For A Product In Myproject And Validat
 
 Automate Quick Quote Creation From Myproject App And Validate Quote And Store Details In SF
     [Documentation]  Automate Quick quote creation from myproject app and validate quote and store details in SF
-    [Tags]  ERP  CCERP-1183
+    [Tags]  ERP  CCERP-1183  TC-11009
     Initialize Test Data    MyProject_Quote_Create_Dict
     Open The MyProject App
     Login Into MyProject    ${MY_Project_Username}    ${MY_Project_Password}    ${MY_Project_Store}

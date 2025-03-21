@@ -188,7 +188,7 @@ Automate Company Creation In SF And Validation Of Store Details On Company
 
 Automate Abandoned Cart Creation In SF On Contact Object And validate Store Data On Cart Object
     [Documentation]  Automate Abandoned cart creation in SF on contact object and validate store data on cart object
-    [Tags]  ERP  CCERP-1185
+    [Tags]  ERP  CCERP-1185  TC-11240
     Initialize Test Data   Salesforce_UI_Contact_Creation
     Login TO Salesforce  qaautomation@flooranddecor.com.devint   y<L-m5[\\08]:123123
     Create A Contact In Salesforce From UI   ${Cust_Create_Salesforce_UI_Dict}
