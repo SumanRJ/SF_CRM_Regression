@@ -87,7 +87,7 @@ Fulfillment creation through API
     Intialize data for Fulfillment Id API
     log  ${fulfillment_body}
 
-    ${headers}=  Create Dictionary  Ocp-Apim-Subscription-Key  ***REMOVED_SUBSCRIPTION_KEY***
+    ${headers}=  Create Dictionary  Ocp-Apim-Subscription-Key  e312ce7ee7f5444ebbab599ae3de150e
     log  ${headers}
     ${Fulfillment_response}=  POST  https://fdazapidev.azure-api.net/universal-project-service-qa/v1/create-quote-fulfillments  json=${fulfillment_body}  headers=${headers}  expected_status=201
     log  ${Fulfillment_response}

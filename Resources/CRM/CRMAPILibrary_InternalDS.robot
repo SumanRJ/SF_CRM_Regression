@@ -17,7 +17,7 @@ Make A Get Request To ES CRM API TO Get Contact Details By Email for Internal DS
 
     ${Customer_Email_Parsed} =	Replace String	${Customer_Email}	@	%40
     ${Customer_Param} =  convert to string  email=${Customer_Email_Parsed}
-    ${Authorization_Header_ESCRM}=  Create Dictionary  Ocp-Apim-Subscription-Key  ***REMOVED_SUBSCRIPTION_KEY***
+    ${Authorization_Header_ESCRM}=  Create Dictionary  Ocp-Apim-Subscription-Key  e312ce7ee7f5444ebbab599ae3de150e
     ${Customer_Response} =  GET   ${New_ES_CRM_API}/search-email  params=${Customer_Param}  headers=${Authorization_Header_ESCRM}
     should be true  ${Customer_Response.status_code} == 200
     set suite variable  ${Customer_Response}
@@ -46,7 +46,7 @@ Delete The Customer From CRM Through Through API Internal DS
     [Arguments]    ${Customer_Number}
     
     ${customer_param} =  convert to string  customerNumber=${Customer_Number}
-    ${Authorization_Header_ESCRM}=  Create Dictionary  Ocp-Apim-Subscription-Key  ***REMOVED_SUBSCRIPTION_KEY***
+    ${Authorization_Header_ESCRM}=  Create Dictionary  Ocp-Apim-Subscription-Key  e312ce7ee7f5444ebbab599ae3de150e
     ${Customer_Response} =  DELETE   ${New_ES_CRM_API}/delete-customer  params=${Customer_Param}  headers=${Authorization_Header_ESCRM}
     should be true  ${Customer_Response.status_code} == 200
 

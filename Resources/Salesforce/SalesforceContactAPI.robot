@@ -422,10 +422,10 @@ Get The Salesforce Authorization Token
     
     ${Query_Params_Auth} =                     CATENATE  SEPARATOR=&
                                         ...    grant_type=password
-                                        ...    username=***REMOVED_SERVICE_ACCOUNT***
-                                        ...    password=***REMOVED_SF_AUTH_PASSWORD***
-                                        ...    client_id=***REMOVED_SF_CLIENT_ID***
-                                        ...    client_secret=***REMOVED_SF_CLIENT_SECRET***
+                                        ...    username=***REMOVED_SF_USERNAME_QAERP***
+                                        ...    password=***REMOVED_SF_PASSWORD_QAERP***
+                                        ...    client_id=***REMOVED_SF_CLIENT_ID_QAERP***
+                                        ...    client_secret=***REMOVED_SF_CLIENT_SECRET_QAERP***
 
     ${Auth_Token_URL} =  set variable          https://flooranddecor--qaerp.sandbox.my.salesforce.com/services/oauth2/token
 
