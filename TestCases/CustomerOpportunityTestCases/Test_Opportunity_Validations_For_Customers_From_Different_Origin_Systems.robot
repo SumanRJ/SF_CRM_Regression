@@ -372,7 +372,7 @@ Initialize Sample Sale Data
 Post The Sale Data Through API
     [Arguments]   ${Post_Body_Sale_Data}
 
-    ${Post_Sale_Response}=   POST   https://flooranddecor--devint.sandbox.my.salesforce.com/services/data/v41.0/sobjects/newsale__e  json=${Post_Body_Sale_Data}  headers=${SF_Authorization_Header}  expected_status=201
+    ${Post_Sale_Response}=   POST   https://flooranddecor--qaerp.sandbox.my.salesforce.com/services/data/v41.0/sobjects/newsale__e  json=${Post_Body_Sale_Data}  headers=${SF_Authorization_Header}  expected_status=201
     log   ${Post_Sale_Response}
     ${Post_Sale_Response_Status}  Set variable   ${Post_Sale_Response.json()['success']}
     Should be True   ${Post_Sale_Response_Status}
@@ -407,7 +407,7 @@ Initialize Regular Sale Data
 Post Regular Sale Data Through API
     [Arguments]   ${Post_Body_Sale_Data}
 
-    ${Post_Sale_Response}=   POST   https://flooranddecor--devint.sandbox.my.salesforce.com/services/data/v41.0/sobjects/newsale__e  json=${Post_Body_Sale_Data}  headers=${SF_Authorization_Header}  expected_status=201
+    ${Post_Sale_Response}=   POST   https://flooranddecor--qaerp.sandbox.my.salesforce.com/services/data/v41.0/sobjects/newsale__e  json=${Post_Body_Sale_Data}  headers=${SF_Authorization_Header}  expected_status=201
     log   ${Post_Sale_Response}
     ${Post_Sale_Response_Status}  Set variable   ${Post_Sale_Response.json()['success']}
     Should be True   ${Post_Sale_Response_Status}

@@ -324,7 +324,7 @@ Select The Date And Time For Design Appointment
 Get Appointment ID And Customer Request ID
     [Arguments]    ${Customer_Number}
     Get The Salesforce Authorization Token
-    ${SF_Query_URL} =  set variable            https://flooranddecor--devint.sandbox.my.salesforce.com/services/data/v50.0/query/
+    ${SF_Query_URL} =  set variable            https://flooranddecor--qaerp.sandbox.my.salesforce.com/services/data/v50.0/query/
     ${SF_DesignAppointment_Query} =  CATENATE  SEPARATOR=+  q=SELECT  Name, Appointment_ID__c, Request_ID__c FROM  Design_Appointment__c  WHERE  Customer__r.CUSTOMERNUMBER__c='${Customer_Number}'
     ${GET_SF_DesignAppointment_Response} =  Get  url=${SF_Query_URL}  params=${SF_DesignAppointment_Query}  headers=${SF_Authorization_Header}  expected_status=any
     Status Should Be    200    ${GET_SF_DesignAppointment_Response}

@@ -5,9 +5,9 @@ Library          RequestsLibrary
 Resource         CRMAPIResponseValidate.robot
 
 *** Variables ***
-${ES_CRM_API}                  http://crm-elasticsearch-services.api-dev.floordecor.com/crm/es/
+${ES_CRM_API}                  http://crm-elasticsearch-services.api-qa.floordecor.com/crm/es/
 ${New_ES_CRM_API_In_Use}       False
-${New_ES_CRM_API}              https://api-dev.flooranddecor.com/crm-elasticsearch-services/v1/es
+${New_ES_CRM_API}              https://api-qa.flooranddecor.com/crm-elasticsearch-services/v1/es
 
 *** Keywords ***
 Make A Get Request To The ES CRM API To Get The Customer Contact Details Created In Ecomm

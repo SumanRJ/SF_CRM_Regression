@@ -17,7 +17,7 @@ Library    Collections
 
 *** Variables ***
 
-${TPP_URL}                                    https://flooranddecor--devint.sandbox.my.salesforce.com/services/apexrest/v1/thirdPartyPickup
+${TPP_URL}                                    https://flooranddecor--qaerp.sandbox.my.salesforce.com/services/apexrest/v1/thirdPartyPickup
 #${BROWSER}                                    Chrome
 #${ECOMM_URL}                                  https://storefront:***REMOVED_ECOMM_PASSWORD***@staging-web-flooranddecor.demandware.net/s/floor-decor/account
 ${SF_Username}                                qaautomation@flooranddecor.com.devint

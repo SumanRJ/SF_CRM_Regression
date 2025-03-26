@@ -19,7 +19,7 @@ Resource    ../../PageObjects/MyProjectPageObjects/StakeHoldersScreen.robot
 *** Variables ***
 
 ${ROBOT_CI}          False
-${My_Project_URL}    https://myproject.app-dev.floordecor.com/login
+${My_Project_URL}    https://myproject.app-qa.floordecor.com/login
 ${BROWSER}           Chrome
 *** Keywords ***
 

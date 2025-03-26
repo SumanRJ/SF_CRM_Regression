@@ -32,7 +32,7 @@ ${Project_CreateLineItems_API}                 https://fdazapidev.azure-api.net/
 ${Project_Query_URL}                           https://fdazapidev.azure-api.net/graphql-universal-project-service-qa/v1/query
 ${Project_StakeholderCreate_API}               https://api-dev.flooranddecor.com/universal-project-service-qa/v1/upsert-project-stakeholder
 ${expected_projectname}                        MyProject_Project_18
-${TPP_URL}                                     https://flooranddecor--devint.sandbox.my.salesforce.com/services/apexrest/v1/thirdPartyPickup
+${TPP_URL}                                     https://flooranddecor--qaerp.sandbox.my.salesforce.com/services/apexrest/v1/thirdPartyPickup
 
 
 *** Test Cases ***

@@ -8,7 +8,7 @@ Resource         CRMAPIResponseValidate.robot
 
 ${ES_CRM_API}                  http://crm-elasticsearch-services.api-dev.floordecor.com/crm/es/
 ${New_ES_CRM_API_In_Use}       False
-${New_ES_CRM_API}              https://api-dev.flooranddecor.com/crm-elasticsearch-services/v1/es
+${New_ES_CRM_API}              https://api-qa.flooranddecor.com/crm-elasticsearch-services/v1/es
 
 *** Keywords ***
 Make A Get Request To ES CRM API TO Get Contact Details By Email for Internal DS
