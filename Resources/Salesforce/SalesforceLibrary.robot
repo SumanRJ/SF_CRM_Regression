@@ -2,12 +2,12 @@
 Documentation    All The Keywords Related To The Salesforce is Located Here
 Resource        ../../PageObjects/SalesforcePageObjects/SalesforceContactDetailsPage.robot
 Resource        ../../PageObjects/SalesforcePageObjects/SalesforceLoginPage.robot
-Resource    SalesforceContactAPI.robot
 Resource    ../../PageObjects/SalesforcePageObjects/SalesforceNewContactPage.robot
 Resource    ../../PageObjects/SalesforcePageObjects/SalesforceNewQuotePage.robot
 Resource    ../../PageObjects/SalesforcePageObjects/SalesforceNewOpportunityPage.robot
 Resource    ../../PageObjects/SalesforcePageObjects/SalesforceNewCompanyPage.robot
 Resource    ../../PageObjects/SalesforcePageObjects/SalesforceAbandonedCartsPage.robot
+Resource    ../../PageObjects/SalesforcePageObjects/SalesforceOpportunityPage.robot
 
 *** Variables ***
 ${SF_Query_URL}             https://flooranddecor--devint.sandbox.my.salesforce.com/services/data/v50.0/query/
@@ -152,3 +152,20 @@ Create A Abandoned Cart And Add A Line Item In SF
     Click On Save Button In The Abandoned Line Item Page
     Click On The CartID Link  ${Abandoned_Cart_Dict['CartId']}
     Verify Store Number On The Abandoned Cart  ${Abandoned_Cart_Dict['StoreNumber']}
+
+Update Commerical Sales Option On Project Opportunity Details From Salesforce UI And Validate Opportunity Details
+    [Arguments]  ${Opportunity_SF_UI_Dict}
+    Click On Opportunities Link On Contact Page
+    Click On The Opportunity Name Link
+    Click Edit On The Opportunity Details Page
+    Select The Commercial Sales Assistance Option
+    Click On Save Button On The Opportunity Edit Page
+    Click On Details To View The Opportunity Details
+    Validate Stage On Opportunity From SF UI Matches With The Value  ${Opportunity_SF_UI_Dict['StageName']}
+    Validate Lead Source On Opportunity From SF UI Matches With The Value  ${Opportunity_SF_UI_Dict['LeadSource']}
+    ${MyProject_Opportunity_Name} =  Get Opportunity Name From SF Opportunity Details UI
+    Click On Quote From Opportunity Page SF UI
+    Verify Opportunity Name On Quote From SF UI Matches With The Value  ${MyProject_Opportunity_Name}
+
+
+

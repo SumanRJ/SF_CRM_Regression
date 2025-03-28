@@ -48,6 +48,13 @@ Click On C2P Enroll Link
     Click Element    xpath=//input[@name='confirm2pay_enroll']
     Sleep    5 s
 
+Click On Opportunities Link On Contact Page
+    Click Element    xpath=//a[13]/span
+
+Click On The Opportunity Name Link
+    Click Element    xpath=//div[17]/div/div/div[2]/table/tbody/tr[2]/th/a
+
+
 Click On Confirm2Pay CheckBox
     Run Keyword And Continue On Failure    Page Should Contain    By marking this Contact as eligible for Confirm2Pay, your store is accepting any fraud or chargeback risk related to this Contact using Confirm2Pay
     Click Element  xpath=//label/span
