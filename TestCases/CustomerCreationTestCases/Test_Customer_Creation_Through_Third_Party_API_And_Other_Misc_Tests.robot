@@ -27,7 +27,7 @@ ${SF_Password}                                y<L-m5[\\08]:123123
 
 Verify Customer Creation Through Third Party PickUp
     [Documentation]  Verify A Customer Is Created Through Third Party Pickup API And Validated In CRM And SF
-    [Tags]  Regression_Customer_Creation  Smoke_Suite  Regression_Update  CRM_Regression
+    [Tags]  Regression_Customer_Creation  Smoke_Suite  Regression_Update  CRM_Regression  QAERP
 
     Initialize Post Data For Third Party Pickup
     ${SF_Authorization_Header} =    Get The Salesforce Authorization Token
@@ -70,7 +70,7 @@ Verify Automate Invite to pay flag in SF
 
 Validate Automate C2P Enrollment In SF When Fraud Flag Is False
     [Documentation]  Automate C2P Enrollment in SF when Fraud flag is false
-    [Tags]  C2P  Regression_Update  CRM_Regression
+    [Tags]  C2P  Regression_Update  CRM_Regression  QAERP
     Initialize Test Data  Salesforce_Contact_Creation
     Create A Contact In Salesforce  ${Cust_Create_Salesforce_Dict}
     Sleep    15 s
@@ -95,7 +95,7 @@ Validate Automate C2P Enrollment In SF When Fraud Flag Is False
 
 Validate Automate C2P Enrollment In SF When Fraud Flag Is True
     [Documentation]  Automate C2P Enrollment in SF when Fraud flag is True
-    [Tags]  C2PF  Regression_Update  CRM_Regression
+    [Tags]  C2PF  Regression_Update  CRM_Regression  QAERP
 
     Initialize Test Data  Salesforce_Contact_Creation
     Create A Contact In Salesforce  ${Cust_Create_Salesforce_Dict_FraudFlag_True}
@@ -121,7 +121,7 @@ Validate Automate C2P Enrollment In SF When Fraud Flag Is True
 
 Automate contact creation in SF and validate data in CRM
     [Documentation]  Automate contact creation in SF and validate data in CRM
-    [Tags]  ERP  CCERP-924  TC-11060
+    [Tags]  ERP  CCERP-924  TC-11060  QAERP
     Initialize Test Data   Salesforce_UI_Contact_Creation
     Login TO Salesforce  qaautomation@flooranddecor.com.devint   y<L-m5[\\08]:123123
     Create A Contact In Salesforce From UI   ${Cust_Create_Salesforce_UI_Dict}
@@ -131,7 +131,7 @@ Automate contact creation in SF and validate data in CRM
 
 Automate Assigned store update on contact object in SF and validate updated store data in CRM
     [Documentation]  Automate Assigned store update on contact object in SF and validate updated store data in CRM
-    [Tags]  ERP  CCERP-925  TC-11063
+    [Tags]  ERP  CCERP-925  TC-11063  QAERP
     Initialize Test Data   Salesforce_UI_Contact_PreferredStore_Update
     Login TO Salesforce  qaautomation@flooranddecor.com.devint   y<L-m5[\\08]:123123
     Create A Contact In Salesforce From UI   ${Cust_Create_Salesforce_UI_Dict}
@@ -147,7 +147,7 @@ Automate Assigned store update on contact object in SF and validate updated stor
 
 Automate creation of Myproject Quote in SF and validate store details on Quote
     [Documentation]  Automate creation of Myproject Quote in SF and validate store details on Quote
-    [Tags]  ERP  CCERP-929  Regression  TC-11010
+    [Tags]  ERP  CCERP-929  Regression  TC-11010  QAERP
     Initialize Test Data   Salesforce_UI_Quote_Creation
     Login TO Salesforce  qaautomation@flooranddecor.com.devint   y<L-m5[\\08]:123123
     Create A Quote In Salesforce From UI   ${Cust_Quote_Create_Salesforce_UI_Dict}
@@ -156,7 +156,7 @@ Automate creation of Myproject Quote in SF and validate store details on Quote
 
 Automate Project Opportunity Creation In SF And Validate Store Details On Opportunity
     [Documentation]  Automate Project Opportunity creation in SF and validate store details on opportunity
-    [Tags]  ERP  CCERP-596  TC-11007
+    [Tags]  ERP  CCERP-596  TC-11007  QAERP
     Initialize Test Data  SF_UI_Project_Opportunity_Creation
     Open The Staging Ecomm
     Register A Customer From Account Registration Page  ${Cust_Data_Create_Dict}
@@ -170,7 +170,7 @@ Automate Project Opportunity Creation In SF And Validate Store Details On Opport
 
 Automate Creation Of Commercial Opportunity In SF And Validate Store Details On Opportunity
     [Documentation]  Create Commercial Opportunity in SF and validate store details on opportunity
-    [Tags]  ERP  CCERP-926  TC-11150
+    [Tags]  ERP  CCERP-926  TC-11150  QAERP
     Initialize Test Data  SF_UI_Project_Opportunity_Creation
     Login TO Salesforce  qaautomation@flooranddecor.com.devint   y<L-m5[\\08]:123123
     Create A Outside Commercial Project Opportunity In Salesforce From UI   ${OutsideCommercial_Oppor_Creation_Salesforce_UI_Dict}
@@ -179,7 +179,7 @@ Automate Creation Of Commercial Opportunity In SF And Validate Store Details On 
 
 Automate Company Creation In SF And Validation Of Store Details On Company
     [Documentation]  Automate Company Creation In SF And Validation Of Store Details On Company
-    [Tags]  ERP  CCERP-1184  TC-11180
+    [Tags]  ERP  CCERP-1184  TC-11180  QAERP
     Initialize Test Data  SF_UI_Company_Creation
     Login TO Salesforce  qaautomation@flooranddecor.com.devint   y<L-m5[\\08]:123123
     Create A Company In Salesforce From UI   ${Company_Creation_Salesforce_UI_Dict}
@@ -188,7 +188,7 @@ Automate Company Creation In SF And Validation Of Store Details On Company
 
 Automate Abandoned Cart Creation In SF On Contact Object And validate Store Data On Cart Object
     [Documentation]  Automate Abandoned cart creation in SF on contact object and validate store data on cart object
-    [Tags]  ERP  CCERP-1185  TC-11240
+    [Tags]  ERP  CCERP-1185  TC-11240  QAERP
     Initialize Test Data   Salesforce_UI_Contact_Creation
     Login TO Salesforce  qaautomation@flooranddecor.com.devint   y<L-m5[\\08]:123123
     Create A Contact In Salesforce From UI   ${Cust_Create_Salesforce_UI_Dict}

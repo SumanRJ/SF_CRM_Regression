@@ -5,7 +5,7 @@ Resource    ../CRM/CRMAPIResponseValidate.robot
 Resource    ../Salesforce/SalesforceContactAPI.robot
 
 *** Variables ***
-${IME_URL}                  https://api-dev.flooranddecor.com/ime-customer-feed-service/v1/customer/update
+${IME_URL}                  https://api-qa.flooranddecor.com/ime-customer-feed-service/v1/customer/update
 
 *** Keywords ***
 

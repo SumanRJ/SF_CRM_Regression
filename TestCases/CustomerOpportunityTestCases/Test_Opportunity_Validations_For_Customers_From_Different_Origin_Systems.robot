@@ -128,7 +128,7 @@ TC4: Verify Opportunity For A Contact With A Sample Sale
 TC5: Verify Opportunity For A Contact With IME Quote
 
    [Documentation]  Create a IME Quote through API  and validate project opportunity generated with stage as purchasing.
-   [Tags]  Opportunity_IME_Quote  Regression_Customer_Opportunity  Smoke_Suite  Regression_Update
+   [Tags]  Opportunity_IME_Quote  Regression_Customer_Opportunity  Smoke_Suite  Regression_Update  QAERP
 
     Initialize Post Data For Customer Creation To Send The Post Request For The IME API
     Make The Post Request To The IME API Endpoint For Customer Creation    ${Post_Body_IME_API}
@@ -143,7 +143,7 @@ TC5: Verify Opportunity For A Contact With IME Quote
 
 TC6 : Verify Opportunity Validation On MyProject Creation
     [Documentation]  Create A Project From Myproject Api And Validate Opportunity On The Project
-    [Tags]  MyProject_Opportunity  Regression_Customer_Opportunity  Smoke_Suite  Regression_Update
+    [Tags]  MyProject_Opportunity  Regression_Customer_Opportunity  Smoke_Suite  Regression_Update  QAERP
 
     Initialize Test Data    MyProject_Quote_Opportunity
     Open The MyProject App
@@ -165,7 +165,7 @@ TC6 : Verify Opportunity Validation On MyProject Creation
 
 TC7 : Verify Opportunity Validation On Sale Creation With Greater Than $200
     [Documentation]  Create a Regular sale with greater than $100 through API  and validate project opportunity updated with stage as installation.
-    [Tags]  Opportunity_RegularSale_GreaterThanHundredDollors  Smoke_Suite  Regression_Update
+    [Tags]  Opportunity_RegularSale_GreaterThanHundredDollors  Smoke_Suite  Regression_Update  QAERP
 
     Initialize Test Data    MyProject_Quote_Opportunity_Sale
     Open The MyProject App
@@ -185,7 +185,7 @@ TC7 : Verify Opportunity Validation On Sale Creation With Greater Than $200
 
 TC8 : Verify Opportunity Validation On Sale Creation With Less Than $100
     [Documentation]  Create a Regular sale with less than $100 through API  and validate project opportunity updated with stage as Purchasing.
-    [Tags]  Opportunity_RegularSale_LessThanHundredDollors  Smoke_Suite  Regression_Update
+    [Tags]  Opportunity_RegularSale_LessThanHundredDollors  Smoke_Suite  Regression_Update  QAERP
 
     Initialize Test Data    MyProject_Quote_Opportunity_Sale
     Open The MyProject App

@@ -55,7 +55,7 @@ Create IME Quote With Specific SKU
     @{IME_Quote_Json}  Create List   ${IME_Quote_Json_body}
     ${headers}=  Create Dictionary  Ocp-Apim-Subscription-Key  e312ce7ee7f5444ebbab599ae3de150e
     log  ${headers}
-    ${IME_Quote_response}=  POST   https://api-dev.flooranddecor.com/ime-quote-proxy-service/v1.0.0/ime/create-quote  json=@{IME_Quote_Json}  headers=${headers}  expected_status=200
+    ${IME_Quote_response}=  POST   https://api-qa.flooranddecor.com/ime-quote-proxy-service/v1.0.0/ime/create-quote  json=@{IME_Quote_Json}  headers=${headers}  expected_status=200
     log  ${IME_Quote_response}
     Set Test Variable    ${IME_Quote_response}
     RETURN  IME${expected_QuoteId}
@@ -99,7 +99,7 @@ Create IME Quote with generic and specific SKU's using API
     ${headers}=  Create Dictionary  Ocp-Apim-Subscription-Key  e312ce7ee7f5444ebbab599ae3de150e
     log  ${headers}
 
-    ${IME_Quote_response}=  POST   https://api-dev.flooranddecor.com/ime-quote-proxy-service/v1.0.0/ime/create-quote  json=@{IME_Quote_Json}  headers=${headers}  expected_status=200
+    ${IME_Quote_response}=  POST   https://api-qa.flooranddecor.com/ime-quote-proxy-service/v1.0.0/ime/create-quote  json=@{IME_Quote_Json}  headers=${headers}  expected_status=200
     log  ${IME_Quote_response}
     Set Test Variable    ${IME_Quote_response}
     RETURN  IME${expected_QuoteId}
@@ -133,7 +133,7 @@ Create IME Quote with generic SKU's using API
 
     ${headers}=  Create Dictionary  Ocp-Apim-Subscription-Key  e312ce7ee7f5444ebbab599ae3de150e
     log  ${headers}
-    ${IME_Quote_response}=  POST   https://api-dev.flooranddecor.com/ime-quote-proxy-service/v1.0.0/ime/create-quote  json=${IME_Quote_Json}  headers=${headers}  expected_status=200
+    ${IME_Quote_response}=  POST   https://api-qa.flooranddecor.com/ime-quote-proxy-service/v1.0.0/ime/create-quote  json=${IME_Quote_Json}  headers=${headers}  expected_status=200
     log  ${IME_Quote_response}
     Set Test Variable    ${IME_Quote_response}
 

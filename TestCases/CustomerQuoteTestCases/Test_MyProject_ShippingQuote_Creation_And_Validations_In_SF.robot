@@ -44,7 +44,7 @@ ${MY_Project_Store}                 104
 
 Verify MyProject Shipping Quote Creation
     [Documentation]  This Test Validates MyProject Shipping Quote Creation And The Quote Fulfillment Details In SF
-    [Tags]    MyProject_Shipping_Quote  Regression_Customer_Quote  Regression_Update
+    [Tags]    MyProject_Shipping_Quote  Regression_Customer_Quote  Regression_Update  QAERP
 
     Initialize Test Data    MyProject_Quote
     Open The MyProject App
@@ -86,7 +86,7 @@ Verify MyProject Shipping Quote Creation
     #Validate MyprojectQuote response from SF with expected values
 Verify MyProject Remote Buy Quote Creation
     [Documentation]  This Test Validates MyProject Remote Buy Quote Creation And The Quote Fulfillment Details In SF
-    [Tags]    MyProject_Remote_Quote  Regression_Customer_Quote  Regression_Update
+    [Tags]    MyProject_Remote_Quote  Regression_Customer_Quote  Regression_Update  QAERP
 
     Initialize Test Data    MyProject_Quote
     Open The MyProject App

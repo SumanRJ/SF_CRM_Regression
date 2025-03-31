@@ -27,7 +27,7 @@ ${MY_Project_Store}                 104
 
 Verify Automate Myproject Quote Update and validation
     [Documentation]  Automate Myproject Quote Update and validation
-    [Tags]  Quote_Creation  Regression_Update
+    [Tags]  Quote_Creation  Regression_Update  QAERP
 
     Initialize Test Data    MyProject_Quote_Create_Dict
     Open The MyProject App
@@ -54,7 +54,7 @@ Verify Automate Myproject Quote Update and validation
 
 Validate Automate Price Override On Quote For A Product In Myproject And Validate Override Price In SF
     [Documentation]  Automate  Price override on Quote for a product in myproject and validate override price in SF
-    [Tags]  Quote_Price_Override   Regression_Update
+    [Tags]  Quote_Price_Override   Regression_Update  QAERP
     Initialize Test Data    MyProject_Quote_Create_Dict
     Open The MyProject App
     Login Into MyProject    ${MY_Project_Username}    ${MY_Project_Password}    ${MY_Project_Store}
@@ -77,7 +77,7 @@ Validate Automate Price Override On Quote For A Product In Myproject And Validat
 
 Automate Quick Quote Creation From Myproject App And Validate Quote And Store Details In SF
     [Documentation]  Automate Quick quote creation from myproject app and validate quote and store details in SF
-    [Tags]  ERP  CCERP-1183  TC-11009
+    [Tags]  ERP  CCERP-1183  TC-11009  QAERP
     Initialize Test Data    MyProject_Quote_Create_Dict
     Open The MyProject App
     Login Into MyProject    ${MY_Project_Username}    ${MY_Project_Password}    ${MY_Project_Store}

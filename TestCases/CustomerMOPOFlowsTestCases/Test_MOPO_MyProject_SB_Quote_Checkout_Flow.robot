@@ -29,7 +29,7 @@ ${MY_Project_Store}                 106
 Verify MOPO Myproject SB quote Checkout flow
     [Documentation]  Create an Contact,project, and quote with Fulfillment as Pickup later from myproject app.
     ...  Checkout quote on website.Validate quote details and transaction details in SF .Validate quote details on checkout page.
-    [Tags]  MyProject_MOPO_SB_Quote  Regression_Update
+    [Tags]  MyProject_MOPO_SB_Quote  Regression_Update  QAERP
     Initialize Test Data    MyProject_Quote_Opportunity
     Open The MyProject App
     Login Into MyProject    ${MY_Project_Username}    ${MY_Project_Password}    ${MY_Project_Store}

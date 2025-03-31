@@ -30,7 +30,7 @@ ${Project_CreateQuote_API}                     https://fdazapiqa.azure-api.net/u
 ${Project_CreateFulfillment_API}               https://fdazapiqa.azure-api.net/universal-project-service-qa/v1/create-quote-fulfillments
 ${Project_CreateLineItems_API}                 https://fdazapiqa.azure-api.net/universal-project-service-qa/v1/create-quote-line-items
 ${Project_Query_URL}                           https://fdazapiqa.azure-api.net/graphql-universal-project-service-qa/v1/query
-${Project_StakeholderCreate_API}               https://api-dev.flooranddecor.com/universal-project-service-qa/v1/upsert-project-stakeholder
+${Project_StakeholderCreate_API}               https://api-qa.flooranddecor.com/universal-project-service-qa/v1/upsert-project-stakeholder
 ${expected_projectname}                        MyProject_Project_18
 ${TPP_URL}                                     https://flooranddecor--qaerp.sandbox.my.salesforce.com/services/apexrest/v1/thirdPartyPickup
 
@@ -40,7 +40,7 @@ Verify Contact Role On Opportunity For A New Contact Created Through IME
     [Documentation]  Create a contact through IME Contact API, Validate on opportunity contact role is created and data
     ...  on contact role date (name, email, phone number, company name)is matching with contact data.
     ...  Also validate role is set as Primary and primary flag is set as true on contact role object and origin source as Salesforce
-    [Tags]    Contact_Role_Opportunity_IME  Regression_Customer_Opportunity  Regression_Update
+    [Tags]    Contact_Role_Opportunity_IME  Regression_Customer_Opportunity  Regression_Update  QAERP
     Initialize Post Data For Customer Creation To Send The Post Request For The IME API
     Make The Post Request To The IME API Endpoint For Customer Creation    ${Post_Body_IME_API}
     ${Customer_Number_IME} =  Get The Customer Number From The IME Post Response
@@ -78,7 +78,7 @@ Verify Contact Role Is Created On Opportunity When A New Contact Without Contrat
 
 Verify Contact Roles Are Created On HO Contact Opportunity When A when myproject quote is created with stakeholder info
     [Documentation]  Validate contact role on contact opportunity when myproject quote is updated with stakeholder info
-    [Tags]  Contact_Role_Opportunity_MyProjectStakeholder  Regression_Update
+    [Tags]  Contact_Role_Opportunity_MyProjectStakeholder  Regression_Update  QAERP
     Initialize Test Data    MyProject_Quote_Opportunity_HO
     Open The MyProject App
     Login Into MyProject    ${MY_Project_Username}    ${MY_Project_Password}    ${MY_Project_Store}
@@ -106,7 +106,7 @@ Verify Contact Roles Are Created On HO Contact Opportunity When A when myproject
 
 Verify Contact Roles Are Created On Pro Contact Opportunity When A when myproject quote is created with stakeholder info
     [Documentation]  Validate contact role on contact opportunity when myproject quote is Created with stakeholder info
-    [Tags]  Contact_Role_Opportunity_MyProjectStakeholder_Pro  Regression_Update
+    [Tags]  Contact_Role_Opportunity_MyProjectStakeholder_Pro  Regression_Update  QAERP
     Initialize Test Data    MyProject_Quote_Opportunity_Pro
     Open The MyProject App
     Login Into MyProject    ${MY_Project_Username}    ${MY_Project_Password}    ${MY_Project_Store}
