@@ -23,13 +23,13 @@ Suite Teardown        Close All Browsers
 ${MY_Project_Username}                         102
 ${MY_Project_Password}                         102
 ${MY_Project_Store}                            104 Dallas
-${Project_Create_API}                          https://fdazapidev.azure-api.net/universal-project-service-qa/v1/create-project
-${Project_CreateRoom_API}                      https://fdazapidev.azure-api.net/universal-project-service-qa/v1/create-project-room
-${Project_CreateArea_API}                      https://fdazapidev.azure-api.net/universal-project-service-qa/v1/create-project-area
-${Project_CreateQuote_API}                     https://fdazapidev.azure-api.net/universal-project-service-qa/v1/create-project-quote
-${Project_CreateFulfillment_API}               https://fdazapidev.azure-api.net/universal-project-service-qa/v1/create-quote-fulfillments
-${Project_CreateLineItems_API}                 https://fdazapidev.azure-api.net/universal-project-service-qa/v1/create-quote-line-items
-${Project_Query_URL}                           https://fdazapidev.azure-api.net/graphql-universal-project-service-qa/v1/query
+${Project_Create_API}                          https://fdazapiqa.azure-api.net/universal-project-service-qa/v1/create-project
+${Project_CreateRoom_API}                      https://fdazapiqa.azure-api.net/universal-project-service-qa/v1/create-project-room
+${Project_CreateArea_API}                      https://fdazapiqa.azure-api.net/universal-project-service-qa/v1/create-project-area
+${Project_CreateQuote_API}                     https://fdazapiqa.azure-api.net/universal-project-service-qa/v1/create-project-quote
+${Project_CreateFulfillment_API}               https://fdazapiqa.azure-api.net/universal-project-service-qa/v1/create-quote-fulfillments
+${Project_CreateLineItems_API}                 https://fdazapiqa.azure-api.net/universal-project-service-qa/v1/create-quote-line-items
+${Project_Query_URL}                           https://fdazapiqa.azure-api.net/graphql-universal-project-service-qa/v1/query
 ${Project_StakeholderCreate_API}               https://api-dev.flooranddecor.com/universal-project-service-qa/v1/upsert-project-stakeholder
 ${expected_projectname}                        MyProject_Project_18
 ${TPP_URL}                                     https://flooranddecor--qaerp.sandbox.my.salesforce.com/services/apexrest/v1/thirdPartyPickup
