@@ -47,6 +47,7 @@ Enter The Customer Company Name On SF New Contact Page
     [Arguments]  ${CompanyName}
     #Input Text    id=con4    ${CompanyName}
     Click Element    xpath=//span/a/img
+    Sleep    3 s
     Switch Window   NEW
     Select Frame    id=searchFrame
     Input Text    id=lksrch    ${CompanyName}

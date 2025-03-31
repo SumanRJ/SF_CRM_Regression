@@ -40,7 +40,7 @@ Verify Contact Role On Opportunity For A New Contact Created Through IME
     [Documentation]  Create a contact through IME Contact API, Validate on opportunity contact role is created and data
     ...  on contact role date (name, email, phone number, company name)is matching with contact data.
     ...  Also validate role is set as Primary and primary flag is set as true on contact role object and origin source as Salesforce
-    [Tags]    Contact_Role_Opportunity_IME  Regression_Customer_Opportunity  Regression_Update  QAERP
+    [Tags]    Contact_Role_Opportunity_IME  Regression_Customer_Opportunity  Regression_Update
     Initialize Post Data For Customer Creation To Send The Post Request For The IME API
     Make The Post Request To The IME API Endpoint For Customer Creation    ${Post_Body_IME_API}
     ${Customer_Number_IME} =  Get The Customer Number From The IME Post Response

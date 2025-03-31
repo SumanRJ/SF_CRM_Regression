@@ -78,8 +78,8 @@ Create A Contact In Salesforce From UI
 
 Create A Quote In Salesforce From UI
     [Arguments]  ${Customer_Quote_Data_Dict}
-    Click On Quotes Tab
-    Click On The New Quote Link
+    SalesforceNewQuotePage.Click On Quotes Tab
+    SalesforceNewQuotePage.Click On The New Quote Link
     Select Quote Record Type And Click Continue   ${Customer_Quote_Data_Dict['QuoteRecordType']}
     Enter Quote Name   ${Customer_Quote_Data_Dict['QuoteName']}
     Enter Quote Order Store Number   ${Customer_Quote_Data_Dict['QuoteOrderStore']}

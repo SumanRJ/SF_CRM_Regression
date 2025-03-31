@@ -30,8 +30,8 @@ Verify Customer Registration As Homeowner In Ecomm Through Design Scheduler
     [Tags]    test_homeowner  Regression_Customer_Creation  Smoke_Suite   CRM_Regression
 
     Open Chrome And Navigate To The Salesforce Dev Site
-    Enter Devint SF UserName  qaautomation@flooranddecor.com.devint
-    Enter Devint SF Password  y<L-m5[\\08]:123123
+    Enter Devint SF UserName  qaautomation@flooranddecor.com.qaerp
+    Enter Devint SF Password  s<L-m5[\\08]:123123
     Click On Devint SF Login
     Go To    https://flooranddecor--devint.sandbox.lightning.force.com/lightning/r/Case/500TI00000ECDuIYAX/view
     Sleep    9 s

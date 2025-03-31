@@ -125,7 +125,7 @@ Automate point events validation for PRO PPR contact in SF based on POS sale tra
     [Documentation]  Automate point events for PRO PPR contact in SF based on POS sale transaction
     [Tags]  POS_SALE_PPR  CCERP-597  ERP  TC-9257
     Initialize Test Data    POS_SALE_PPREnroll_SF
-    Login TO Salesforce  qaautomation@flooranddecor.com.devint   y<L-m5[\\08]:123123
+    Login TO Salesforce  qaautomation@flooranddecor.com.qaerp   s<L-m5[\\08]:123123
     Search For The Contact In Salesforce   ${Cust_SF_Dict}
     ${CSV_Table} =  Get The CSV Table From The CSV File  ${POS_CSV_Dir}\\${POS_CSV_File}
     Log  ${CSV_Table}
