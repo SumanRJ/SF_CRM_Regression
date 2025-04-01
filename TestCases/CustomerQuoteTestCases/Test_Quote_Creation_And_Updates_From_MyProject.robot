@@ -10,6 +10,7 @@ Resource    ../../Resources/Ecomm/EcommLibrary.robot
 Resource    ../../Resources/Ecomm/GuestCheckoutLibrary.robot
 Resource    ../../Resources/IME/IMEAPI_Customer_Creation.robot
 Resource    ../../Resources/IME/IMEAPI_Quote_Creation.robot
+Resource    ../../Resources/Salesforce/SalesforceLibrary.robot
 
 
 Suite Setup     Intialize Setup
@@ -87,6 +88,27 @@ Automate Quick Quote Creation From Myproject App And Validate Quote And Store De
     Set To Dictionary    ${Quote_Data_Dict}  QuoteId=${QuoteId}
     Validate Quick Quote Details In SF  ${Quote_Data_Dict}
 
+Automate MyProject Opportunity Conversion To Commercial Opportunity
+    [Documentation]  Automate myproject opportunity conversion to commercial opportunity
+    [Tags]  CCERP-1255  ERP
+    Initialize Test Data    MyProject_Quote_Create_Dict
+    Open The MyProject App
+    Login Into MyProject    ${MY_Project_Username}    ${MY_Project_Password}    ${MY_Project_Store}
+    Register A New Customer Through My Project  ${Cust_Data_Create_Dict}
+    ${Customer_Number_MyProject} =  Get The Customer Number From MyProject
+    Create New Project For The Customer
+    Create A New Quote For The Customer  Storage Buy
+    Sleep    30 s
+    ${Quote_Details_Dict} =  Get The Quote Details From MyProject APP
+    Set To Dictionary  ${Quote_Details_Dict}   FulfillmentName=Pickup at: 104 Dallas  FulfillmentDeliveryType=PICKUP_LATER
+
+    Login TO Salesforce  qaautomation@flooranddecor.com.devint   y<L-m5[\\08]:123123
+    Search For The Contact In Salesforce   ${Cust_Data_Create_Dict}
+    Update Commerical Sales Option On Project Opportunity Details From Salesforce UI And Validate Opportunity Details  ${Opportunity_Update_SF_UI_Dict}
+
+    Validate The Quote Details In SF  ${Quote_Details_Dict}
+    Validate The Quote Line Item Details In SF  ${Quote_Details_Dict}
+
 *** Keywords ***
 
 Intialize Setup
@@ -141,4 +163,10 @@ Initialize Test Data
                                  ...    StoreName        104 - Dallas
 
             Set Test Variable    ${Quote_Data_Dict}
+
+            &{Opportunity_Update_SF_UI_Dict} =  Create Dictionary
+                                             ...   CommercialSalesAssistanceFlag    True
+                                             ...   StageName                        Quoted
+                                             ...   LeadSource                       Store Referral
+            Set Test Variable    ${Opportunity_Update_SF_UI_Dict}
     END
