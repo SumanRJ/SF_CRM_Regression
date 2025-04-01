@@ -135,6 +135,20 @@ Automate point events validation for PRO PPR contact in SF based on POS sale tra
     Validate The POS Sale Transaction Line Item Details In Saleforce   ${POS_Sale_PPR_Row_NonSample_GreaterThan_200}
     Validate Point Event Details IN SF For The POS SALE PPR Contact   ${POS_Sale_PPR_Row_NonSample_GreaterThan_200}
 
+Automate POS Sale transaction validation with non sample SKU for PRO PPR contact in SF
+    [Documentation]  Automate point events for PRO PPR contact in SF based on POS sale transaction
+    [Tags]  POS_SALE_PPR  CCERP-1203  ERP  ERP_Bert  TC-11244  NR
+    ${CSV_Table} =  Get The CSV Table From The CSV File  ${POS_CSV_Dir}\\${POS_CSV_File}
+    Log  ${CSV_Table}
+    ${POS_Sale_PPR_Row_NonSample_SKU} =  Read Specific Row From CSV File  ${CSV_Table}    11
+    Log  ${POS_Sale_PPR_Row_NonSample_SKU}
+    Log  ${POS_Sale_PPR_Row_NonSample_SKU['Transaction #${SPACE}${SPACE}']}
+    Log  ${POS_Sale_PPR_Row_NonSample_SKU['Customer ID']}
+    Log  ${POS_Sale_PPR_Row_NonSample_SKU['${SPACE}Transaction Total']}
+    Validate The POS Sale Transaction Header Details In Saleforce   ${POS_Sale_PPR_Row_NonSample_SKU}
+    Validate The POS Sale Transaction Line Item Details In Saleforce   ${POS_Sale_PPR_Row_NonSample_SKU}
+
+
 Automate Validation of sale transaction with non sample SKU greater than $200 and sample less than $200 in SF from POS for Pro
     [Documentation]  Automate Validation of sale transaction with non sample SKU greater than $200 and sample less than $200 in SF from POS for Pro
     [Tags]  ERP  CCERP-332
