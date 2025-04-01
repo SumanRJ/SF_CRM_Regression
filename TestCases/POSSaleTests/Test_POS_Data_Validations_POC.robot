@@ -136,7 +136,7 @@ Automate point events validation for PRO PPR contact in SF based on POS sale tra
     Validate Point Event Details IN SF For The POS SALE PPR Contact   ${POS_Sale_PPR_Row_NonSample_GreaterThan_200}
 
 Automate POS Sale transaction validation with non sample SKU for PRO PPR contact in SF
-    [Documentation]  Automate point events for PRO PPR contact in SF based on POS sale transaction
+    [Documentation]  Automate POS Sale transaction validation with non sample SKU for PRO PPR contact in SF
     [Tags]  POS_SALE_PPR  CCERP-1203  ERP  ERP_Bert  TC-11244  NR
     ${CSV_Table} =  Get The CSV Table From The CSV File  ${POS_CSV_Dir}\\${POS_CSV_File}
     Log  ${CSV_Table}
