@@ -195,6 +195,18 @@ Automate Abandoned Cart Creation In SF On Contact Object And validate Store Data
     Search For The Contact In Salesforce    ${Cust_Create_Salesforce_UI_Dict}
     Create A Abandoned Cart And Add A Line Item In SF  ${Abandoned_Cart_Dict}
 
+Automate Creation Of Commercial Opportunity And Quote Manually In SF.
+    [Documentation]  Automate creation of commercial opportunity and quote manually in SF.validate quote details in SF
+    [Tags]  CCERP-1271  ERP
+    Initialize Test Data  SF_UI_Project_Opportunity_Quote_Creation
+    Login TO Salesforce  qaautomation@flooranddecor.com.devint   y<L-m5[\\08]:123123
+    Create A Inside Commercial Project Opportunity In Salesforce From UI   ${InsideCommercial_Oppor_Creation_Salesforce_UI_Dict}
+    Sleep    5 s
+    Create A Quote From The Opportunity Page In Salesforce UI  ${Cust_Quote_Create_Salesforce_UI_Dict}
+    Create A Quote Line Item From The Quote Page In Salesforce UI  ${Cust_Quote_LineItem_Create_SF_UI_Dict}
+    Verify The Quote Line Item Details From SF UI Page  ${Cust_Quote_LineItem_Create_SF_UI_Dict}
+
+    #Validate Outside Commercial Opportunity Details Created From Salesforce UI  ${OutsideCommercial_Oppor_Creation_Salesforce_UI_Dict}
 
 *** Keywords ***
 
@@ -270,8 +282,35 @@ Initialize Test Data
                              ...    OpportunityLeadSource   Referral
 
         Set Test Variable    ${OutsideCommercial_Oppor_Creation_Salesforce_UI_Dict}
+    END
 
+    IF  '${Scenario}' == 'SF_UI_Project_Opportunity_Quote_Creation'
 
+        &{InsideCommercial_Oppor_Creation_Salesforce_UI_Dict} =  Create Dictionary
+                             ...    OpportunityName         oppor_ic_test${Timestamp}
+                             ...    CompanyName             Johnson Flooring Services
+                             ...    OpportunityStore        104 - Dallas
+                             ...    OpportunityRecordType   Inside Commercial
+                             ...    OpportunityStage        Prospecting
+                             ...    OpportunityLeadSource   Referral
+                             ...    JobType                 Custom Homes
+
+        Set Test Variable    ${InsideCommercial_Oppor_Creation_Salesforce_UI_Dict}
+
+        &{Cust_Quote_Create_Salesforce_UI_Dict} =  Create Dictionary
+                             ...    QuoteName               oppor_ic_mypquote_${Timestamp}
+                             ...    QuoteStore              104 - Dallas
+                             ...    QuoteOrderStore         104
+                             ...    QuoteRecordType         MyProject Quote
+
+        Set Test Variable    ${Cust_Quote_Create_Salesforce_UI_Dict}
+        
+        &{Cust_Quote_LineItem_Create_SF_UI_Dict} =  Create Dictionary
+                             ...    SKUNumber               100655299
+                             ...    SKUQuantity              10.00
+                             ...    SKUSalesPrice         20.00
+                             ...    SKUDescription         Meringue II Polished Ceramic Tile
+        Set Test Variable    ${Cust_Quote_LineItem_Create_SF_UI_Dict}
     END
 
     IF  '${Scenario}' == 'Salesforce_UI_Contact_Creation'
