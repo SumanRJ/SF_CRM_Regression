@@ -46,7 +46,7 @@ Verify Adding Marketing Preferences For A Homeowner Customer And Validating Pref
 Verify Adding Marketing Preferences And PPR Prferences For A Pro PPR Enrolled Customer And Validating Preferences In CRM And SF
     [Documentation]  When pro user can login to the account and add Marketing and PPR preferences for a Pro PPR enrolled
      ...  contact through Robot framework and validate preference object in CRM and SF.
-    [Tags]  Preferences_Pro  Regression_Customer_Update  Regression_Update  CRM_Regression
+    [Tags]  Preferences_Pro  Regression_Customer_Update  Regression_Update  CRM_Regression  CRM_Debug
     Initialize Test Data  Pro_Enroll_PPR
     Open The Staging Ecomm
     Register A Pro Customer And Enroll In PPR From Account Registration Page  ${Cust_Data_Create_Dict}

@@ -29,7 +29,7 @@ ${MY_Project_Store}                            104
 
 Verify Customer Update For Homeowner Customer In MyProject
     [Documentation]  Register a new customer as homeowner and verify the details in CRM and Salesforce Through API's
-    [Tags]    test_homeowner  Regression_Customer_Update  Regression_Update  CRM_Regression
+    [Tags]    test_homeowner  Regression_Customer_Update  Regression_Update  CRM_Regression  CRM_Debug
 
     Initialize Test Data  Homeowner
     Open The Staging Ecomm

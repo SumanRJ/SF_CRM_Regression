@@ -153,15 +153,16 @@ Register A New Customer As Pro For In-Home Appointment With Schedule By Date
 
 
 Register A New Customer As Pro With Schedule By Designer
-    [Arguments]     ${First_Name}       ${Last_Name}        ${Phone_Number}     ${Email_Id}     ${CompanyName}      ${Appointment_Type}
+    [Arguments]     ${Cust_Data_Create_Dict}      ${Appointment_Type}
     Choose A Store From The Dropdown
     Click On Schedule Appointment Button
     Click on Create New Customer Link
-    Schedule By Designer - Fill Out The Schedule Form For A New Pro      ${First_Name}        ${Last_Name}       ${Phone_Number}         ${Email_Id}        ${CompanyName}
+    Schedule By Designer - Fill Out The Schedule Form For A New Pro     ${Cust_Data_Create_Dict}
     Click on Schedule By Designer Internal DS
     Schedule By Designer - Select Appointment Type as      ${Appointment_Type}
     Schedule By Designer - Select A Designer
     Schedule By Designer - Select Time Slot And Duration
+    Submit InStore Appointment
 
 Register A New Customer As Pro For ProWalkover
     [Arguments]     ${First_Name}       ${Last_Name}        ${Phone_Number}     ${Email_Id}

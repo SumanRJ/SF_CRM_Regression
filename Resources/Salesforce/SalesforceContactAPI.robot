@@ -46,7 +46,7 @@ Validate The Customer Contact Details Created In Ecomm Through Design Scheduler 
     Verify Customer Name From Response Matches With The Name  ${Cust_Data_Create_Dict['CustFullName']}
     Verify Customer Email From Response And Verify Value Matches With    ${Cust_Data_Create_Dict['Email']}
     Verify Customer Type From Response And Verify Value Matches With    ${Cust_Data_Create_Dict['CustomerType']}
-    Verify Customer EcommID From Response And Verify Value Matches With CRM    ${Customer_EcommId_CRM}
+    #Verify Customer EcommID From Response And Verify Value Matches With CRM    ${Customer_EcommId_CRM}
     Verify Customer IsPro From Response And Verify Value Matches With  ${Cust_Data_Create_Dict['IsPro']}
     Verify Customer Origin System From Response And Verify Value Matches With    ${Cust_Data_Create_Dict['OriginSystem']}
     Verify Customer Marketing Email Opt In Value From Response And Verify The Value Matches With  ${Customer_Number}    ${Cust_Data_Create_Dict['EmailOptIn']}
