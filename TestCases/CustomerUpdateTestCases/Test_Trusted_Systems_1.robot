@@ -124,7 +124,7 @@ TC5: Verify Trusted System For Website Design Scheduler
 
 TC6: Verify Trusted System For MyProject For A Homeowner
     [Documentation]  Automate update scenario for a homeowner from Myproject and validate CRM/SF as per trusted guidelines doc
-    [Tags]  test_trustedsystem_myprojectho   CRM_Regression
+    [Tags]  test_trustedsystem_myprojectho   CRM_Regression  CRM_Debug
     Initialize Test Data  Test_MyProject_Ho
     Open The Staging Ecomm
     Register A Customer From Account Registration Page  ${Cust_Data_Create_Dict}

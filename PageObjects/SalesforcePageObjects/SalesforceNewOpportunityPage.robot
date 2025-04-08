@@ -49,6 +49,9 @@ Enter Written Date
 Enter Outside Commercial Opportunity Written Date
     Click Element    css=.dateInput:nth-child(2) a
 
+Enter Inside Commercial Opportunity Written Date
+    Click Element    css=.dateInput:nth-child(2) a
+
 Enter Opportunity Stage
     [Arguments]  ${OpportunityStage}
     Select From List By Label    id=opp11   ${OpportunityStage}
@@ -60,6 +63,10 @@ Enter Opportunity Store
 Enter Outside Commercial Opportunity Store
     [Arguments]  ${OpportunityStore}
     Input Text    xpath=//tr[5]/td[2]/div/span/input    ${OpportunityStore}
+
+Enter Inside Commercial Opportunity Store
+    [Arguments]  ${OpportunityStore}
+    Input Text    xpath=//td[2]/div/span/input    ${OpportunityStore}
 
 Click On Save To Create The New Opportunity
     Click Element    xpath=//input[@name='save']
@@ -83,3 +90,7 @@ Enter Opportunity Company Name
 Enter Opportunity Lead Source
     [Arguments]  ${OpportunityLeadSource}
     Select From List By Label    id=opp6    ${OpportunityLeadSource}
+
+Enter Inside Commercial Opportunity JobType
+    [Arguments]  ${JobType}
+    Select From List By Label  xpath=//td[4]/div/span/select  ${JobType}

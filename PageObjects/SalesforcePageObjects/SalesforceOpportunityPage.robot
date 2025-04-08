@@ -16,7 +16,7 @@ Click On Save Button On The Opportunity Edit Page
     Click Element    xpath=//input[@name='save']
 
 Click On Details To View The Opportunity Details
-    Click Element    xpath=//li[2]/a/span[2]
+    Click Element    xpath=(//span[contains(text(),'Details')])[1]
 
 Click On Quote From Opportunity Page SF UI
     Click Element    xpath=//a[3]/span
@@ -45,3 +45,11 @@ Verify Opportunity Name On Quote From SF UI Matches With The Value
     [Arguments]  ${MyProject_Opportunity_Name}
     ${Opportunity_Name_Quote_UI} =  Get Element Attribute    xpath=//tr[3]/td[2]/div/a    innerHTML
     Run Keyword And Continue On Failure    Should Be Equal As Strings    ${Opportunity_Name_Quote_UI}    ${MyProject_Opportunity_Name}  ignore_case=True
+
+Click On Quotes Link On The Opportunity Details Page
+    Click Element    xpath=//a[3]/span
+    Sleep    2 s
+    
+Click On Add New Quote Link On The Opportunity Page
+    Click Element    xpath=//input[@name='newQuote']
+    Sleep   3 s

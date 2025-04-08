@@ -25,8 +25,8 @@ Suite Teardown        Close All Browsers
 
 ${Browser}                                     Chrome
 ${Internal_Design_Scheduler_URL}               http://fd-dcwappdev.floordecor.com:8080/design-scheduler/
-${Internal_Design_Scheduler_Username}          SR079155
-${Internal_Design_Scheduler_Password}          Liveyourlife@2024
+${Internal_Design_Scheduler_Username}          SJ076984
+${Internal_Design_Scheduler_Password}          Cricinfo@567
 ${MY_Project_Store}                            117
 
 
@@ -34,7 +34,7 @@ ${MY_Project_Store}                            117
 
 Verify Customer Registration As Homeowner In Ecomm Through Design Scheduler
     [Documentation]  Register a new customer as homeowner In Ecomm Through Design Scheduler and verify the details in CRM and Salesforce Through API's
-    [Tags]    test_homeowner  Regression_Customer_Creation  Smoke_Suite  CRM_Regression
+    [Tags]    test_homeowner  Regression_Customer_Creation  Smoke_Suite  CRM_Regression  CRM_Debug
 
     Initialize Test Data    Homeowner
     Open The Staging Ecomm
@@ -50,7 +50,7 @@ Verify Customer Registration As Homeowner In Ecomm Through Design Scheduler
 
 Verify Customer Registration As Pro In Ecomm Through Design Scheduler
     [Documentation]  Register a new customer as Pro In Ecomm Through Design Scheduler and verify the details in CRM and Salesforce Through API's
-    [Tags]    test_pro  Regression_Customer_Creation  Smoke_Suite  CRM_Regression
+    [Tags]    test_pro  Regression_Customer_Creation  Smoke_Suite  CRM_Regression  CRM_Debug
 
     Initialize Test Data    Pro
     Open The Staging Ecomm
@@ -66,7 +66,7 @@ Verify Customer Registration As Pro In Ecomm Through Design Scheduler
 
 Verify Adding Contractor Information On An Appointment From Ecomm Design Scheduler
     [Documentation]  dding Contractor Information On An Appointment In Ecomm Through Design Scheduler and Verify Contractor Information In Salesforce and CRM Through API's
-    [Tags]    addcontractor  Regression_Customer_Creation  Smoke_Suite  CRM_Regression
+    [Tags]    addcontractor  Regression_Customer_Creation  Smoke_Suite  CRM_Regression  CRM_Debug
 
     Initialize Test Data    Homeowner
     Open The Staging Ecomm
@@ -85,7 +85,7 @@ Verify Adding Contractor Information On An Appointment From Ecomm Design Schedul
 
 Verify Customer Registration As Homeowner By Creating an In-Store Appoinment Through Internal Designer Scheduler
     [Documentation]  Register a new customer as homeowner Through Internal Designer Scheduler by creating In-Store appointment and verify the details in CRM and Salesforce Through API's
-    [Tags]    HO_InStore_ByDate     Smoke_Suite  CRM_Regression
+    [Tags]    HO_InStore_ByDate     Smoke_Suite  CRM_Regression  CRM_Debug
 
     Initialize Test Data Homeowner Internal DS
     Open the Design Scheduler App
@@ -100,20 +100,21 @@ Verify Customer Registration As Homeowner By Creating an In-Store Appoinment Thr
     Delete The Customer From Salesforce Through API   ${Customer_Number_CRM}
     Delete The Customer From CRM Through Through API  ${Customer_Number_CRM}
 
-Verify Customer Registration As Pro By Creating an InHomePhone Appoinment Through Internal Designer Scheduler with Schedule By Date
-    [Documentation]  Register a new customer as Pro Through Internal Designer Scheduler with appointment type as InHomePhone and verify the details in CRM and Salesforce Through API's
-    [Tags]    New_Pro_InHomePhone_ByDate  Smoke_Suite  CRM_Regression
-
-    Initialize Test Data Pro Internal DS
+Verify Customer Registration As Pro By Creating an Instore Appoinment Through Internal Designer Scheduler with Schedule By Designer
+    [Documentation]  Register a new customer as Pro Through Internal Designer Scheduler and verify the details in CRM and Salesforce Through API's
+    [Tags]    New_Pro_InStore_ByDesigner        Smoke_Suite     CRM_Regression  CRM_Debug
+    Initialize Test Data    Pro_IDS
     Open the Design Scheduler App
     Login To Internal Design Scheduler      ${Internal_Design_Scheduler_Username}       ${Internal_Design_Scheduler_Password}
-    Register A New Customer As Pro With Appointment Through Schedule By Date    ${Cust_Data_Create_Dict}       In-Home Phone
+    Register A New Customer As Pro With Schedule By Designer    ${Cust_Data_Create_Dict}    In-Store
     Sleep    30 s
     Make A Get Request To ES CRM API TO Get Contact Details By Email  ${Cust_Data_Create_Dict['Email']}
     Verify The Customer Contact Details In CRM Matches With Values Created Through Internal Design Services     ${Cust_Data_Create_Dict}
     Validate The Customer Contact Details Created Through Internal Designer Schedular In Salesforce Through API's for Internal DS   ${Customer_Number_CRM}      ${Cust_Data_Create_Dict}
     Validate Opportunity Details Created Through Internal Designer Schedular In Salesforce Through API's for Internal DS    ${Customer_Number_CRM}
-    Validate Design Appointment Details Created Through Internal Designer Schedular In Salesforce Through API for Internal DS    ${Customer_Number_CRM}  p
+    Validate Design Appointment Details Created Through Internal Designer Schedular In Salesforce Through API for Internal DS    ${Customer_Number_CRM}  s
+    Search For Appointment  ${Customer_Number_CRM}
+    Cancel Appointment
     Delete The Customer From Salesforce Through API   ${Customer_Number_CRM}
     Delete The Customer From CRM Through Through API  ${Customer_Number_CRM}
 
@@ -249,6 +250,50 @@ Initialize Test Data
 				                 ...    IsPro       ${Cust_Is_Pro_Ecomm}
 				                 ...    OriginSystem    ${Cust_OriginSystem_Ecomm}
 				                 ...    LastUpdatedSystem   ${Cust_LastSystemUpdated_Ecomm}
+				                 ...    PROCRMExpectedProSubtype   ${Cust_Pro_SubType_PRO_CRM_Expected}
+				                 ...    PROSFExpectedProSubtype    ${Cust_Pro_SubType_PRO_SF_Expected}
+                                 ...    ProSubType      ${Cust_Pro_SubType}
+                                 ...    CustFullName    ${Cust_Name_Ecomm}
+                                 ...    DesignerName    ${Designer_Name}
+                                 ...    InhomeAppointmentType   ${InHomePhone_Appointment_Type}
+                                 ...    InstoreAppointmentType   ${InStore_Appointment_Type}
+        Set Test Variable    ${Cust_Data_Create_Dict}
+    END
+
+    IF    '${Scenario}' == 'Pro_IDS'
+        ${Timestamp} =  Evaluate    '{dt.month}{dt.day}{dt.year}{dt.hour}{dt.minute}{dt.second}'.format(dt=datetime.datetime.now())    modules=datetime
+        log  ${Timestamp}
+ 	    ${Cust_First_Name_Ecomm} =  Catenate	SEPARATOR=	testFN
+        ${Cust_Last_Name_Ecomm} =  Catenate	SEPARATOR=  testLN
+        ${Cust_Name_Ecomm} =  Catenate	    SEPARATOR=${SPACE}  ${Cust_First_Name_Ecomm}  ${Cust_Last_Name_Ecomm}
+        ${Cust_Email_Id_Ecomm} =  Catenate	    SEPARATOR=@  testfnln${Timestamp}  yopmail.com
+        ${Cust_Password_Ecomm} =  Catenate	    SEPARATOR=  TestAutomation123!
+        ${Cust_CustType_Ecomm} =  Catenate	    SEPARATOR=  Pro
+        ${Cust_Pro_SubType} =  Set Variable  Property Manager
+        ${Cust_Marketing_Opt_In_Ecomm} =  convert to boolean  True
+        ${Cust_PhoneNumber_Ecomm} =  Generate Random String    length=7  chars=[NUMBERS]
+	    ${Cust_Is_Pro_Ecomm} =  convert to boolean  True
+        ${Cust_Pro_SubType_PRO_CRM_Expected} =  Set Variable    ${Cust_Pro_SubType}
+        ${Cust_Pro_SubType_PRO_SF_Expected} =  Set Variable     ${Cust_Pro_SubType}
+        ${Cust_OriginSystem_Ecomm} =  Catenate	 SEPARATOR=   Website Design Scheduler
+        ${Cust_LastSystemUpdated_Ecomm} =  Catenate	 SEPARATOR=   Salesforce
+        ${Designer_Name} =  Catenate	    SEPARATOR=  Celeste Ousley
+        ${InHomePhone_Appointment_Type} =  Catenate	    SEPARATOR=  InHomePhone
+        ${InStore_Appointment_Type} =  Catenate	    SEPARATOR=  InStore
+        ${Cust_CompanyName} =  Catenate	    SEPARATOR=${SPACE}    Flooring Services Company
+
+        &{Cust_Data_Create_Dict} =  Create Dictionary
+                                 ...    FirstName       ${Cust_First_Name_Ecomm}
+                                 ...    LastName        ${Cust_Last_Name_Ecomm}
+                                 ...    Email           ${Cust_Email_Id_Ecomm}
+                                 ...    Password        ${Cust_Password_Ecomm}
+                                 ...    CustomerType    ${Cust_CustType_Ecomm}
+                                 ...    EmailOptIn      ${Cust_Marketing_Opt_In_Ecomm}
+                                 ...    PhoneNumber     301${Cust_PhoneNumber_Ecomm}
+                                 ...    CompanyName     ${Cust_CompanyName}
+				                 ...    IsPro       ${Cust_Is_Pro_Ecomm}
+				                 ...    OriginSystem    Internal - Design Scheduler
+				                 ...    LastUpdatedSystem   Internal - Design Scheduler
 				                 ...    PROCRMExpectedProSubtype   ${Cust_Pro_SubType_PRO_CRM_Expected}
 				                 ...    PROSFExpectedProSubtype    ${Cust_Pro_SubType_PRO_SF_Expected}
                                  ...    ProSubType      ${Cust_Pro_SubType}
