@@ -30,7 +30,7 @@ Suite Teardown        Cleanup Resources
 ${MY_Project_Username}                         102
 ${MY_Project_Password}                         102
 ${MY_Project_Store}                            104
-${IME_URL}                                     https://fdazapidev.azure-api.net/ime-customer-feed-service/v1.0.0/customer/update
+${IME_URL}                                     https://api-dev.flooranddecor.com/ime-customer-feed-service/v1.0.0/customer/update
 ${TPP_URL}                                     https://flooranddecor--devint.sandbox.my.salesforce.com/services/apexrest/v1/thirdPartyPickup
 
 *** Test Cases ***
