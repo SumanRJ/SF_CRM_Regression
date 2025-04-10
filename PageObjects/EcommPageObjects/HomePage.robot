@@ -15,6 +15,7 @@ ${Request_Catalog_Link}                     link:Request a Catalog
 ${ContactUS_Link}                           link:Contact Us
 ${ROBOT_CI}                                 False
 ${ECOMM_URL}                                https://storefront:***REMOVED_ECOMM_PASSWORD***@xdn-stg.flooranddecor.com/
+${ECOMM_DEV_URL}                            https://storefront:***REMOVED_ECOMM_PASSWORD***@xdn-dev.flooranddecor.com/
 ${BROWSER}                                  Chrome
 
 *** Keywords ***
@@ -24,6 +25,16 @@ Open The Ecomm App On The Chrome Browser
     ELSE
         OPEN BROWSER  ${ECOMM_URL}  ${BROWSER}    options=add_argument("--no-sandbox"); add_argument('--disable-dev-shm-usage'); add_argument("--disable-popup-blocking"); add_argument("--disable-notifications"); add_argument("--disable-infobars"); add_argument("--disable-geolocation"); add_argument("--ignore-certificate-errors"); add_argument("--allow-running-insecure-content"); add_argument("--disable-features=InsecureDownloadWarnings"); add_argument("--disable-web-security"); add_experimental_option('excludeSwitches', ['enable-logging'])
         MAXIMIZE BROWSER WINDOW
+    END
+
+Open The DEV Ecomm
+    IF    '${ROBOT_CI}' == 'True'
+        OPEN BROWSER  ${ECOMM_DEV_URL}  ${BROWSER}    options=add_argument("--headless"); add_argument("--disable-gpu"); add_argument("window-size=1920,1080"); add_argument("--no-sandbox"); add_argument('--disable-dev-shm-usage'); add_argument("--disable-popup-blocking"); add_argument("--disable-notifications"); add_argument("--disable-infobars"); add_argument("--disable-geolocation"); add_argument("--ignore-certificate-errors"); add_argument("--allow-running-insecure-content"); add_argument("--disable-features=InsecureDownloadWarnings"); add_argument("--disable-web-security"); add_argument("--ignore-ssl-errors=yes"); add_argument("--allow-insecure-localhost"); add_experimental_option('excludeSwitches', ['enable-logging'])
+        Click Accept Cookies On The Ecomm Site
+    ELSE
+        OPEN BROWSER  ${ECOMM_DEV_URL}  ${BROWSER}    options=add_argument("--no-sandbox"); add_argument('--disable-dev-shm-usage'); add_argument("--disable-popup-blocking"); add_argument("--disable-notifications"); add_argument("--disable-infobars"); add_argument("--disable-geolocation"); add_argument("--ignore-certificate-errors"); add_argument("--allow-running-insecure-content"); add_argument("--disable-features=InsecureDownloadWarnings"); add_argument("--disable-web-security"); add_experimental_option('excludeSwitches', ['enable-logging'])
+        MAXIMIZE BROWSER WINDOW
+        Click Accept Cookies On The Ecomm Site
     END
 
 Click Accept Cookies On The Ecomm Site

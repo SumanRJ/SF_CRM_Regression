@@ -51,6 +51,10 @@ Click Add to Quote button
 
     #Click Element    //ion-button[contains(text(),'Add To Quote')]
     Sleep    1
+    ${Proceed_Button_Count} =  Get Element Count    //*[contains(text(),'Proceed')]
+    IF    ${Proceed_Button_Count} == 1
+        Click Element    //*[contains(text(),'Proceed')]
+    END
 
 Click Create New Quote button
     Scroll Element Into View    //ion-button[contains(text(),'Create New Quote')]
