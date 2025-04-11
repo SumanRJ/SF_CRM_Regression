@@ -106,7 +106,7 @@ Post query to get Quote details from SF
      log  ${headers}
 
      ${body3}=   Create dictionary   query  {project(id: "${project_id}"){id, name, status, store, jobName, initiatingCustomer{name, role} rooms {id type areas {type lengthFt widthFt sqFt id}}}}
-     ${quotevalidation_response}=  POST  https://fdazapiqa.azure-api.net/graphql-universal-project-service-qa/v1/query  json=${body3}  headers=${headers}  expected_status=200
+     ${quotevalidation_response}=  POST  https://api-qa.flooranddecor.com/graphql-universal-project-service/v1/query  json=${body3}  headers=${headers}  expected_status=200
      log  ${quotevalidation_response}
      Set Test Variable  ${quotevalidation_response}
 

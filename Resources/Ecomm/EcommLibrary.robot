@@ -351,7 +351,7 @@ Register A Customer In Ecomm Through Catalog Request
 
 Validate The Checkout Page In Ecomm
     [Arguments]  ${Checkout_URL}  ${Quote_Details_Dict}
-    Open The Staging Ecomm
+    Open The Dev Ecomm
     Go To    ${Checkout_URL}
     Sleep    10 s
 

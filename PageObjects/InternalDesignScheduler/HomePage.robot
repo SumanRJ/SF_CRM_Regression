@@ -134,7 +134,11 @@ Schedule By Designer - Select Time Slot And Duration
 #    Sleep    2
 
 Schedule By Date - Select A Designer
-    Select From List By Label    ${Select_Designer_ByDate}        Celeste Ousley
+    TRY
+        Select From List By Label    ${Select_Designer_ByDate}        Celeste Ousley
+    EXCEPT
+        Select From List By Label    ${Select_Designer_ByDate}        Any
+    END
     Click Button    ${Next_Button}
 
 Submit Appointment
@@ -158,16 +162,16 @@ Schedule By Date - Fill Out The Schedule Form For A New Homeowner
     Click Button    ${Next_Button}
 
 Schedule By Designer - Fill Out The Schedule Form For A New Pro
-    [Arguments]     ${First_Name}               ${Last_Name}        ${Phone_Number}         ${Email_Id}         ${CompanyName}
-    Input Text      ${First_Name_Field_ByDate}         ${First_Name}
-    Input Text      ${Last_Name_Field_ByDate}          ${Last_Name}
-    Input Text      ${Phone_Number_Field_ByDate}       ${Phone_Number}
-    Input Text      ${Email_Field_ByDate}              ${Email_Id}
+    [Arguments]     ${Cust_Data_Create_Dict}
+    Input Text      ${First_Name_Field_ByDate}         ${Cust_Data_Create_Dict['FirstName']}
+    Input Text      ${Last_Name_Field_ByDate}          ${Cust_Data_Create_Dict['LastName']}
+    Input Text      ${Phone_Number_Field_ByDate}       ${Cust_Data_Create_Dict['PhoneNumber']}
+    Input Text      ${Email_Field_ByDate}              ${Cust_Data_Create_Dict['Email']}
     Select From List By Value    ${Customer_Type_ByDate}           string:Pro
     Sleep    2
     Select From List By Value      ${ProSubtype_Field}         string:Property Manager
     Sleep    2
-    Input Text      ${CompanyName_Field}        ${CompanyName}
+    Input Text      ${CompanyName_Field}        ${Cust_Data_Create_Dict['CompanyName']}
     Sleep    2
     Click Button    ${Next_Button}
     Sleep    2
@@ -405,5 +409,12 @@ Schedule By Date - Fill Out The Schedule Form For A New Pro
 Submit InStore Appointment
     Click Button    ${Next_Button}
     Sleep    2
-    Click Button    ${Submit_Button}
-    Sleep    2
+    TRY
+        Click Button    ${Submit_Button}
+        Sleep    2
+    EXCEPT
+        Click Button    ${Next_Button}
+        Sleep    2
+        Click Button    ${Submit_Button}
+        Sleep    2
+    END

@@ -77,8 +77,7 @@ Initialize Data For Remote Buy Fulfillment
 
 Create Fulfillments Request For The Project
     [Arguments]  ${Fulfillment_URL}  ${Fulfillment_Body}  ${Headers}
-
-    ${Fulfillment_response}=  POST  https://fdazapiqa.azure-api.net/universal-project-service-qa/v1/create-quote-fulfillments  json=${fulfillment_body}  headers=${headers}  expected_status=201
+    ${Fulfillment_response}=  POST  https://api-qa.flooranddecor.com/universal-project-service/v1/create-quote-fulfillments  json=${fulfillment_body}  headers=${headers}  expected_status=201
     log  ${Fulfillment_response}
     Set Test Variable   ${Fulfillment_response}
     RETURN  ${Fulfillment_response}
@@ -89,7 +88,7 @@ Fulfillment creation through API
 
     ${headers}=  Create Dictionary  Ocp-Apim-Subscription-Key  e312ce7ee7f5444ebbab599ae3de150e
     log  ${headers}
-    ${Fulfillment_response}=  POST  https://fdazapiqa.azure-api.net/universal-project-service-qa/v1/create-quote-fulfillments  json=${fulfillment_body}  headers=${headers}  expected_status=201
+    ${Fulfillment_response}=  POST  https://api-qa.flooranddecor.com/universal-project-service/v1/create-quote-fulfillments  json=${fulfillment_body}  headers=${headers}  expected_status=201
     log  ${Fulfillment_response}
     Set Test Variable   ${Fulfillment_response}
 

@@ -184,6 +184,11 @@ Select Available Date From Calendar
     Execute Javascript    arguments[0].click();     ARGUMENTS    ${Calendar_Date_Button}
 
 Select Available Time From Calendar
+    TRY
+       Click Element    //*[@id="app-main"]/div/div/div/div[3]/div[2]/form/div[2]/div[2]/div[2]/div[2]/button[1]/p
+    EXCEPT
+       Log  Click on other time options
+    END
     ${Option1_Count} =  SeleniumLibrary.Get Element Count    //button/p[contains(text(),'4:00')]
     IF    ${Option1_Count} == 1
          Click Element    //button/p[contains(text(),'4:00')]

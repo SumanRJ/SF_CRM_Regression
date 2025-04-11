@@ -8,6 +8,7 @@ Resource    ../../PageObjects/SalesforcePageObjects/SalesforceNewOpportunityPage
 Resource    ../../PageObjects/SalesforcePageObjects/SalesforceNewCompanyPage.robot
 Resource    ../../PageObjects/SalesforcePageObjects/SalesforceAbandonedCartsPage.robot
 Resource    ../../PageObjects/SalesforcePageObjects/SalesforceOpportunityPage.robot
+Resource    ../../PageObjects/SalesforcePageObjects/SalesforceQuoteLineItemPage.robot
 
 *** Variables ***
 ${SF_Query_URL}             https://flooranddecor--qaerp.sandbox.my.salesforce.com/services/data/v50.0/query/
@@ -87,6 +88,44 @@ Create A Quote In Salesforce From UI
     Click On Save To Create The New Quote
     Sleep    5 s
 
+Create A Quote From The Opportunity Page In Salesforce UI
+    [Arguments]  ${Customer_Quote_Data_Dict}
+    Click On Quotes Link On The Opportunity Details Page
+    Click On Add New Quote Link On The Opportunity Page
+    Select Quote Record Type And Click Continue   ${Customer_Quote_Data_Dict['QuoteRecordType']}
+    Enter Quote Name   ${Customer_Quote_Data_Dict['QuoteName']}
+    Enter Quote Order Store Number   ${Customer_Quote_Data_Dict['QuoteOrderStore']}
+    Enter Quote Store   ${Customer_Quote_Data_Dict['QuoteStore']}
+    Click On Save To Create The New Quote
+    Sleep    5 s
+
+Create A Quote Line Item From The Quote Page In Salesforce UI
+    [Arguments]  ${Quote_LineItem_SF_UI_Dict}
+    Click On The Quote Line Items Link From Navigation Links
+    Click On Add Quote Line Item Link
+    Choose Default Price Book And Save
+    Verify Find Products Page Is Displayed
+    Select Find By Product SKU Filter
+    Enter Product SKU Number  ${Quote_LineItem_SF_UI_Dict['SKUNumber']}
+    Click On Search To Find The Product
+    Select The Product From The Search Results
+    Enter SKU Quantity To Be Added To The Quote  ${Quote_LineItem_SF_UI_Dict['SKUQuantity']}
+    Enter SKU Each Sales Price To Be Added To The Quote  ${Quote_LineItem_SF_UI_Dict['SKUSalesPrice']}
+    Click On Save To Add The Line Item
+    Navigate To The Quote Line Item Page  ${Quote_LineItem_SF_UI_Dict['SKUDescription']}
+
+Verify The Quote Line Item Details From SF UI Page
+    [Arguments]  ${Quote_LineItem_SF_UI_Dict}
+    ${SKU_Qty_SF_UI} =  Get The Line Item SKU Quantity From The Line Item UI Page
+    Run Keyword And Continue On Failure    Should Contain  ${SKU_Qty_SF_UI}   ${Quote_LineItem_SF_UI_Dict['SKUQuantity']}
+
+    ${SKU_Price_SF_UI} =  Get The Line Item SKU Price From The Line Item UI Page
+    Run Keyword And Continue On Failure    Should Contain  ${SKU_Price_SF_UI}   ${Quote_LineItem_SF_UI_Dict['SKUSalesPrice']}
+
+    ${SKU_Number_SF_UI} =  Get The Line Item SKU Number From The Line Item UI Page  ${Quote_LineItem_SF_UI_Dict['SKUDescription']}
+    Run Keyword And Continue On Failure    Should Contain  ${SKU_Number_SF_UI}   ${Quote_LineItem_SF_UI_Dict['SKUNumber']}
+
+
 Create A Project Opportunity In Salesforce From UI
     [Arguments]  ${Cust_Project_Salesforce_UI_Dict}
     Click On Opportunities Tab
@@ -111,6 +150,21 @@ Create A Outside Commercial Project Opportunity In Salesforce From UI
     Enter Opportunity Stage  ${OutsideCommercial_Oppor_Salesforce_UI_Dict['OpportunityStage']}
     Enter Opportunity Lead Source  ${OutsideCommercial_Oppor_Salesforce_UI_Dict['OpportunityLeadSource']}
     Click On Save To Create The New Opportunity
+
+Create A Inside Commercial Project Opportunity In Salesforce From UI
+    [Arguments]  ${InsideCommercial_Oppor_Salesforce_UI_Dict}
+    Click On Opportunities Tab
+    Click On The New Opportunity Link
+    Select Opportunity Record Type And Click Continue   ${InsideCommercial_Oppor_Salesforce_UI_Dict['OpportunityRecordType']}
+    Enter Opportunity Name   ${InsideCommercial_Oppor_Salesforce_UI_Dict['OpportunityName']}
+    Enter Opportunity Company Name  ${InsideCommercial_Oppor_Salesforce_UI_Dict['CompanyName']}
+    Enter Inside Commercial Opportunity Store  ${InsideCommercial_Oppor_Salesforce_UI_Dict['OpportunityStore']}
+    Enter Inside Commercial Opportunity Written Date
+    Enter Opportunity Stage  ${InsideCommercial_Oppor_Salesforce_UI_Dict['OpportunityStage']}
+    Enter Opportunity Lead Source  ${InsideCommercial_Oppor_Salesforce_UI_Dict['OpportunityLeadSource']}
+    Enter Inside Commercial Opportunity JobType  ${InsideCommercial_Oppor_Salesforce_UI_Dict['JobType']}
+    Click On Save To Create The New Opportunity
+    Click On Details To View The Opportunity Details
 
 Create A Company In Salesforce From UI
     [Arguments]  ${Company_Creation_Salesforce_UI_Dict}

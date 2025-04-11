@@ -63,7 +63,7 @@ Creating Quote line items for a quote through API
    log  ${body5}
    ${headers}=  Create Dictionary  Ocp-Apim-Subscription-Key  e312ce7ee7f5444ebbab599ae3de150e
    log  ${headers}
-   ${quote_lineitems_response}=  POST  https://fdazapiqa.azure-api.net/universal-project-service-qa/v1/create-quote-line-items  json=${body5}  headers=${headers}  expected_status=201
+   ${quote_lineitems_response}=  POST  https://api-qa.flooranddecor.com/universal-project-service/v1/create-quote-line-items  json=${body5}  headers=${headers}  expected_status=201
    log  ${quote_lineitems_response}
    Set Test Variable   ${quote_lineitems_response}
 

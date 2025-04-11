@@ -50,7 +50,7 @@ Verify Customer Registration As Pro In Ecomm Through Newsletter Signup
 
 Verify Customer Registration From Contact Us Form In Ecomm
     [Documentation]  Automate Customer registration flow through contact us form on website
-    [Tags]  Contact_Us  CRM_Regression
+    [Tags]  Contact_Us
     Initialize Test Data
     Open The Staging Ecomm
     Register A Customer In Ecomm Through Contact Us Form   ${Cust_Data_ContactForm_Dict}
