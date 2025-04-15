@@ -164,7 +164,7 @@ Automate Validation of sale transaction with non sample SKU greater than $200 an
 
 Automate POS Sale transaction validation when order is submitted through POS for HO contact in SF
     [Documentation]  Automate POS Sale transaction validation when order is submitted through POS for HO contact in SF
-    [Tags]  POS_SALE_PPR  CCERP-1209  ERP  ERP_Bert  TC-11245  SS
+    [Tags]   CCERP-1209  ERP  ERP_Bert  TC-11245  SS
     ${CSV_Table} =  Get The CSV Table From The CSV File  ${POS_CSV_Dir}\\${POS_CSV_File}
     Log  ${CSV_Table}
     ${POS_Sale_HO_Row_Sample_SKU} =  Read Specific Row From CSV File  ${CSV_Table}    0
@@ -174,6 +174,19 @@ Automate POS Sale transaction validation when order is submitted through POS for
     Log  ${POS_Sale_HO_Row_Sample_SKU['${SPACE}Transaction Total']}
     Validate The POS Sale Transaction Header Details In Saleforce   ${POS_Sale_HO_Row_Sample_SKU}
     Validate The POS Sale Transaction Line Item Details In Saleforce   ${POS_Sale_HO_Row_Sample_SKU}
+
+Automate validation of sample SKU flag in Salesforce when order is submitted through POS using regular SKU
+    [Documentation]  Automate validation of sample SKU flag in Salesforce when order is submitted through POS using regular SKU
+    [Tags]   CCERP-1116  ERP  ERP_Bert  TC-11203  SS
+    ${CSV_Table} =  Get The CSV Table From The CSV File  ${POS_CSV_Dir}\\${POS_CSV_File}
+    Log  ${CSV_Table}
+    ${POS_Sale_PPR_Row_Sample_SKU} =  Read Specific Row From CSV File  ${CSV_Table}    0
+    Log  ${POS_Sale_PPR_Row_Sample_SKU}
+    Log  ${POS_Sale_PPR_Row_Sample_SKU['Transaction #${SPACE}${SPACE}']}
+    Log  ${POS_Sale_PPR_Row_Sample_SKU['Customer ID']}
+    Log  ${POS_Sale_PPR_Row_Sample_SKU['${SPACE}Transaction Total']}
+    Validate The POS Sale Transaction Header Details In Saleforce   ${POS_Sale_PPR_Row_Sample_SKU}
+    Validate The POS Sale Transaction Line Item Details In Saleforce   ${POS_Sale_PPR_Row_Sample_SKU}
 
 *** Keywords ***
 
