@@ -199,7 +199,7 @@ Automate Creation Of Commercial Opportunity And Quote Manually In SF.
     [Documentation]  Automate creation of commercial opportunity and quote manually in SF.validate quote details in SF
     [Tags]  CCERP-1271  ERP
     Initialize Test Data  SF_UI_Project_Opportunity_Quote_Creation
-    Login TO Salesforce  qaautomation@flooranddecor.com.devint   y<L-m5[\\08]:123123
+    Login TO Salesforce  qaautomation@flooranddecor.com.qaerp   s<L-m5[\\08]:123123
     Create A Inside Commercial Project Opportunity In Salesforce From UI   ${InsideCommercial_Oppor_Creation_Salesforce_UI_Dict}
     Sleep    5 s
     Create A Quote From The Opportunity Page In Salesforce UI  ${Cust_Quote_Create_Salesforce_UI_Dict}
