@@ -188,6 +188,19 @@ Automate validation of sample SKU flag in Salesforce when order is submitted thr
     Validate The POS Sale Transaction Header Details In Saleforce   ${POS_Sale_PPR_Row_Sample_SKU}
     Validate The POS Sale Transaction Line Item Details In Saleforce   ${POS_Sale_PPR_Row_Sample_SKU}
 
+Automate validation of sample SKU flag in Salesforce when order is submitted through POS using sample SKU based on combination of Dept, Qty and Sqft
+    [Documentation]  Automate validation of sample SKU flag in Salesforce when order is submitted through POS using sample SKU based on combination of Dept, Qty and Sqft
+    [Tags]  CCERP-1115  ERP  ERP_Bert  TC-11202  SS
+    ${CSV_Table} =  Get The CSV Table From The CSV File  ${POS_CSV_Dir}\\${POS_CSV_File}
+    Log  ${CSV_Table}
+    ${POS_Sale_HO_Row_Sample_SKU} =  Read Specific Row From CSV File  ${CSV_Table}    11
+    Log  ${POS_Sale_HO_Row_Sample_SKU}
+    Log  ${POS_Sale_HO_Row_Sample_SKU['Transaction #${SPACE}${SPACE}']}
+    Log  ${POS_Sale_HO_Row_Sample_SKU['Customer ID']}
+    Log  ${POS_Sale_HO_Row_Sample_SKU['${SPACE}Transaction Total']}
+    Validate The POS Sale Transaction Header Details In Saleforce   ${POS_Sale_HO_Row_Sample_SKU}
+    Validate The POS Sale Transaction Line Item Details In Saleforce   ${POS_Sale_HO_Row_Sample_SKU}
+
 *** Keywords ***
 
 Intialize Setup
