@@ -80,27 +80,6 @@
             </Attribute>
           </value>
         </entry>
-        <entry key="\TestCases\UserATCTests\CC_TransInfo11182024030344.csv">
-          <value>
-            <Attribute>
-              <option name="separator" value="," />
-            </Attribute>
-          </value>
-        </entry>
-        <entry key="\TestCases\UserATCTests\Part_1a_TransInfo10282024081627.csv">
-          <value>
-            <Attribute>
-              <option name="separator" value="," />
-            </Attribute>
-          </value>
-        </entry>
-        <entry key="\TestCases\UserATCTests\sf_atc_2024_06_11_demo_730202412408.csv">
-          <value>
-            <Attribute>
-              <option name="separator" value="," />
-            </Attribute>
-          </value>
-        </entry>
       </map>
     </option>
   </component>

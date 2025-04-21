@@ -408,3 +408,24 @@ Verify Contractor PhoneNumber From Response Matches With
         ${PhoneNumber_LastFour_SF} =	Get Substring	${Contractor_PhoneNumber_SF}	 -4
         run keyword and continue on failure  Should Be Equal As Strings  ${PhoneNumber_LastFour_SF}  ${PhoneNumber_LastFour_Expected}  msg=The Contact PhoneNumber In SF Should Be ${Contractor_PhoneNumber_Expected} But The Actual Value Is ${Contractor_PhoneNumber_SF}
     END
+
+Validate Store PSM Matches With The Value
+    [Arguments]  ${GET_SF_StoreAPI_PSM_Details_Response}  ${PSM_Name}
+    ${Store_PSMDetails_PSM_SF} =  set variable  ${GET_SF_StoreAPI_PSM_Details_Response.json()['records'][0]["PSR1__r"]["Name"]}
+    log  ${Store_PSMDetails_PSM_SF}
+
+    Run Keyword And Continue On Failure  Should Be Equal As Strings  ${Store_PSMDetails_PSM_SF}  ${PSM_Name}  ignore_case=True
+
+Validate Store PSM Name Matches With The Value
+    [Arguments]  ${GET_SF_StoreAPI_PSM_Details_Response}  ${PSM_Name}
+    ${Store_PSMDetails_PSMName_SF} =  set variable  ${GET_SF_StoreAPI_PSM_Details_Response.json()['records'][0]["PSM_Name__c"]}
+    log  ${Store_PSMDetails_PSMName_SF}
+
+    Run Keyword And Continue On Failure  Should Be Equal As Strings  ${Store_PSMDetails_PSMName_SF}  ${PSM_Name}  ignore_case=True
+
+Validate Store PSM Email Matches With The Value
+    [Arguments]  ${GET_SF_StoreAPI_PSM_Details_Response}  ${PSM_Email}
+    ${Store_PSMDetails_PSMEmail_SF} =  set variable  ${GET_SF_StoreAPI_PSM_Details_Response.json()['records'][0]["PSM_Email__c"]}
+    log  ${Store_PSMDetails_PSMEmail_SF}
+
+    Run Keyword And Continue On Failure  Should Be Equal As Strings  ${Store_PSMDetails_PSMEmail_SF}  ${PSM_Email}  ignore_case=True

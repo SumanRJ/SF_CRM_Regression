@@ -417,6 +417,14 @@ Validate Point Event Details IN SF For The POS SALE PPR Contact
     Validate Point Event Detail Customer Number From SF Matches With The POS Value  ${GET_SF_POS_Sale_PointDetails_LineItem_Response}   ${POS_Sale_Row_Dict['Customer ID']}
     Validate Point Event Detail Store Name From SF Matches With The POS Value  ${GET_SF_POS_Sale_PointDetails_LineItem_Response}   ${POS_Sale_Row_Dict['${SPACE}Store Number${SPACE}']}
 
+Validate PSM Details For The Store After The ATC Update
+    [Arguments]  ${User_Profile_Dict_Update}
+    Get The Salesforce Authorization Token
+    ${GET_SF_StoreAPI_PSM_Details_Response} =  Make A Get Request To The Salesforce Store Object Endpoint To Get The PSM Details    ${User_Profile_Dict_Update}
+    Validate Store PSM Matches With The Value  ${GET_SF_StoreAPI_PSM_Details_Response}  ${User_Profile_Dict_Update['FIRST_NAME']} ${User_Profile_Dict_Update['LAST_NAME']}
+    Validate Store PSM Name Matches With The Value  ${GET_SF_StoreAPI_PSM_Details_Response}  ${User_Profile_Dict_Update['FIRST_NAME']} ${User_Profile_Dict_Update['LAST_NAME']}
+    Validate Store PSM Email Matches With The Value  ${GET_SF_StoreAPI_PSM_Details_Response}  ${User_Profile_Dict_Update['EMAIL']}
+
 Get The Salesforce Authorization Token
     [Documentation]    Creates a SalesForce Authorization Token And Sets The SF_Authorization_Header As A Global Variable
     
@@ -438,7 +446,15 @@ Get The Salesforce Authorization Token
     ${SF_Authorization_Header} =  Create Dictionary    Authorization=${SF_Access_Token_Type} ${SF_Access_Token}
     set global variable  ${SF_Authorization_Header}
     RETURN    ${SF_Authorization_Header}
-    
+
+Make A Get Request To The Salesforce Store Object Endpoint To Get The PSM Details
+    [Arguments]  ${User_Profile_Dict_Update}
+    ${Store_Number} =  Strip String    ${User_Profile_Dict_Update['STORE']}
+    ${SF_StoreObject_PSM_Details_Query} =  CATENATE  SEPARATOR=+  q=SELECT  PSR1__r.Name,  PSM_Email__c,  PSM_Name__c  FROM  Store__c   WHERE  Store_Number__c='${Store_Number}'
+    ${GET_SF_StoreAPI_PSM_Details_Response} =  Get  url=${SF_Query_URL}  params=${SF_StoreObject_PSM_Details_Query}  headers=${SF_Authorization_Header}  expected_status=any
+    Status Should Be    200    ${GET_SF_StoreAPI_PSM_Details_Response}
+    RETURN  ${GET_SF_StoreAPI_PSM_Details_Response}
+
 Make A Get Request To The Salesforce Sale Object API For The POS Transaction Sale Details
     [Arguments]  ${Transaction_Number_POS}
 

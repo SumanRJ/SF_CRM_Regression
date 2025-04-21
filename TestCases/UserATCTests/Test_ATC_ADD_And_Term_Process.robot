@@ -84,7 +84,26 @@ Validate Automate ATC Update Process
 
     Validate The User Profile Updated In SF   ${User_Profile_Dict_Update}  ${User_Permission_Set}
 
+Automate ATC update process for PCM
+    [Documentation]  Automate ATC update process for PCM
+    [Tags]  CCERP-1221  ERP
 
+    Initialize Test Data
+    Open The SFTP Server  ${HOST}  ${PORT}  ${USERNAME}   ${PASSWORD}
+    Validate If The Input Directory Exists On The Remote Server  ${SFTP_Remote_Input_File}
+    ${Renamed_File_CSV} =  Rename File With CSV Extension In Current Folder
+    ${CSV_Table} =  Get The CSV Table From The CSV File  ./TestCases/UserATCTests/${Renamed_File_CSV}
+
+    Log   Change a User Profile
+
+    Update CSV Row For Action Column  ${CSV_Table}  0  ./TestCases/UserATCTests/${Renamed_File_CSV}  ADD
+    Update ATC CSV Row For The User Profile  ${CSV_Table}  0  ./TestCases/UserATCTests/${Renamed_File_CSV}  ${ATC_Update_Dict}
+
+    ${User_Profile_Dict_Update} =  Read Specific Row From CSV File  ${CSV_Table}    0
+    Upload File To SFTP Server  ./TestCases/UserATCTests/${Renamed_File_CSV}   /in/${Renamed_File_CSV}
+    Sleep    15 s
+
+    Validate PSM Details For The Store After The ATC Update   ${User_Profile_Dict_Update}
 
 TEST Debug
     [Tags]  Debug
@@ -94,3 +113,13 @@ TEST Debug
 
 *** Keywords ***
 
+Initialize Test Data
+    &{ATC_Update_Dict} =  Create Dictionary
+                                             ...   LAST_NAME                   Testman116
+                                             ...   FIRST_NAME                  Charliex6
+                                             ...   EMAIL                       Charlie4Test6@flooranddecor.com
+                                             ...   ID                          ZA29440
+                                             ...   WORKDAY_USERNAME            ZA29440
+                                             ...   WORK_EMAIL                  Charlie4Test6@flooranddecor.com
+                                             ...   JOB_TITLE                   Senior Designer18
+    Set Test Variable    ${ATC_Update_Dict}
