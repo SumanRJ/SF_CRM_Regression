@@ -109,6 +109,10 @@ Automate MyProject Opportunity Conversion To Commercial Opportunity
     Validate The Quote Details In SF  ${Quote_Details_Dict}
     Validate The Quote Line Item Details In SF  ${Quote_Details_Dict}
 
+Automate MyProject Quote Creation In SF And Validate Quote Line Details On Quote
+    [Documentation]  Automate MyProject Quote creation in SF and validate Quote line details on Quote.
+    [Tags]  CCERP-1182  ERP
+
 
 *** Keywords ***
 

@@ -21,7 +21,7 @@ ${TPP_URL}                                    https://flooranddecor--devint.sand
 #${BROWSER}                                    Chrome
 #${ECOMM_URL}                                  https://storefront:***REMOVED_ECOMM_PASSWORD***@staging-web-flooranddecor.demandware.net/s/floor-decor/account
 ${SF_Username}                                qaautomation@flooranddecor.com.devint
-${SF_Password}                                y<L-m5[\\08]:123123
+${SF_Password}                                ***REMOVED_SF_PASSWORD***
 
 *** Test Cases ***
 
@@ -79,7 +79,7 @@ Validate Automate C2P Enrollment In SF When Fraud Flag Is False
     Validate The Customer Creation Data In ES CRM  ${Cust_CRM_Expected_Dict}
     Validate The Invite To Pay Flag In CRM Matches With The Value  False
 
-    Login TO Salesforce  qaautomation@flooranddecor.com.devint   y<L-m5[\\08]:123123
+    Login TO Salesforce  ${SF_Username}   ${SF_Password}
     Search For The Contact In Salesforce   ${Cust_SF_Dict}
     Enroll C2P In SF Through C2P Link on Contact
 
@@ -123,7 +123,7 @@ Automate contact creation in SF and validate data in CRM
     [Documentation]  Automate contact creation in SF and validate data in CRM
     [Tags]  ERP  CCERP-924  TC-11060
     Initialize Test Data   Salesforce_UI_Contact_Creation
-    Login TO Salesforce  qaautomation@flooranddecor.com.devint   y<L-m5[\\08]:123123
+    Login TO Salesforce  ${SF_Username}   ${SF_Password}
     Create A Contact In Salesforce From UI   ${Cust_Create_Salesforce_UI_Dict}
     Sleep    18 s
     Make A Get Request To ES CRM API TO Get Contact Details By Email  ${Cust_Create_Salesforce_UI_Dict['Email']}
@@ -133,7 +133,7 @@ Automate Assigned store update on contact object in SF and validate updated stor
     [Documentation]  Automate Assigned store update on contact object in SF and validate updated store data in CRM
     [Tags]  ERP  CCERP-925  TC-11063
     Initialize Test Data   Salesforce_UI_Contact_PreferredStore_Update
-    Login TO Salesforce  qaautomation@flooranddecor.com.devint   y<L-m5[\\08]:123123
+    Login TO Salesforce  ${SF_Username}   ${SF_Password}
     Create A Contact In Salesforce From UI   ${Cust_Create_Salesforce_UI_Dict}
     Sleep    15 s
     Make A Get Request To ES CRM API TO Get Contact Details By Email  ${Cust_Create_Salesforce_UI_Dict['Email']}
@@ -149,7 +149,7 @@ Automate creation of Myproject Quote in SF and validate store details on Quote
     [Documentation]  Automate creation of Myproject Quote in SF and validate store details on Quote
     [Tags]  ERP  CCERP-929  Regression  TC-11010
     Initialize Test Data   Salesforce_UI_Quote_Creation
-    Login TO Salesforce  qaautomation@flooranddecor.com.devint   y<L-m5[\\08]:123123
+    Login TO Salesforce  ${SF_Username}   ${SF_Password}
     Create A Quote In Salesforce From UI   ${Cust_Quote_Create_Salesforce_UI_Dict}
     Sleep    15 s
     Validate Quote Creation And Quote Store Details In SF   ${Cust_Quote_Create_Salesforce_UI_Dict}
@@ -163,7 +163,7 @@ Automate Project Opportunity Creation In SF And Validate Store Details On Opport
     Sleep    15 seconds
     Make A Get Request To ES CRM API TO Get Contact Details By Email    ${Cust_Data_Create_Dict['Email']}
     ${Customer_Number} =  Get The Customer Number Of The Customer From The Response
-    Login TO Salesforce  qaautomation@flooranddecor.com.devint   y<L-m5[\\08]:123123
+    Login TO Salesforce  ${SF_Username}   ${SF_Password}
     Create A Project Opportunity In Salesforce From UI   ${Cust_Project_Oppor_Creation_Salesforce_UI_Dict}
     Sleep    10 s
     Validate Project Opportunity Details Created From Salesforce UI  ${Customer_Number}   ${Cust_Project_Oppor_Creation_Salesforce_UI_Dict}
@@ -172,7 +172,7 @@ Automate Creation Of Commercial Opportunity In SF And Validate Store Details On 
     [Documentation]  Create Commercial Opportunity in SF and validate store details on opportunity
     [Tags]  ERP  CCERP-926  TC-11150
     Initialize Test Data  SF_UI_Project_Opportunity_Creation
-    Login TO Salesforce  qaautomation@flooranddecor.com.devint   y<L-m5[\\08]:123123
+    Login TO Salesforce  ${SF_Username}   ${SF_Password}
     Create A Outside Commercial Project Opportunity In Salesforce From UI   ${OutsideCommercial_Oppor_Creation_Salesforce_UI_Dict}
     Sleep    10 s
     Validate Outside Commercial Opportunity Details Created From Salesforce UI  ${OutsideCommercial_Oppor_Creation_Salesforce_UI_Dict}
@@ -181,7 +181,7 @@ Automate Company Creation In SF And Validation Of Store Details On Company
     [Documentation]  Automate Company Creation In SF And Validation Of Store Details On Company
     [Tags]  ERP  CCERP-1184  TC-11180
     Initialize Test Data  SF_UI_Company_Creation
-    Login TO Salesforce  qaautomation@flooranddecor.com.devint   y<L-m5[\\08]:123123
+    Login TO Salesforce  ${SF_Username}   ${SF_Password}
     Create A Company In Salesforce From UI   ${Company_Creation_Salesforce_UI_Dict}
     Sleep    10 s
     Validate Company Details Created From Salesforce UI  ${Company_Creation_Salesforce_UI_Dict}
@@ -190,7 +190,7 @@ Automate Abandoned Cart Creation In SF On Contact Object And validate Store Data
     [Documentation]  Automate Abandoned cart creation in SF on contact object and validate store data on cart object
     [Tags]  ERP  CCERP-1185  TC-11240
     Initialize Test Data   Salesforce_UI_Contact_Creation
-    Login TO Salesforce  qaautomation@flooranddecor.com.devint   y<L-m5[\\08]:123123
+    Login TO Salesforce  ${SF_Username}   ${SF_Password}
     Create A Contact In Salesforce From UI   ${Cust_Create_Salesforce_UI_Dict}
     Search For The Contact In Salesforce    ${Cust_Create_Salesforce_UI_Dict}
     Create A Abandoned Cart And Add A Line Item In SF  ${Abandoned_Cart_Dict}
@@ -199,7 +199,7 @@ Automate Creation Of Commercial Opportunity And Quote Manually In SF.
     [Documentation]  Automate creation of commercial opportunity and quote manually in SF.validate quote details in SF
     [Tags]  CCERP-1271  ERP
     Initialize Test Data  SF_UI_Project_Opportunity_Quote_Creation
-    Login TO Salesforce  qaautomation@flooranddecor.com.devint   y<L-m5[\\08]:123123
+    Login TO Salesforce  ${SF_Username}   ${SF_Password}
     Create A Inside Commercial Project Opportunity In Salesforce From UI   ${InsideCommercial_Oppor_Creation_Salesforce_UI_Dict}
     Sleep    5 s
     Create A Quote From The Opportunity Page In Salesforce UI  ${Cust_Quote_Create_Salesforce_UI_Dict}
