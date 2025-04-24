@@ -79,13 +79,13 @@ Create A Contact In Salesforce From UI
 
 Create A Quote In Salesforce From UI
     [Arguments]  ${Customer_Quote_Data_Dict}
-    Click On Quotes Tab
-    Click On The New Quote Link
-    Select Quote Record Type And Click Continue   ${Customer_Quote_Data_Dict['QuoteRecordType']}
-    Enter Quote Name   ${Customer_Quote_Data_Dict['QuoteName']}
-    Enter Quote Order Store Number   ${Customer_Quote_Data_Dict['QuoteOrderStore']}
-    Enter Quote Store   ${Customer_Quote_Data_Dict['QuoteStore']}
-    Click On Save To Create The New Quote
+    SalesforceNewQuotePage.Click On Quotes Tab
+    SalesforceNewQuotePage.Click On The New Quote Link
+    SalesforceNewQuotePage.Select Quote Record Type And Click Continue   ${Customer_Quote_Data_Dict['QuoteRecordType']}
+    SalesforceNewQuotePage.Enter Quote Name   ${Customer_Quote_Data_Dict['QuoteName']}
+    SalesforceNewQuotePage.Enter Quote Order Store Number   ${Customer_Quote_Data_Dict['QuoteOrderStore']}
+    SalesforceNewQuotePage.Enter Quote Store   ${Customer_Quote_Data_Dict['QuoteStore']}
+    SalesforceNewQuotePage.Click On Save To Create The New Quote
     Sleep    5 s
 
 Create A Quote From The Opportunity Page In Salesforce UI
@@ -112,10 +112,34 @@ Create A Quote Line Item From The Quote Page In Salesforce UI
     Enter SKU Quantity To Be Added To The Quote  ${Quote_LineItem_SF_UI_Dict['SKUQuantity']}
     Enter SKU Each Sales Price To Be Added To The Quote  ${Quote_LineItem_SF_UI_Dict['SKUSalesPrice']}
     Click On Save To Add The Line Item
-    Navigate To The Quote Line Item Page  ${Quote_LineItem_SF_UI_Dict['SKUDescription']}
+
+Add Multiple Line Items To The Quote From SF UI
+    [Arguments]  ${Quote_LineItem1_SF_UI_Dict}  ${Quote_LineItem2_SF_UI_Dict}
+    Click On The Quote Line Items Link From Navigation Links
+    Click On Add Quote Line Item Link
+    Choose Default Price Book And Save
+    Verify Find Products Page Is Displayed
+    Select Find By Product SKU Filter
+    Enter Product SKU Number  ${Quote_LineItem1_SF_UI_Dict['SKUNumber']}
+    Click On Search To Find The Product
+    Select The Product From The Search Results
+    Enter SKU Quantity To Be Added To The Quote  ${Quote_LineItem1_SF_UI_Dict['SKUQuantity']}
+    Enter SKU Each Sales Price To Be Added To The Quote  ${Quote_LineItem1_SF_UI_Dict['SKUSalesPrice']}
+    Click On Save More To Add Another Line Item
+    Verify Find Products Page Is Displayed
+    Select Find By Product SKU Filter
+    Enter Product SKU Number  ${Quote_LineItem2_SF_UI_Dict['SKUNumber']}
+    Click On Search To Find The Product
+    Select The Product From The Search Results
+    Enter SKU Quantity To Be Added To The Quote  ${Quote_LineItem2_SF_UI_Dict['SKUQuantity']}
+    Enter SKU Each Sales Price To Be Added To The Quote  ${Quote_LineItem2_SF_UI_Dict['SKUSalesPrice']}
+    Click On Save To Add The Line Item
 
 Verify The Quote Line Item Details From SF UI Page
     [Arguments]  ${Quote_LineItem_SF_UI_Dict}
+
+    Navigate To The Quote Line Item Page  ${Quote_LineItem_SF_UI_Dict['SKUDescription']}
+
     ${SKU_Qty_SF_UI} =  Get The Line Item SKU Quantity From The Line Item UI Page
     Run Keyword And Continue On Failure    Should Contain  ${SKU_Qty_SF_UI}   ${Quote_LineItem_SF_UI_Dict['SKUQuantity']}
 
@@ -124,6 +148,8 @@ Verify The Quote Line Item Details From SF UI Page
 
     ${SKU_Number_SF_UI} =  Get The Line Item SKU Number From The Line Item UI Page  ${Quote_LineItem_SF_UI_Dict['SKUDescription']}
     Run Keyword And Continue On Failure    Should Contain  ${SKU_Number_SF_UI}   ${Quote_LineItem_SF_UI_Dict['SKUNumber']}
+
+    Navigate Back To The Quote Details Page
 
 
 Create A Project Opportunity In Salesforce From UI

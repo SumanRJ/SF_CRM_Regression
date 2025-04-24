@@ -48,6 +48,9 @@ Enter SKU Each Sales Price To Be Added To The Quote
 Click On Save To Add The Line Item
     Click Element  (//tr[7]/td/input)[1]
 
+Click On Save More To Add Another Line Item
+    Click Element  (//tr[7]/td/input)[2]
+
 Navigate To The Quote Line Item Page
     [Arguments]  ${SKU_Desc}
     Wait Until Page Contains    Quote Detail   timeout=10 s
@@ -69,3 +72,8 @@ Get The Line Item SKU Number From The Line Item UI Page
     ${SKU_Number_SF_UI} =  Get Element Attribute    xpath=//div[@id='ProductCode_ileinner']    innerHTML
     RETURN  ${SKU_Number_SF_UI}
 
+Navigate Back To The Quote Details Page
+    Go Back
+    Sleep    3 s
+    Go Back
+    Sleep    3 s

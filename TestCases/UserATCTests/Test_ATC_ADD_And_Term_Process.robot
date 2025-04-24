@@ -101,7 +101,7 @@ Automate ATC update process for PCM
 
     ${User_Profile_Dict_Update} =  Read Specific Row From CSV File  ${CSV_Table}    0
     Upload File To SFTP Server  ./TestCases/UserATCTests/${Renamed_File_CSV}   /in/${Renamed_File_CSV}
-    Sleep    15 s
+    Sleep    25 s
 
     Validate PSM Details For The Store After The ATC Update   ${User_Profile_Dict_Update}
 
@@ -115,11 +115,11 @@ TEST Debug
 
 Initialize Test Data
     &{ATC_Update_Dict} =  Create Dictionary
-                                             ...   LAST_NAME                   Testman116
-                                             ...   FIRST_NAME                  Charliex6
-                                             ...   EMAIL                       Charlie4Test6@flooranddecor.com
-                                             ...   ID                          ZA29440
-                                             ...   WORKDAY_USERNAME            ZA29440
-                                             ...   WORK_EMAIL                  Charlie4Test6@flooranddecor.com
-                                             ...   JOB_TITLE                   Senior Designer18
+                                             ...   LAST_NAME                   Testman118
+                                             ...   FIRST_NAME                  Charliex8
+                                             ...   EMAIL                       Charlie4Test8@flooranddecor.com
+                                             ...   ID                          ZA29442
+                                             ...   WORKDAY_USERNAME            ZA29442
+                                             ...   WORK_EMAIL                  Charlie4Test8@flooranddecor.com
+                                             ...   JOB_TITLE                   Senior Designer20
     Set Test Variable    ${ATC_Update_Dict}
