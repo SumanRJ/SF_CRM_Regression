@@ -94,6 +94,13 @@
             </Attribute>
           </value>
         </entry>
+        <entry key="\TestCases\UserATCTests\sf_atc_2022_10_22_demo_423202510228.csv">
+          <value>
+            <Attribute>
+              <option name="separator" value="," />
+            </Attribute>
+          </value>
+        </entry>
         <entry key="\TestCases\UserATCTests\sf_atc_2024_06_11_demo_730202412408.csv">
           <value>
             <Attribute>
