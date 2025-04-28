@@ -22,6 +22,8 @@ Suite Setup     Intialize Setup
 ${MY_Project_Username}              102
 ${MY_Project_Password}              102
 ${MY_Project_Store}                 104
+${SF_Username}                      qaautomation@flooranddecor.com.devint
+${SF_Password}                      ***REMOVED_SF_PASSWORD***
 
 
 *** Test Cases ***
@@ -112,6 +114,12 @@ Automate MyProject Opportunity Conversion To Commercial Opportunity
 Automate MyProject Quote Creation In SF And Validate Quote Line Details On Quote
     [Documentation]  Automate MyProject Quote creation in SF and validate Quote line details on Quote.
     [Tags]  CCERP-1182  ERP
+    Initialize Test Data   Salesforce_UI_Quote_Creation
+    Login TO Salesforce  ${SF_Username}   ${SF_Password}
+    Create A Quote In Salesforce From UI   ${Cust_Quote_Create_Salesforce_UI_Dict}
+    Add Multiple Line Items To The Quote From SF UI  ${Cust_Quote_LineItem1_Create_SF_UI_Dict}  ${Cust_Quote_LineItem2_Create_SF_UI_Dict}
+    Verify The Quote Line Item Details From SF UI Page  ${Cust_Quote_LineItem1_Create_SF_UI_Dict}
+    Verify The Quote Line Item Details From SF UI Page  ${Cust_Quote_LineItem2_Create_SF_UI_Dict}
 
 
 *** Keywords ***
@@ -174,4 +182,30 @@ Initialize Test Data
                                              ...   StageName                        Quoted
                                              ...   LeadSource                       Store Referral
             Set Test Variable    ${Opportunity_Update_SF_UI_Dict}
+    END
+
+    IF  '${Scenario}' == 'Salesforce_UI_Quote_Creation'
+        ${Timestamp} =  Evaluate    '{dt.month}{dt.day}{dt.year}{dt.hour}{dt.minute}{dt.second}'.format(dt=datetime.datetime.now())    modules=datetime
+
+        &{Cust_Quote_Create_Salesforce_UI_Dict} =  Create Dictionary
+                             ...    QuoteName               mypquote_test${Timestamp}
+                             ...    QuoteStore              104 - Dallas
+                             ...    QuoteOrderStore         104
+                             ...    QuoteRecordType         MyProject Quote
+
+        Set Test Variable    ${Cust_Quote_Create_Salesforce_UI_Dict}
+
+        &{Cust_Quote_LineItem1_Create_SF_UI_Dict} =  Create Dictionary
+                             ...    SKUNumber               100655299
+                             ...    SKUQuantity              10.00
+                             ...    SKUSalesPrice         20.00
+                             ...    SKUDescription         Meringue II Polished Ceramic Tile
+        Set Test Variable    ${Cust_Quote_LineItem1_Create_SF_UI_Dict}
+
+        &{Cust_Quote_LineItem2_Create_SF_UI_Dict} =  Create Dictionary
+                             ...    SKUNumber               100705631
+                             ...    SKUQuantity              10.00
+                             ...    SKUSalesPrice         20.00
+                             ...    SKUDescription         SAMP Meringue II Polished Ceramic Tile
+        Set Test Variable    ${Cust_Quote_LineItem2_Create_SF_UI_Dict}
     END
