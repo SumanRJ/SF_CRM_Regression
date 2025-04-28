@@ -15,8 +15,8 @@ Suite Setup     Intialize Setup
 Suite Teardown  Close All Browsers
 
 *** Variables ***
-${POS_CSV_Dir}           C:\\AutomationTestReport\\Reports_from_2025\\March\\ConnectedCustomerQA
-${POS_CSV_File}          CC_TransInfo03072025112501.csv
+${POS_CSV_Dir}           C:\\AutomationTestReport\\Reports_from_2025\\April\\ConnectedCustomerQA
+${POS_CSV_File}          CC_TransInfo04282025103740.csv
 ${POS_COMPUTER_NAME}    FD-DSPOS-106
 ${POS_USERNAME}         FLOORDECOR\\posadmin
 ${POS_PASSWORD}         eO87Q2K9F6@TI:GNc_E?E2Qt
@@ -125,11 +125,11 @@ Automate point events validation for PRO PPR contact in SF based on POS sale tra
     [Documentation]  Automate point events for PRO PPR contact in SF based on POS sale transaction
     [Tags]  POS_SALE_PPR  CCERP-597  ERP  TC-9257
     Initialize Test Data    POS_SALE_PPREnroll_SF
-    Login TO Salesforce  qaautomation@flooranddecor.com.devint   y<L-m5[\\08]:123123
-    Search For The Contact In Salesforce   ${Cust_SF_Dict}
+    #Login TO Salesforce  qaautomation@flooranddecor.com.devint   ***REMOVED_SF_PASSWORD***
+    #Search For The Contact In Salesforce   ${Cust_SF_Dict}
     ${CSV_Table} =  Get The CSV Table From The CSV File  ${POS_CSV_Dir}\\${POS_CSV_File}
     Log  ${CSV_Table}
-    ${POS_Sale_PPR_Row_NonSample_GreaterThan_200} =  Read Specific Row From CSV File  ${CSV_Table}    1
+    ${POS_Sale_PPR_Row_NonSample_GreaterThan_200} =  Read Specific Row From CSV File  ${CSV_Table}    0
     ${POS_Sale_Id} =  Set Variable  ${POS_Sale_PPR_Row_NonSample_GreaterThan_200['Transaction #${SPACE}${SPACE}']}
     Validate The POS Sale Transaction Header Details In Saleforce   ${POS_Sale_PPR_Row_NonSample_GreaterThan_200}
     Validate The POS Sale Transaction Line Item Details In Saleforce   ${POS_Sale_PPR_Row_NonSample_GreaterThan_200}
@@ -200,6 +200,8 @@ Automate validation of sample SKU flag in Salesforce when order is submitted thr
     Log  ${POS_Sale_HO_Row_Sample_SKU['${SPACE}Transaction Total']}
     Validate The POS Sale Transaction Header Details In Saleforce   ${POS_Sale_HO_Row_Sample_SKU}
     Validate The POS Sale Transaction Line Item Details In Saleforce   ${POS_Sale_HO_Row_Sample_SKU}
+
+
 
 *** Keywords ***
 
