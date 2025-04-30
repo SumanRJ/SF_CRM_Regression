@@ -80,6 +80,34 @@
             </Attribute>
           </value>
         </entry>
+        <entry key="\TestCases\POSSaleTests\CC_TransInfo04282025042601.csv">
+          <value>
+            <Attribute>
+              <option name="separator" value="," />
+            </Attribute>
+          </value>
+        </entry>
+        <entry key="\TestCases\POSSaleTests\CC_TransInfo04282025052830.csv">
+          <value>
+            <Attribute>
+              <option name="separator" value="," />
+            </Attribute>
+          </value>
+        </entry>
+        <entry key="\TestCases\POSSaleTests\CC_TransInfo04282025053229.csv">
+          <value>
+            <Attribute>
+              <option name="separator" value="," />
+            </Attribute>
+          </value>
+        </entry>
+        <entry key="\TestCases\POSSaleTests\CC_TransInfo04282025053618.csv">
+          <value>
+            <Attribute>
+              <option name="separator" value="," />
+            </Attribute>
+          </value>
+        </entry>
         <entry key="\TestCases\POSSaleTests\CC_TransInfo04282025103740.csv">
           <value>
             <Attribute>

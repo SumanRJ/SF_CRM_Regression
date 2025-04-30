@@ -88,6 +88,28 @@ Initialize Sale Data With Quote
     ...    moQuoteId__c                   ${expected_moQuoteId__c}
     set suite variable  ${body}
 
+Initialize Sale Data To Be Posted Through Sale API
+    [arguments]  ${POS_Sale_Data_Dict}
+
+    ${Timestamp} =  Evaluate    '{dt.month}{dt.day}{dt.year}{dt.hour}{dt.minute}{dt.second}'.format(dt=datetime.datetime.now())    modules=datetime
+    log  ${Timestamp}
+    ${transaction_id} =  Set Variable  ${Timestamp}
+
+    &{POS_Sale_Body}=  Create Dictionary
+        ...    customerNumber__c              ${POS_Sale_Data_Dict['Customer ID']}
+        ...    pickupCustomerNumber__c        null
+        ...    transactionNumber__c           ${transaction_id}
+        ...    created__c                     2025-04-28
+        ...    deliveredTotal__c              0.00
+        ...    writtenTotal__c                -2600.00
+        ...    storeNum__c                    ${POS_Sale_Data_Dict['${SPACE}Store Number${SPACE}']}
+        ...    associateId__c                 102
+        ...    associateName__c               System Administrator
+        ...    transactionLines__c            [{"skuNumber" : "100569193","quantity" : -400,"eachPrice" : 6.5,"originalTransactionNumber" : ${POS_Sale_Data_Dict['Transaction #${SPACE}${SPACE}']},"originalTransactionTimestamp" : "","orderNumber" : "","sample" : false}]
+        ...    sample__c                      false
+
+    RETURN  ${POS_Sale_Body}
+
 Update Total Sale Value To Zero On Opportunity Object
     [arguments]  ${quote_id}
     &{opportunity_body} =  Create Dictionary    TotalSales__c   0.00    StageName   Purchasing
@@ -100,6 +122,14 @@ Post The Sale Data Through API
     ${response2}=   POST   https://flooranddecor--devint.sandbox.my.salesforce.com/services/data/v41.0/sobjects/newsale__e  json=${body}   headers=${SF_Authorization_Header}  expected_status=201
     log   ${response2}
     ${actual_response_status}  Set variable   ${response2.json()['success']}
+    Should be True   ${actual_response_status}
+    Sleep  1m
+
+Post The Sale Through API
+    [Arguments]  ${POS_Sale_Body}  ${SF_Authorization_Header}
+    ${Post_Sale_Response}=   POST   https://flooranddecor--devint.sandbox.my.salesforce.com/services/data/v41.0/sobjects/newsale__e  json=${POS_Sale_Body}   headers=${SF_Authorization_Header}  expected_status=201
+    log   ${Post_Sale_Response}
+    ${actual_response_status}  Set variable   ${Post_Sale_Response.json()['success']}
     Should be True   ${actual_response_status}
     Sleep  1m
 
