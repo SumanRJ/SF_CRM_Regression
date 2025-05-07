@@ -133,5 +133,23 @@ Update CSV Row For Action Column
     Write Table To CSV    ${table}    ${CSV_FILE}
     Log To Console    Updated CSV file saved successfully.
 
+Update ATC CSV Row For The User Profile
+    [Arguments]  ${Table}   ${row_index}   ${CSV_FILE}  ${ATC_Update_Dict}
+
+    Log To Console    Finding the row to update...
+    ${Row_Int}=    Convert To Integer    ${row_index}
+
+    Log To Console    Updating the row...
+    FOR    ${key}    IN    @{ATC_Update_Dict.keys()}
+        Log  ${key}
+        ${value}=    Set Variable    ${ATC_Update_Dict['${key}']}
+        Log    ${key}: ${value}
+        Set Table Cell    ${table}    ${Row_Int}    ${key}    ${value}
+    END
+
+    Log To Console    Saving the updated table back to CSV...
+    Write Table To CSV    ${table}    ${CSV_FILE}
+    Log To Console    Updated CSV file saved successfully.
+
 Close Connection On The SFTP Server
     Close Connection

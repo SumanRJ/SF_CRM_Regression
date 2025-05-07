@@ -88,23 +88,53 @@ Initialize Sale Data With Quote
     ...    moQuoteId__c                   ${expected_moQuoteId__c}
     set suite variable  ${body}
 
+Initialize Sale Data To Be Posted Through Sale API
+    [arguments]  ${POS_Sale_Data_Dict}
+
+    ${Timestamp} =  Evaluate    '{dt.month}{dt.day}{dt.year}{dt.hour}{dt.minute}{dt.second}'.format(dt=datetime.datetime.now())    modules=datetime
+    log  ${Timestamp}
+    ${transaction_id} =  Set Variable  ${Timestamp}
+
+    &{POS_Sale_Body}=  Create Dictionary
+        ...    customerNumber__c              ${POS_Sale_Data_Dict['Customer ID']}
+        ...    pickupCustomerNumber__c        null
+        ...    transactionNumber__c           ${transaction_id}
+        ...    created__c                     2025-04-28
+        ...    deliveredTotal__c              0.00
+        ...    writtenTotal__c                -2600.00
+        ...    storeNum__c                    ${POS_Sale_Data_Dict['${SPACE}Store Number${SPACE}']}
+        ...    associateId__c                 102
+        ...    associateName__c               System Administrator
+        ...    transactionLines__c            [{"skuNumber" : "100569193","quantity" : -400,"eachPrice" : 6.5,"originalTransactionNumber" : ${POS_Sale_Data_Dict['Transaction #${SPACE}${SPACE}']},"originalTransactionTimestamp" : "","orderNumber" : "","sample" : false}]
+        ...    sample__c                      false
+
+    RETURN  ${POS_Sale_Body}
+
 Update Total Sale Value To Zero On Opportunity Object
     [arguments]  ${quote_id}
     &{opportunity_body} =  Create Dictionary    TotalSales__c   0.00    StageName   Purchasing
-    ${opportunity_response} =  PATCH    url=https://flooranddecor--devint.my.salesforce.com/services/data/v54.0/sobjects/Opportunity/${quote_id}    headers=${SF_Authorization_Header}    json=${opportunity_body}
+    ${opportunity_response} =  PATCH    url=https://flooranddecor--devint.sandbox.my.salesforce.com/services/data/v54.0/sobjects/Opportunity/${quote_id}    headers=${SF_Authorization_Header}    json=${opportunity_body}
     Status Should Be    204      ${opportunity_response}
 
 Post The Sale Data Through API
 
     log   ${body}
-    ${response2}=   POST   https://flooranddecor--devint.my.salesforce.com/services/data/v41.0/sobjects/newsale__e  json=${body}   headers=${SF_Authorization_Header}  expected_status=201
+    ${response2}=   POST   https://flooranddecor--devint.sandbox.my.salesforce.com/services/data/v41.0/sobjects/newsale__e  json=${body}   headers=${SF_Authorization_Header}  expected_status=201
     log   ${response2}
     ${actual_response_status}  Set variable   ${response2.json()['success']}
     Should be True   ${actual_response_status}
     Sleep  1m
 
+Post The Sale Through API
+    [Arguments]  ${POS_Sale_Body}  ${SF_Authorization_Header}
+    ${Post_Sale_Response}=   POST   https://flooranddecor--devint.sandbox.my.salesforce.com/services/data/v41.0/sobjects/newsale__e  json=${POS_Sale_Body}   headers=${SF_Authorization_Header}  expected_status=201
+    log   ${Post_Sale_Response}
+    ${actual_response_status}  Set variable   ${Post_Sale_Response.json()['success']}
+    Should be True   ${actual_response_status}
+    Sleep  1m
+
 Make A Get Request To Get The Sale Data In Salesforce And Verify The Response
-     ${response3}   GET   https://flooranddecor--devint.my.salesforce.com/services/data/v52.0/query/  headers=${SF_Authorization_Header}   params=q=SELECT+Id,+Sale__r.Sample__c,+Sale__r.CSTAMT__c,+Sale__r.Contractor_Number__c,+Sale__r.CSCUST__c,+Sale__r.Project__c,Sale__r.CSSTOR__c,+Sale__r.POSTRANSACTION__c,+Total__c,+SKU__c,+Unit_Price__c,+Quantity__c+FROM+JDA_Line__c+WHERE+Sale__r.POSTRANSACTION__c+=+%27${expected_transaction_id}%27   expected_status=200
+     ${response3}   GET   https://flooranddecor--devint.sandbox.my.salesforce.com/services/data/v52.0/query/  headers=${SF_Authorization_Header}   params=q=SELECT+Id,+Sale__r.Sample__c,+Sale__r.CSTAMT__c,+Sale__r.Contractor_Number__c,+Sale__r.CSCUST__c,+Sale__r.Project__c,Sale__r.CSSTOR__c,+Sale__r.POSTRANSACTION__c,+Total__c,+SKU__c,+Unit_Price__c,+Quantity__c+FROM+JDA_Line__c+WHERE+Sale__r.POSTRANSACTION__c+=+%27${expected_transaction_id}%27   expected_status=200
     log   ${response3}
     Status Should Be    200
     Set Suite Variable    ${response3}
@@ -141,7 +171,7 @@ Veirfy Sale Details From The Response Matches With Sale Data In Salesforce
 
 Make A Get Request To Get The Opportunity Data In Salesforce And Verify Stage Is Purchasing And Converted Is False
     [arguments]  ${param_opportunity}
-    ${response5}   GET   https://flooranddecor--devint.my.salesforce.com/services/data/v50.0/query/  params=${param_opportunity}  headers=${SF_Authorization_Header}   expected_status=200
+    ${response5}   GET   https://flooranddecor--devint.sandbox.my.salesforce.com/services/data/v50.0/query/  params=${param_opportunity}  headers=${SF_Authorization_Header}   expected_status=200
     log   ${response5}
     ${actual_stage}  Set variable   ${response5.json()['records'][0]['StageName']}
     Run Keyword And Continue On Failure  Should be equal  Purchasing  ${actual_stage}
@@ -152,7 +182,7 @@ Make A Get Request To Get The Opportunity Data In Salesforce And Verify Stage Is
 
 Make A Get Request To Get The Opportunity Data In Salesforce And Verify Stage Is Installation And Converted Is True
     [arguments]  ${param_opportunity}
-    ${response5}   GET   https://flooranddecor--devint.my.salesforce.com/services/data/v50.0/query/  params=${param_opportunity}  headers=${SF_Authorization_Header}   expected_status=200
+    ${response5}   GET   https://flooranddecor--devint.sandbox.my.salesforce.com/services/data/v50.0/query/  params=${param_opportunity}  headers=${SF_Authorization_Header}   expected_status=200
     log   ${response5}
     ${actual_stage}  Set variable   ${response5.json()['records'][0]['StageName']}
     Run Keyword And Continue On Failure  Should be equal  Installation  ${actual_stage}
@@ -162,19 +192,19 @@ Make A Get Request To Get The Opportunity Data In Salesforce And Verify Stage Is
     Run Keyword And Continue On Failure  Should be equal As Numbers  ${expected_written amount}  ${actual_saleamount}
 
 Make A Get Request To Validate Quote Status Is Tendered for Homeowner
-    ${response6}   GET   https://flooranddecor--devint.my.salesforce.com/services/apexrest/v1/quote/0Q029000000KzLj?  headers=${SF_Authorization_Header}   expected_status=200
+    ${response6}   GET   https://flooranddecor--devint.sandbox.my.salesforce.com/services/apexrest/v1/quote/0Q029000000KzLj?  headers=${SF_Authorization_Header}   expected_status=200
     log   ${response6}
     ${quote_status}  Set variable   ${response6.json()['quote']['Status__c']}
     Should be equal  Tendered  ${quote_status}
 
 Make A Get Request To Validate Quote Status Is Tendered for Pro
-    ${response6}   GET   https://flooranddecor--devint.my.salesforce.com/services/apexrest/v1/quote/0Q029000000KzOE?  headers=${SF_Authorization_Header}   expected_status=200
+    ${response6}   GET   https://flooranddecor--devint.sandbox.my.salesforce.com/services/apexrest/v1/quote/0Q029000000KzOE?  headers=${SF_Authorization_Header}   expected_status=200
     log   ${response6}
     ${quote_status}  Set variable   ${response6.json()['quote']['Status__c']}
     Should be equal  Tendered  ${quote_status}
 
 Make A Get Request To Validate Point Events for Pro
-    ${response7}   GET   https://flooranddecor--devint.my.salesforce.com/services/data/v53.0/query/  params=${params_pointevents}   headers=${SF_Authorization_Header}  expected_status=200
+    ${response7}   GET   https://flooranddecor--devint.sandbox.my.salesforce.com/services/data/v53.0/query/  params=${params_pointevents}   headers=${SF_Authorization_Header}  expected_status=200
     log   ${response7}
     ${actual_eventpoints}  Set variable  ${response7.json()['records'][0]['Points__c']}
     Should be equal  ${expected_event_points}  ${actual_eventpoints}

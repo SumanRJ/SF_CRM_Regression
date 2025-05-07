@@ -292,7 +292,41 @@ Validate Line Item Store Number From SF Matches With The POS Value
     log  ${SaleTransaction_LineItem_StoreNumber_SF}
     Run Keyword And Continue On Failure  Should Be Equal As Strings  ${SaleTransaction_LineItem_StoreNumber_SF}  ${POS_Store_Number}   ignore_case=True
 
-Validate Point Event Detail Points From SF Matches With The POS Value
+Validate Original Transaction Number For The Sale Line Item Matches With The Value
+    [Arguments]  ${GET_SF_POS_Sale_LineItem_Response}  ${POS_Sale_Id}
+    ${SaleTransaction_LineItem_OriginalTransactionNumber_SF} =  set variable  ${GET_SF_POS_Sale_LineItem_Response.json()['records'][0]["Original_Transaction_Number__c"]}
+    log  ${SaleTransaction_LineItem_OriginalTransactionNumber_SF}
+    ${SaleTransaction_LineItem_OriginalTransactionNumber_SF} =  Strip String    ${SaleTransaction_LineItem_OriginalTransactionNumber_SF}
+    ${POS_Sale_Id} =  Strip String    ${POS_Sale_Id}
+    Run Keyword And Continue On Failure  Should Be Equal As Strings  ${SaleTransaction_LineItem_OriginalTransactionNumber_SF}  ${POS_Sale_Id}   ignore_case=True
+
+Get The Point Event Details From Point Event Object In SF
+    [Arguments]  ${GET_SF_POS_Sale_PointDetails_LineItem_Response}  ${POS_Sale_Row_Dict}
+    ${SaleTransaction_PointDetails_Points_SF} =  set variable  ${GET_SF_POS_Sale_PointDetails_LineItem_Response.json()['records'][0]["Points__c"]}
+    log  ${SaleTransaction_PointDetails_Points_SF}
+
+    ${SaleTransaction_PointDetails_SpendAmount_SF} =  set variable  ${GET_SF_POS_Sale_PointDetails_LineItem_Response.json()['records'][0]["Sale_Written_Total__c"]}
+    log  ${SaleTransaction_PointDetails_SpendAmount_SF}
+
+    ${SaleTransaction_PointDetails_SaleTransactionNumber_SF} =  set variable  ${GET_SF_POS_Sale_PointDetails_LineItem_Response.json()['records'][0]["SaleLink__c"]}
+    log  ${SaleTransaction_PointDetails_SaleTransactionNumber_SF}
+
+    ${SaleTransaction_PointDetails_SaleCustomerNumber_SF} =  set variable  ${GET_SF_POS_Sale_PointDetails_LineItem_Response.json()['records'][0]["Original_Sale_Customer_Number__c"]}
+    log  ${SaleTransaction_PointDetails_SaleCustomerNumber_SF}
+
+    ${SaleTransaction_PointDetails_SaleStoreNumber_SF} =  set variable  ${GET_SF_POS_Sale_PointDetails_LineItem_Response.json()['records'][0]["Store_Name__c"]}
+    log  ${SaleTransaction_PointDetails_SaleStoreNumber_SF}
+
+    &{Point_Event_Details_Dict} =  Create Dictionary
+                                   ...   Points                 ${SaleTransaction_PointDetails_Points_SF}
+                                   ...   SaleWrittenTotal       ${SaleTransaction_PointDetails_SpendAmount_SF}
+                                   ...   SaleTransactionNumber  ${SaleTransaction_PointDetails_SaleTransactionNumber_SF}
+                                   ...   SaleCustomerNumber     ${SaleTransaction_PointDetails_SaleCustomerNumber_SF}
+                                   ...   SaleStoreName          ${SaleTransaction_PointDetails_SaleStoreNumber_SF}
+
+    RETURN  ${Point_Event_Details_Dict}
+
+Validate Point Event Detail Points From SF Matches With The Value
     [Arguments]  ${GET_SF_POS_Sale_PointDetails_LineItem_Response}   ${Sale_Points}
 
     ${SaleTransaction_PointDetails_Points_SF} =  set variable  ${GET_SF_POS_Sale_PointDetails_LineItem_Response.json()['records'][0]["Points__c"]}
@@ -303,7 +337,7 @@ Validate Point Event Detail Points From SF Matches With The POS Value
     ${POS_Transaction_LineItem_SubTotal_Number} =  Convert To Number    ${POS_Transaction_LineItem_SubTotal_String}
     Run Keyword And Continue On Failure  Should Be Equal As Numbers  ${SaleTransaction_PointDetails_Points_SF}  ${POS_Transaction_LineItem_SubTotal_Number}
 
-Validate Point Event Detail Spend Amount From SF Matches With The POS Value
+Validate Point Event Detail Spend Amount From SF Matches With The Value
     [Arguments]  ${GET_SF_POS_Sale_PointDetails_LineItem_Response}   ${POS_Sale_Subtotal}
     ${SaleTransaction_PointDetails_SpendAmount_SF} =  set variable  ${GET_SF_POS_Sale_PointDetails_LineItem_Response.json()['records'][0]["Sale_Written_Total__c"]}
     log  ${SaleTransaction_PointDetails_SpendAmount_SF}
@@ -315,21 +349,28 @@ Validate Point Event Detail Spend Amount From SF Matches With The POS Value
     Run Keyword And Continue On Failure  Should Be Equal As Numbers  ${SaleTransaction_PointDetails_SpendAmount_SF}  ${POS_Transaction_LineItem_SubTotal_Number}
 
 
-Validate Point Event Detail Sale Transaction Number From SF Matches With The POS Value
+Validate Point Event Detail Sale Transaction Number From SF Matches With The Value
     [Arguments]  ${GET_SF_POS_Sale_PointDetails_LineItem_Response}   ${POS_Sale_SaleId}
     ${POS_Sale_SaleId} =  Strip String    ${POS_Sale_SaleId}
     ${SaleTransaction_PointDetails_SaleTransactionNumber_SF} =  set variable  ${GET_SF_POS_Sale_PointDetails_LineItem_Response.json()['records'][0]["SaleLink__c"]}
     log  ${SaleTransaction_PointDetails_SaleTransactionNumber_SF}
     Run Keyword And Continue On Failure  Should Contain  ${SaleTransaction_PointDetails_SaleTransactionNumber_SF}  ${POS_Sale_SaleId}
 
-Validate Point Event Detail Customer Number From SF Matches With The POS Value
+Validate Point Event Detail Customer Number From SF Matches With The Value
     [Arguments]  ${GET_SF_POS_Sale_PointDetails_LineItem_Response}   ${POS_Sale_CustomerNumber}
     ${SaleTransaction_PointDetails_SaleCustomerNumber_SF} =  set variable  ${GET_SF_POS_Sale_PointDetails_LineItem_Response.json()['records'][0]["Original_Sale_Customer_Number__c"]}
     log  ${SaleTransaction_PointDetails_SaleCustomerNumber_SF}
 
     Run Keyword And Continue On Failure  Should Be Equal As Strings  ${SaleTransaction_PointDetails_SaleCustomerNumber_SF}  ${POS_Sale_CustomerNumber}
 
-Validate Point Event Detail Store Name From SF Matches With The POS Value
+Validate Point Event Detail Sale Transaction Type From SF Matches With The Value
+    [Arguments]  ${GET_SF_POS_Sale_PointDetails_LineItem_Response}   ${Transaction_Type}
+    ${SaleTransaction_PointDetails_SaleTransactionType_SF} =  set variable  ${GET_SF_POS_Sale_PointDetails_LineItem_Response.json()['records'][0]["Type__c"]}
+    log  ${SaleTransaction_PointDetails_SaleTransactionType_SF}
+
+    Run Keyword And Continue On Failure  Should Be Equal As Strings  ${SaleTransaction_PointDetails_SaleTransactionType_SF}  ${Transaction_Type}
+
+Validate Point Event Detail Store Name From SF Matches With The Value
     [Arguments]  ${GET_SF_POS_Sale_PointDetails_LineItem_Response}   ${POS_Sale_StoreNumber}
     ${SaleTransaction_PointDetails_SaleStoreNumber_SF} =  set variable  ${GET_SF_POS_Sale_PointDetails_LineItem_Response.json()['records'][0]["Store_Name__c"]}
     log  ${SaleTransaction_PointDetails_SaleStoreNumber_SF}
@@ -408,3 +449,24 @@ Verify Contractor PhoneNumber From Response Matches With
         ${PhoneNumber_LastFour_SF} =	Get Substring	${Contractor_PhoneNumber_SF}	 -4
         run keyword and continue on failure  Should Be Equal As Strings  ${PhoneNumber_LastFour_SF}  ${PhoneNumber_LastFour_Expected}  msg=The Contact PhoneNumber In SF Should Be ${Contractor_PhoneNumber_Expected} But The Actual Value Is ${Contractor_PhoneNumber_SF}
     END
+
+Validate Store PSM Matches With The Value
+    [Arguments]  ${GET_SF_StoreAPI_PSM_Details_Response}  ${PSM_Name}
+    ${Store_PSMDetails_PSM_SF} =  set variable  ${GET_SF_StoreAPI_PSM_Details_Response.json()['records'][0]["PSR1__r"]["Name"]}
+    log  ${Store_PSMDetails_PSM_SF}
+
+    Run Keyword And Continue On Failure  Should Be Equal As Strings  ${Store_PSMDetails_PSM_SF}  ${PSM_Name}  ignore_case=True
+
+Validate Store PSM Name Matches With The Value
+    [Arguments]  ${GET_SF_StoreAPI_PSM_Details_Response}  ${PSM_Name}
+    ${Store_PSMDetails_PSMName_SF} =  set variable  ${GET_SF_StoreAPI_PSM_Details_Response.json()['records'][0]["PSM_Name__c"]}
+    log  ${Store_PSMDetails_PSMName_SF}
+
+    Run Keyword And Continue On Failure  Should Be Equal As Strings  ${Store_PSMDetails_PSMName_SF}  ${PSM_Name}  ignore_case=True
+
+Validate Store PSM Email Matches With The Value
+    [Arguments]  ${GET_SF_StoreAPI_PSM_Details_Response}  ${PSM_Email}
+    ${Store_PSMDetails_PSMEmail_SF} =  set variable  ${GET_SF_StoreAPI_PSM_Details_Response.json()['records'][0]["PSM_Email__c"]}
+    log  ${Store_PSMDetails_PSMEmail_SF}
+
+    Run Keyword And Continue On Failure  Should Be Equal As Strings  ${Store_PSMDetails_PSMEmail_SF}  ${PSM_Email}  ignore_case=True
