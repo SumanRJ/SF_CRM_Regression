@@ -9,6 +9,7 @@ Resource    ../../PageObjects/SalesforcePageObjects/SalesforceNewCompanyPage.rob
 Resource    ../../PageObjects/SalesforcePageObjects/SalesforceAbandonedCartsPage.robot
 Resource    ../../PageObjects/SalesforcePageObjects/SalesforceOpportunityPage.robot
 Resource    ../../PageObjects/SalesforcePageObjects/SalesforceQuoteLineItemPage.robot
+Resource    ../../PageObjects/SalesforcePageObjects/SalesforceStoreDetailsPage.robot
 
 *** Variables ***
 ${SF_Query_URL}             https://flooranddecor--qaerp.sandbox.my.salesforce.com/services/data/v50.0/query/
@@ -252,5 +253,26 @@ Update Commerical Sales Option On Project Opportunity Details From Salesforce UI
     Click On Quote From Opportunity Page SF UI
     Verify Opportunity Name On Quote From SF UI Matches With The Value  ${MyProject_Opportunity_Name}
 
+Navigate To The Store Details Page In SF
+    [Arguments]  ${Store}
+    Log  Starting
+    Click All Tabs On SF Home Page
+    Click On Stores
+    Select The Store  ${Store}
+
+Update The Store Details In SF
+    [Arguments]  ${Store_details_Dict}
+    Log  Starting
+    Click Edit On The Store Details Page
+    Click On Publish To Website
+    Enter The Store Address  ${Store_details_Dict['Address']}
+    Enter The Store Phone Number  ${Store_details_Dict['PhoneNumber']}
+    Enter The Store Page Title   ${Store_details_Dict['StoreTitle']}
+    Enter The Store Normal Hours Open  ${Store_details_Dict['StoreHoursOpen']}
+    Enter The Store Normal Hours Close  ${Store_details_Dict['StoreHoursClose']}
+    Enter The Store Pickup Hours Open  ${Store_details_Dict['PickupHoursOpen']}
+    Enter The Store Pickup Hours Close  ${Store_details_Dict['PickupHoursClose']}
+    Enter The Store CEM  ${Store_details_Dict['CEM']}
+    Click On Save To Update The Store Details
 
 

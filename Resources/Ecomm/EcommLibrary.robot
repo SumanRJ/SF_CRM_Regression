@@ -540,3 +540,22 @@ Change The Store On The Account
         Sleep    9 s
     END
 
+Validate The Store Details In Ecomm
+    [Arguments]  ${Store_details_Dict}
+    Log  Starting
+    Open The Ecomm Store URL  ${Store_details_Dict['StoreNumber']}
+    Sleep    5 s
+    ${Store_Address_Ecomm} =  Get The Store Address From The Ecomm Store Page
+    Run Keyword And Continue On Failure    Should Contain  ${Store_Address_Ecomm}  ${Store_details_Dict['Address']}  ignore_case=True
+
+    ${Store_PhoneNumber_Ecomm} =  Get The Store Phone Number From The Ecomm Store Page
+    ${Store_PhoneNumber_Ecomm_Actual} =	Get Substring	${Store_PhoneNumber_Ecomm}	 -4
+    ${PhoneNumber_Store_LastFour_SF} =	Get Substring	${Store_details_Dict['PhoneNumber']}	 -4
+    Run Keyword And Continue On Failure    Should Be Equal As Strings    ${Store_PhoneNumber_Ecomm_Actual}    ${PhoneNumber_Store_LastFour_SF}  ignore_case=True
+
+    ${Store_Manager_Ecomm} =  Get The Store Manager From The Ecomm Store Page
+    Run Keyword And Continue On Failure    Should Be Equal As Strings    ${Store_Manager_Ecomm}    ${Store_details_Dict['CEM']}  ignore_case=True
+    Click On See Store Hours
+    Validate The Store Hours  ${Store_details_Dict['StoreHoursOpen']}  ${Store_details_Dict['StoreHoursClose']}
+    Validate The Store Pickup Hours  ${Store_details_Dict['PickupHoursOpen']}  ${Store_details_Dict['PickupHoursClose']}
+    

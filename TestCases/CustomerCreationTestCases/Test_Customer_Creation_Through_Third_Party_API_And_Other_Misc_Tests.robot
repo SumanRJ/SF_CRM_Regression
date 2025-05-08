@@ -205,12 +205,40 @@ Automate Creation Of Commercial Opportunity And Quote Manually In SF.
     Create A Quote Line Item From The Quote Page In Salesforce UI  ${Cust_Quote_LineItem_Create_SF_UI_Dict}
     Verify The Quote Line Item Details From SF UI Page  ${Cust_Quote_LineItem_Create_SF_UI_Dict}
 
+Automate Updating Store Details In SF And Validate Updates In Ecomm
+    [Documentation]  Automate Updating store details in SF and validate updates in Ecomm
+    [Tags]  CCERP-2300  ERP
+    Initialize Test Data  SF_Store_Update_Validation
+    Login TO Salesforce  ${SF_Username}   ${SF_Password}
+    Navigate To The Store Details Page In SF  ${Store_details_Dict['Store']}
+    Update The Store Details In SF  ${Store_details_Dict}
+    Sleep    18 s
+    Validate The Store Details In Ecomm  ${Store_details_Dict}
+
+
 *** Keywords ***
 
 Initialize Test Data
     [Arguments]  ${Scenario}
 
     ${Timestamp} =  Evaluate    '{dt.month}{dt.day}{dt.year}{dt.hour}{dt.minute}{dt.second}'.format(dt=datetime.datetime.now())    modules=datetime
+
+    IF  '${Scenario}' == 'SF_Store_Update_Validation'
+        ${Cust_PhoneNumber} =  Generate Random String    length=10  chars=[NUMBERS]
+        &{Store_details_Dict} =  Create Dictionary
+                             ...    Store               107 - Almeda
+                             ...    StoreNumber         107
+                             ...    Address             test ${Timestamp} Dr
+                             ...    CEM                 qa automation
+                             ...    StoreHoursOpen      8
+                             ...    StoreHoursClose     20
+                             ...    PickupHoursOpen     8
+                             ...    PickupHoursClose    20
+                             ...    StoreTitle          title ${Timestamp}
+                             ...    PhoneNumber         ${Cust_PhoneNumber}
+
+        Set Test Variable    ${Store_details_Dict}
+    END
 
     IF  '${Scenario}' == 'SF_UI_Company_Creation'
 
