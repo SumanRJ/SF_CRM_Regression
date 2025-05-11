@@ -26,6 +26,7 @@ Open The Ecomm App On The Chrome Browser
     ELSE
         OPEN BROWSER  ${ECOMM_URL}  ${BROWSER}    options=add_argument("--no-sandbox"); add_argument('--disable-dev-shm-usage'); add_argument("--disable-popup-blocking"); add_argument("--disable-notifications"); add_argument("--disable-infobars"); add_argument("--disable-geolocation"); add_argument("--ignore-certificate-errors"); add_argument("--allow-running-insecure-content"); add_argument("--disable-features=InsecureDownloadWarnings"); add_argument("--disable-web-security"); add_experimental_option('excludeSwitches', ['enable-logging'])
         MAXIMIZE BROWSER WINDOW
+        Set Selenium Implicit Wait    18 s
     END
 
 Open The DEV Ecomm
