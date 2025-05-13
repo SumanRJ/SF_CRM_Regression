@@ -43,7 +43,7 @@ pipeline {
         stage('Run Robot Tests'){
             steps{
                 container('robot-selenium-chrome-standalone'){
-                    sh "robot -d test-results -N SF_QA_ERP_Regression_Test_Suite --variable ROBOT_CI:True --include QAERP ${params.robotOptions} ${params.testsToRun} "
+                    sh "robot -d test-results -N SF_Regression_Test_Suite --variable ROBOT_CI:True --include Regression_Update ${params.robotOptions} ${params.testsToRun} "
                 }
             }
             post {
