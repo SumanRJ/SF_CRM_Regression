@@ -7,7 +7,7 @@ Resource    SalesforceContactAPI.robot
 
 *** Variables ***
 
-${SF_Query_URL}             https://flooranddecor--qaerp.sandbox.my.salesforce.com/services/data/v50.0/query/
+${SF_Query_URL}             https://flooranddecor--devint.sandbox.my.salesforce.com/services/data/v50.0/query/
 
 
 *** Keywords ***

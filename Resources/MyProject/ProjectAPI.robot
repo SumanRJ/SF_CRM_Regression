@@ -102,11 +102,11 @@ Update Project With Stakeholder Info Through API
     RETURN  ${Project_Stakeholder_Post_Response}
 
 Post query to get Quote details from SF
-     ${headers}=  Create Dictionary  Ocp-Apim-Subscription-Key  e312ce7ee7f5444ebbab599ae3de150e
+     ${headers}=  Create Dictionary  Ocp-Apim-Subscription-Key  ***REMOVED_SUBSCRIPTION_KEY***
      log  ${headers}
 
      ${body3}=   Create dictionary   query  {project(id: "${project_id}"){id, name, status, store, jobName, initiatingCustomer{name, role} rooms {id type areas {type lengthFt widthFt sqFt id}}}}
-     ${quotevalidation_response}=  POST  https://api-qa.flooranddecor.com/graphql-universal-project-service/v1/query  json=${body3}  headers=${headers}  expected_status=200
+     ${quotevalidation_response}=  POST  https://api-dev.flooranddecor.com/graphql-universal-project-service/v1/query  json=${body3}  headers=${headers}  expected_status=200
      log  ${quotevalidation_response}
      Set Test Variable  ${quotevalidation_response}
 

@@ -23,16 +23,16 @@ Suite Teardown        Close All Browsers
 ${MY_Project_Username}                         102
 ${MY_Project_Password}                         102
 ${MY_Project_Store}                            104 Dallas
-${Project_Create_API}                          https://api-qa.flooranddecor.com/universal-project-service/v1/create-project
-${Project_CreateRoom_API}                      https://api-qa.flooranddecor.com/universal-project-service/v1/create-project-room
-${Project_CreateArea_API}                      https://api-qa.flooranddecor.com/universal-project-service/v1/create-project-area
-${Project_CreateQuote_API}                     https://api-qa.flooranddecor.com/universal-project-service/v1/create-project-quote
-${Project_CreateFulfillment_API}               https://api-qa.flooranddecor.com/universal-project-service/v1/create-quote-fulfillments
-${Project_CreateLineItems_API}                 https://api-qa.flooranddecor.com/universal-project-service/v1/create-quote-line-items
-${Project_Query_URL}                           https://api-qa.flooranddecor.com/graphql-universal-project-service/v1/query
-${Project_StakeholderCreate_API}               https://api-qa.flooranddecor.com/universal-project-service/v1/upsert-project-stakeholder
+${Project_Create_API}                          https://api-dev.flooranddecor.com/universal-project-service/v1/create-project
+${Project_CreateRoom_API}                      https://api-dev.flooranddecor.com/universal-project-service/v1/create-project-room
+${Project_CreateArea_API}                      https://api-dev.flooranddecor.com/universal-project-service/v1/create-project-area
+${Project_CreateQuote_API}                     https://api-dev.flooranddecor.com/universal-project-service/v1/create-project-quote
+${Project_CreateFulfillment_API}               https://api-dev.flooranddecor.com/universal-project-service/v1/create-quote-fulfillments
+${Project_CreateLineItems_API}                 https://api-dev.flooranddecor.com/universal-project-service/v1/create-quote-line-items
+${Project_Query_URL}                           https://api-dev.flooranddecor.com/graphql-universal-project-service/v1/query
+${Project_StakeholderCreate_API}               https://api-dev.flooranddecor.com/universal-project-service/v1/upsert-project-stakeholder
 ${expected_projectname}                        MyProject_Project_18
-${TPP_URL}                                     https://flooranddecor--qaerp.sandbox.my.salesforce.com/services/apexrest/v1/thirdPartyPickup
+${TPP_URL}                                     https://flooranddecor--devint.sandbox.my.salesforce.com/services/apexrest/v1/thirdPartyPickup
 
 
 *** Test Cases ***
@@ -215,7 +215,7 @@ Initialize Test Data
     END
 
     IF    '${Scenario}' == 'MyProject_Quote_Opportunity_HO'
-            ${Authorization_Header_MyProject}=  Create Dictionary  Ocp-Apim-Subscription-Key  e312ce7ee7f5444ebbab599ae3de150e
+            ${Authorization_Header_MyProject}=  Create Dictionary  Ocp-Apim-Subscription-Key  ***REMOVED_SUBSCRIPTION_KEY***
             Set Test Variable    ${Authorization_Header_MyProject}
 
             ${CreatedBy_User}=       Create Dictionary
@@ -300,7 +300,7 @@ Initialize Test Data
     END
 
     IF    '${Scenario}' == 'MyProject_Quote_Opportunity_Pro'
-            ${Authorization_Header_MyProject}=  Create Dictionary  Ocp-Apim-Subscription-Key  e312ce7ee7f5444ebbab599ae3de150e
+            ${Authorization_Header_MyProject}=  Create Dictionary  Ocp-Apim-Subscription-Key  ***REMOVED_SUBSCRIPTION_KEY***
             Set Test Variable    ${Authorization_Header_MyProject}
 
             ${CreatedBy_User}=       Create Dictionary

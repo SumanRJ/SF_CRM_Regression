@@ -104,7 +104,7 @@ Automate MyProject Opportunity Conversion To Commercial Opportunity
     ${Quote_Details_Dict} =  Get The Quote Details From MyProject APP
     Set To Dictionary  ${Quote_Details_Dict}   FulfillmentName=Pickup at: 104 Dallas  FulfillmentDeliveryType=PICKUP_LATER
 
-    Login TO Salesforce  qaautomation@flooranddecor.com.qaerp   s<L-m5[\\08]:123123
+    Login TO Salesforce  qaautomation@flooranddecor.com.devint   y<L-m5[\08]:1231234
     Search For The Contact In Salesforce   ${Cust_Data_Create_Dict}
     Update Commerical Sales Option On Project Opportunity Details From Salesforce UI And Validate Opportunity Details  ${Opportunity_Update_SF_UI_Dict}
 
@@ -132,7 +132,7 @@ Initialize Test Data
     [Arguments]  ${Scenario}
 
     IF    '${Scenario}' == 'MyProject_Quote_Create_Dict'
-            ${Authorization_Header_MyProject}=  Create Dictionary  Ocp-Apim-Subscription-Key  e312ce7ee7f5444ebbab599ae3de150e
+            ${Authorization_Header_MyProject}=  Create Dictionary  Ocp-Apim-Subscription-Key  ***REMOVED_SUBSCRIPTION_KEY***
             Set Test Variable    ${Authorization_Header_MyProject}
 
             ${CreatedBy_User}=       Create Dictionary

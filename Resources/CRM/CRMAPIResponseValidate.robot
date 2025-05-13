@@ -6,7 +6,7 @@ Library          RequestsLibrary
 *** Variables ***
 ${ES_CRM_API}                  https://crm-elasticsearch-services.api-dev.floordecor.com/crm/es/
 ${New_ES_CRM_API_In_Use}       False
-${New_ES_CRM_API}              https://api-qa.flooranddecor.com/crm-elasticsearch-services/v1/es
+${New_ES_CRM_API}              https://api-dev.flooranddecor.com/crm-elasticsearch-services/v1/es
 
 *** Keywords ***
 Verify CustomerNumber Value From The Response Matches With The Value
@@ -201,7 +201,7 @@ Make A Get Request To The ES CRM API To Get The Customer Contact Details By Phon
     [Arguments]     ${Phone_Number}
 
     ${Customer_Param} =  convert to string  number=${Phone_Number}
-    ${Authorization_Header_ESCRM}=  Create Dictionary  Ocp-Apim-Subscription-Key  e312ce7ee7f5444ebbab599ae3de150e
+    ${Authorization_Header_ESCRM}=  Create Dictionary  Ocp-Apim-Subscription-Key  ***REMOVED_SUBSCRIPTION_KEY***
     ${Customer_Response} =  GET   ${New_ES_CRM_API}/search-phone-customernumber  params=${Customer_Param}  headers=${Authorization_Header_ESCRM}
     should be true  ${Customer_Response.status_code} == 200
     set suite variable  ${Customer_Response}
