@@ -104,7 +104,7 @@ Automate MyProject Opportunity Conversion To Commercial Opportunity
     ${Quote_Details_Dict} =  Get The Quote Details From MyProject APP
     Set To Dictionary  ${Quote_Details_Dict}   FulfillmentName=Pickup at: 104 Dallas  FulfillmentDeliveryType=PICKUP_LATER
 
-    Login TO Salesforce  qaautomation@flooranddecor.com.devint   y<L-m5[\08]:1231234
+    Login TO Salesforce  qaautomation@flooranddecor.com.devint   ***REMOVED_SF_PASSWORD***
     Search For The Contact In Salesforce   ${Cust_Data_Create_Dict}
     Update Commerical Sales Option On Project Opportunity Details From Salesforce UI And Validate Opportunity Details  ${Opportunity_Update_SF_UI_Dict}
 

@@ -21,7 +21,7 @@ ${TPP_URL}                                    https://flooranddecor--devint.sand
 #${BROWSER}                                    Chrome
 #${ECOMM_URL}                                  https://storefront:***REMOVED_ECOMM_PASSWORD***@staging-web-flooranddecor.demandware.net/s/floor-decor/account
 ${SF_Username}                                qaautomation@flooranddecor.com.devint
-${SF_Password}                                y<L-m5[\08]:1231234
+${SF_Password}                                ***REMOVED_SF_PASSWORD***
 
 *** Test Cases ***
 
