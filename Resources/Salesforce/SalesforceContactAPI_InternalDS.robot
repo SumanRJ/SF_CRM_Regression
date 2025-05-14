@@ -65,7 +65,7 @@ Get The Salesforce Authorization Token Internal DS
     set global variable  ${SF_Access_Token_Type}
     ${SF_Authorization_Header} =  Create Dictionary    Authorization=${SF_Access_Token_Type} ${SF_Access_Token}
     set global variable  ${SF_Authorization_Header}
-    [Return]    ${SF_Authorization_Header}
+    RETURN    ${SF_Authorization_Header}
 
 
 Make A Get Request To The Salesforce Contact API For The Internal Designer Schedular Customer And Verify The Response
