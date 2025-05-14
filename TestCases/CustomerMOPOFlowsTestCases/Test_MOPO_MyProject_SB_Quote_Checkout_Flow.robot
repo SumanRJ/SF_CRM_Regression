@@ -55,7 +55,7 @@ Verify MOPO Myproject SB quote Checkout flow
 Verify MOPO Myproject TakeWith quote Checkout flow
     [Documentation]  Create an Contact,project, and quote with Fulfillment as TakeWith from myproject app.
     ...  Checkout quote on website.Validate quote details and transaction details in SF .Validate quote details on checkout page.
-    [Tags]  MyProject_MOPO_TakeWith_Quote  Regression_Update
+    [Tags]  MyProject_MOPO_TakeWith_Quote
     Initialize Test Data    MyProject_Quote_Opportunity
     Open The MyProject App
     Login Into MyProject    ${MY_Project_Username}    ${MY_Project_Password}    ${MY_Project_Store}
@@ -77,7 +77,7 @@ Verify MOPO Myproject TakeWith quote Checkout flow
 Verify MOPO Myproject Remote Buy quote Checkout flow
     [Documentation]  Create an Contact,project, and quote with Fulfillment as Remote Buy from myproject app.
     ...  Checkout quote on website.Validate quote details and transaction details in SF .Validate quote details on checkout page.
-    [Tags]  RemoteBuy  Regression_Update
+    [Tags]  RemoteBuy
     Initialize Test Data    MyProject_Quote_Opportunity
     Open The MyProject App
     Login Into MyProject    ${MY_Project_Username}    ${MY_Project_Password}    ${MY_Project_Store}
@@ -100,7 +100,7 @@ Verify MOPO Myproject Remote Buy quote Checkout flow
 Verify MOPO Myproject SB Multi SKU Quote Checkout flow
     [Documentation]  Create an Contact,project, and Multi SKUquote with Fulfillment as Pickup later from myproject app.
     ...  Checkout quote on website.Validate quote details and transaction details in SF .Validate quote details on checkout page.
-    [Tags]  MyProject_MOPO_MultiSB_Quote  Regression_Update
+    [Tags]  MyProject_MOPO_MultiSB_Quote
     Initialize Test Data    MyProject_Quote_Opportunity
     Open The MyProject App
     Login Into MyProject    ${MY_Project_Username}    ${MY_Project_Password}    ${MY_Project_Store}
@@ -125,7 +125,7 @@ Verify MOPO Myproject SB Multi SKU Quote Checkout flow
 Verify MOPO Myproject Shipping Quote Checkout flow
     [Documentation]  Create an Contact, project ,and quote with Fulfillment as shipping from myproject app.
     ...  Checkout quote on website .Validate quote details and transaction details in SF.Validate quote details on checkout page.
-    [Tags]  MyProject_MOPO_Shipping_Quote  Regression_Update
+    [Tags]  MyProject_MOPO_Shipping_Quote
     Initialize Test Data    MyProject_Quote_Opportunity
     Open The MyProject App
     Login Into MyProject    ${MY_Project_Username}    ${MY_Project_Password}    ${MY_Project_Store}
