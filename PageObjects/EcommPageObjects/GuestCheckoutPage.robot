@@ -6,7 +6,7 @@ Library    String
 *** Variables ***
 ${AddTo_Cart_Button}                xpath=//button[@name='dwfrm_addToCart_add']
 ${View_Cart_Link}                   css=.b-pdp_added-btns_view
-${Checkout_Link}                    xpath=(//div[contains(text(),'Checkout')])[2]
+${Checkout_Link}                    xpath=(//a[contains(text(),'Checkout')])[1]
 ${Continue_As_Guest_Button}         xpath=//*[@id="dwfrm_loginGuest_guest"]
 ${Billing_Details_Button}           xpath=(//button[contains(text(),'next: billing')])[1]
 ${FirstName_Text}                   id=dwfrm_billingAddressForm_firstName
@@ -70,7 +70,7 @@ Checkout The Item And Continue As Guest
     Click Button  ${Continue_As_Guest_Button}
 
 Checkout The Item
-    #Click Link    ${Checkout_Link}
+    #Click Link    ${Checkout_Link} (//a[contains(text(),'Checkout')])[1]
     TRY
         ${Checkout_Click}    Get WebElement         ${Checkout_Link}
         Execute Javascript    arguments[0].click();     ARGUMENTS    ${Checkout_Click}
