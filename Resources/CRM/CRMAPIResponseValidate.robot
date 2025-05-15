@@ -2,11 +2,10 @@
 Documentation    All The Keywords Related To The CRM API Response Validations Are Located Here
 Library          String
 Library          RequestsLibrary
+Resource         ../../Resources/FD_Global_Environment_Variables.robot
 
 *** Variables ***
-${ES_CRM_API}                  https://crm-elasticsearch-services.api-dev.floordecor.com/crm/es/
-${New_ES_CRM_API_In_Use}       False
-${New_ES_CRM_API}              https://api-dev.flooranddecor.com/crm-elasticsearch-services/v1/es
+
 
 *** Keywords ***
 Verify CustomerNumber Value From The Response Matches With The Value
@@ -201,7 +200,7 @@ Make A Get Request To The ES CRM API To Get The Customer Contact Details By Phon
     [Arguments]     ${Phone_Number}
 
     ${Customer_Param} =  convert to string  number=${Phone_Number}
-    ${Authorization_Header_ESCRM}=  Create Dictionary  Ocp-Apim-Subscription-Key  ***REMOVED_SUBSCRIPTION_KEY***
+    ${Authorization_Header_ESCRM}=  Create Dictionary  Ocp-Apim-Subscription-Key  ${Ocp_Apim_Subscription_Key}
     ${Customer_Response} =  GET   ${New_ES_CRM_API}/search-phone-customernumber  params=${Customer_Param}  headers=${Authorization_Header_ESCRM}
     should be true  ${Customer_Response.status_code} == 200
     set suite variable  ${Customer_Response}

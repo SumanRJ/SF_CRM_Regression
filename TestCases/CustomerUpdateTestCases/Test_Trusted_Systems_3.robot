@@ -18,6 +18,7 @@ Resource              ../../Resources/Ecomm/DesignServicesLibrary.robot
 Resource              ../../Resources/CRM/CRMDesignAppointmentValidations.robot
 Resource              ../../Resources/Salesforce/SalesforceDesignAppointmentValidations.robot
 Resource              ../../Resources/IME/IMEAPI_Customer_Creation.robot
+Resource              ../../Resources/FD_Global_Environment_Variables.robot
 
 Suite Setup           Initialize Suite Variables
 Suite Teardown        Cleanup Resources
@@ -30,8 +31,6 @@ Suite Teardown        Cleanup Resources
 ${MY_Project_Username}                         102
 ${MY_Project_Password}                         102
 ${MY_Project_Store}                            104
-${IME_URL}                                     https://api-dev.flooranddecor.com/ime-customer-feed-service/v1.0.0/customer/update
-${TPP_URL}                                     https://flooranddecor--devint.sandbox.my.salesforce.com/services/apexrest/v1/thirdPartyPickup
 
 *** Test Cases ***
 

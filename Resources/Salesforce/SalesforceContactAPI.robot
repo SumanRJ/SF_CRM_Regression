@@ -3,11 +3,10 @@ Documentation    All The Keywords Related To The Saleforce Contact API Are In He
 Library               RequestsLibrary
 Library               BuiltIn
 Resource              SalesforceContactAPIResponseValidations.robot
+Resource              ../../Resources/FD_Global_Environment_Variables.robot
 
 
 *** Variables ***
-
-${SF_Query_URL}             https://flooranddecor--devint.sandbox.my.salesforce.com/services/data/v50.0/query/
 
 
 *** Keywords ***
@@ -458,7 +457,7 @@ Get The Salesforce Authorization Token
                                         ...    client_id=***REMOVED_SF_CLIENT_ID***
                                         ...    client_secret=***REMOVED_SF_CLIENT_SECRET***
 
-    ${Auth_Token_URL} =  set variable          https://flooranddecor--devint.sandbox.my.salesforce.com/services/oauth2/token
+    ${Auth_Token_URL} =  set variable          https://${SF_Common_Url}/services/oauth2/token
 
     ${Post_Response} =  Post  ${Auth_Token_URL}  params=${Query_Params_Auth}  expected_status=any
     Status Should Be    200    ${Post_Response}
@@ -635,14 +634,14 @@ Update The Customer Contact Details In SF
     Status Should Be    200    ${GET_SF_Contact_Response}
     ${Customer_Id_SF} =  set variable  ${GET_SF_Contact_Response.json()['records'][0]["Id"]}
     log  ${Customer_Id_SF}
-    ${Customer_Update_Response} =  PATCH    url=https://flooranddecor--devint.sandbox.my.salesforce.com/services/data/v54.0/sobjects/Contact/${Customer_Id_SF}    headers=${SF_Authorization_Header}    json=${Customer_Data_Dict}
+    ${Customer_Update_Response} =  PATCH    url=https://${SF_Common_Url}/services/data/v54.0/sobjects/Contact/${Customer_Id_SF}    headers=${SF_Authorization_Header}    json=${Customer_Data_Dict}
     Status Should Be    204      ${Customer_Update_Response}
 
 Create A Contact In Salesforce
     [Documentation]  Creates A Contact Taking In A Customer Contact Dictionary As An Argument
     [Arguments]  ${Customer_Data_Dict}
     ${SF_Authorization_Header} =  Get The Salesforce Authorization Token
-    ${Customer_Create_SF_Response} =  POST    url=https://flooranddecor--devint.sandbox.my.salesforce.com/services/data/v54.0/sobjects/Contact/    headers=${SF_Authorization_Header}    json=${Customer_Data_Dict}
+    ${Customer_Create_SF_Response} =  POST    url=https://${SF_Common_Url}/services/data/v54.0/sobjects/Contact/    headers=${SF_Authorization_Header}    json=${Customer_Data_Dict}
     Status Should Be    201      ${Customer_Create_SF_Response}
     ${Salesforce_Contact_Id} =  Set Variable  ${Customer_Create_SF_Response.json()["id"]}
     RETURN  ${Salesforce_Contact_Id}
@@ -655,7 +654,7 @@ Update The Email OptIn For The Contact In SF
     Status Should Be    200    ${GET_SF_Contact_Preference_Response}
     ${Customer_Preference_Id_SF} =  set variable  ${GET_SF_Contact_Preference_Response.json()['records'][0]["Id"]}
     log  ${Customer_Preference_Id_SF}
-    ${Customer_Update_EmailOptin_Response} =  PATCH    url=https://flooranddecor--devint.sandbox.my.salesforce.com/services/data/v54.0/sobjects/Communication_Preference__c/${Customer_Preference_Id_SF}    headers=${SF_Authorization_Header}    json=${Customer_Preferences_Dict}
+    ${Customer_Update_EmailOptin_Response} =  PATCH    url=https://${SF_Common_Url}/services/data/v54.0/sobjects/Communication_Preference__c/${Customer_Preference_Id_SF}    headers=${SF_Authorization_Header}    json=${Customer_Preferences_Dict}
     Status Should Be    204      ${Customer_Update_EmailOptin_Response}
 
 Make A Get Request To The Salesforce Contact API For The Ecomm Customer Updated Through Guest Checkout And Verify The Response

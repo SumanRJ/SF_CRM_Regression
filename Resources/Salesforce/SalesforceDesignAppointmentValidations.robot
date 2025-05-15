@@ -4,9 +4,9 @@ Library          String
 Library          RequestsLibrary
 Resource    SalesforceContactAPI.robot
 Resource    SalesforceOpportunityAPI.robot
+Resource    ../../Resources/FD_Global_Environment_Variables.robot
 
 *** Variables ***
-${SF_Query_URL}             https://flooranddecor--devint.sandbox.my.salesforce.com/services/data/v50.0/query/
 
 *** Keywords ***
 Validate The Customer Data In SF After The Customer Is Updated In Ecomm Design Appointment-Scenario 1

@@ -2,13 +2,13 @@
 Documentation    All The Keywords Related To The CtoCoonect Website Are Located Here
 Library               SeleniumLibrary
 Library               OperatingSystem
-Resource        ../../PageObjects/EcommPageObjects/HomePage.robot
-Resource        ../../PageObjects/EcommPageObjects/CtoConnectPage.robot
-Resource        ../../PageObjects/EcommPageObjects/LoginPage.robot
-
+Resource            ../../PageObjects/EcommPageObjects/HomePage.robot
+Resource            ../../PageObjects/EcommPageObjects/CtoConnectPage.robot
+Resource            ../../PageObjects/EcommPageObjects/LoginPage.robot
+Resource            ../../Resources/FD_Global_Environment_Variables.robot
 
 *** Variables ***
-${ECOMM_URL_WITHOUT_CREDS}      https://staging-web-flooranddecor.demandware.net
+
 *** Keywords ***
 Open Marketing Model Connect App
     

@@ -10,9 +10,9 @@ Resource    ../../PageObjects/SalesforcePageObjects/SalesforceAbandonedCartsPage
 Resource    ../../PageObjects/SalesforcePageObjects/SalesforceOpportunityPage.robot
 Resource    ../../PageObjects/SalesforcePageObjects/SalesforceQuoteLineItemPage.robot
 Resource    ../../PageObjects/SalesforcePageObjects/SalesforceStoreDetailsPage.robot
+Resource    ../../Resources/FD_Global_Environment_Variables.robot
 
 *** Variables ***
-${SF_Query_URL}             https://flooranddecor--devint.sandbox.my.salesforce.com/services/data/v50.0/query/
 
 *** Keywords ***
 

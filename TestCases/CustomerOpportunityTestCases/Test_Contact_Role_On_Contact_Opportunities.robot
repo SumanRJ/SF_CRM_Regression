@@ -11,7 +11,7 @@ Resource    ../../Resources/MyProject/MyProjectCommonFunctions.robot
 Resource    ../../Resources/MyProject/ProjectAPI.robot
 Resource    ../../Resources/MyProject/MyprojectQuoteAPI.robot
 Resource    ../../Resources/Ecomm/GuestCheckoutLibrary.robot
-
+Resource    ../../Resources/FD_Global_Environment_Variables.robot
 
 Suite Setup           Initialize Suite Variables
 Suite Teardown        Close All Browsers
@@ -23,17 +23,7 @@ Suite Teardown        Close All Browsers
 ${MY_Project_Username}                         102
 ${MY_Project_Password}                         102
 ${MY_Project_Store}                            104 Dallas
-${Project_Create_API}                          https://api-dev.flooranddecor.com/universal-project-service/v1/create-project
-${Project_CreateRoom_API}                      https://api-dev.flooranddecor.com/universal-project-service/v1/create-project-room
-${Project_CreateArea_API}                      https://api-dev.flooranddecor.com/universal-project-service/v1/create-project-area
-${Project_CreateQuote_API}                     https://api-dev.flooranddecor.com/universal-project-service/v1/create-project-quote
-${Project_CreateFulfillment_API}               https://api-dev.flooranddecor.com/universal-project-service/v1/create-quote-fulfillments
-${Project_CreateLineItems_API}                 https://api-dev.flooranddecor.com/universal-project-service/v1/create-quote-line-items
-${Project_Query_URL}                           https://api-dev.flooranddecor.com/graphql-universal-project-service/v1/query
-${Project_StakeholderCreate_API}               https://api-dev.flooranddecor.com/universal-project-service/v1/upsert-project-stakeholder
 ${expected_projectname}                        MyProject_Project_18
-${TPP_URL}                                     https://flooranddecor--devint.sandbox.my.salesforce.com/services/apexrest/v1/thirdPartyPickup
-
 
 *** Test Cases ***
 Verify Contact Role On Opportunity For A New Contact Created Through IME

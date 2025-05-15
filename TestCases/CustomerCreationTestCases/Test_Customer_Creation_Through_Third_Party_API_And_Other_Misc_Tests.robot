@@ -10,6 +10,7 @@ Resource    ../../Resources/Salesforce/SalesforceLibrary.robot
 Resource    ../../Resources/Salesforce/SalesforceQuoteAPI.robot
 Resource    ../../Resources/MyProject/MyProjectCommonFunctions.robot
 Resource    ../../Resources/Salesforce/SalesforceOpportunityAPI.robot
+Resource    ../../Resources/FD_Global_Environment_Variables.robot
 
 Suite Setup           Initialize Suite Variables
 Suite Teardown        Close All Browsers
@@ -17,11 +18,8 @@ Library    Collections
 
 *** Variables ***
 
-${TPP_URL}                                    https://flooranddecor--devint.sandbox.my.salesforce.com/services/apexrest/v1/thirdPartyPickup
 #${BROWSER}                                    Chrome
 #${ECOMM_URL}                                  https://storefront:***REMOVED_ECOMM_PASSWORD***@staging-web-flooranddecor.demandware.net/s/floor-decor/account
-${SF_Username}                                qaautomation@flooranddecor.com.devint
-${SF_Password}                                ***REMOVED_SF_PASSWORD***
 
 *** Test Cases ***
 

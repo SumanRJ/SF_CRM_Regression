@@ -8,6 +8,7 @@ Resource         CRMAPILibrary.robot
 *** Variables ***
 
 *** Keywords ***
+
 Validate The Customer Data In CRM After The Customer Is Updated In Ecomm Design Appointment-Scenario 1
     [Arguments]  ${Customer_Number}  ${Cust_Data_Create_Dict}  ${Cust_Data_Update_Dict}
     Make A Get Request To The ES CRM API To Get The Customer Contact Details    ${Customer_Number}

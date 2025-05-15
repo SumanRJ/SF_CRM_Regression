@@ -61,9 +61,9 @@ Creating Quote line items for a quote through API
 
 
    log  ${body5}
-   ${headers}=  Create Dictionary  Ocp-Apim-Subscription-Key  ***REMOVED_SUBSCRIPTION_KEY***
+   ${headers}=  Create Dictionary  Ocp-Apim-Subscription-Key  ${Ocp_Apim_Subscription_Key}
    log  ${headers}
-   ${quote_lineitems_response}=  POST  https://api-dev.flooranddecor.com/universal-project-service/v1/create-quote-line-items  json=${body5}  headers=${headers}  expected_status=201
+   ${quote_lineitems_response}=  POST  ${Project_CreateLineItems_API}  json=${body5}  headers=${headers}  expected_status=201
    log  ${quote_lineitems_response}
    Set Test Variable   ${quote_lineitems_response}
 

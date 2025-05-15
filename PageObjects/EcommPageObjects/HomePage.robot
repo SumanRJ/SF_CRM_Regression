@@ -1,6 +1,7 @@
 *** Settings ***
 Documentation    All Objects Related To The Ecomm Home Page Are Located Here
 Library               SeleniumLibrary
+Resource              ../../Resources/FD_Global_Environment_Variables.robot
 
 *** Variables ***
 ${Accept_Cookies_Button}                    xpath://*[@id="onetrust-accept-btn-handler"]
@@ -14,10 +15,8 @@ ${Newsletter_SignUp_Button}                  //*[@id="submitBtn-m"]
 ${Request_Catalog_Link}                     link:Request a Catalog
 ${ContactUS_Link}                           link:Contact Us
 ${ROBOT_CI}                                 False
-${ECOMM_URL}                                https://storefront:***REMOVED_ECOMM_PASSWORD***@xdn-stg.flooranddecor.com/
 ${ECOMM_DEV_URL}                            https://storefront:***REMOVED_ECOMM_PASSWORD***@xdn-dev.flooranddecor.com/
 ${ECOMM_Store_URL}                          https://storefront:***REMOVED_ECOMM_PASSWORD***@int-dev.flooranddecor.com
-${BROWSER}                                  Chrome
 
 *** Keywords ***
 Open The Ecomm App On The Chrome Browser

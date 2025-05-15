@@ -6,10 +6,10 @@ Resource        ../../PageObjects/EcommPageObjects/AccountOverviewPage.robot
 Resource        ../../PageObjects/EcommPageObjects/LoginPage.robot
 Resource        ../../PageObjects/EcommPageObjects/CatalogPage.robot
 Resource        ../../PageObjects/EcommPageObjects/GuestCheckoutPage.robot
-Resource    ../../PageObjects/EcommPageObjects/ContactUsPage.robot
+Resource        ../../PageObjects/EcommPageObjects/ContactUsPage.robot
+Resource        ../../Resources/FD_Global_Environment_Variables.robot
 
 *** Variables ***
-${ECOMM_URL_WITHOUT_CREDS}                      https://xdn-stg.flooranddecor.com/
 
 
 *** Keywords ***

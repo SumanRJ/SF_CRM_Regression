@@ -23,8 +23,7 @@ Suite Teardown        Close All Browsers
 
 *** Variables ***
 
-${Browser}                                     Chrome
-${Internal_Design_Scheduler_URL}               http://fd-dcwappdev.floordecor.com:8080/design-scheduler/
+
 ${Internal_Design_Scheduler_Username}          SJ076984
 ${Internal_Design_Scheduler_Password}          Cricinfo@567
 ${MY_Project_Store}                            117

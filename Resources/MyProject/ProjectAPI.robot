@@ -4,6 +4,7 @@ Library    RequestsLibrary
 Library    String
 Resource   ProjectRoomsAPI.robot
 Resource   ProjectAreasAPI.robot
+Resource   ../../Resources/FD_Global_Environment_Variables.robot
 
 #Declare test data for Project creation
 *** Variables ***
@@ -102,11 +103,11 @@ Update Project With Stakeholder Info Through API
     RETURN  ${Project_Stakeholder_Post_Response}
 
 Post query to get Quote details from SF
-     ${headers}=  Create Dictionary  Ocp-Apim-Subscription-Key  ***REMOVED_SUBSCRIPTION_KEY***
+     ${headers}=  Create Dictionary  Ocp-Apim-Subscription-Key  ${Ocp_Apim_Subscription_Key}
      log  ${headers}
 
      ${body3}=   Create dictionary   query  {project(id: "${project_id}"){id, name, status, store, jobName, initiatingCustomer{name, role} rooms {id type areas {type lengthFt widthFt sqFt id}}}}
-     ${quotevalidation_response}=  POST  https://api-dev.flooranddecor.com/graphql-universal-project-service/v1/query  json=${body3}  headers=${headers}  expected_status=200
+     ${quotevalidation_response}=  POST  ${Project_Query_URL}  json=${body3}  headers=${headers}  expected_status=200
      log  ${quotevalidation_response}
      Set Test Variable  ${quotevalidation_response}
 

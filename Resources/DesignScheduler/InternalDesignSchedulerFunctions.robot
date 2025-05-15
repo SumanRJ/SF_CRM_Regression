@@ -3,6 +3,8 @@ Documentation       All the common funtions for the internal design scheduler ap
 Library             SeleniumLibrary
 Resource            ../../PageObjects/InternalDesignScheduler/HomePage.robot
 Resource            ../../PageObjects/InternalDesignScheduler/LoginPage.robot
+Resource            ../../Resources/FD_Global_Environment_Variables.robot
+
 #Resource            ../../PageObjects/EcommPageObjects/DesignServicesPage.robot
 #Resource            ../Ecomm/DesignServicesLibrary.robot
 #Resource            ../../Resources/Ecomm/DesignServicesLibrary.robot

@@ -8,18 +8,13 @@ Resource             ../../Resources/MyProject/MyprojectQuoteAPI.robot
 Resource             ../../Resources/MyProject/QuoteLineItemsAPI.robot
 Resource             ../../Resources/MyProject/ProjectFulfillmentAPI.robot
 Resource              ../../Resources/MyProject/MyProjectCommonFunctions.robot
+Resource              ../../Resources/FD_Global_Environment_Variables.robot
 
 Test Setup           Initialize Test Setup
+Test Teardown        Close All Browsers
 
 *** Variables ***
 
-${Project_Create_API}               https://api-dev.flooranddecor.com/universal-project-service/v1/create-project
-${Project_CreateRoom_API}           https://api-dev.flooranddecor.com/universal-project-service/v1/create-project-room
-${Project_CreateArea_API}           https://api-dev.flooranddecor.com/universal-project-service/v1/create-project-area
-${Project_CreateQuote_API}          https://api-dev.flooranddecor.com/universal-project-service/v1/create-project-quote
-${Project_CreateFulfillment_API}    https://api-dev.flooranddecor.com/universal-project-service/v1/create-quote-fulfillments
-${Project_CreateLineItems_API}      https://api-dev.flooranddecor.com/universal-project-service/v1/create-quote-line-items
-${Project_Query_URL}                https://api-dev.flooranddecor.com/graphql-universal-project-service/v1/query
 ${expected_projectname}             MyProject_Project_13
 ${expected_customernumber}          910007678
 ${Expected_status}                  PURCHASING
@@ -32,10 +27,10 @@ ${expected_lengthFt}                ${15}
 ${expected_widthFt}                 ${15}
 ${expected_SKU1}                    100080639
 ${expected_rb_projectname}          MyProject_RB_Project_13
-${Project_MultiRooms_API}           https://api-dev.flooranddecor.com/universal-project-service/v1/create-project-multi-rooms
 ${MY_Project_Username}              102
 ${MY_Project_Password}              102
 ${MY_Project_Store}                 104
+
 *** Test Cases ***
 
 Verify MyProject Shipping Quote Creation
