@@ -26,7 +26,7 @@ ${MY_Project_Store}                 104
 TC1:Verify Customer Registration Flow Through Myproject Stakeholder Page For A Ho Stakeholder
     [Documentation]  Login to Myproject and create a project. Now click on more on project screen and create a new Ho stakeholder.
     ...  Validate new Ho contact is created in CRM/SF.Validate opportunity contact role details updated with Stakeholder Ho info on opportunity object.
-    [Tags]  MyProject_SH_Creation_Ho  Regression_Update  CRM_Regression
+    [Tags]  MyProject_SH_Creation_Ho  Regression_Update  CRM_Regression  QAERP
     Initialize Test Data    MyProject_Opportunity
     Open The MyProject App
     Login Into MyProject    ${MY_Project_Username}    ${MY_Project_Password}    ${MY_Project_Store}
@@ -45,7 +45,7 @@ TC1:Verify Customer Registration Flow Through Myproject Stakeholder Page For A H
 TC2:Verify Customer Registration Flow Through Myproject Stakeholder Page For A Pro Stakeholder
     [Documentation]  Login to Myproject and create a project. Now click on more on project screen and create a new Pro stakeholder.
     ...  Validate new pro contact is created in CRM/SF.Validate opportunity contact role details updated with Stakeholder pro info on opportunity object.
-    [Tags]  MyProject_SH_Creation_Pro  Regression_Update  CRM_Regression
+    [Tags]  MyProject_SH_Creation_Pro  Regression_Update  CRM_Regression  QAERP
 
     Initialize Test Data    MyProject_Opportunity
     Open The MyProject App
@@ -67,7 +67,7 @@ TC3: Validate Automate Stakeholder Update In Myproject And Validate in SF
     [Documentation]  Create a stakeholder pro without phone number during Add process in myproject.
     ...  Now edit the stakeholder page and add the phone number for pro. Now in SF validate if the phone number data
     ...  updated on opportunity contact role.
-    [Tags]  TC3  Regression_Update  CRM_Regression
+    [Tags]  TC3  Regression_Update  CRM_Regression  QAERP
     Initialize Test Data    MyProject_Opportunity
     Open The MyProject App
     Login Into MyProject    ${MY_Project_Username}    ${MY_Project_Password}    ${MY_Project_Store}
@@ -89,7 +89,7 @@ TC3: Validate Automate Stakeholder Update In Myproject And Validate in SF
 
 TC4: Validate Automate Stakeholder Delete In Myproject And Validate In SF
     [Documentation]  Automate Stakeholder delete in Myproject and validate in SF
-    [Tags]  TC4  Regression_Update  CRM_Regression
+    [Tags]  TC4  Regression_Update  CRM_Regression  QAERP
     Initialize Test Data    MyProject_Opportunity
     Open The MyProject App
     Login Into MyProject    ${MY_Project_Username}    ${MY_Project_Password}    ${MY_Project_Store}

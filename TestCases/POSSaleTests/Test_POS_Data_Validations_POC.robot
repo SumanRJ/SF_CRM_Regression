@@ -7,6 +7,7 @@ Resource    ../../Resources/Salesforce/SalesforceContactAPI.robot
 Resource    ../../Resources/MyProject/MyProjectCommonFunctions.robot
 Resource    ../../Resources/Salesforce/SalesforceOpportunityAPI.robot
 Resource    ../../Resources/Salesforce/SalesforceLibrary.robot
+Resource    ../../Resources/Salesforce/SalesforceSaleResponseAPI.robot
 #Library    OperatingSystem
 #Library    Process
 Library   SSHLibrary
@@ -16,7 +17,7 @@ Suite Teardown  Close All Browsers
 
 *** Variables ***
 ${POS_CSV_Dir}           C:\\AutomationTestReport\\Reports_from_2025\\April\\ConnectedCustomerQA
-${POS_CSV_File}          CC_TransInfo04282025103740.csv
+${POS_CSV_File}          CC_TransInfo04302025101806.csv
 ${POS_COMPUTER_NAME}    FD-DSPOS-106
 ${POS_USERNAME}         FLOORDECOR\\posadmin
 ${POS_PASSWORD}         eO87Q2K9F6@TI:GNc_E?E2Qt
@@ -125,8 +126,8 @@ Automate point events validation for PRO PPR contact in SF based on POS sale tra
     [Documentation]  Automate point events for PRO PPR contact in SF based on POS sale transaction
     [Tags]  POS_SALE_PPR  CCERP-597  ERP  TC-9257
     Initialize Test Data    POS_SALE_PPREnroll_SF
-    #Login TO Salesforce  qaautomation@flooranddecor.com.devint   ***REMOVED_SF_PASSWORD***
-    #Search For The Contact In Salesforce   ${Cust_SF_Dict}
+    Login TO Salesforce  qaautomation@flooranddecor.com.devint   ***REMOVED_SF_PASSWORD***
+    Search For The Contact In Salesforce   ${Cust_SF_Dict}
     ${CSV_Table} =  Get The CSV Table From The CSV File  ${POS_CSV_Dir}\\${POS_CSV_File}
     Log  ${CSV_Table}
     ${POS_Sale_PPR_Row_NonSample_GreaterThan_200} =  Read Specific Row From CSV File  ${CSV_Table}    0
@@ -200,6 +201,26 @@ Automate validation of sample SKU flag in Salesforce when order is submitted thr
     Log  ${POS_Sale_HO_Row_Sample_SKU['${SPACE}Transaction Total']}
     Validate The POS Sale Transaction Header Details In Saleforce   ${POS_Sale_HO_Row_Sample_SKU}
     Validate The POS Sale Transaction Line Item Details In Saleforce   ${POS_Sale_HO_Row_Sample_SKU}
+
+Automate Point Events Validation For PRO PPR Contact In SF Based On POS Return Transaction
+    [Documentation]  Automate point events validation for PRO PPR contact in SF based on POS return transaction
+    [Tags]  CCERP-1272  ERP  TC-11281
+    Initialize Test Data    POS_SALE_PPREnroll_SF
+    #Login TO Salesforce  qaautomation@flooranddecor.com.devint   ***REMOVED_SF_PASSWORD***
+    #Search For The Contact In Salesforce   ${Cust_SF_Dict}
+    ${CSV_Table} =  Get The CSV Table From The CSV File  ${POS_CSV_Dir}\\${POS_CSV_File}
+    Log  ${CSV_Table}
+    ${POS_Sale_PPR_Row_NonSample_GreaterThan_200} =  Read Specific Row From CSV File  ${CSV_Table}    0
+    ${POS_Sale_Id} =  Set Variable  ${POS_Sale_PPR_Row_NonSample_GreaterThan_200['Transaction #${SPACE}${SPACE}']}
+    Validate The POS Sale Transaction Header Details In Saleforce   ${POS_Sale_PPR_Row_NonSample_GreaterThan_200}
+    Validate The POS Sale Transaction Line Item Details In Saleforce   ${POS_Sale_PPR_Row_NonSample_GreaterThan_200}
+    Validate Point Event Details IN SF For The POS SALE PPR Contact   ${POS_Sale_PPR_Row_NonSample_GreaterThan_200}
+    ${Point_Event_Details_Dict} =  Get The Point Event Details In SF For The POS SALE PPR Contact  ${POS_Sale_PPR_Row_NonSample_GreaterThan_200}
+    ${POS_Sale_Return_Body} =  Initialize Sale Data To Be Posted Through Sale API   ${POS_Sale_PPR_Row_NonSample_GreaterThan_200}
+    ${SF_Authorization_Header} =  Get The Salesforce Authorization Token
+    Post The Sale Through API  ${POS_Sale_Return_Body}  ${SF_Authorization_Header}
+    Validate Point Event Details IN SF For The POS Return SALE   ${POS_Sale_Return_Body}  ${Point_Event_Details_Dict}
+    Validate The Sale Line Item For POS Return Transaction  ${POS_Sale_Return_Body}  ${POS_Sale_Id}
 
 
 

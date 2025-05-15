@@ -3,15 +3,11 @@ Documentation  All Keywords Related To Validations On The Email Stats Table Are 
 
 Library    DatabaseLibrary
 Library    DateTime
+Resource   ../../Resources/FD_Global_Environment_Variables.robot
 
 *** Variables ***
 
-${DB_Host}                                     ps-fd-email-dev-2.postgres.database.azure.com
-${DB_Database}                                 dev1
-${DB_Username}                                 atc@ps-fd-email-dev-2
-${DB_Password}                                 ***REMOVED_DB_PASSWORD***
-${DB_Port}                                     5432
-${SCHEMA_NAME}                                 sf_atc
+
 
 *** Keywords ***
 

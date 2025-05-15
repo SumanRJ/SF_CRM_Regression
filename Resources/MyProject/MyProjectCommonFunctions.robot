@@ -15,12 +15,12 @@ Resource    ../../PageObjects/MyProjectPageObjects/BrowseProductsScreen.robot
 Resource    ../../PageObjects/MyProjectPageObjects/CalculateQuantityScreen.robot
 Resource    ../../PageObjects/MyProjectPageObjects/FulfillmentScreen.robot
 Resource    ../../PageObjects/MyProjectPageObjects/StakeHoldersScreen.robot
+Resource    ../../Resources/FD_Global_Environment_Variables.robot
 
 *** Variables ***
 
 ${ROBOT_CI}          False
-${My_Project_URL}    https://myproject.app-dev.floordecor.com/login
-${BROWSER}           Chrome
+
 *** Keywords ***
 
 Open The MyProject App

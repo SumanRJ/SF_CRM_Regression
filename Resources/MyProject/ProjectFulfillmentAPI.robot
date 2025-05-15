@@ -2,9 +2,7 @@
 Library    BuiltIn
 Library    RequestsLibrary
 Resource   MyprojectQuoteAPI.robot
-
-
-
+Resource   ../../Resources/FD_Global_Environment_Variables.robot
 
 *** Variables ***
 
@@ -77,8 +75,7 @@ Initialize Data For Remote Buy Fulfillment
 
 Create Fulfillments Request For The Project
     [Arguments]  ${Fulfillment_URL}  ${Fulfillment_Body}  ${Headers}
-
-    ${Fulfillment_response}=  POST  https://api-dev.flooranddecor.com/universal-project-service/v1/create-quote-fulfillments  json=${fulfillment_body}  headers=${headers}  expected_status=201
+    ${Fulfillment_response}=  POST  ${Project_CreateFulfillment_API}  json=${fulfillment_body}  headers=${headers}  expected_status=201
     log  ${Fulfillment_response}
     Set Test Variable   ${Fulfillment_response}
     RETURN  ${Fulfillment_response}
@@ -87,9 +84,9 @@ Fulfillment creation through API
     Intialize data for Fulfillment Id API
     log  ${fulfillment_body}
 
-    ${headers}=  Create Dictionary  Ocp-Apim-Subscription-Key  ***REMOVED_SUBSCRIPTION_KEY***
+    ${headers}=  Create Dictionary  Ocp-Apim-Subscription-Key  ${Ocp_Apim_Subscription_Key}
     log  ${headers}
-    ${Fulfillment_response}=  POST  https://api-dev.flooranddecor.com/universal-project-service/v1/create-quote-fulfillments  json=${fulfillment_body}  headers=${headers}  expected_status=201
+    ${Fulfillment_response}=  POST  ${Project_CreateFulfillment_API}  json=${fulfillment_body}  headers=${headers}  expected_status=201
     log  ${Fulfillment_response}
     Set Test Variable   ${Fulfillment_response}
 

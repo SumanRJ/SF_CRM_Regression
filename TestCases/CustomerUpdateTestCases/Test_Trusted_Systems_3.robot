@@ -18,6 +18,7 @@ Resource              ../../Resources/Ecomm/DesignServicesLibrary.robot
 Resource              ../../Resources/CRM/CRMDesignAppointmentValidations.robot
 Resource              ../../Resources/Salesforce/SalesforceDesignAppointmentValidations.robot
 Resource              ../../Resources/IME/IMEAPI_Customer_Creation.robot
+Resource              ../../Resources/FD_Global_Environment_Variables.robot
 
 Suite Setup           Initialize Suite Variables
 Suite Teardown        Cleanup Resources
@@ -30,8 +31,6 @@ Suite Teardown        Cleanup Resources
 ${MY_Project_Username}                         102
 ${MY_Project_Password}                         102
 ${MY_Project_Store}                            104
-${IME_URL}                                     https://api-dev.flooranddecor.com/ime-customer-feed-service/v1.0.0/customer/update
-${TPP_URL}                                     https://flooranddecor--devint.sandbox.my.salesforce.com/services/apexrest/v1/thirdPartyPickup
 
 *** Test Cases ***
 
@@ -43,7 +42,7 @@ TC1: Verify Trusted System For A HO Contact Without Email From Website Catalog F
     Initialize Test Data  Test_CatalogForm_HO
     ${Customer_Number} =    Create A New Customer On MyProject   ${Cust_Data_Create_Dict}
     Open The Staging Ecomm
-    Register A Customer In Ecomm Through Catalog Request As Homeowner  ${Cust_Data_Update_Dict}
+    Register A Customer In Ecomm Through Catalog Request  ${Cust_Data_Update_Dict}
     Sleep  15 seconds
     Make A Get Request To The ES CRM API To Get The Customer Contact Details    ${Customer_Number}
     Verify The Customer Contact Details In CRM Matches With Values Updated In Ecomm Through Catalog Request  ${Cust_Data_Expected_Dict}
@@ -60,7 +59,7 @@ TC2: Verify Trusted System For A PRO Contact From Website Catalog Form
     Initialize Test Data  Test_CatalogForm_Pro
     ${Customer_Number} =    Create A New Customer On MyProject With Address Data   ${Cust_Data_Create_Dict}
     Open The Staging Ecomm
-    Register A Customer In Ecomm Through Catalog Request As Homeowner  ${Cust_Data_Update_Dict}
+    Register A Customer In Ecomm Through Catalog Request  ${Cust_Data_Update_Dict}
     Sleep  15 seconds
     Make A Get Request To The ES CRM API To Get The Customer Contact Details    ${Customer_Number}
     Verify The Customer Contact Details In CRM Matches With Values Updated In Ecomm Through Catalog Request  ${Cust_Data_Expected_Dict}
@@ -74,7 +73,7 @@ TC3: Verify Trusted System For A Contact With Valid Email and Phone From Website
     Initialize Test Data  Test_CatalogForm
     ${Customer_Number} =    Create A New Customer On MyProject   ${Cust_Data_Create_Dict}
     Open The Staging Ecomm
-    Register A Customer In Ecomm Through Catalog Request As Homeowner  ${Cust_Data_Update_Dict}
+    Register A Customer In Ecomm Through Catalog Request  ${Cust_Data_Update_Dict}
     Sleep  15 seconds
     Make A Get Request To The ES CRM API To Get The Customer Contact Details    ${Customer_Number}
     Verify The Customer Contact Details In CRM Matches With Values Updated In Ecomm Through Catalog Request  ${Cust_Data_Expected_Dict}
@@ -84,7 +83,7 @@ TC4: Verify Trusted System For TPP API For A Contact Without EmailId
     [Documentation]  Create a  contact without email id and with phone number through myproject,
     ...  then using TPP API add email id for that phone number.Should update email address on existing contact in CRM/SF.
     ...  Validate First name, last name, email id, phone number, origin system and last updated system fields.
-    [Tags]  test_trustedsystem_tpp
+    [Tags]  test_trustedsystem_tpp  QAERP
     Initialize Test Data  Test_TPP_Blank_Email
     ${Customer_Number} =    Create A New Customer On MyProject   ${Cust_Data_Create_Dict}
     Sleep    15 seconds
@@ -99,7 +98,7 @@ TC5: Verify Trusted System For TPP API For A Contact Without PhoneNumber
     [Documentation]  Create a Pro account without Phone number and address data and with email id through myproject.
      ...  then using TPP API, add phone number for that email id.Should update phone number on existing contact in CRM/SF.
      ...  Validate First name, last name, email id, phone number,origin system and last updated system fields.
-    [Tags]  test_trustedsystem_tpp_blankphone
+    [Tags]  test_trustedsystem_tpp_blankphone  QAERP
     Initialize Test Data  Test_TPP_Blank_Phone
     ${Customer_Number} =    Create A New Customer On MyProject   ${Cust_Data_Create_Dict}
     Sleep    15 seconds
@@ -114,7 +113,7 @@ TC6: Verify Trusted System For TPP API For A Contact With Email And Phone Number
     [Documentation]  Create a contact with email id and phone number .
     ...  Update first name, last name, email id on existing contact number through TPP API.
     ...  validate info should not updated in CRM/SF. Validate First name, last name, email id, phone number, origin system and last updated system fields.
-    [Tags]  test_trustedsystem_tpp_noblank
+    [Tags]  test_trustedsystem_tpp_noblank  QAERP
     Initialize Test Data  Test_TPP_No_Blank
     ${Customer_Number} =    Create A New Customer On MyProject   ${Cust_Data_Create_Dict}
     Sleep    15 seconds

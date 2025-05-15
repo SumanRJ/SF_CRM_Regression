@@ -11,7 +11,7 @@ Resource               ../../Resources/Salesforce/SalesforceOpportunityAPI.robot
 
 Verify Opportunity Validation For A New Contact Created Through IME
     [Documentation]  This Test Verifies Opportunity Stage When A IME Contact Is Created
-    [Tags]    IME_Contact_Opportunity  Regression_Customer_Opportunity
+    [Tags]    IME_Contact_Opportunity  Regression_Customer_Opportunity  QAERP
     Initialize Post Data For Customer Creation To Send The Post Request For The IME API
     Make The Post Request To The IME API Endpoint For Customer Creation    ${Post_Body_IME_API}
     ${Customer_Number_IME} =  Get The Customer Number From The IME Post Response

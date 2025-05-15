@@ -11,10 +11,10 @@ Resource    ../../Resources/Ecomm/GuestCheckoutLibrary.robot
 Resource    ../../Resources/IME/IMEAPI_Customer_Creation.robot
 Resource    ../../Resources/IME/IMEAPI_Quote_Creation.robot
 Resource    ../../Resources/Salesforce/SalesforceLibrary.robot
-
+Resource    ../../Resources/FD_Global_Environment_Variables.robot
 
 Suite Setup     Intialize Setup
-#Suite Teardown  Close All Browsers
+Suite Teardown  Close All Browsers
 
 *** Variables ***
 
@@ -22,15 +22,13 @@ Suite Setup     Intialize Setup
 ${MY_Project_Username}              102
 ${MY_Project_Password}              102
 ${MY_Project_Store}                 104
-${SF_Username}                      qaautomation@flooranddecor.com.devint
-${SF_Password}                      ***REMOVED_SF_PASSWORD***
 
 
 *** Test Cases ***
 
 Verify Automate Myproject Quote Update and validation
     [Documentation]  Automate Myproject Quote Update and validation
-    [Tags]  Quote_Creation  Regression_Update
+    [Tags]  Quote_Creation  Regression_Update  QAERP
 
     Initialize Test Data    MyProject_Quote_Create_Dict
     Open The MyProject App
@@ -57,7 +55,7 @@ Verify Automate Myproject Quote Update and validation
 
 Validate Automate Price Override On Quote For A Product In Myproject And Validate Override Price In SF
     [Documentation]  Automate  Price override on Quote for a product in myproject and validate override price in SF
-    [Tags]  Quote_Price_Override   Regression_Update
+    [Tags]  Quote_Price_Override   Regression_Update  QAERP
     Initialize Test Data    MyProject_Quote_Create_Dict
     Open The MyProject App
     Login Into MyProject    ${MY_Project_Username}    ${MY_Project_Password}    ${MY_Project_Store}
@@ -80,7 +78,7 @@ Validate Automate Price Override On Quote For A Product In Myproject And Validat
 
 Automate Quick Quote Creation From Myproject App And Validate Quote And Store Details In SF
     [Documentation]  Automate Quick quote creation from myproject app and validate quote and store details in SF
-    [Tags]  ERP  CCERP-1183  TC-11009
+    [Tags]  ERP  CCERP-1183  TC-11009  QAERP
     Initialize Test Data    MyProject_Quote_Create_Dict
     Open The MyProject App
     Login Into MyProject    ${MY_Project_Username}    ${MY_Project_Password}    ${MY_Project_Store}
@@ -104,7 +102,7 @@ Automate MyProject Opportunity Conversion To Commercial Opportunity
     ${Quote_Details_Dict} =  Get The Quote Details From MyProject APP
     Set To Dictionary  ${Quote_Details_Dict}   FulfillmentName=Pickup at: 104 Dallas  FulfillmentDeliveryType=PICKUP_LATER
 
-    Login TO Salesforce  qaautomation@flooranddecor.com.devint   y<L-m5[\\08]:123123
+    Login TO Salesforce  ${SF_Username}   ${SF_Password}
     Search For The Contact In Salesforce   ${Cust_Data_Create_Dict}
     Update Commerical Sales Option On Project Opportunity Details From Salesforce UI And Validate Opportunity Details  ${Opportunity_Update_SF_UI_Dict}
 

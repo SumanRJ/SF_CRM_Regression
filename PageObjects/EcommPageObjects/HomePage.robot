@@ -1,6 +1,7 @@
 *** Settings ***
 Documentation    All Objects Related To The Ecomm Home Page Are Located Here
 Library               SeleniumLibrary
+Resource              ../../Resources/FD_Global_Environment_Variables.robot
 
 *** Variables ***
 ${Accept_Cookies_Button}                    xpath://*[@id="onetrust-accept-btn-handler"]
@@ -14,9 +15,8 @@ ${Newsletter_SignUp_Button}                  //*[@id="submitBtn-m"]
 ${Request_Catalog_Link}                     link:Request a Catalog
 ${ContactUS_Link}                           link:Contact Us
 ${ROBOT_CI}                                 False
-${ECOMM_URL}                                https://storefront:***REMOVED_ECOMM_PASSWORD***@xdn-stg.flooranddecor.com/
 ${ECOMM_DEV_URL}                            https://storefront:***REMOVED_ECOMM_PASSWORD***@xdn-dev.flooranddecor.com/
-${BROWSER}                                  Chrome
+${ECOMM_Store_URL}                          https://storefront:***REMOVED_ECOMM_PASSWORD***@int-dev.flooranddecor.com
 
 *** Keywords ***
 Open The Ecomm App On The Chrome Browser
@@ -25,6 +25,7 @@ Open The Ecomm App On The Chrome Browser
     ELSE
         OPEN BROWSER  ${ECOMM_URL}  ${BROWSER}    options=add_argument("--no-sandbox"); add_argument('--disable-dev-shm-usage'); add_argument("--disable-popup-blocking"); add_argument("--disable-notifications"); add_argument("--disable-infobars"); add_argument("--disable-geolocation"); add_argument("--ignore-certificate-errors"); add_argument("--allow-running-insecure-content"); add_argument("--disable-features=InsecureDownloadWarnings"); add_argument("--disable-web-security"); add_experimental_option('excludeSwitches', ['enable-logging'])
         MAXIMIZE BROWSER WINDOW
+        Set Selenium Implicit Wait    18 s
     END
 
 Open The DEV Ecomm
@@ -36,6 +37,18 @@ Open The DEV Ecomm
         MAXIMIZE BROWSER WINDOW
         Click Accept Cookies On The Ecomm Site
     END
+
+Open The Ecomm Store URL
+    [Arguments]  ${StoreNumber}
+    IF    '${ROBOT_CI}' == 'True'
+        OPEN BROWSER  ${ECOMM_Store_URL}/store?storeID=${StoreNumber}  ${BROWSER}    options=add_argument("--headless"); add_argument("--disable-gpu"); add_argument("window-size=1920,1080"); add_argument("--no-sandbox"); add_argument('--disable-dev-shm-usage'); add_argument("--disable-popup-blocking"); add_argument("--disable-notifications"); add_argument("--disable-infobars"); add_argument("--disable-geolocation"); add_argument("--ignore-certificate-errors"); add_argument("--allow-running-insecure-content"); add_argument("--disable-features=InsecureDownloadWarnings"); add_argument("--disable-web-security"); add_argument("--ignore-ssl-errors=yes"); add_argument("--allow-insecure-localhost"); add_experimental_option('excludeSwitches', ['enable-logging'])
+        Click Accept Cookies On The Ecomm Site
+    ELSE
+        OPEN BROWSER  ${ECOMM_Store_URL}/store?storeID=${StoreNumber}  ${BROWSER}    options=add_argument("--no-sandbox"); add_argument('--disable-dev-shm-usage'); add_argument("--disable-popup-blocking"); add_argument("--disable-notifications"); add_argument("--disable-infobars"); add_argument("--disable-geolocation"); add_argument("--ignore-certificate-errors"); add_argument("--allow-running-insecure-content"); add_argument("--disable-features=InsecureDownloadWarnings"); add_argument("--disable-web-security"); add_experimental_option('excludeSwitches', ['enable-logging'])
+        MAXIMIZE BROWSER WINDOW
+        Click Accept Cookies On The Ecomm Site
+    END
+
 
 Click Accept Cookies On The Ecomm Site
 
@@ -137,3 +150,34 @@ Click On The Contact Us Form Link
     ${ContactUs}    Get WebElement    ${ContactUS_Link}
     Execute Javascript    arguments[0].click();     ARGUMENTS    ${ContactUs}
 
+Get The Store Address From The Ecomm Store Page
+    ${Store_Address_Ecomm} =  Get Element Attribute    xpath=(//address)[1]    innerHTML
+    RETURN  ${Store_Address_Ecomm}
+
+Get The Store Phone Number From The Ecomm Store Page
+    ${Store_PhoneNumber_Ecomm} =  Get Element Attribute    xpath=(//div[7]/div/div/a/span)[1]    innerHTML
+    RETURN  ${Store_PhoneNumber_Ecomm}
+
+Get The Store Manager From The Ecomm Store Page
+    ${Store_Manager_Ecomm} =  Get Element Attribute    xpath=(//div[8]/div/div[2]/a/span)[1]    innerHTML
+    RETURN  ${Store_Manager_Ecomm}
+
+Click On See Store Hours
+    Click Element    css=span.m-see
+    Sleep    3 s
+
+Validate The Store Hours
+    [Arguments]  ${StoreHoursOpen}  ${StoreHoursClose}
+    ${Monday_Hours} =  Get Element Attribute    (//div[6]/div/div/div/ul/li)[1]    innerHTML
+    Log  ${Monday_Hours}
+    ${StoreHoursClose} =  Convert To Integer    ${StoreHoursClose}
+    ${StoreHoursClose_int} =  Evaluate    ${StoreHoursClose}-12
+    Run Keyword And Continue On Failure    Should Contain  ${Monday_Hours}  ${StoreHoursOpen} am - ${StoreHoursClose_int} pm
+
+Validate The Store Pickup Hours
+    [Arguments]  ${PickupHoursOpen}  ${PickupHoursClose}
+    ${Monday_Pickup_Hours} =  Get Element Attribute    (//div[6]/div/div/div/ul/li)[8]    innerHTML
+    Log  ${Monday_Pickup_Hours}
+    ${Store_Pickup_Hours_Close} =  Convert To Integer    ${PickupHoursClose}
+    ${Store_Pickup_Hours_Close} =  Evaluate    ${Store_Pickup_Hours_Close}-12
+    Run Keyword And Continue On Failure    Should Contain  ${Monday_Pickup_Hours}  ${PickupHoursOpen} am - ${Store_Pickup_Hours_Close} pm

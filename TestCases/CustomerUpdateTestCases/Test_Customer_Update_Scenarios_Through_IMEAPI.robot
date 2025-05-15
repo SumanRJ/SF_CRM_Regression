@@ -30,7 +30,7 @@ ${MY_Project_Store}         104
 
 Verify Customer Update For Homeowner Through IME API-Scenario1
     [Documentation]  Existing customer is available in CRM/SF with customer type as Homeowner , update last name and contact number. Validate in CRM/SF that contact with email is updated with last name and phone number and email preferences should not be updated.
-    [Tags]    Scenario_1  Regression_Customer_Update  CRM_Regression
+    [Tags]    Scenario_1  Regression_Customer_Update  CRM_Regression  QAERP
     Initialize Test Data  Scenario_1
     Open The MyProject App
     Login Into MyProject    ${MY_Project_Username}  ${MY_Project_Password}  ${MY_Project_Store}
@@ -46,7 +46,7 @@ Verify Customer Update For Homeowner Through IME API-Scenario1
 
 Verify Customer Update For Homeowner Through IME API-Scenario2
     [Documentation]  Existing customer is available in CRM/SF with customer type as Homeowner , update email id. Validate in CRM/SF that contact with email should not be  updated. Also email preferences and customer type should not be updated.
-    [Tags]    Scenario_2  Regression_Customer_Update  CRM_Regression
+    [Tags]    Scenario_2  Regression_Customer_Update  CRM_Regression  QAERP
     Initialize Test Data  Scenario_2
     Open The MyProject App
     Login Into MyProject    ${MY_Project_Username}  ${MY_Project_Password}  ${MY_Project_Store}

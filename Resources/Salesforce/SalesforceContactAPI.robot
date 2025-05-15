@@ -3,11 +3,10 @@ Documentation    All The Keywords Related To The Saleforce Contact API Are In He
 Library               RequestsLibrary
 Library               BuiltIn
 Resource              SalesforceContactAPIResponseValidations.robot
+Resource              ../../Resources/FD_Global_Environment_Variables.robot
 
 
 *** Variables ***
-
-${SF_Query_URL}             https://flooranddecor--devint.sandbox.my.salesforce.com/services/data/v50.0/query/
 
 
 *** Keywords ***
@@ -395,6 +394,11 @@ Validate The POS Sale Transaction Line Item Details In Saleforce
     Validate Line Item SKU Sample Flag From SF Matches With The POS Value  ${GET_SF_POS_Sale_LineItem_Response}   ${POS_Sale_Row_Dict['${SPACE}Sample Item']}
     Validate Line Item Store Number From SF Matches With The POS Value  ${GET_SF_POS_Sale_LineItem_Response}   ${POS_Sale_Row_Dict['${SPACE}Store Number${SPACE}']}
 
+Validate The Sale Line Item For POS Return Transaction
+    [Arguments]  ${POS_Sale_Return_Body}  ${POS_Sale_Id}
+    ${GET_SF_POS_Return_Sale_LineItem_Response} =  Make A Get Request To The Salesforce Sale Line Item Object API For The POS Return Transaction Sale Line Item Details    ${POS_Sale_Return_Body['transactionNumber__c']}
+    Validate Original Transaction Number For The Sale Line Item Matches With The Value  ${GET_SF_POS_Return_Sale_LineItem_Response}  ${POS_Sale_Id}
+
 
 Validate The POS Sale Transaction Sample Line Item Details In Saleforce
     [Arguments]  ${POS_Sale_Row_Dict}
@@ -411,11 +415,29 @@ Validate Point Event Details IN SF For The POS SALE PPR Contact
     [Arguments]  ${POS_Sale_Row_Dict}
     Get The Salesforce Authorization Token
     ${GET_SF_POS_Sale_PointDetails_LineItem_Response} =  Make A Get Request To The Salesforce Point Event Detail Object To Get The Sale Points Details    ${POS_Sale_Row_Dict['Transaction #${SPACE}${SPACE}']}
-    Validate Point Event Detail Points From SF Matches With The POS Value  ${GET_SF_POS_Sale_PointDetails_LineItem_Response}   ${POS_Sale_Row_Dict['${SPACE}Subtotal']}
-    Validate Point Event Detail Spend Amount From SF Matches With The POS Value  ${GET_SF_POS_Sale_PointDetails_LineItem_Response}   ${POS_Sale_Row_Dict['${SPACE}Subtotal']}
-    Validate Point Event Detail Sale Transaction Number From SF Matches With The POS Value  ${GET_SF_POS_Sale_PointDetails_LineItem_Response}   ${POS_Sale_Row_Dict['Transaction #${SPACE}${SPACE}']}
-    Validate Point Event Detail Customer Number From SF Matches With The POS Value  ${GET_SF_POS_Sale_PointDetails_LineItem_Response}   ${POS_Sale_Row_Dict['Customer ID']}
-    Validate Point Event Detail Store Name From SF Matches With The POS Value  ${GET_SF_POS_Sale_PointDetails_LineItem_Response}   ${POS_Sale_Row_Dict['${SPACE}Store Number${SPACE}']}
+    Validate Point Event Detail Points From SF Matches With The Value  ${GET_SF_POS_Sale_PointDetails_LineItem_Response}   ${POS_Sale_Row_Dict['${SPACE}Subtotal']}
+    Validate Point Event Detail Spend Amount From SF Matches With The Value  ${GET_SF_POS_Sale_PointDetails_LineItem_Response}   ${POS_Sale_Row_Dict['${SPACE}Subtotal']}
+    Validate Point Event Detail Sale Transaction Number From SF Matches With The Value  ${GET_SF_POS_Sale_PointDetails_LineItem_Response}   ${POS_Sale_Row_Dict['Transaction #${SPACE}${SPACE}']}
+    Validate Point Event Detail Customer Number From SF Matches With The Value  ${GET_SF_POS_Sale_PointDetails_LineItem_Response}   ${POS_Sale_Row_Dict['Customer ID']}
+    Validate Point Event Detail Store Name From SF Matches With The Value  ${GET_SF_POS_Sale_PointDetails_LineItem_Response}   ${POS_Sale_Row_Dict['${SPACE}Store Number${SPACE}']}
+
+Get The Point Event Details In SF For The POS SALE PPR Contact
+    [Arguments]  ${POS_Sale_Row_Dict}
+    Get The Salesforce Authorization Token
+    ${GET_SF_POS_Sale_PointDetails_LineItem_Response} =  Make A Get Request To The Salesforce Point Event Detail Object To Get The Sale Points Details    ${POS_Sale_Row_Dict['Transaction #${SPACE}${SPACE}']}
+    ${Point_Event_Details_Dict} =  Get The Point Event Details From Point Event Object In SF  ${GET_SF_POS_Sale_PointDetails_LineItem_Response}  ${POS_Sale_Row_Dict}
+    RETURN  ${Point_Event_Details_Dict}
+
+Validate Point Event Details IN SF For The POS Return SALE
+    [Arguments]  ${POS_Sale_Body}   ${Point_Event_Details_Dict}
+    Get The Salesforce Authorization Token
+    ${GET_SF_POS_Sale_PointDetails_LineItem_Response} =  Make A Get Request To The Salesforce Point Event Detail Object To Get The Sale Points Details    ${POS_Sale_Body['transactionNumber__c']}
+    Validate Point Event Detail Points From SF Matches With The Value  ${GET_SF_POS_Sale_PointDetails_LineItem_Response}   -${Point_Event_Details_Dict['Points']}
+    Validate Point Event Detail Spend Amount From SF Matches With The Value  ${GET_SF_POS_Sale_PointDetails_LineItem_Response}   -${Point_Event_Details_Dict['SaleWrittenTotal']}
+    Validate Point Event Detail Sale Transaction Number From SF Matches With The Value  ${GET_SF_POS_Sale_PointDetails_LineItem_Response}   ${POS_Sale_Body['transactionNumber__c']}
+    Validate Point Event Detail Customer Number From SF Matches With The Value  ${GET_SF_POS_Sale_PointDetails_LineItem_Response}   ${Point_Event_Details_Dict['SaleCustomerNumber']}
+    Validate Point Event Detail Store Name From SF Matches With The Value  ${GET_SF_POS_Sale_PointDetails_LineItem_Response}   ${Point_Event_Details_Dict['SaleStoreName']}
+    Validate Point Event Detail Sale Transaction Type From SF Matches With The Value  ${GET_SF_POS_Sale_PointDetails_LineItem_Response}   Return Transaction
 
 Validate PSM Details For The Store After The ATC Update
     [Arguments]  ${User_Profile_Dict_Update}
@@ -435,7 +457,7 @@ Get The Salesforce Authorization Token
                                         ...    client_id=***REMOVED_SF_CLIENT_ID***
                                         ...    client_secret=***REMOVED_SF_CLIENT_SECRET***
 
-    ${Auth_Token_URL} =  set variable          https://flooranddecor--devint.sandbox.my.salesforce.com/services/oauth2/token
+    ${Auth_Token_URL} =  set variable          https://${SF_Common_Url}/services/oauth2/token
 
     ${Post_Response} =  Post  ${Auth_Token_URL}  params=${Query_Params_Auth}  expected_status=any
     Status Should Be    200    ${Post_Response}
@@ -472,6 +494,13 @@ Make A Get Request To The Salesforce Sale Line Item Object API For The POS Trans
     Status Should Be    200    ${GET_SF_POS_Sale_LineItem_Response}
     RETURN  ${GET_SF_POS_Sale_LineItem_Response}
 
+Make A Get Request To The Salesforce Sale Line Item Object API For The POS Return Transaction Sale Line Item Details
+    [Arguments]  ${TransactionNumber}
+    ${SF_POS_Sale_Line_Item_Query} =  CATENATE  SEPARATOR=+  q=SELECT  SKU__c,  Quantity__c,  Original_Transaction_Number__c,  Unit_Price__c,  Total__c,  Sample__c,  Store_Number__c  FROM  JDA_Line__c  WHERE  Sale__r.POSTRANSACTION__c='${TransactionNumber}'
+    ${GET_SF_POS_Sale_LineItem_Response} =  Get  url=${SF_Query_URL}  params=${SF_POS_Sale_Line_Item_Query}  headers=${SF_Authorization_Header}  expected_status=any
+    Status Should Be    200    ${GET_SF_POS_Sale_LineItem_Response}
+    RETURN  ${GET_SF_POS_Sale_LineItem_Response}
+
 Make A Get Request To The Salesforce Sample Sale Line Item Object API For The POS Transaction Sale Line Item Details
     [Arguments]  ${Transaction_Number_POS}
     ${Transaction_Number_POS_Value} =  Strip String    ${Transaction_Number_POS}
@@ -483,7 +512,7 @@ Make A Get Request To The Salesforce Sample Sale Line Item Object API For The PO
 Make A Get Request To The Salesforce Point Event Detail Object To Get The Sale Points Details
     [Arguments]  ${Transaction_Number_POS}
     ${Transaction_Number_POS_Value} =  Strip String    ${Transaction_Number_POS}
-    ${SF_POS_PointsDetail_Line_Item_Query} =  CATENATE  SEPARATOR=+  q=SELECT  Name,  Points__c,  Sale_Written_Total__c,  SaleLink__c,  Original_Sale_Customer_Number__c,  Store_Name__c,  User_Store_Name__c  FROM  Point_Event__c  WHERE  Sale__r.POSTRANSACTION__c='${Transaction_Number_POS_Value}'
+    ${SF_POS_PointsDetail_Line_Item_Query} =  CATENATE  SEPARATOR=+  q=SELECT  Name,  Points__c,  Type__c,  Sale_Written_Total__c,  SaleLink__c,  Original_Sale_Customer_Number__c,  Store_Name__c,  User_Store_Name__c  FROM  Point_Event__c  WHERE  Sale__r.POSTRANSACTION__c='${Transaction_Number_POS_Value}'
     ${GET_SF_POS_Sale_PointDetails_LineItem_Response} =  Get  url=${SF_Query_URL}  params=${SF_POS_PointsDetail_Line_Item_Query}  headers=${SF_Authorization_Header}  expected_status=any
     Status Should Be    200    ${GET_SF_POS_Sale_PointDetails_LineItem_Response}
     RETURN  ${GET_SF_POS_Sale_PointDetails_LineItem_Response}
@@ -605,14 +634,14 @@ Update The Customer Contact Details In SF
     Status Should Be    200    ${GET_SF_Contact_Response}
     ${Customer_Id_SF} =  set variable  ${GET_SF_Contact_Response.json()['records'][0]["Id"]}
     log  ${Customer_Id_SF}
-    ${Customer_Update_Response} =  PATCH    url=https://flooranddecor--devint.sandbox.my.salesforce.com/services/data/v54.0/sobjects/Contact/${Customer_Id_SF}    headers=${SF_Authorization_Header}    json=${Customer_Data_Dict}
+    ${Customer_Update_Response} =  PATCH    url=https://${SF_Common_Url}/services/data/v54.0/sobjects/Contact/${Customer_Id_SF}    headers=${SF_Authorization_Header}    json=${Customer_Data_Dict}
     Status Should Be    204      ${Customer_Update_Response}
 
 Create A Contact In Salesforce
     [Documentation]  Creates A Contact Taking In A Customer Contact Dictionary As An Argument
     [Arguments]  ${Customer_Data_Dict}
     ${SF_Authorization_Header} =  Get The Salesforce Authorization Token
-    ${Customer_Create_SF_Response} =  POST    url=https://flooranddecor--devint.sandbox.my.salesforce.com/services/data/v54.0/sobjects/Contact/    headers=${SF_Authorization_Header}    json=${Customer_Data_Dict}
+    ${Customer_Create_SF_Response} =  POST    url=https://${SF_Common_Url}/services/data/v54.0/sobjects/Contact/    headers=${SF_Authorization_Header}    json=${Customer_Data_Dict}
     Status Should Be    201      ${Customer_Create_SF_Response}
     ${Salesforce_Contact_Id} =  Set Variable  ${Customer_Create_SF_Response.json()["id"]}
     RETURN  ${Salesforce_Contact_Id}
@@ -625,7 +654,7 @@ Update The Email OptIn For The Contact In SF
     Status Should Be    200    ${GET_SF_Contact_Preference_Response}
     ${Customer_Preference_Id_SF} =  set variable  ${GET_SF_Contact_Preference_Response.json()['records'][0]["Id"]}
     log  ${Customer_Preference_Id_SF}
-    ${Customer_Update_EmailOptin_Response} =  PATCH    url=https://flooranddecor--devint.sandbox.my.salesforce.com/services/data/v54.0/sobjects/Communication_Preference__c/${Customer_Preference_Id_SF}    headers=${SF_Authorization_Header}    json=${Customer_Preferences_Dict}
+    ${Customer_Update_EmailOptin_Response} =  PATCH    url=https://${SF_Common_Url}/services/data/v54.0/sobjects/Communication_Preference__c/${Customer_Preference_Id_SF}    headers=${SF_Authorization_Header}    json=${Customer_Preferences_Dict}
     Status Should Be    204      ${Customer_Update_EmailOptin_Response}
 
 Make A Get Request To The Salesforce Contact API For The Ecomm Customer Updated Through Guest Checkout And Verify The Response

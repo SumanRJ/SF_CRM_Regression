@@ -36,7 +36,7 @@ ${Quote_Id_Label_Text}              xpath=(//section/div[2]/div/div/span)[1]
 ${Quote_Associate_Label_Text}       xpath=(//section/div[2]/div/div/span)[2]
 ${SKU_Number_Label_Text}            css=.m-sku
 ${SKU_Desc_Label_Text}              css=.b-store_item-title_link
-${SKU_Qty_Label_Text}               xpath=(//div/input)[1]
+${SKU_Qty_Label_Text}               xpath=//div[6]/div/div/input
 ${SKU_Each_Price_Label_Text}        css=.m-price
 ${SKU_TotalPrice_Label_Text}        css=.b-store_item-subtotal_price
 ${Quote_SubTotal_Label_Text}        css=.m-subtotal > .b-scs_sidebar-value
@@ -70,7 +70,7 @@ Checkout The Item And Continue As Guest
     Click Button  ${Continue_As_Guest_Button}
 
 Checkout The Item
-    #Click Link    ${Checkout_Link}
+    #Click Link    ${Checkout_Link} (//a[contains(text(),'Checkout')])[1]
     TRY
         ${Checkout_Click}    Get WebElement         ${Checkout_Link}
         Execute Javascript    arguments[0].click();     ARGUMENTS    ${Checkout_Click}

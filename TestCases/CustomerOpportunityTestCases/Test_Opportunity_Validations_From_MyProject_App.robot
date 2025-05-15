@@ -24,7 +24,7 @@ ${MY_Project_Store}                 104 Dallas
 Verify MyProject Quote Creation From MyProject App And Validating Project Opportunity In SF
     [Documentation]  Create a contact, create a project from myproject app and validate project opportunity is created in SF for that contact.
     ...  Validate customer, project stage, project id  fields in SF on opportunity object
-    [Tags]  MyProject_APP_Quote  Smoke_Suite  Regression_Update
+    [Tags]  MyProject_APP_Quote  Smoke_Suite  Regression_Update  QAERP
     Initialize Test Data    MyProject_Quote_Opportunity
     Open The MyProject App
     Login Into MyProject    ${MY_Project_Username}    ${MY_Project_Password}    ${MY_Project_Store}
@@ -37,7 +37,7 @@ Verify MyProject Quote Creation From MyProject App And Validating Project Opport
 
 Validate Automate Updating Project from Myproject and validate data in SF on project opportunity
     [Documentation]  Automate Updating Project from Myproject and validate data in SF on project opportunity
-    [Tags]  MyProject_APP_Update
+    [Tags]  MyProject_APP_Update  QAERP
     Initialize Test Data    MyProject_Quote_Opportunity
     Open The MyProject App
     Login Into MyProject    ${MY_Project_Username}    ${MY_Project_Password}    ${MY_Project_Store}

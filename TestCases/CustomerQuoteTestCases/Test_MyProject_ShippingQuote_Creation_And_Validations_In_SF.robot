@@ -8,18 +8,13 @@ Resource             ../../Resources/MyProject/MyprojectQuoteAPI.robot
 Resource             ../../Resources/MyProject/QuoteLineItemsAPI.robot
 Resource             ../../Resources/MyProject/ProjectFulfillmentAPI.robot
 Resource              ../../Resources/MyProject/MyProjectCommonFunctions.robot
+Resource              ../../Resources/FD_Global_Environment_Variables.robot
 
 Test Setup           Initialize Test Setup
+Test Teardown        Close All Browsers
 
 *** Variables ***
 
-${Project_Create_API}               https://api-dev.flooranddecor.com/universal-project-service/v1/create-project
-${Project_CreateRoom_API}           https://api-dev.flooranddecor.com/universal-project-service/v1/create-project-room
-${Project_CreateArea_API}           https://api-dev.flooranddecor.com/universal-project-service/v1/create-project-area
-${Project_CreateQuote_API}          https://api-dev.flooranddecor.com/universal-project-service/v1/create-project-quote
-${Project_CreateFulfillment_API}    https://api-dev.flooranddecor.com/universal-project-service/v1/create-quote-fulfillments
-${Project_CreateLineItems_API}      https://api-dev.flooranddecor.com/universal-project-service/v1/create-quote-line-items
-${Project_Query_URL}                https://api-dev.flooranddecor.com/graphql-universal-project-service/v1/query
 ${expected_projectname}             MyProject_Project_13
 ${expected_customernumber}          910007678
 ${Expected_status}                  PURCHASING
@@ -31,20 +26,16 @@ ${expected_areatype}                FLOOR
 ${expected_lengthFt}                ${15}
 ${expected_widthFt}                 ${15}
 ${expected_SKU1}                    100080639
-
 ${expected_rb_projectname}          MyProject_RB_Project_13
-${Project_MultiRooms_API}           https://api-dev.flooranddecor.com/universal-project-service/v1/create-project-multi-rooms
-#${ECOMM_URL}                        https://storefront:***REMOVED_ECOMM_PASSWORD***@staging-web-flooranddecor.demandware.net/s/floor-decor/account
-#${BROWSER}                          Chrome
-#${My_Project_URL}                   https://myproject-qa.app-dev.floordecor.com/login
 ${MY_Project_Username}              102
 ${MY_Project_Password}              102
 ${MY_Project_Store}                 104
+
 *** Test Cases ***
 
 Verify MyProject Shipping Quote Creation
     [Documentation]  This Test Validates MyProject Shipping Quote Creation And The Quote Fulfillment Details In SF
-    [Tags]    MyProject_Shipping_Quote  Regression_Customer_Quote  Regression_Update
+    [Tags]    MyProject_Shipping_Quote  Regression_Customer_Quote  Regression_Update  QAERP
 
     Initialize Test Data    MyProject_Quote
     Open The MyProject App
@@ -86,7 +77,7 @@ Verify MyProject Shipping Quote Creation
     #Validate MyprojectQuote response from SF with expected values
 Verify MyProject Remote Buy Quote Creation
     [Documentation]  This Test Validates MyProject Remote Buy Quote Creation And The Quote Fulfillment Details In SF
-    [Tags]    MyProject_Remote_Quote  Regression_Customer_Quote  Regression_Update
+    [Tags]    MyProject_Remote_Quote  Regression_Customer_Quote  Regression_Update  QAERP
 
     Initialize Test Data    MyProject_Quote
     Open The MyProject App

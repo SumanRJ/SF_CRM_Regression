@@ -6,9 +6,9 @@ Library               SeleniumLibrary
 Library               BuiltIn
 Resource              ../../Resources/Salesforce/SalesforceSaleResponseAPI.robot
 Resource              ../../Resources/Salesforce/SalesforceContactAPI.robot
-Resource    ../../Resources/Ecomm/EcommLibrary.robot
-Resource    ../../Resources/Ecomm/GuestCheckoutLibrary.robot
-Resource    ../../Resources/CRM/CRMAPILibrary.robot
+Resource              ../../Resources/Ecomm/EcommLibrary.robot
+Resource              ../../Resources/Ecomm/GuestCheckoutLibrary.robot
+Resource              ../../Resources/CRM/CRMAPILibrary.robot
 
 Suite Setup           Initialize Suite Variables
 Suite Teardown        Cleanup Resources

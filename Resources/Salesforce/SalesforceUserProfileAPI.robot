@@ -2,12 +2,11 @@
 Documentation    All The Keywords Related To The Saleforce User Profile API Are In Here
 Library               RequestsLibrary
 Library               BuiltIn
-
-Resource    SalesforceContactAPI.robot
+Resource             SalesforceContactAPI.robot
+Resource             ../../Resources/FD_Global_Environment_Variables.robot
 
 *** Variables ***
 
-${SF_Query_URL}             https://flooranddecor--devint.sandbox.my.salesforce.com/services/data/v50.0/query/
 
 
 *** Keywords ***

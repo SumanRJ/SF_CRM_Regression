@@ -11,7 +11,7 @@ Resource    ../../Resources/MyProject/MyProjectCommonFunctions.robot
 Resource    ../../Resources/MyProject/ProjectAPI.robot
 Resource    ../../Resources/MyProject/MyprojectQuoteAPI.robot
 Resource    ../../Resources/Ecomm/GuestCheckoutLibrary.robot
-
+Resource    ../../Resources/FD_Global_Environment_Variables.robot
 
 Suite Setup           Initialize Suite Variables
 Suite Teardown        Close All Browsers
@@ -23,17 +23,7 @@ Suite Teardown        Close All Browsers
 ${MY_Project_Username}                         102
 ${MY_Project_Password}                         102
 ${MY_Project_Store}                            104 Dallas
-${Project_Create_API}                          https://api-dev.flooranddecor.com/universal-project-service/v1/create-project
-${Project_CreateRoom_API}                      https://api-dev.flooranddecor.com/universal-project-service/v1/create-project-room
-${Project_CreateArea_API}                      https://api-dev.flooranddecor.com/universal-project-service/v1/create-project-area
-${Project_CreateQuote_API}                     https://api-dev.flooranddecor.com/universal-project-service/v1/create-project-quote
-${Project_CreateFulfillment_API}               https://api-dev.flooranddecor.com/universal-project-service/v1/create-quote-fulfillments
-${Project_CreateLineItems_API}                 https://api-dev.flooranddecor.com/universal-project-service/v1/create-quote-line-items
-${Project_Query_URL}                           https://api-dev.flooranddecor.com/graphql-universal-project-service/v1/query
-${Project_StakeholderCreate_API}               https://api-dev.flooranddecor.com/universal-project-service/v1/upsert-project-stakeholder
 ${expected_projectname}                        MyProject_Project_18
-${TPP_URL}                                     https://flooranddecor--devint.sandbox.my.salesforce.com/services/apexrest/v1/thirdPartyPickup
-
 
 *** Test Cases ***
 Verify Contact Role On Opportunity For A New Contact Created Through IME
@@ -78,7 +68,7 @@ Verify Contact Role Is Created On Opportunity When A New Contact Without Contrat
 
 Verify Contact Roles Are Created On HO Contact Opportunity When A when myproject quote is created with stakeholder info
     [Documentation]  Validate contact role on contact opportunity when myproject quote is updated with stakeholder info
-    [Tags]  Contact_Role_Opportunity_MyProjectStakeholder  Regression_Update
+    [Tags]  Contact_Role_Opportunity_MyProjectStakeholder  Regression_Update  QAERP
     Initialize Test Data    MyProject_Quote_Opportunity_HO
     Open The MyProject App
     Login Into MyProject    ${MY_Project_Username}    ${MY_Project_Password}    ${MY_Project_Store}
@@ -106,7 +96,7 @@ Verify Contact Roles Are Created On HO Contact Opportunity When A when myproject
 
 Verify Contact Roles Are Created On Pro Contact Opportunity When A when myproject quote is created with stakeholder info
     [Documentation]  Validate contact role on contact opportunity when myproject quote is Created with stakeholder info
-    [Tags]  Contact_Role_Opportunity_MyProjectStakeholder_Pro  Regression_Update
+    [Tags]  Contact_Role_Opportunity_MyProjectStakeholder_Pro  Regression_Update  QAERP
     Initialize Test Data    MyProject_Quote_Opportunity_Pro
     Open The MyProject App
     Login Into MyProject    ${MY_Project_Username}    ${MY_Project_Password}    ${MY_Project_Store}
