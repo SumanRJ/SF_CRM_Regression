@@ -9,7 +9,6 @@ ${Salesforce_Password_Text}             id:password
 ${Salesforce_Login_Button}              id:Login
 ${Salesforce_Console_Switch_Button}     id:tsidButton
 ${Salesforce_Sales_Link}                link:Sales
-${Dev_Salesforce_URL}                   https://flooranddecor--devint.sandbox.my.salesforce.com/
 ${ROBOT_CI}                             False
 
 
