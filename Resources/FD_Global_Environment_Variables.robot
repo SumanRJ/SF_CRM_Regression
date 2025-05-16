@@ -38,3 +38,8 @@ ${DB_Username}                                 atc@ps-fd-email-dev-2
 ${DB_Password}                                 ***REMOVED_DB_PASSWORD***
 ${DB_Port}                                     5432
 ${SCHEMA_NAME}                                 sf_atc
+
+${SF_Auth_Token_UserName}                      ***REMOVED_SERVICE_ACCOUNT***
+${SF_Auth_Token_Password}                      ***REMOVED_SF_AUTH_PASSWORD***
+${SF_Auth_Token_ClientId}                      ***REMOVED_SF_CLIENT_ID***
+${SF_Auth_Token_ClientSecret}                  ***REMOVED_SF_CLIENT_SECRET***
