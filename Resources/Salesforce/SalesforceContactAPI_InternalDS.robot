@@ -48,10 +48,10 @@ Get The Salesforce Authorization Token Internal DS
 
     ${Query_Params_Auth} =                     CATENATE  SEPARATOR=&
                                         ...    grant_type=password
-                                        ...    username=***REMOVED_SERVICE_ACCOUNT***
-                                        ...    password=***REMOVED_SF_AUTH_PASSWORD***
-                                        ...    client_id=***REMOVED_SF_CLIENT_ID***
-                                        ...    client_secret=***REMOVED_SF_CLIENT_SECRET***
+                                        ...    username=${SF_Auth_Token_UserName}
+                                        ...    password=${SF_Auth_Token_Password}
+                                        ...    client_id=${SF_Auth_Token_ClientId}
+                                        ...    client_secret=${SF_Auth_Token_ClientSecret}
 
     ${Auth_Token_URL} =  set variable          https://${SF_Common_Url}/services/oauth2/token
 
