@@ -75,7 +75,7 @@ Checkout The Item
         ${Checkout_Click}    Get WebElement         ${Checkout_Link}
         Execute Javascript    arguments[0].click();     ARGUMENTS    ${Checkout_Click}
     EXCEPT
-        ${Checkout_Click}    Get WebElement         xpath=//div[3]/div/div/div[3]/a
+        ${Checkout_Click}    Get WebElement         xpath=(//a[contains(text(),'Checkout')])[1]
         Execute Javascript    arguments[0].click();     ARGUMENTS    ${Checkout_Click}
         #Click Link    link:Checkout
     END

@@ -25,7 +25,7 @@ Suite Teardown        Close All Browsers
 
 
 ${Internal_Design_Scheduler_Username}          SJ076984
-${Internal_Design_Scheduler_Password}          Cricinfo@567
+${Internal_Design_Scheduler_Password}          Idlebrain@567
 ${MY_Project_Store}                            117
 
 
