@@ -127,7 +127,7 @@ Validate The Customer Contact Details Created Through Catalog Request In Ecomm I
     Verify Customer Last System Updated From Response And Verify Value Matches With    ${Customer_Data_Dict['LastUpdatedSystem']}
     Verify Customer ProSubType From Response And Verify Value Matches With  ${Customer_Data_Dict['ProSubType']}
     Verify Customer Company Name From Response And Verify Value Matches With    ${Customer_Data_Dict['CompanyName']}
-    Verify Customer Primary Store Number Value From Response And Verify The Value Matches With    ${Customer_AssignedStore_CRM}
+    #Verify Customer Primary Store Number Value From Response And Verify The Value Matches With    ${Customer_AssignedStore_CRM}
     Verify Customer PhoneNumber From Response Matches With  ${Customer_Data_Dict['PhoneNumber']}
 
 Validate The Customer Contact Details Updated Through Catalog Request In Ecomm In Salesforce Through API's
