@@ -2,6 +2,7 @@
 Documentation   All The Objects And The Opertions Related To The MyProject Login Screen Are Displayed Here
 
 Library          SeleniumLibrary
+Library    String
 
 
 *** Variables ***
@@ -39,7 +40,9 @@ Enter MyProject Store
           Click Element    (//div[contains(text(),'${Store}')])[1]
           Sleep    3 s
     ELSE
-         Input Text    css=#login-store-text-input > .native-input    ${Store}
+         ${Store_list} =  Split String  ${Store}  ${SPACE}
+         ${Store_Num} =  Set Variable   ${Store_list}[0]
+         Input Text    css=#login-store-text-input > .native-input    ${Store_Num}
     END
 
 
