@@ -1,9 +1,9 @@
 *** Settings ***
 
-
 Resource    ../../Resources/PostgresSQLDatabase/ATCRequestsTable.robot
 Resource    ../../Resources/Salesforce/SalesforceUserProfileAPI.robot
 Resource    ../../Resources/ATC/ATC_Common_Library.robot
+Resource    ../../Resources/FD_Global_Environment_Variables.robot
 
 *** Variables ***
 ${HOST}                 sftp-dev.floordecor.com
@@ -24,7 +24,7 @@ Validate Automate ATC process ADD And Term Process
     [Documentation]    POC to automate ATC process through Robot framework
     [Tags]  POC
 
-    Open The SFTP Server  ${HOST}  ${PORT}  ${USERNAME}   ${PASSWORD}
+    Open The SFTP Server  ${SFTP_HOST}  ${SFTP_PORT}  ${SFTP_USERNAME}   ${SFTP_PASSWORD}
     Validate If The Input Directory Exists On The Remote Server  ${SFTP_Remote_Input_File}
     ${Renamed_File_CSV} =  Rename File With CSV Extension In Current Folder
     ${CSV_Table} =  Get The CSV Table From The CSV File  ./TestCases/UserATCTests/${Renamed_File_CSV}

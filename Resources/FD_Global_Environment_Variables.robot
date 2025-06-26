@@ -6,6 +6,7 @@ Documentation  All Global Varaiables For The Current Environment Are Located Her
 
 ${BROWSER}                                     Chrome
 ${ECOMM_URL}                                   https://storefront:***REMOVED_ECOMM_PASSWORD***@xdn-stg.flooranddecor.com/
+${ECOMM_DEV_URL}                               https://storefront:***REMOVED_ECOMM_PASSWORD***@xdn-dev.flooranddecor.com/
 ${ECOMM_URL_WITHOUT_CREDS}                     https://xdn-stg.flooranddecor.com/
 ${My_Project_URL}                              https://myproject.app-dev.floordecor.com/login
 ${Internal_Design_Scheduler_URL}               http://fd-dcwappdev.floordecor.com:8080/design-scheduler/
@@ -43,3 +44,10 @@ ${SF_Auth_Token_UserName}                      ***REMOVED_SERVICE_ACCOUNT***
 ${SF_Auth_Token_Password}                      ***REMOVED_SF_AUTH_PASSWORD***
 ${SF_Auth_Token_ClientId}                      ***REMOVED_SF_CLIENT_ID***
 ${SF_Auth_Token_ClientSecret}                  ***REMOVED_SF_CLIENT_SECRET***
+
+${My_Project_Store}                            106 Kennesaw
+
+${SFTP_HOST}                                    sftp-dev.floordecor.com
+${SFTP_PORT}                                    22
+${SFTP_USERNAME}                                sfatc
+${SFTP_PASSWORD}                                ***REMOVED_SFTP_PASSWORD***
