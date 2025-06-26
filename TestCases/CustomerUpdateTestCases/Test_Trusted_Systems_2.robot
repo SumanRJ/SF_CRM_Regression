@@ -63,7 +63,7 @@ TC14: Verify Trusted System For A PRO PPR Contact From Website Design Appointmen
 
 TC15: Verify Trusted System For IME API For A HO Contact With Blank Email Id
     [Documentation]  Create a Homeowner account without email id and with phone number then using IME add email id for that phone number.Should update email address on existing contact in CRM/SF
-    [Tags]  test_trustedsystem_IMEAPI_HO_1
+    [Tags]  test_trustedsystem_IMEAPI_HO_1  CRM_Regression
     Initialize Test Data  IMEAPI_HO_Email_Blank
     ${Customer_Number} =    Create A New Customer On MyProject   ${Cust_Data_Create_Dict}
     Make The Post Request To The IME API Endpoint For Customer Update  ${Post_Body_IME_API}
@@ -76,7 +76,7 @@ TC15: Verify Trusted System For IME API For A HO Contact With Blank Email Id
 
 TC16: Verify Trusted System For IME API For A HO Contact With Blank Phone Number
     [Documentation]  Create a Homeowner account without Phone number and with email id then using IME add phone number for that email id.Should update phone number on existing contact in CRM/SF
-    [Tags]  test_trustedsystem_IMEAPI_HO_2
+    [Tags]  test_trustedsystem_IMEAPI_HO_2  CRM_Regression
 
     Initialize Test Data  IMEAPI_HO_Phone_Blank
     ${Customer_Number} =    Create A New Customer On MyProject   ${Cust_Data_Create_Dict}
@@ -90,7 +90,7 @@ TC16: Verify Trusted System For IME API For A HO Contact With Blank Phone Number
 
 TC17: Verify Trusted System For IME API For A HO Contact Without Any Blank Values
     [Documentation]  Create a contact with email id and phone number. Update first name,last name, email id on existing contact and validate contact info is not updated in CRM/SF
-    [Tags]  test_trustedsystem_IMEAPI_HO_3
+    [Tags]  test_trustedsystem_IMEAPI_HO_3  CRM_Regression
 
     Initialize Test Data  IMEAPI_HO_Without_Blank
     ${Customer_Number} =    Create A New Customer On MyProject   ${Cust_Data_Create_Dict}

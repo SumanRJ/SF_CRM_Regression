@@ -15,7 +15,7 @@ Test Teardown   Close The MyProject App
 #${BROWSER}                  Chrome
 ${MY_Project_Username}      102
 ${MY_Project_Password}      102
-${MY_Project_Store}         104 Dallas
+${MY_Project_Store}         106 Kennesaw
 
 *** Test Cases ***
 

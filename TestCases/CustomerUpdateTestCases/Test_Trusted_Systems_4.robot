@@ -22,7 +22,7 @@ Resource              ../../Resources/FD_Global_Environment_Variables.robot
 
 Suite Setup           Initialize Suite Variables
 Suite Teardown        Cleanup Resources
-
+Test Teardown         Close All Browsers
 *** Variables ***
 
 #${BROWSER}                                     Chrome
@@ -38,7 +38,7 @@ TC1: Verify Trusted System For Web Authenticated Checkout For A HomeOwner Contac
     [Documentation]  Verify Trusted System Validations For Web Autenticated Checkout.Login with existing customer without contact number,first name in ecomm with type as Pro and email flag as optout.
     ...  Make sure user updated First name, last name, email address, phone number, customer type and optin flag on checkout billing page.
     ...  Validate in CRM/SF only email optin flag,First name and contact number should update and none of the existing data should be updated.
-    [Tags]  test_trustedsystem_webauthcheckout
+    [Tags]  test_trustedsystem_webauthcheckout  CRM_Regression
 
     Initialize Test Data  Test_Web_Auth_Checkout_HO
     #${Customer_Number} =    Create A New Customer On MyProject   ${Cust_Data_MyProject_Create_Dict}
@@ -61,7 +61,7 @@ TC2: Verify Trusted System For Web Authenticated Checkout For A Pro PPR Contact
     [Documentation]  Create a PRO PPR contact with email id and phone number.Update first name,last name,email id and address fields,
     ...  optin flag on existing contact number through authenticated checkout and validate only optin flag should be updated and other info should not updated in CRM/SF.
     ...  Validate First name, last name, email id, phone number,email optin, address fields (address1, address2, postal code, city and state) origin system and last updated system fields.
-    [Tags]  test_trustedsystem_webauthcheckout_proppr
+    [Tags]  test_trustedsystem_webauthcheckout_proppr  CRM_Regression
     Initialize Test Data  Test_Web_Auth_Checkout_ProPPR
     Open The Staging Ecomm
     Register A Pro Customer And Enroll In PPR From Account Registration Page  ${Cust_Data_Create_Dict}
@@ -78,7 +78,7 @@ TC3: Verify Trusted System For Web Guest Checkout For A HomeOwner Contact
     [Documentation]  Create a Homeowner account without email id and with phone number through myproject,
     ...  then using guest checkout  add email id for that phone number.Should update email address on existing contact in CRM/SF.
     ...  Validate First name, last name, email id, phone number, origin system and last updated system fields.
-    [Tags]  test_trustedsystem_guest_checkout
+    [Tags]  test_trustedsystem_guest_checkout  CRM_Regression
 
     Initialize Test Data  Test_Web_Guest_Checkout_HO
     ${Customer_Number} =    Create A New Customer On MyProject   ${Cust_Data_MyProject_Create_Dict}
@@ -95,7 +95,7 @@ TC4: Verify Trusted System For Web Guest Checkout For A Pro PPR Contact
     [Documentation]  Create a  PRO PPR contact with email id and phone number.Update first name,last name,email id and address fields,
     ...  optin flag on existing contact number and validate only address info and optin flag should be updated and other info should not updated in CRM/SF.
     ...  Validate First name, last name, email id, phone number,email optin, address fields (address1, address2, postal code, city and state) origin system and last updated system fields.
-    [Tags]  test_trustedsystem_webguestcheckout_proppr
+    [Tags]  test_trustedsystem_webguestcheckout_proppr  CRM_Regression
     Initialize Test Data  Test_Web_Guest_Checkout_ProPPR
     Open The Staging Ecomm
     Register A Pro Customer And Enroll In PPR From Account Registration Page  ${Cust_Data_Create_Dict}
