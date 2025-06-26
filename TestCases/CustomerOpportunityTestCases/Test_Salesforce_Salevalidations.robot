@@ -108,7 +108,7 @@ Sale Validation For A Pro With Quote And Sale Greater Than 100
 Verify Sale Transaction Validation In Salesforce After A Order Is Created From Website
     [Documentation]  Select a product and create order on website.Wait for 5 mins to run the backend order export jobs.
     ...  Now  validate a sale transaction available on contact object in SF and Sale line is available on sale transaction
-    [Tags]  Ecomm_Order_Sale_Validation
+    [Tags]  Ecomm_Order_Sale_Validation  CRM_Regression  Regression_Update
     Initialize Test Data Homeowner
     Open The Staging Ecomm
     Register A Customer In Ecomm Through Guest Checkout As   "Homeowner"

@@ -37,10 +37,12 @@ Verify Quote has been suspended
 
 
 Click Add Product button
-    Scroll Element Into View    (//span[contains(text(),'Total')])[4]
+    Scroll Element Into View    (//ion-text[contains(text(),'Add Product')])[1]
     Sleep    1
-    Click Element    //ion-text[contains(text(),'Add Product')]
+    #Click Element    //ion-text[contains(text(),'Add Product')]
     Sleep    1
+    ${Add_Product}    Get WebElement    //ion-text[contains(text(),'Add Product')]
+    Execute Javascript    arguments[0].click();     ARGUMENTS    ${Add_Product}
 
 Click Edit Fulfillment button
     Scroll Element Into View  //*[@id="main"]/div/ion-content/ion-grid/ion-row[8]/ion-col/ion-row[1]/ion-col/div/p/ion-icon[2]

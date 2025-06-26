@@ -28,7 +28,7 @@ ${MY_Project_Store}                 104
 
 Verify Automate Myproject Quote Update and validation
     [Documentation]  Automate Myproject Quote Update and validation
-    [Tags]  Quote_Creation  Regression_Update  QAERP
+    [Tags]  Quote_Creation  Regression_Update  QAERP  TC-8807
 
     Initialize Test Data    MyProject_Quote_Create_Dict
     Open The MyProject App
@@ -90,7 +90,7 @@ Automate Quick Quote Creation From Myproject App And Validate Quote And Store De
 
 Automate MyProject Opportunity Conversion To Commercial Opportunity
     [Documentation]  Automate myproject opportunity conversion to commercial opportunity
-    [Tags]  CCERP-1255  ERP  TC-11195
+    [Tags]  CCERP-1255  ERP  TC-11195  QAERP
     Initialize Test Data    MyProject_Quote_Create_Dict
     Open The MyProject App
     Login Into MyProject    ${MY_Project_Username}    ${MY_Project_Password}    ${MY_Project_Store}
@@ -111,7 +111,7 @@ Automate MyProject Opportunity Conversion To Commercial Opportunity
 
 Automate MyProject Quote Creation In SF And Validate Quote Line Details On Quote
     [Documentation]  Automate MyProject Quote creation in SF and validate Quote line details on Quote.
-    [Tags]  CCERP-1182  ERP
+    [Tags]  CCERP-1182  ERP  QAERP
     Initialize Test Data   Salesforce_UI_Quote_Creation
     Login TO Salesforce  ${SF_Username}   ${SF_Password}
     Create A Quote In Salesforce From UI   ${Cust_Quote_Create_Salesforce_UI_Dict}
