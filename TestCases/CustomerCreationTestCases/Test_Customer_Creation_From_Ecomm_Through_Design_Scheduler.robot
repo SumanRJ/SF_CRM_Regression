@@ -20,6 +20,7 @@ Resource              ../../Resources/DesignScheduler/InternalDesignSchedulerFun
 
 Suite Setup           Initialize Suite Variables
 Suite Teardown        Close All Browsers
+Test Teardown         Close All Browsers
 
 *** Variables ***
 
@@ -94,6 +95,7 @@ Verify Customer Registration As Homeowner By Creating an In-Store Appoinment Thr
     Make A Get Request To ES CRM API TO Get Contact Details By Email  ${Cust_Data_Create_Dict['Email']}
     Verify The Customer Contact Details In CRM Matches With Values Created Through Internal Design Services     ${Cust_Data_Create_Dict}
     Validate The Customer Contact Details Created Through Internal Designer Schedular In Salesforce Through API's for Internal DS   ${Customer_Number_CRM}      ${Cust_Data_Create_Dict}
+    Sleep    60 s
     Validate Opportunity Details Created Through Internal Designer Schedular In Salesforce Through API's for Internal DS    ${Customer_Number_CRM}
     Validate Design Appointment Details Created Through Internal Designer Schedular In Salesforce Through API for Internal DS    ${Customer_Number_CRM}  s
     Delete The Customer From Salesforce Through API   ${Customer_Number_CRM}
@@ -110,6 +112,7 @@ Verify Customer Registration As Pro By Creating an Instore Appoinment Through In
     Make A Get Request To ES CRM API TO Get Contact Details By Email  ${Cust_Data_Create_Dict['Email']}
     Verify The Customer Contact Details In CRM Matches With Values Created Through Internal Design Services     ${Cust_Data_Create_Dict}
     Validate The Customer Contact Details Created Through Internal Designer Schedular In Salesforce Through API's for Internal DS   ${Customer_Number_CRM}      ${Cust_Data_Create_Dict}
+    Sleep    60 s
     Validate Opportunity Details Created Through Internal Designer Schedular In Salesforce Through API's for Internal DS    ${Customer_Number_CRM}
     Validate Design Appointment Details Created Through Internal Designer Schedular In Salesforce Through API for Internal DS    ${Customer_Number_CRM}  s
     Search For Appointment  ${Customer_Number_CRM}

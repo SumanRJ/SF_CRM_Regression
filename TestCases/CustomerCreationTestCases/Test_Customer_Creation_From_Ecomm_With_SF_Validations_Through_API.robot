@@ -14,6 +14,7 @@ Resource              ../../Resources/Salesforce/SalesforceDeleteCustomerAPI.rob
 
 Suite Setup           Initialize Suite Variables
 Suite Teardown        Cleanup Resources
+Test Teardown         Close All Browsers
 
 *** Variables ***
 

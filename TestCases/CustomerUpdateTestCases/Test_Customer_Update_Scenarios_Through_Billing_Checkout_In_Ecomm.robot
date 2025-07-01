@@ -11,6 +11,7 @@ Resource              ../../Resources/Ecomm/GuestCheckoutLibrary.robot
 
 Suite Setup           Initialize Suite Variables
 Suite Teardown        Cleanup Resources
+Test Teardown         Close All Browsers
 
 *** Variables ***
 
@@ -38,6 +39,7 @@ Verify Customer Update For Homeowner Customer With Email Optout
     Make A Get Request To ES CRM API TO Get Contact Details By Email    ${Cust_Data_Create_Dict['Email']}
     ${Customer_Number_HO} =  Get The Customer Number Of The Customer From The Response
     Update The Customer On Ecomm Through Billing Checkout Page  ${Cust_Data_Update_Dict}
+    Sleep    30 s
     Make A Get Request To The ES CRM API To Get The Customer Contact Details    ${Customer_Number_HO}
     Validate The Customer Data In CRM After The Customer Is Updated In Ecomm Billing Checkout Page  ${Cust_Data_Expected_Dict}
     Validate The Customer Data In SF After The Customer Is Updated In Ecomm Billing Checkout Page  ${Customer_Number_HO}  ${Cust_Data_Expected_Dict}

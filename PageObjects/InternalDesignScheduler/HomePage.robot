@@ -111,9 +111,15 @@ Schedule By Designer - Select Appointment Type as
 Schedule By Date - Select Time Slot And Duration
     Click Element    ${Calendar_Button_ByDate}
     Sleep    5s
-    Click Button    ${Date_For_Appointment_ByDate}
-    Sleep    5s
-    Select From List By Index    ${Time_Slot_ByDate}               1
+    TRY
+       Click Button    ${Date_For_Appointment_ByDate}
+       Sleep    5s
+       Select From List By Index    ${Time_Slot_ByDate}               1
+    EXCEPT
+       Click Element    //*[@id="date"]/form[1]/div[2]/div[1]/p/div/ul/li[2]/span/button[1]
+       Sleep    5s
+       Select From List By Index    ${Time_Slot_ByDate}               1
+    END
     Sleep    2s
     Select From List By Label    ${Appointment_Duration_ByDate}    30 minutes
 
@@ -121,9 +127,16 @@ Schedule By Date - Select Time Slot And Duration
 Schedule By Designer - Select Time Slot And Duration
     Click Element    ${Calendar_Button_ByDesigner}
     Sleep    5s
-    Click Button    ${Date_For_Appointment_ByDesigner}
-    Sleep    5s
-    Select From List By Index    ${Time_Slot_ByDesigner}               1
+    TRY
+       Click Button    ${Date_For_Appointment_ByDesigner}
+       Sleep    5s
+       Select From List By Index    ${Time_Slot_ByDesigner}               1
+    EXCEPT
+       Click Element  (//span[contains(text(),'01')])[2]
+       Sleep    5s
+       Select From List By Index    ${Time_Slot_ByDesigner}               1
+    END
+
     Sleep    2s
     Select From List By Label    ${Appointment_Duration_ByDesigner}    30 minutes
 #    Click Button    ${Next_Button}

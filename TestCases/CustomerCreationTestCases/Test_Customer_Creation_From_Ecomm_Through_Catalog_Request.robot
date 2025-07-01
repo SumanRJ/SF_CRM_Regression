@@ -9,7 +9,7 @@ Resource              ../../Resources/IME/IMEAPI_Customer_Creation.robot
 
 Suite Setup           Initialize Suite Variables
 Suite Teardown        Close All Browsers
-
+Test Teardown         Close All Browsers
 *** Variables ***
 
 

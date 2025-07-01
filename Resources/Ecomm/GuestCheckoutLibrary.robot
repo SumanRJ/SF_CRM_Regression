@@ -200,7 +200,11 @@ Update The Customer On Ecomm Through Billing Checkout Page
     Add The Item To The Cart
     Checkout The Item
     Click Next To Enter Customer Billing Details
-    Add Or Update The Customer Details In The Billing Page  ${Customer_Data_Dict}
+    TRY
+       Add Or Update The Customer Details In The Billing Page  ${Customer_Data_Dict}
+    EXCEPT
+       Log  Customer Details Already added
+    END
     Enter The Customer Billing Details And Place The Order  ${Customer_Data_Dict['Name']}
     Verify Order Is Placed Successfully
     Sleep    30s

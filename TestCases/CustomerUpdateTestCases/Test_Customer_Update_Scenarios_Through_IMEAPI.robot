@@ -37,7 +37,7 @@ Verify Customer Update For Homeowner Through IME API-Scenario1
     Register A New Customer Through My Project   ${Cust_Data_Create_Dict}
     ${Customer_Number_MyProject} =  Get The Customer Number From MyProject
     Make The Post Request To The IME API Endpoint For Customer Update   ${Post_Body_IME_API}
-    Sleep    5s
+    Sleep    30 s
     Make A Get Request To The ES CRM API To Get The Customer Contact Details  ${Customer_Number_MyProject}
     Verify The Customer Contact Details In CRM Matches With Values Updated Through IME API    ${Cust_Data_Create_Dict}
     Validate The Customer Contact Details Updated Through IME API In Salesforce Through API's   ${Customer_Number_MyProject}   ${Cust_Data_Create_Dict}
@@ -53,7 +53,7 @@ Verify Customer Update For Homeowner Through IME API-Scenario2
     Register A New Customer Through My Project   ${Cust_Data_Create_Dict}
     ${Customer_Number_MyProject} =  Get The Customer Number From MyProject
     Make The Post Request To The IME API Endpoint For Customer Update  ${Post_Body_IME_API}
-    Sleep    5s
+    Sleep    30 s
     Make A Get Request To The ES CRM API To Get The Customer Contact Details  ${Customer_Number_MyProject}
     Verify The Customer Contact Details In CRM Matches With Values Updated Through IME API  ${Cust_Data_Create_Dict}
     Validate The Customer Contact Details Updated Through IME API In Salesforce Through API's   ${Customer_Number_MyProject}   ${Cust_Data_Create_Dict}

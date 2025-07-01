@@ -12,6 +12,7 @@ Suite Teardown        Close All Browsers
 Resource    ../Resources/CRM/CRMAPILibrary.robot
 Resource    ../PageObjects/SalesforcePageObjects/SalesforceLoginPage.robot
 Resource    ../Resources/Salesforce/SalesforceContactAPI.robot
+Resource    ../Resources/Salesforce/SalesforceOpportunityAPI.robot
 
 *** Variables ***
 
@@ -30,8 +31,10 @@ Verify Customer Registration As Homeowner In Ecomm Through Design Scheduler
     [Documentation]  Register a new customer as homeowner In Ecomm Through Design Scheduler and verify the details in CRM and Salesforce Through API's
     [Tags]    test_homeowner  Regression_Customer_Creation  Smoke_Suite   CRM_Regression
 
-    Get The Salesforce Authorization Token
-    Make A Get Request To The Salesforce Contact API For The Ecomm Customer And Verify The Response     900000456
+    Get The Opportunity Details For The Design Appointment Contact   910069127
+    Verify Has Design Appointment Flag On The Opportunity Matches With The Value  True
+    Verify Store Name On The Opportunity Matches With The Value  117 - Arvada
+    Get The Opportunity Name For The Design Appointment Contact From The Opportunity API Response
 
 *** Keywords ***
 

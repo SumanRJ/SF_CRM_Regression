@@ -210,7 +210,7 @@ Initialize Test Data
         ${Cust_HomeStore_Zipcode_Ecomm} =  Set Variable  75234
         ${Cust_Address1_Ecomm} =    Set Variable  11900 Research Rd
         ${Cust_City_Ecomm} =  Set Variable  Frisco
-        ${Cust_State_Ecomm} =  Set Variable  Texas
+        ${Cust_State_Ecomm} =  Set Variable  TX
         ${Cust_Zipcode_Ecomm} =  Set Variable  75033
         ${Cust_General_Opt_In} =  convert to boolean  True
         ${Cust_PPR_Marketing_OptIn} =  convert to boolean  True
@@ -225,13 +225,14 @@ Initialize Test Data
                              ...    PhoneNumber     214${Cust_PhoneNumber_Ecomm}
                              ...    ProPPROptIn     ${Cust_Pro_PPR_Opt_In_Ecomm}
                              ...    Password        ${Cust_Password_Ecomm}
-                             ...    HomeStore       ${Cust_HomeStore_Zipcode_Ecomm}
+                             ...    HomeStore       104
                              ...    Address1        ${Cust_Address1_Ecomm}
                              ...    City            ${Cust_City_Ecomm}
                              ...    State           ${Cust_State_Ecomm}
                              ...    Zipcode         ${Cust_Zipcode_Ecomm}
                              ...    PPRMarketingOptIn   ${Cust_PPR_Marketing_OptIn}
                              ...    PrimaryStore    104
+                             ...    ProSubType      Installer
 
         Set Test Variable    ${Cust_Data_Create_Dict}
         ${Cust_Marketing_Opt_In_Updated} =  Convert To Boolean    True
@@ -256,7 +257,7 @@ Initialize Test Data
                              ...    LastName            ${Cust_Last_Name_Ecomm}
                              ...    Email               ${Cust_Email_Id_Ecomm}
                              ...    CustomerType        ${Cust_CustType_Ecomm}
-                             ...    EmailOptIn          ${Cust_Marketing_Opt_In_Updated}
+                             ...    EmailOptIn          False
                              ...    PhoneNumber         214${Cust_PhoneNumber_Ecomm}
                              ...    Address1            ${Cust_Address1_Ecomm}
                              ...    City                ${Cust_City_Ecomm}
@@ -344,7 +345,7 @@ Initialize Test Data
         ${Cust_HomeStore_Zipcode_Ecomm} =  Set Variable  75234
         ${Cust_Address1_Ecomm} =    Set Variable  11900 Research Rd
         ${Cust_City_Ecomm} =  Set Variable  Frisco
-        ${Cust_State_Ecomm} =  Set Variable  Texas
+        ${Cust_State_Ecomm} =  Set Variable  TX
         ${Cust_Zipcode_Ecomm} =  Set Variable  75033
         ${Cust_General_Opt_In} =  convert to boolean  True
         ${Cust_PPR_Marketing_OptIn} =  convert to boolean  True
@@ -359,13 +360,14 @@ Initialize Test Data
                              ...    PhoneNumber     214${Cust_PhoneNumber_Ecomm}
                              ...    ProPPROptIn     ${Cust_Pro_PPR_Opt_In_Ecomm}
                              ...    Password        ${Cust_Password_Ecomm}
-                             ...    HomeStore       ${Cust_HomeStore_Zipcode_Ecomm}
+                             ...    HomeStore       104
                              ...    Address1        ${Cust_Address1_Ecomm}
                              ...    City            ${Cust_City_Ecomm}
                              ...    State           ${Cust_State_Ecomm}
                              ...    Zipcode         ${Cust_Zipcode_Ecomm}
                              ...    PPRMarketingOptIn   ${Cust_PPR_Marketing_OptIn}
                              ...    PrimaryStore    104
+                             ...    ProSubType      Installer
 
         Set Test Variable    ${Cust_Data_Create_Dict}
         ${Cust_Marketing_Opt_In_Updated} =  Convert To Boolean    True

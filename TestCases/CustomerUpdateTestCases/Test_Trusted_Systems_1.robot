@@ -82,6 +82,7 @@ TC3: Verify Trusted System For Web Guest Checkout
     Sleep  18 seconds
     Open The Staging Ecomm
     Register A Customer In Ecomm Website Through Guest Checkout  ${Cust_Data_Update_Dict}
+
     Make A Get Request To The ES CRM API To Get The Customer Contact Details    ${Customer_Number}
     Validate The Customer Data In CRM After The Customer Is Updated In Ecomm Billing Checkout Page  ${Cust_Data_Expected_Dict}
     Validate The Customer Data In SF After The Customer Is Updated In Ecomm Billing Checkout Page  ${Customer_Number}  ${Cust_Data_Expected_Dict}
