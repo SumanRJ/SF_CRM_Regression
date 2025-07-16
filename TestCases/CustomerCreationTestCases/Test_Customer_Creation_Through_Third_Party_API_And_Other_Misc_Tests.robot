@@ -213,6 +213,20 @@ Automate Updating Store Details In SF And Validate Updates In Ecomm
     Sleep    18 s
     Validate The Store Details In Ecomm  ${Store_details_Dict}
 
+Validate Different Trusted Systems For Contact With C2P Enrollment In SF
+    [Documentation]  Automate C2P Enrollment in SF when Fraud flag is false
+    [Tags]  C2P_Trusted  Regression_Update  CRM_Regression
+    Initialize Test Data  Salesforce_Contact_Creation
+    Create A Contact In Salesforce  ${Cust_Create_Salesforce_Dict}
+    Sleep    15 s
+    Make A Get Request To ES CRM API TO Get Contact Details By Email    ${Cust_Create_Salesforce_Dict['Email']}
+    ${Customer_Number} =  Get The Customer Number Of The Customer From The Response
+    Validate The Customer Creation Data In ES CRM  ${Cust_CRM_Expected_Dict}
+    Validate The Invite To Pay Flag In CRM Matches With The Value  False
+    Login TO Salesforce  ${SF_Username}   ${SF_Password}
+    Search For The Contact In Salesforce   ${Cust_SF_Dict}
+    Enroll C2P In SF Through C2P Link on Contact
+
 
 *** Keywords ***
 
