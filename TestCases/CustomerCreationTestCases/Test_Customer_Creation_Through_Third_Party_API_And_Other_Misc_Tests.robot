@@ -217,9 +217,9 @@ Validate Different Trusted Systems For Contact With C2P Enrollment In SF
     [Documentation]  Automate C2P Enrollment in SF when Fraud flag is false
     [Tags]  C2P_Trusted  Regression_Update  CRM_Regression
     Initialize Test Data  Salesforce_Contact_Creation
-    Create A Contact In Salesforce  ${Cust_Create_Salesforce_Dict}
+    Create A Contact In Salesforce  ${Pro_Cust_Create_Salesforce_Dict}
     Sleep    15 s
-    Make A Get Request To ES CRM API TO Get Contact Details By Email    ${Cust_Create_Salesforce_Dict['Email']}
+    Make A Get Request To ES CRM API TO Get Contact Details By Email    ${Pro_Cust_Create_Salesforce_Dict['Email']}
     ${Customer_Number} =  Get The Customer Number Of The Customer From The Response
     Validate The Customer Creation Data In ES CRM  ${Cust_CRM_Expected_Dict}
     Validate The Invite To Pay Flag In CRM Matches With The Value  False
@@ -423,6 +423,17 @@ Initialize Test Data
                              ...    Customer_Type__c        Homeowner
 
         Set Test Variable    ${Cust_Create_Salesforce_Dict}
+
+        &{Pro_Cust_Create_Salesforce_Dict} =  Create Dictionary
+                             ...    firstName               ${Cust_First_Name}
+                             ...    lastName                ${Cust_Last_Name}
+                             ...    Email                   ${Cust_Email_Id}
+                             ...    Phone                   9${Cust_PhoneNumber}
+                             ...    Customer_Type__c        Pro
+                             ...    Type_of_Pro__c          Property Manager
+
+        Set Test Variable    ${Pro_Cust_Create_Salesforce_Dict}
+
 
         &{Cust_CRM_Expected_Dict} =  Create Dictionary
                              ...    FirstName               ${Cust_First_Name}
