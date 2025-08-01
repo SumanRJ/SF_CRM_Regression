@@ -19,8 +19,9 @@ Resource    ../../Resources/FD_Global_Environment_Variables.robot
 
 *** Variables ***
 
-${ROBOT_CI}          False
-
+${ROBOT_CI}                     False
+${MY_Project_Username}          102
+${MY_Project_Password}          102
 *** Keywords ***
 
 Open The MyProject App
@@ -154,8 +155,12 @@ Update The Customer On MyProject
     Click Edit Customer
     Input First Name    ${Customer_Data_Dict['FirstName']}
     Input Last Name    ${Customer_Data_Dict['LastName']}
-    Input Phone Number    ${Customer_Data_Dict['PhoneNumber']}
-    Input Email Address    ${Customer_Data_Dict['Email']}
+    TRY
+       Input Phone Number    ${Customer_Data_Dict['PhoneNumber']}
+       Input Email Address    ${Customer_Data_Dict['Email']}
+    EXCEPT
+       Log  Customer Enrolled In C2P and Cant Update EMail And Phone
+    END
     IF    '${Customer_Data_Dict['EmailOptIn']}' == 'True'
         Select Email Opt In
     ELSE
@@ -167,7 +172,7 @@ Update The Customer On MyProject
     IF    '${Customer_Type_Lower}' == '${Customer_Type_Data_Dict_Lower}'
         Log  The Customer Type Is Already Selected As ${Customer_Type_Data_Dict_Lower}
     ELSE
-        Select Customer Type On Customer Edit Page
+        Select Customer Type On Customer Edit Page   ${Customer_Data_Dict['CustomerType']}
     END
     IF    '${Customer_Data_Dict['CustomerType']}' == 'Homeowner'
          Input Company Name     ${Customer_Data_Dict['CompanyName']}

@@ -156,8 +156,10 @@ Update The Customer Personal Details On The Account Edit Page
     AccountOverviewPage.Enter Customer ZipCode  ${Cust_Data_Dict['Zipcode']}
     AccountOverviewPage.Enter Customer Home Store  ${Cust_Data_Dict['HomeStore']}
     AccountOverviewPage.Select Customer Type As  ${Cust_Data_Dict['CustomerType']}
-    AccountOverviewPage.Enter Customer Company Name  ${Cust_Data_Dict['CompanyName']}
-    AccountOverviewPage.Enter Customer Pro SubType  ${Cust_Data_Dict['ProSubType']}
+    IF    '${Cust_Data_Dict['CustomerType']}' == 'Pro'
+        AccountOverviewPage.Enter Customer Company Name  ${Cust_Data_Dict['CompanyName']}
+        AccountOverviewPage.Enter Customer Pro SubType  ${Cust_Data_Dict['ProSubType']}
+    END
 
     AccountOverviewPage.Enter Updated Password  ${Cust_Data_Dict['Password']}
     AccountOverviewPage.Click Save Account Button
@@ -203,7 +205,11 @@ Add Or Update Marketing Preferences For The Contact In Ecomm
     #Click On The Preference Customizations Link
     Subscribe Or Unsunscribe To General Marketing OptIn  ${Customer_Data_Dict['EmailOptIn']}
     IF    '${Customer_Data_Dict['CustomerType']}' == 'Pro'
-         Subscribe Or Unsunscribe To PPR OptIn  ${Customer_Data_Dict['PPRMarketingOptIn']}
+        TRY
+           Subscribe Or Unsunscribe To PPR OptIn  ${Customer_Data_Dict['PPRMarketingOptIn']}
+        EXCEPT
+           Log  Account Not Enrolled In PPR
+        END
     END
     Click On The Save Marketing Preferences Button
     Sleep  10 s

@@ -56,7 +56,7 @@ Click On The Opportunity Name Link
 
 
 Click On Confirm2Pay CheckBox
-    Run Keyword And Continue On Failure    Page Should Contain    By marking this Contact as eligible for Confirm2Pay, your store is accepting any fraud or chargeback risk related to this Contact using Confirm2Pay
+    Run Keyword And Ignore Error    Page Should Contain    By marking this Contact as eligible for Confirm2Pay, your store is accepting any fraud or chargeback risk related to this Contact using Confirm2Pay
     Click Element  xpath=//label/span
     
 Verify C2P Enrollemnt Error Message

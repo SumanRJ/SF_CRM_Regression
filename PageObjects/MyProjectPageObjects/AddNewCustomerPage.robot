@@ -40,8 +40,19 @@ Click Custmer Type Homeowner
     Sleep    1
 
 Select Customer Type On Customer Edit Page
-    Click Element    (//button[@class='action-sheet-button ion-activatable ion-focusable action-sheet- select-interface-option md sc-ion-action-sheet-md'])[1]
-    Sleep    1
+    [Arguments]  ${CustomerType}
+    IF    '${CustomerType}' == 'HOMEOWNER'
+        Click Element    id: add-customer-type-select
+        Sleep    1
+        Click Element    (//button[@class='action-sheet-button ion-activatable ion-focusable action-sheet- select-interface-option md sc-ion-action-sheet-md'])[1]
+        Sleep    1
+    ELSE
+        Click Element    id: add-customer-type-select
+        Sleep    1
+        Click Element    (//button[@class='action-sheet-button ion-activatable ion-focusable action-sheet- select-interface-option md sc-ion-action-sheet-md'])[1]
+        Sleep  1
+    END
+
 
 Click Customer Type Pro
     Click Element    //button[@class='action-sheet-button ion-activatable ion-focusable action-sheet- select-interface-option md sc-ion-action-sheet-md'][2]
