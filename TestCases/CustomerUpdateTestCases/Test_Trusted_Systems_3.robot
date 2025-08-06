@@ -19,6 +19,7 @@ Resource              ../../Resources/CRM/CRMDesignAppointmentValidations.robot
 Resource              ../../Resources/Salesforce/SalesforceDesignAppointmentValidations.robot
 Resource              ../../Resources/IME/IMEAPI_Customer_Creation.robot
 Resource              ../../Resources/FD_Global_Environment_Variables.robot
+Resource              ../../Resources/Salesforce/SalesforceLibrary.robot
 
 Suite Setup           Initialize Suite Variables
 Suite Teardown        Cleanup Resources
@@ -154,11 +155,55 @@ TC8: Verify Trusted System For Newsletter Signup - Scenario 2
 
     Open The Staging Ecomm
     Register A Customer In Ecomm Through Newsletter Signup    ${Cust_Data_NewsSignUp_Dict}
-    Sleep  10 s
+    Sleep  18 s
     Make A Get Request To The ES CRM API To Get The Customer Contact Details    ${Customer_Number}
     Validate The Existing Contact Updated In Newsletter Signup In ES CRM   ${Customer_Data_Expected_Dict}
     Validate The Existing Contact Updated In Newsletter Signup In SF   ${Customer_Number}  ${Customer_Data_Expected_Dict}
 
+TC9: Verify Trusted System For Newsletter Signup - Scenario 1 C2P
+    [Documentation]   Create a account with Phone number and address data and with email id and optin as false through
+    ...  myproject then using News letter signup form, update first name for that email id.Should update first name on existing
+    ...  contact in CRM/SF.Validate First name, last name, email id, phone number, optin (should be false )origin system and last updated system fields.
+    [Tags]  test_trusted_newssignup  CRM_Regression  TC9
+
+    Initialize Test Data  Test_NewsSignup_1
+    ${Customer_Number} =    Create A New Customer On MyProject With Address Data  ${Cust_Data_Create_Dict}
+    Sleep    10 s
+
+    Login TO Salesforce  ${SF_Username}   ${SF_Password}
+    Search For The Contact In Salesforce   ${Cust_SF_Dict}
+    Enroll C2P In SF Through C2P Link on Contact
+
+    Open The Staging Ecomm
+    Register A Customer In Ecomm Through Newsletter Signup    ${Cust_Data_NewsSignUp_Dict}
+    Sleep    15 s
+    Make A Get Request To The ES CRM API To Get The Customer Contact Details    ${Customer_Number}
+    Validate The Existing Contact Updated In Newsletter Signup In ES CRM   ${Customer_Data_Expected_Dict}
+    Validate The Existing Contact Updated In Newsletter Signup In SF   ${Customer_Number}  ${Customer_Data_Expected_Dict}
+
+TC10: Verify Trusted System For Newsletter Signup - Scenario 2 C2P
+    [Documentation]   Create a contact with email id and phone number.Update first name, last name, email id  fields on
+    ...  existing contact number and validate information should not  be updated in CRM/SF.
+    ...  Validate First name, last name, email id, phone number,email optin, origin system and last updated system fields.
+    [Tags]  test_trusted_newssignup_2  CRM_Regression  TC10
+
+    Initialize Test Data  Test_NewsSignup_2
+    Create A Contact In Salesforce  ${Cust_Create_Salesforce_Dict}
+    Sleep    15 s
+
+    Make A Get Request To ES CRM API TO Get Contact Details By Email    ${Cust_Create_Salesforce_Dict['Email']}
+    ${Customer_Number} =  Get The Customer Number Of The Customer From The Response
+
+    Login TO Salesforce  ${SF_Username}   ${SF_Password}
+    Search For The Contact In Salesforce   ${Cust_SF_Dict}
+    Enroll C2P In SF Through C2P Link on Contact
+
+    Open The Staging Ecomm
+    Register A Customer In Ecomm Through Newsletter Signup    ${Cust_Data_NewsSignUp_Dict}
+    Sleep  10 s
+    Make A Get Request To The ES CRM API To Get The Customer Contact Details    ${Customer_Number}
+    Validate The Existing Contact Updated In Newsletter Signup In ES CRM   ${Customer_Data_Expected_Dict}
+    Validate The Existing Contact Updated In Newsletter Signup In SF   ${Customer_Number}  ${Customer_Data_Expected_Dict}
 
 *** Keywords ***
 Initialize Test Data
@@ -511,6 +556,12 @@ Initialize Test Data
 
         Set Test Variable    ${Cust_Data_Create_Dict}
 
+        &{Cust_SF_Dict} =  Create Dictionary
+                             ...    FirstName               ${Cust_First_Name_MyProject}
+                             ...    LastName                ${Cust_Last_Name_MyProject}
+                             ...    Email                   ${Cust_Email_Id_MyProject}
+        Set Test Variable    ${Cust_SF_Dict}
+
         &{Cust_Data_NewsSignUp_Dict} =  Create Dictionary
                              ...    FirstName       Update ${Cust_First_Name_MyProject}
                              ...    LastName        ${Cust_Last_Name_MyProject}
@@ -548,6 +599,12 @@ Initialize Test Data
                              ...    Customer_Type__c        Homeowner
 
         Set Test Variable    ${Cust_Create_Salesforce_Dict}
+
+        &{Cust_SF_Dict} =  Create Dictionary
+                             ...    FirstName               ${EMPTY}
+                             ...    LastName                testln
+                             ...    Email                   testfnts${Timestamp}@test.com
+        Set Test Variable    ${Cust_SF_Dict}
 
         &{Cust_Data_NewsSignUp_Dict} =  Create Dictionary
                              ...    FirstName       testfn

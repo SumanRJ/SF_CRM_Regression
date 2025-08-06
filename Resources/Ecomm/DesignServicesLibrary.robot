@@ -20,7 +20,7 @@ Schedule InStore Appointment For A Guest User Through Ecomm Design Scheduler As
     Select Appointment Type As InStore
     Select Designer And Select Time
     Enter Customer Information And Submit The Design Appointment    ${Cust_Data_Create_Dict}
-    Sleep    60 s
+    Sleep    30 s
 
 Register A Customer In Ecomm On The Design Scheduler As
     [Documentation]    Creates Customer In Ecomm Through Design Services
@@ -177,5 +177,9 @@ Enter Customer Information And Submit The Design Appointment
     Sleep    5 seconds
     NewDesignServicesPage.Enter Customer PhoneNumber    ${Cust_Data_Create_Dict['PhoneNumber']}
     NewDesignServicesPage.Select Contact Time
-    NewDesignServicesPage.Select Marketing Email OptIn Checkbox
+    IF    '${Cust_Data_Create_Dict['EmailOptIn']}' == 'True'
+        NewDesignServicesPage.Select Marketing Email OptIn Checkbox
+    ELSE
+        NewDesignServicesPage.UnSelect Marketing Email OptIn Checkbox
+    END
     NewDesignServicesPage.Click Submit Button

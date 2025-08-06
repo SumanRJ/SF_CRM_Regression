@@ -9,6 +9,8 @@ Resource    ../../Resources/FD_Global_Environment_Variables.robot
 Resource    ../../Resources/CRM/CRMMyProjectValidations.robot
 Resource    ../../Resources/DesignScheduler/InternalDesignSchedulerFunctions.robot
 
+Test Teardown  Close All Browsers
+
 *** Variables ***
 
 ${Internal_Design_Scheduler_Username}          SJ076984
@@ -17,9 +19,35 @@ ${MY_Project_Store}                            104
 
 *** Test Cases ***
 
+Validate Trusted System For POS For HO Contact With C2P Enrollment
+    [Documentation]  Validate Trusted System For POS For HO Contact With C2P Enrollment
+    [Tags]  C2P_Trusted_POS_HO  TC1
+    Initialize Test Data  Salesforce_Contact_Creation_HO
+    Create A Contact In Salesforce  ${HO_Cust_Create_Salesforce_Dict}
+    Sleep    15 s
+    Make A Get Request To ES CRM API TO Get Contact Details By Email    ${HO_Cust_Create_Salesforce_Dict['Email']}
+    ${Customer_Number} =  Get The Customer Number Of The Customer From The Response
+    Login TO Salesforce  ${SF_Username}   ${SF_Password}
+    Search For The Contact In Salesforce   ${Cust_SF_Dict}
+    Enroll C2P In SF Through C2P Link on Contact
+    Sleep    10 s
+
+Validate Trusted System For MyProject For Pro Contact With C2P Enrollment
+    [Documentation]  Validate Trusted System For MyProject For Pro Contact With C2P Enrollment
+    [Tags]  C2P_Trusted_POS_Pro  TC2
+    Initialize Test Data  Salesforce_Contact_Creation_Pro
+    Create A Contact In Salesforce  ${Pro_Cust_Create_Salesforce_Dict}
+    Sleep    15 s
+    Make A Get Request To ES CRM API TO Get Contact Details By Email    ${Pro_Cust_Create_Salesforce_Dict['Email']}
+    ${Customer_Number} =  Get The Customer Number Of The Customer From The Response
+    Login TO Salesforce  ${SF_Username}   ${SF_Password}
+    Search For The Contact In Salesforce   ${Cust_SF_Dict}
+    Enroll C2P In SF Through C2P Link on Contact
+    Sleep    10 s
+
 Validate Trusted System For MyProject For HO Contact With C2P Enrollment
     [Documentation]  Validate Trusted System For MyProject For HO Contact With C2P Enrollment
-    [Tags]  C2P_Trusted  TC1
+    [Tags]  C2P_Trusted_MyP_HO  TC1
     Initialize Test Data  Salesforce_Contact_Creation_HO
     Create A Contact In Salesforce  ${HO_Cust_Create_Salesforce_Dict}
     Sleep    15 s
@@ -38,7 +66,7 @@ Validate Trusted System For MyProject For HO Contact With C2P Enrollment
 
 Validate Trusted System For MyProject For Pro Contact With C2P Enrollment
     [Documentation]  Validate Trusted System For MyProject For Pro Contact With C2P Enrollment
-    [Tags]  C2P_Trusted  TC2
+    [Tags]  C2P_Trusted_MyP_Pro  TC2
     Initialize Test Data  Salesforce_Contact_Creation_Pro
     Create A Contact In Salesforce  ${Pro_Cust_Create_Salesforce_Dict}
     Sleep    15 s
@@ -56,7 +84,7 @@ Validate Trusted System For MyProject For Pro Contact With C2P Enrollment
 
 Verify Trusted System For Ecomm Account Edit Page For A HO Contact With C2P Enrollment
     [Documentation]  Verify Trusted System For Ecomm Account Edit Page For A HO Contact With C2P Enrollment
-    [Tags]  C2P_AE
+    [Tags]  C2P_AE_HO
 
     Initialize Test Data  Test_WebAccountUpdate_HO
     Open The Staging Ecomm
@@ -101,14 +129,49 @@ Verify Trusted System For Ecomm Account Edit Page For A Pro Contact With C2P Enr
 
 Validate Trusted System For Internal DS For A HO Contact With Blank Email and C2P Enrolled
     [Documentation]  Validate Trusted System For Internal DS For A HO Contact With Blank Email and C2P Enrolled
-    [Tags]  IDS
+    [Tags]  IDS_HO
     Initialize Test Data  HO_Email_Blank
     ${Customer_Number} =    Create A New Customer On MyProject   ${Cust_Data_Create_Dict}
+
+    Sleep    15 s
+    Make A Get Request To The ES CRM API To Get The Customer Contact Details    ${Customer_Number}
+    Validate The Customer Creation Data In ES CRM  ${Cust_Data_Create_Dict}
+
+    Login TO Salesforce  ${SF_Username}   ${SF_Password}
+    Search For The Contact In Salesforce   ${Cust_SF_Dict}
+    Enroll C2P In SF Through C2P Link on Contact
+
     Open the Design Scheduler App
     Login To Internal Design Scheduler      ${Internal_Design_Scheduler_Username}       ${Internal_Design_Scheduler_Password}
     Register A New Customer As Homeowner With An Appointment    ${Cust_Data_Create_Dict_IDS}    In-Store
-    Sleep    15 s
+    Sleep    18 s
 
+    Make A Get Request To The ES CRM API To Get The Customer Contact Details    ${Customer_Number}
+    Validate The Customer Data In CRM  ${Cust_Data_Expected_Dict}
+    Validate The Customer Data In SF  ${Customer_Number}  ${Cust_Data_Expected_Dict}
+
+Validate Trusted System For Internal DS For A Pro Contact With Blank Phone and C2P Enrolled
+    [Documentation]  Validate Trusted System For Internal DS For A Pro Contact With Blank Phone and C2P Enrolled
+    [Tags]  IDS_Pro
+    Initialize Test Data  Pro_Phone_Blank
+    ${Customer_Number} =    Create A New Customer On MyProject   ${Cust_Data_Create_Dict}
+
+    Sleep    15 s
+    Make A Get Request To The ES CRM API To Get The Customer Contact Details    ${Customer_Number}
+    Validate The Customer Creation Data In ES CRM  ${Cust_Data_Create_Dict}
+
+    Login TO Salesforce  ${SF_Username}   ${SF_Password}
+    Search For The Contact In Salesforce   ${Cust_SF_Dict}
+    Enroll C2P In SF Through C2P Link on Contact
+
+    Open the Design Scheduler App
+    Login To Internal Design Scheduler      ${Internal_Design_Scheduler_Username}       ${Internal_Design_Scheduler_Password}
+    Register A New Customer As Pro With Schedule By Designer    ${Cust_Data_Create_Dict_IDS}    In-Store
+    Sleep    18 s
+
+    Make A Get Request To The ES CRM API To Get The Customer Contact Details    ${Customer_Number}
+    Validate The Customer Data In CRM  ${Cust_Data_Expected_Dict}
+    Validate The Customer Data In SF  ${Customer_Number}  ${Cust_Data_Expected_Dict}
 
 Validate Trusted System For POS For A HO Contact With Blank Email and C2P Enrolled
     [Documentation]  Validate Trusted System For POS For A HO Contact With Blank Email and C2P Enrolled
@@ -424,17 +487,17 @@ Initialize Test Data
         &{Cust_SF_Dict} =  Create Dictionary
                              ...    FirstName               ${Cust_First_Name}
                              ...    LastName                ${Cust_Last_Name}
-                             ...    Email                   ${Cust_Email_Id}
+                             ...    Email                   2${Cust_PhoneNumber}
 
         Set Test Variable    ${Cust_SF_Dict}
 
         &{Cust_Data_Create_Dict_IDS} =  Create Dictionary
-                                 ...    FirstName       ${Cust_First_Name}
-                                 ...    LastName        ${Cust_Last_Name}
+                                 ...    FirstName       ${Cust_First_Name} Update
+                                 ...    LastName        ${Cust_Last_Name} Update
                                  ...    Email           testln${Timestamp}@test.com
                                  ...    Password        ${Cust_Password}
                                  ...    CustomerType    ${Cust_CustType}
-                                 ...    EmailOptIn      True
+                                 ...    EmailOptIn      False
                                  ...    PhoneNumber     2${Cust_PhoneNumber}
                                  ...    CompanyName     Flooring
 				                 ...	AddressLine1	123 Main St
@@ -446,6 +509,84 @@ Initialize Test Data
                                  ...    CustFullName    ${Cust_First_Name} ${Cust_Last_Name}
 
         Set Test Variable    ${Cust_Data_Create_Dict_IDS}
+
+        &{Cust_Data_Expected_Dict} =  Create Dictionary
+                             ...    FirstName       ${Cust_First_Name}
+                             ...    LastName        ${Cust_Last_Name}
+                             ...    Email           testln${Timestamp}@test.com
+                             ...    CustomerType    ${Cust_CustType}
+                             ...    CompanyName     Test INC
+                             ...    EmailOptIn      True
+                             ...    PhoneNumber     2${Cust_PhoneNumber}
+        Set Test Variable    ${Cust_Data_Expected_Dict}
+    END
+
+    IF  '${Scenario}' == 'Pro_Phone_Blank'
+        ${Cust_First_Name} =  Catenate	SEPARATOR=	testFN
+        ${Cust_Last_Name} =  Catenate	SEPARATOR=  testLN
+        ${Cust_Email_Id} =  Set Variable  testln${Timestamp}@test.com
+        ${Cust_Password} =  Catenate	    SEPARATOR=  TestAutomation123!
+        ${Cust_CustType} =  Catenate	    SEPARATOR=  Pro
+        ${Cust_Marketing_Opt_In} =  convert to boolean  False
+        ${Cust_PhoneNumber} =  Set Variable    ${EMPTY}
+        ${Cust_PhoneNumber_Updated} =  Generate Random String    length=9  chars=[NUMBERS]
+
+         &{Cust_Data_Create_Dict} =  Create Dictionary
+                             ...    FirstName       ${Cust_First_Name}
+                             ...    LastName        ${Cust_Last_Name}
+                             ...    Email           ${Cust_Email_Id}
+                             ...    CustomerType    ${Cust_CustType}
+                             ...    CompanyName     Test INC
+                             ...    EmailOptIn      ${Cust_Marketing_Opt_In}
+                             ...    PhoneNumber     ${Cust_PhoneNumber}
+                             ...    ProSubType      Property Manager
+
+         Set Test Variable    ${Cust_Data_Create_Dict}
+
+        &{Cust_SF_Dict} =  Create Dictionary
+                             ...    FirstName               ${Cust_First_Name}
+                             ...    LastName                ${Cust_Last_Name}
+                             ...    Email                   ${Cust_Email_Id}
+
+        Set Test Variable    ${Cust_SF_Dict}
+
+        ${Designer_Name} =  Catenate	    SEPARATOR=  Celeste Ousley
+        ${InHomePhone_Appointment_Type} =  Catenate	    SEPARATOR=  InHomePhone
+        ${InStore_Appointment_Type} =  Catenate	    SEPARATOR=  InStore
+
+        &{Cust_Data_Create_Dict_IDS} =  Create Dictionary
+                                 ...    FirstName       ${Cust_First_Name} Update
+                                 ...    LastName        ${Cust_Last_Name} Update
+                                 ...    Email           ${Cust_Email_Id}
+                                 ...    Password        ${Cust_Password}
+                                 ...    CustomerType    ${Cust_CustType}
+                                 ...    EmailOptIn      True
+                                 ...    PhoneNumber     2${Cust_PhoneNumber_Updated}
+                                 ...    CompanyName     Flooring
+				                 ...	AddressLine1	123 Main St
+				                 ...	City		Arvada
+				                 ...	Zipcode		30502
+				                 ...    IsPro       False
+				                 ...    OriginSystem    Internal - Design Scheduler
+                                 ...    ProSubType      Installer
+                                 ...    CustFullName    ${Cust_First_Name} ${Cust_Last_Name}
+                                 ...    DesignerName    ${Designer_Name}
+                                 ...    InhomeAppointmentType   ${InHomePhone_Appointment_Type}
+                                 ...    InstoreAppointmentType   ${InStore_Appointment_Type}
+
+        Set Test Variable    ${Cust_Data_Create_Dict_IDS}
+
+        &{Cust_Data_Expected_Dict} =  Create Dictionary
+                             ...    FirstName       ${Cust_First_Name}
+                             ...    LastName        ${Cust_Last_Name}
+                             ...    Email           ${Cust_Email_Id}
+                             ...    CustomerType    ${Cust_CustType}
+                             ...    CompanyName     Test INC
+                             ...    EmailOptIn      False
+                             ...    PhoneNumber     2${Cust_PhoneNumber_Updated}
+                             ...    ProSubType      Property Manager
+
+        Set Test Variable    ${Cust_Data_Expected_Dict}
     END
 Create A New Customer On MyProject
     [Documentation]  Register A New Customer As Homeowner/Pro Through MyProject

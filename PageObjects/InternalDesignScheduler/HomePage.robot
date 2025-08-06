@@ -171,7 +171,11 @@ Schedule By Date - Fill Out The Schedule Form For A New Homeowner
     Input Text      ${Phone_Number_Field_ByDate}       ${Cust_Data_Create_Dict['PhoneNumber']}
     Input Text      ${Email_Field_ByDate}              ${Cust_Data_Create_Dict['Email']}
     Select From List By Value    ${Customer_Type_ByDate}           string:Homeowner
+    IF    '${Cust_Data_Create_Dict['EmailOptIn']}' == 'False'
+         Click Element    //*[@id="check-keepme-updated"]
+    END
     Sleep    2
+
     Click Button    ${Next_Button}
 
 Schedule By Designer - Fill Out The Schedule Form For A New Pro
@@ -182,10 +186,13 @@ Schedule By Designer - Fill Out The Schedule Form For A New Pro
     Input Text      ${Email_Field_ByDate}              ${Cust_Data_Create_Dict['Email']}
     Select From List By Value    ${Customer_Type_ByDate}           string:Pro
     Sleep    2
-    Select From List By Value      ${ProSubtype_Field}         string:Property Manager
+    Select From List By Value      ${ProSubtype_Field}         string:${Cust_Data_Create_Dict['ProSubType']}
     Sleep    2
     Input Text      ${CompanyName_Field}        ${Cust_Data_Create_Dict['CompanyName']}
     Sleep    2
+    IF    '${Cust_Data_Create_Dict['EmailOptIn']}' == 'False'
+         Click Element    //*[@id="check-keepme-updated"]
+    END
     Click Button    ${Next_Button}
     Sleep    2
 

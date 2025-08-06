@@ -17,6 +17,7 @@ Resource              ../../Resources/Ecomm/GuestCheckoutLibrary.robot
 Resource              ../../Resources/Ecomm/DesignServicesLibrary.robot
 Resource              ../../Resources/CRM/CRMDesignAppointmentValidations.robot
 Resource              ../../Resources/Salesforce/SalesforceDesignAppointmentValidations.robot
+Resource    ../../Resources/Salesforce/SalesforceLibrary.robot
 
 Test Setup           Initialize Suite Variables
 Test Teardown        Cleanup Resources
@@ -203,6 +204,8 @@ TC 10: Verify Trusted System For A HO Contact From Salesforce Contact Edit Page
     Sleep    5 seconds
     Make A Get Request To ES CRM API TO Get Contact Details By Email    ${Cust_Data_Create_Dict['Email']}
     ${Customer_Number} =  Get The Customer Number Of The Customer From The Response
+
+
     Update The Customer Contact Details In SF  ${Customer_Number}  ${Cust_Update_Body_SF}
     Update The Email OptIn For The Contact In SF  ${Customer_Number}  ${Customer_Preferences_Dict}
     Sleep    20 seconds
@@ -243,6 +246,54 @@ TC 12: Verify Trusted System For A Pro PPR Contact From Salesforce Contact Edit 
     Validate The Customer Data In CRM After The Customer Is Updated In SF Edit Page  ${Cust_Data_Expected_Dict}
     Validate The Customer Data In SF After The Customer Is Updated In SF Edit Page  ${Customer_Number}  ${Cust_Data_Expected_Dict}
 
+TC 13: Verify Trusted System For A HO Contact From Salesforce Contact Edit Page
+    [Documentation]  Automate update scenario for a homeowner from SF edit and validate CRM/SF as per trusted guidelines doc
+    [Tags]  test_trustedsystem_salesforceedit  Regression_Update  CRM_Regression  C2P_Saleforce_Ho
+
+    Initialize Test Data  Test_Salesforce_Ho
+    Open The Staging Ecomm
+    Register A Customer From Account Registration Page  ${Cust_Data_Create_Dict}
+    Logout From Ecomm
+    Sleep    5 seconds
+    Make A Get Request To ES CRM API TO Get Contact Details By Email    ${Cust_Data_Create_Dict['Email']}
+    ${Customer_Number} =  Get The Customer Number Of The Customer From The Response
+
+    Login TO Salesforce  ${SF_Username}   ${SF_Password}
+    Search For The Contact In Salesforce   ${Cust_SF_Dict}
+    Enroll C2P In SF Through C2P Link on Contact
+    Sleep    8 s
+
+    Update The Customer Contact Details In SF  ${Customer_Number}  ${Cust_Update_Body_SF}
+    Update The Email OptIn For The Contact In SF  ${Customer_Number}  ${Customer_Preferences_Dict}
+    Sleep    20 seconds
+    Make A Get Request To The ES CRM API To Get The Customer Contact Details    ${Customer_Number}
+    Validate The Customer Data In CRM After The Customer Is Updated In SF Edit Page  ${Cust_Data_Expected_Dict}
+    Validate The Customer Data In SF After The Customer Is Updated In SF Edit Page  ${Customer_Number}  ${Cust_Data_Expected_Dict}
+    #Delete The Customer From Salesforce Through API    ${Customer_Number}
+    #Delete The Customer From CRM Through Through API  ${Customer_Number}
+
+TC 14: Verify Trusted System For A Pro C2P Contact From Salesforce Contact Edit Page
+    [Documentation]  Automate update scenario for a pro from SF edit and validate CRM/SF as per trusted guidelines doc
+    [Tags]  test_trustedsystem_salesforceedit  Regression_Update  CRM_Regression  C2P_Saleforce_Pro
+    Initialize Test Data  Test_Salesforce_Pro
+    ${Customer_Number} =    Create A New Customer On MyProject   ${Cust_Data_Create_Dict}
+    Sleep    15 seconds
+
+    Login TO Salesforce  ${SF_Username}   ${SF_Password}
+    Search For The Contact In Salesforce   ${Cust_SF_Dict}
+    Enroll C2P In SF Through C2P Link on Contact
+    Sleep    8 s
+
+    Update The Customer Contact Details In SF  ${Customer_Number}  ${Cust_Update_Body_SF}
+    Update The Email OptIn For The Contact In SF  ${Customer_Number}  ${Customer_Preferences_Dict}
+    Sleep    15 seconds
+
+    Make A Get Request To The ES CRM API To Get The Customer Contact Details    ${Customer_Number}
+    Validate The Customer Data In CRM After The Customer Is Updated In SF Edit Page  ${Cust_Data_Expected_Dict}
+    Validate The Customer Data In SF After The Customer Is Updated In SF Edit Page  ${Customer_Number}  ${Cust_Data_Expected_Dict}
+    #Delete The Customer From Salesforce Through API    ${Customer_Number}
+    #Delete The Customer From CRM Through Through API  ${Customer_Number}
+
 *** Keywords ***
 Initialize Test Data
     [Documentation]  Create Test Data For All Customer Update Scenarios In WebSite Design Appointment
@@ -278,6 +329,13 @@ Initialize Test Data
                              ...    Name            ${Cust_Name}
 
         Set Test Variable    ${Cust_Data_Create_Dict}
+
+        &{Cust_SF_Dict} =  Create Dictionary
+                             ...    FirstName               ${Cust_First_Name}
+                             ...    LastName                ${Cust_Last_Name}
+                             ...    Email                   ${Cust_Email_Id}
+
+        Set Test Variable    ${Cust_SF_Dict}
 
         &{Cust_Update_Body_SF} =  Create Dictionary
                                   ...  Phone             628${Cust_PhoneNumber}
@@ -335,6 +393,13 @@ Initialize Test Data
                              ...    Name            ${Cust_Name}
 
         Set Test Variable    ${Cust_Data_Create_Dict}
+
+        &{Cust_SF_Dict} =  Create Dictionary
+                             ...    FirstName               ${Cust_First_Name}
+                             ...    LastName                ${Cust_Last_Name}
+                             ...    Email                   ${Cust_Email_Id}
+
+        Set Test Variable    ${Cust_SF_Dict}
 
         &{Cust_Update_Body_SF} =  Create Dictionary
                                   ...  Phone             628${Cust_PhoneNumber}

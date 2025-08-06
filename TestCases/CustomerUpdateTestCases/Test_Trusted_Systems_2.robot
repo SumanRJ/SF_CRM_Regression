@@ -18,6 +18,7 @@ Resource              ../../Resources/Ecomm/DesignServicesLibrary.robot
 Resource              ../../Resources/CRM/CRMDesignAppointmentValidations.robot
 Resource              ../../Resources/Salesforce/SalesforceDesignAppointmentValidations.robot
 Resource    ../../Resources/IME/IMEAPI_Customer_Creation.robot
+Resource    ../../Resources/Salesforce/SalesforceLibrary.robot
 
 Suite Setup           Initialize Suite Variables
 Suite Teardown        Cleanup Resources
@@ -95,6 +96,46 @@ TC17: Verify Trusted System For IME API For A HO Contact Without Any Blank Value
     Initialize Test Data  IMEAPI_HO_Without_Blank
     ${Customer_Number} =    Create A New Customer On MyProject   ${Cust_Data_Create_Dict}
     Make The Post Request To The IME API Endpoint For Customer Update   ${Post_Body_IME_API}
+    Sleep    15s
+    Make A Get Request To The ES CRM API To Get The Customer Contact Details  ${Customer_Number}
+    Verify The Customer Contact Details In CRM Matches With Values Updated Through IME API    ${Cust_Data_Expected_Dict}
+    Validate The Customer Contact Details Updated Through IME API In Salesforce Through API's   ${Customer_Number}   ${Cust_Data_Expected_Dict}
+    Delete The Customer From CRM Through Through API    ${Customer_Number}
+    Delete The Customer From Salesforce Through API    ${Customer_Number}
+
+TC18: Verify Trusted System For IME API For A HO Contact With Blank Email Id And C2P Enrolled
+    [Documentation]  Create a Homeowner account without email id and with phone number then using IME add email id for that phone number.Should update email address on existing contact in CRM/SF
+    [Tags]  test_trustedsystem_IMEAPI_HO_1_C2P  CRM_Regression  C2P_IME_Blank_Email
+    Initialize Test Data  IMEAPI_HO_Email_Blank
+    ${Customer_Number} =    Create A New Customer On MyProject   ${Cust_Data_Create_Dict}
+
+    Login TO Salesforce  ${SF_Username}   ${SF_Password}
+    Search For The Contact In Salesforce   ${Cust_SF_Dict}
+    Enroll C2P In SF Through C2P Link on Contact
+    Sleep    8 s
+
+
+    Make The Post Request To The IME API Endpoint For Customer Update  ${Post_Body_IME_API}
+    Sleep    15s
+    Make A Get Request To The ES CRM API To Get The Customer Contact Details  ${Customer_Number}
+    Verify The Customer Contact Details In CRM Matches With Values Updated Through IME API    ${Cust_Data_Expected_Dict}
+    Validate The Customer Contact Details Updated Through IME API In Salesforce Through API's   ${Customer_Number}   ${Cust_Data_Expected_Dict}
+    Delete The Customer From CRM Through Through API    ${Customer_Number}
+    Delete The Customer From Salesforce Through API    ${Customer_Number}
+
+TC19: Verify Trusted System For IME API For A HO Contact With Blank Phone Number And C2P Enrolled
+    [Documentation]  Create a Homeowner account without Phone number and with email id then using IME add phone number for that email id.Should update phone number on existing contact in CRM/SF
+    [Tags]  test_trustedsystem_IMEAPI_HO_2  CRM_Regression  C2P_IME_Blank_Phone
+
+    Initialize Test Data  IMEAPI_HO_Phone_Blank
+    ${Customer_Number} =    Create A New Customer On MyProject   ${Cust_Data_Create_Dict}
+
+    Login TO Salesforce  ${SF_Username}   ${SF_Password}
+    Search For The Contact In Salesforce   ${Cust_SF_Dict}
+    Enroll C2P In SF Through C2P Link on Contact
+    Sleep    8 s
+
+    Make The Post Request To The IME API Endpoint For Customer Update  ${Post_Body_IME_API}
     Sleep    15s
     Make A Get Request To The ES CRM API To Get The Customer Contact Details  ${Customer_Number}
     Verify The Customer Contact Details In CRM Matches With Values Updated Through IME API    ${Cust_Data_Expected_Dict}
@@ -256,6 +297,13 @@ Initialize Test Data
 
         Set Test Variable    ${Cust_Data_Create_Dict}
 
+        &{Cust_SF_Dict} =  Create Dictionary
+                             ...    FirstName               ${Cust_First_Name_MyProject}
+                             ...    LastName                ${Cust_Last_Name_MyProject}
+                             ...    Email                   972${Cust_PhoneNumber_MyProject}
+
+        Set Test Variable    ${Cust_SF_Dict}
+
         ${Cust_ID_IME} =  Generate Random String    length=9  chars=[NUMBERS]
         ${Cust_OriginSystem_IME} =  Catenate	 SEPARATOR=   IME
         ${Cust_PhoneNumber_IME} =  Generate Random String    length=10  chars=[NUMBERS]
@@ -315,6 +363,13 @@ Initialize Test Data
                              ...    Name            ${Cust_Name_MyProject}
 
         Set Test Variable    ${Cust_Data_Create_Dict}
+
+        &{Cust_SF_Dict} =  Create Dictionary
+                             ...    FirstName               ${Cust_First_Name_MyProject}
+                             ...    LastName                ${Cust_Last_Name_MyProject}
+                             ...    Email                   ${Cust_Email_Id_MyProject}
+
+        Set Test Variable    ${Cust_SF_Dict}
 
         ${Cust_ID_IME} =  Generate Random String    length=9  chars=[NUMBERS]
         ${Cust_OriginSystem_IME} =  Catenate	 SEPARATOR=   IME
