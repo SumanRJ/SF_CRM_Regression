@@ -1,0 +1,6 @@
+CC Test Case ID, Store Number ,Transaction #  ,Customer ID, Product number, Description, Sample Item, Price, Qty, Subtotal, Transaction Total,Order Number
+,,,,,,,,,,,
+1st_non_sample_sale_over_200_w_customer,164,1016433608630269 ,900001688,100268952,GLA HARBOUR ISLAND LINEAR,FALSE,$12.99 ,400,"$5,196.00 ","$5,676.63 ",
+1st_non_sample_sale_over_200_w_customer,164,1016433608630270 ,900001775,100268952,GLA HARBOUR ISLAND LINEAR,FALSE,$12.99 ,400,"$5,196.00 ","$5,676.63 ",
+1st_non_sample_sale_over_200_w_customer,164,1016433608630271 ,900001776,100268952,GLA HARBOUR ISLAND LINEAR,FALSE,$12.99 ,400,"$5,196.00 ","$5,676.63 ",
+1st_non_sample_sale_over_200_w_customer,164,1016433608630272 ,900001777,100268952,GLA HARBOUR ISLAND LINEAR,FALSE,$12.99 ,400,"$5,196.00 ","$5,676.63 ",
