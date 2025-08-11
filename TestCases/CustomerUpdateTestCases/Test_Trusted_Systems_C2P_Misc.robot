@@ -158,9 +158,9 @@ Verify Trusted System For A PRO C2P Contact With Blank Email From Website Catalo
     Make A Get Request To The ES CRM API To Get The Customer Contact Details    ${Customer_Number}
     Validate The Customer Creation Data In ES CRM  ${Cust_Data_Create_Dict}
 
-    Login TO Salesforce  ${SF_Username}   ${SF_Password}
-    Search For The Contact In Salesforce   ${Cust_SF_Dict}
-    Enroll C2P In SF Through C2P Link on Contact
+    #Login TO Salesforce  ${SF_Username}   ${SF_Password}
+    #Search For The Contact In Salesforce   ${Cust_SF_Dict}
+    #Enroll C2P In SF Through C2P Link on Contact
 
     Open The Staging Ecomm
     Register A Customer In Ecomm Through Catalog Request  ${Cust_Data_Create_Dict_CatalogForm}

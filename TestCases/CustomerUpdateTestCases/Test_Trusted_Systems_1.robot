@@ -246,7 +246,7 @@ TC 12: Verify Trusted System For A Pro PPR Contact From Salesforce Contact Edit 
     Validate The Customer Data In CRM After The Customer Is Updated In SF Edit Page  ${Cust_Data_Expected_Dict}
     Validate The Customer Data In SF After The Customer Is Updated In SF Edit Page  ${Customer_Number}  ${Cust_Data_Expected_Dict}
 
-TC 13: Verify Trusted System For A HO Contact From Salesforce Contact Edit Page
+TC 13: Verify Trusted System For A HO C2P Contact From Salesforce Contact Edit Page
     [Documentation]  Automate update scenario for a homeowner from SF edit and validate CRM/SF as per trusted guidelines doc
     [Tags]  test_trustedsystem_salesforceedit  Regression_Update  CRM_Regression  C2P_Saleforce_Ho
 

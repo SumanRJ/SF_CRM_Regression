@@ -32,7 +32,7 @@ Validate Trusted System For POS For HO Contact With C2P Enrollment
     Enroll C2P In SF Through C2P Link on Contact
     Sleep    10 s
 
-Validate Trusted System For MyProject For Pro Contact With C2P Enrollment
+Validate Trusted System For POS For Pro Contact With C2P Enrollment
     [Documentation]  Validate Trusted System For MyProject For Pro Contact With C2P Enrollment
     [Tags]  C2P_Trusted_POS_Pro  TC2
     Initialize Test Data  Salesforce_Contact_Creation_Pro
@@ -150,7 +150,7 @@ Validate Trusted System For Internal DS For A HO Contact With Blank Email and C2
     Validate The Customer Data In CRM  ${Cust_Data_Expected_Dict}
     Validate The Customer Data In SF  ${Customer_Number}  ${Cust_Data_Expected_Dict}
 
-Validate Trusted System For Internal DS For A Pro Contact With Blank Phone and C2P Enrolled
+Validate Trusted System For Internal DS For A HO Contact With Blank Email and C2P Enrolled
     [Documentation]  Validate Trusted System For Internal DS For A Pro Contact With Blank Phone and C2P Enrolled
     [Tags]  IDS_Pro
     Initialize Test Data  Pro_Phone_Blank
