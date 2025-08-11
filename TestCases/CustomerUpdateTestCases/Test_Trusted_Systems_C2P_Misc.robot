@@ -25,7 +25,7 @@ Verify Customer Update For Existing HO C2P Customer With Email OptIn And Blank E
     [Documentation]  Create a Homeowner account without email id and with phone number and EmailOptIn through myproject,
     ...  then using guest checkout  add email id for that phone number and emailoptout.Should update email address on existing contact in CRM/SF.
     ...  Validate First name, last name, email id, phone number and EmailOptIn Flag
-    [Tags]   C2P_Billing_HO
+    [Tags]   C2P_Billing_HO  CRM_Regression
 
     Initialize Test Data  HO_Email_Blank
     ${Customer_Number} =    Create A New Customer On MyProject   ${Cust_Data_Create_Dict}
@@ -50,7 +50,7 @@ Verify Customer Update For Existing Pro C2P Customer With Email Optout And Blank
     [Documentation]  Create a Pro account without Blank PhoneNumber and with EmailID And EmailOptout through myproject,
     ...  then using guest checkout  add Phone Number for that Email and emailoptIn.Should update PhoneNumber on existing contact in CRM/SF.
     ...  Validate First name, last name, email id, phone number and EmailOptIn Flag
-    [Tags]   C2P_Billing_Pro
+    [Tags]   C2P_Billing_Pro  CRM_Regression
 
     Initialize Test Data  Pro_Phone_Blank
     ${Customer_Number} =    Create A New Customer On MyProject   ${Cust_Data_Create_Dict}
@@ -75,7 +75,7 @@ Verify Customer Update For Existing Pro C2P Customer With Email Optout And Blank
     [Documentation]  Create a Pro account without Blank PhoneNumber and with EmailID And EmailOptout through myproject,
     ...  then using Website Design  add Phone Number for that Email and emailoptIn.Should update PhoneNumber on existing contact in CRM/SF.
     ...  Validate First name, last name, email id, phone number and EmailOptIn Flag
-    [Tags]   C2P_WebDesign_Pro_Phone
+    [Tags]   C2P_WebDesign_Pro_Phone  CRM_Regression
 
     Initialize Test Data  Pro_Phone_Blank_EcommDS
     ${Customer_Number} =    Create A New Customer On MyProject   ${Cust_Data_Create_Dict}
@@ -100,7 +100,7 @@ Verify Customer Update For Existing Pro C2P Customer With Email OptIn And Blank 
     [Documentation]  Create a Pro account with PhoneNumber and with Blank EmailID And EmailOptIn through myproject,
     ...  then using Website Design  add Email for that PhoneNumber and emailoptOut.Should update Email on existing contact in CRM/SF.
     ...  Validate First name, last name, email id, phone number and EmailOptIn Flag
-    [Tags]   C2P_WebDesign_Pro_Email
+    [Tags]   C2P_WebDesign_Pro_Email  CRM_Regression
 
     Initialize Test Data  Pro_Email_Blank_EcommDS
     ${Customer_Number} =    Create A New Customer On MyProject   ${Cust_Data_Create_Dict}
@@ -125,7 +125,7 @@ Verify Trusted System For A PRO C2P Contact With Blank Phone From Website Catalo
     [Documentation]  Create a Pro account without Phone number and with email id, EmailOptOut through myproject then using catalog request form,
     ...  add phone number for that email id,and EmailOptIn and Update All fields With respect to EmailID
     ...  Should update phone number  on existing contact in CRM/SF.Validate First name, last name, email id, phone number,email
-    [Tags]  C2P_CatalogForm_Pro_Phone
+    [Tags]  C2P_CatalogForm_Pro_Phone  CRM_Regression
     Initialize Test Data  Test_CatalogForm_Pro_Phone
     ${Customer_Number} =    Create A New Customer On MyProject  ${Cust_Data_Create_Dict}
 
@@ -149,7 +149,7 @@ Verify Trusted System For A PRO C2P Contact With Blank Email From Website Catalo
     [Documentation]  Create a Pro account without Email and with PhoneNumber, EmailOptIN through myproject then using catalog request form,
     ...  add Email for that PhoneNumber,and EmailOptOut and Update All fields With respect to PhoneNumber
     ...  Should update Email on existing contact in CRM/SF.Validate First name, last name, email id, phone number,email,EmailOptIn Flag
-    [Tags]  C2P_CatalogForm_Pro_Email
+    [Tags]  C2P_CatalogForm_Pro_Email  CRM_Regression
 
     Initialize Test Data  Test_CatalogForm_Pro_Email
     ${Customer_Number} =    Create A New Customer On MyProject  ${Cust_Data_Create_Dict}

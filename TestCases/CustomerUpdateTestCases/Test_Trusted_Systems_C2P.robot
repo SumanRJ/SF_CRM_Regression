@@ -21,7 +21,7 @@ ${MY_Project_Store}                            104
 
 Validate Trusted System For POS For HO Contact With C2P Enrollment
     [Documentation]  Validate Trusted System For POS For HO Contact With C2P Enrollment
-    [Tags]  C2P_Trusted_POS_HO  TC1
+    [Tags]  C2P_Trusted_POS_HO  TC1  CRM_Regression
     Initialize Test Data  Salesforce_Contact_Creation_HO
     Create A Contact In Salesforce  ${HO_Cust_Create_Salesforce_Dict}
     Sleep    15 s
@@ -34,7 +34,7 @@ Validate Trusted System For POS For HO Contact With C2P Enrollment
 
 Validate Trusted System For POS For Pro Contact With C2P Enrollment
     [Documentation]  Validate Trusted System For MyProject For Pro Contact With C2P Enrollment
-    [Tags]  C2P_Trusted_POS_Pro  TC2
+    [Tags]  C2P_Trusted_POS_Pro  TC2  CRM_Regression
     Initialize Test Data  Salesforce_Contact_Creation_Pro
     Create A Contact In Salesforce  ${Pro_Cust_Create_Salesforce_Dict}
     Sleep    15 s
@@ -47,7 +47,7 @@ Validate Trusted System For POS For Pro Contact With C2P Enrollment
 
 Validate Trusted System For MyProject For HO Contact With C2P Enrollment
     [Documentation]  Validate Trusted System For MyProject For HO Contact With C2P Enrollment
-    [Tags]  C2P_Trusted_MyP_HO  TC1
+    [Tags]  C2P_Trusted_MyP_HO  TC1  CRM_Regression
     Initialize Test Data  Salesforce_Contact_Creation_HO
     Create A Contact In Salesforce  ${HO_Cust_Create_Salesforce_Dict}
     Sleep    15 s
@@ -66,7 +66,7 @@ Validate Trusted System For MyProject For HO Contact With C2P Enrollment
 
 Validate Trusted System For MyProject For Pro Contact With C2P Enrollment
     [Documentation]  Validate Trusted System For MyProject For Pro Contact With C2P Enrollment
-    [Tags]  C2P_Trusted_MyP_Pro  TC2
+    [Tags]  C2P_Trusted_MyP_Pro  TC2  CRM_Regression
     Initialize Test Data  Salesforce_Contact_Creation_Pro
     Create A Contact In Salesforce  ${Pro_Cust_Create_Salesforce_Dict}
     Sleep    15 s
@@ -84,7 +84,7 @@ Validate Trusted System For MyProject For Pro Contact With C2P Enrollment
 
 Verify Trusted System For Ecomm Account Edit Page For A HO Contact With C2P Enrollment
     [Documentation]  Verify Trusted System For Ecomm Account Edit Page For A HO Contact With C2P Enrollment
-    [Tags]  C2P_AE_HO
+    [Tags]  C2P_AE_HO  CRM_Regression
 
     Initialize Test Data  Test_WebAccountUpdate_HO
     Open The Staging Ecomm
@@ -106,7 +106,7 @@ Verify Trusted System For Ecomm Account Edit Page For A HO Contact With C2P Enro
 
 Verify Trusted System For Ecomm Account Edit Page For A Pro Contact With C2P Enrollment
     [Documentation]  Verify Trusted System For Ecomm Account Edit Page For A pRO Contact With C2P Enrollment
-    [Tags]  C2P_AE_Pro
+    [Tags]  C2P_AE_Pro  CRM_Regression
 
     Initialize Test Data  Test_WebAccountUpdate_Pro
     Open The Staging Ecomm
@@ -129,7 +129,7 @@ Verify Trusted System For Ecomm Account Edit Page For A Pro Contact With C2P Enr
 
 Validate Trusted System For Internal DS For A HO Contact With Blank Email and C2P Enrolled
     [Documentation]  Validate Trusted System For Internal DS For A HO Contact With Blank Email and C2P Enrolled
-    [Tags]  IDS_HO
+    [Tags]  IDS_HO  CRM_Regression
     Initialize Test Data  HO_Email_Blank
     ${Customer_Number} =    Create A New Customer On MyProject   ${Cust_Data_Create_Dict}
 
@@ -152,7 +152,7 @@ Validate Trusted System For Internal DS For A HO Contact With Blank Email and C2
 
 Validate Trusted System For Internal DS For A HO Contact With Blank Email and C2P Enrolled
     [Documentation]  Validate Trusted System For Internal DS For A Pro Contact With Blank Phone and C2P Enrolled
-    [Tags]  IDS_Pro
+    [Tags]  IDS_Pro  CRM_Regression
     Initialize Test Data  Pro_Phone_Blank
     ${Customer_Number} =    Create A New Customer On MyProject   ${Cust_Data_Create_Dict}
 
@@ -175,7 +175,7 @@ Validate Trusted System For Internal DS For A HO Contact With Blank Email and C2
 
 Validate Trusted System For POS For A HO Contact With Blank Email and C2P Enrolled
     [Documentation]  Validate Trusted System For POS For A HO Contact With Blank Email and C2P Enrolled
-    [Tags]  POS
+    [Tags]  POS  CRM_Regression
     Initialize Test Data  Salesforce_Contact_Creation_HO
     Create A Contact In Salesforce  ${HO_Cust_Create_Salesforce_Dict}
     Sleep    15 s
