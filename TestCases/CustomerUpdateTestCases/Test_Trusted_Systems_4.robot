@@ -95,11 +95,12 @@ TC4: Verify Trusted System For Web Guest Checkout For A Pro PPR Contact
     [Documentation]  Create a  PRO PPR contact with email id and phone number.Update first name,last name,email id and address fields,
     ...  optin flag on existing contact number and validate only address info and optin flag should be updated and other info should not updated in CRM/SF.
     ...  Validate First name, last name, email id, phone number,email optin, address fields (address1, address2, postal code, city and state) origin system and last updated system fields.
-    [Tags]  test_trustedsystem_webguestcheckout_proppr  CRM_Regression
+    [Tags]  test_trustedsystem_webguestcheckout_proppr  CRM_Regression  TC4
     Initialize Test Data  Test_Web_Guest_Checkout_ProPPR
     Open The Staging Ecomm
     Register A Pro Customer And Enroll In PPR From Account Registration Page  ${Cust_Data_Create_Dict}
     Sleep    10 seconds
+    Logout From Ecomm
     Make A Get Request To ES CRM API TO Get Contact Details By Email    ${Cust_Data_Create_Dict['Email']}
     ${Customer_Number} =  Get The Customer Number Of The Customer From The Response
     Open The Staging Ecomm

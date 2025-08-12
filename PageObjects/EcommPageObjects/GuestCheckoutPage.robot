@@ -64,8 +64,14 @@ Add The Item To The Cart
     
 Checkout The Item And Continue As Guest
     #Click Link    ${Checkout_Link}
-    ${Checkout_Click}    Get WebElement         ${Checkout_Link}
-    Execute Javascript    arguments[0].click();     ARGUMENTS    ${Checkout_Click}
+    TRY
+        ${Checkout_Click}    Get WebElement         ${Checkout_Link}
+        Execute Javascript    arguments[0].click();     ARGUMENTS    ${Checkout_Click}
+    EXCEPT
+        ${Checkout_Click}    Get WebElement         xpath=(//a[contains(text(),'Checkout')])[1]
+        Execute Javascript    arguments[0].click();     ARGUMENTS    ${Checkout_Click}
+        #Click Link    link:Checkout
+    END
 
     Click Button  ${Continue_As_Guest_Button}
 

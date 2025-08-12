@@ -76,7 +76,7 @@ TC3: Verify Trusted System For Web Guest Checkout
     Initialize Test Data  Test_Web_Checkout_Pro
     Open The Staging Ecomm
     Register A Customer From Account Registration Page  ${Cust_Data_Create_Dict}
-    #Logout From Ecomm
+    Logout From Ecomm
     Sleep    15 s
     Make A Get Request To ES CRM API TO Get Contact Details By Email    ${Cust_Data_Create_Dict['Email']}
     ${Customer_Number} =  Get The Customer Number Of The Customer From The Response
@@ -274,7 +274,7 @@ TC 13: Verify Trusted System For A HO C2P Contact From Salesforce Contact Edit P
 
 TC 14: Verify Trusted System For A Pro C2P Contact From Salesforce Contact Edit Page
     [Documentation]  Automate update scenario for a pro from SF edit and validate CRM/SF as per trusted guidelines doc
-    [Tags]  test_trustedsystem_salesforceedit  Regression_Update  CRM_Regression  C2P_Saleforce_Pro
+    [Tags]  test_trustedsystem_salesforceedit  Regression_Update  CRM_Regression  C2P_Saleforce_Pro  TC14
     Initialize Test Data  Test_Salesforce_Pro
     ${Customer_Number} =    Create A New Customer On MyProject   ${Cust_Data_Create_Dict}
     Sleep    15 seconds
