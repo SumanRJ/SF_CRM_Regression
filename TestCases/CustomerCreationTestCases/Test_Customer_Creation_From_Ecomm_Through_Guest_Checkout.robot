@@ -29,7 +29,7 @@ Verify Customer Registration As Homeowner In Ecomm Through Guest Checkout
     Initialize Test Data Homeowner
     Open The Staging Ecomm
     Sleep    5 s
-    Change The Store On The Account  Kennesaw  30144
+    Change The Store On The Account  Kennesaw #106  30144
     Sleep    5 s
     Register A Customer In Ecomm Through Guest Checkout As   "Homeowner"
     Make A Get Request To ES CRM API TO Get Contact Details By Email  ${Cust_Email_Id_Ecomm}
@@ -45,7 +45,7 @@ Verify Customer Registration As Pro In Ecomm Through Guest Checkout
     Initialize Test Data Pro
     Open The Staging Ecomm
     Sleep    5 s
-    Change The Store On The Account  Kennesaw  30144
+    #Change The Store On The Account  Kennesaw  30144
     Sleep    5 s
     Register A Customer In Ecomm Through Guest Checkout As   "Pro"
     Make A Get Request To ES CRM API TO Get Contact Details By Email  ${Cust_Email_Id_Ecomm}

@@ -12,7 +12,7 @@ ${My_Project_URL}                              https://myproject.app-dev.floorde
 ${Internal_Design_Scheduler_URL}               http://fd-dcwappdev.floordecor.com:8080/design-scheduler/
 ${Salesforce_UI_URL_FD}                        https://flooranddecor--devint.sandbox.my.salesforce.com/
 ${SF_Username}                                 qaautomation@flooranddecor.com.devint
-${SF_Password}                                 ***REMOVED_SF_PASSWORD***5
+${SF_Password}                                 ***REMOVED_SF_PASSWORD***
 
 
 ${IME_URL}                                     https://api-dev.flooranddecor.com/ime-customer-feed-service/v1/customer/update

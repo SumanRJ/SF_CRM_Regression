@@ -6,7 +6,7 @@ Resource        ../../PageObjects/EcommPageObjects/HomePage.robot
 
 
 *** Variables ***
-${SKU_Number}               100885334  #100268952  #100047117
+${SKU_Number}               100047117  #100885334  #100268952  #100047117
 
 *** Keywords ***
 
