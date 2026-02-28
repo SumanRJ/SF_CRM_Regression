@@ -118,7 +118,7 @@ Verify MyProject Remote Buy Quote Creation
 *** Keywords ***
 
 Initialize Test Setup
-    ${Authorization_Header_MyProject}=  Create Dictionary  Ocp-Apim-Subscription-Key  ***REMOVED_SUBSCRIPTION_KEY***
+    ${Authorization_Header_MyProject}=  Create Dictionary  Ocp-Apim-Subscription-Key  ${Ocp_Apim_Subscription_Key}
     Set Test Variable    ${Authorization_Header_MyProject}
 
     ${CreatedBy_User}=       Create Dictionary

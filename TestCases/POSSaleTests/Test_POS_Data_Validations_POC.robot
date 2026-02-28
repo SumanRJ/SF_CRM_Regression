@@ -206,7 +206,7 @@ Automate Point Events Validation For PRO PPR Contact In SF Based On POS Return T
     [Documentation]  Automate point events validation for PRO PPR contact in SF based on POS return transaction
     [Tags]  CCERP-1272  ERP  TC-11281
     Initialize Test Data    POS_SALE_PPREnroll_SF
-    #Login TO Salesforce  qaautomation@flooranddecor.com.devint   ***REMOVED_SF_PASSWORD***
+    #Login TO Salesforce  qaautomation@flooranddecor.com.devint   ${SF_Password}
     #Search For The Contact In Salesforce   ${Cust_SF_Dict}
     ${CSV_Table} =  Get The CSV Table From The CSV File  ${POS_CSV_Dir}\\${POS_CSV_File}
     Log  ${CSV_Table}
@@ -234,7 +234,7 @@ Initialize Test Data
     [Arguments]  ${Scenario}
 
     IF    '${Scenario}' == 'MyProject_Quote_Opportunity'
-            ${Authorization_Header_MyProject}=  Create Dictionary  Ocp-Apim-Subscription-Key  ***REMOVED_SUBSCRIPTION_KEY***
+            ${Authorization_Header_MyProject}=  Create Dictionary  Ocp-Apim-Subscription-Key  ${Ocp_Apim_Subscription_Key}
             Set Test Variable    ${Authorization_Header_MyProject}
 
 

@@ -65,7 +65,7 @@ Initialize Test Data
     [Arguments]  ${Scenario}
 
     IF    '${Scenario}' == 'MyProject_Quote_Opportunity'
-            ${Authorization_Header_MyProject}=  Create Dictionary  Ocp-Apim-Subscription-Key  ***REMOVED_SUBSCRIPTION_KEY***
+            ${Authorization_Header_MyProject}=  Create Dictionary  Ocp-Apim-Subscription-Key  ${Ocp_Apim_Subscription_Key}
             Set Test Variable    ${Authorization_Header_MyProject}
 
             ${CreatedBy_User}=       Create Dictionary

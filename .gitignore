@@ -1,0 +1,22 @@
+# Environment secrets
+.env
+
+# Robot Framework test outputs
+log.html
+output.xml
+report.html
+result_catalog/
+per_test_logs_*/
+*_log.html
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+
+# IDE
+.idea/
+.vscode/
+
+# Claude Code
+.claude/

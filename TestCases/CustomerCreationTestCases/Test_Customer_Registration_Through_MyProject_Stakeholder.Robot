@@ -118,7 +118,7 @@ Initialize Test Data
     [Arguments]  ${Scenario}
 
     IF    '${Scenario}' == 'MyProject_Opportunity'
-            ${Authorization_Header_MyProject}=  Create Dictionary  Ocp-Apim-Subscription-Key  ***REMOVED_SUBSCRIPTION_KEY***
+            ${Authorization_Header_MyProject}=  Create Dictionary  Ocp-Apim-Subscription-Key  ${Ocp_Apim_Subscription_Key}
             Set Test Variable    ${Authorization_Header_MyProject}
 
             ${Timestamp} =  Evaluate    '{dt.month}{dt.day}{dt.year}{dt.hour}{dt.minute}{dt.second}'.format(dt=datetime.datetime.now())    modules=datetime

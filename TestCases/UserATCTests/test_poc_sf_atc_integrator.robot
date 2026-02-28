@@ -11,7 +11,7 @@ Resource    ../Resources/PostgresSQLDatabase/ATCRequestsTable.robot
 ${HOST}                 sftp-dev.floordecor.com
 ${PORT}                 22
 ${USERNAME}             sfatc
-${PASSWORD}             ***REMOVED_SFTP_PASSWORD***
+${PASSWORD}             %{SFTP_PASSWORD}
 ${SFTP_Remote_Input_File}           /in/
 ${local_path_to_sf_atc_file}
 ${remote_path_to_sf_atc_file}

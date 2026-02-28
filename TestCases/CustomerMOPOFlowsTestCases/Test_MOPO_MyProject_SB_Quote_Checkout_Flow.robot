@@ -21,7 +21,7 @@ Suite Teardown  Close All Browsers
 ${MY_Project_Username}              102
 ${MY_Project_Password}              102
 ${MY_Project_Store}                 106
-#${ECOMM_URL}                        https://storefront:***REMOVED_ECOMM_PASSWORD***@staging-web-flooranddecor.demandware.net/s/floor-decor/account
+#${ECOMM_URL}                        https://${ECOMM_USERNAME}:${ECOMM_PASSWORD}@staging-web-flooranddecor.demandware.net/s/floor-decor/account
 
 
 *** Test Cases ***
@@ -166,7 +166,7 @@ Initialize Test Data
     [Arguments]  ${Scenario}
 
     IF    '${Scenario}' == 'MyProject_Quote_Opportunity'
-            ${Authorization_Header_MyProject}=  Create Dictionary  Ocp-Apim-Subscription-Key  ***REMOVED_SUBSCRIPTION_KEY***
+            ${Authorization_Header_MyProject}=  Create Dictionary  Ocp-Apim-Subscription-Key  ${Ocp_Apim_Subscription_Key}
             Set Test Variable    ${Authorization_Header_MyProject}
 
             ${CreatedBy_User}=       Create Dictionary

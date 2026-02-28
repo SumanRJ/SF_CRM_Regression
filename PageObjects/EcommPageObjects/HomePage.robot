@@ -15,8 +15,8 @@ ${Newsletter_SignUp_Button}                  //*[@id="submitBtn-m"]
 ${Request_Catalog_Link}                     link:Request a Catalog
 ${ContactUS_Link}                           link:Contact Us
 ${ROBOT_CI}                                 False
-${ECOMM_DEV_URL}                            https://storefront:***REMOVED_ECOMM_PASSWORD***@xdn-dev.flooranddecor.com/
-${ECOMM_Store_URL}                          https://storefront:***REMOVED_ECOMM_PASSWORD***@int-dev.flooranddecor.com
+${ECOMM_DEV_URL}                            https://${ECOMM_USERNAME}:${ECOMM_PASSWORD}@xdn-dev.flooranddecor.com/
+${ECOMM_Store_URL}                          https://${ECOMM_USERNAME}:${ECOMM_PASSWORD}@int-dev.flooranddecor.com
 
 *** Keywords ***
 Open The Ecomm App On The Chrome Browser
