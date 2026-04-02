@@ -18,7 +18,7 @@ Resource    ../Resources/Salesforce/SalesforceOpportunityAPI.robot
 
 ${BROWSER}                                     Chrome
 #${ECOMM_URL}                                   https://staging-web-flooranddecor.demandware.net/
-${ECOMM_URL}                                   https://storefront:***REMOVED_ECOMM_PASSWORD***@staging-web-flooranddecor.demandware.net/s/floor-decor/account
+${ECOMM_URL}                                   https://storefront:floordecor2021@staging-web-flooranddecor.demandware.net/s/floor-decor/account
 #${My_Project_URL}                              https://myproject-qa.app-dev.floordecor.com/login
 ${MY_Project_Username}                         102
 ${MY_Project_Password}                         102

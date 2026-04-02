@@ -18,7 +18,7 @@ Suite Teardown        Close All Browsers
 
 *** Variables ***
 #${BROWSER}                                     Chrome
-#${ECOMM_URL}                                   https://storefront:***REMOVED_ECOMM_PASSWORD***@staging-web-flooranddecor.demandware.net/s/floor-decor/account
+#${ECOMM_URL}                                   https://storefront:floordecor2021@staging-web-flooranddecor.demandware.net/s/floor-decor/account
 #${My_Project_URL}                              https://myproject-qa.app-dev.floordecor.com/login
 ${MY_Project_Username}                         102
 ${MY_Project_Password}                         102
@@ -205,7 +205,7 @@ Initialize Test Data
     END
 
     IF    '${Scenario}' == 'MyProject_Quote_Opportunity_HO'
-            ${Authorization_Header_MyProject}=  Create Dictionary  Ocp-Apim-Subscription-Key  ***REMOVED_SUBSCRIPTION_KEY***
+            ${Authorization_Header_MyProject}=  Create Dictionary  Ocp-Apim-Subscription-Key  17b3380752134c8f8fd8087fc808d15c
             Set Test Variable    ${Authorization_Header_MyProject}
 
             ${CreatedBy_User}=       Create Dictionary
@@ -290,7 +290,7 @@ Initialize Test Data
     END
 
     IF    '${Scenario}' == 'MyProject_Quote_Opportunity_Pro'
-            ${Authorization_Header_MyProject}=  Create Dictionary  Ocp-Apim-Subscription-Key  ***REMOVED_SUBSCRIPTION_KEY***
+            ${Authorization_Header_MyProject}=  Create Dictionary  Ocp-Apim-Subscription-Key  17b3380752134c8f8fd8087fc808d15c
             Set Test Variable    ${Authorization_Header_MyProject}
 
             ${CreatedBy_User}=       Create Dictionary

@@ -237,7 +237,7 @@ Initialize Test Data
     END
 
     IF    '${Scenario}' == 'MyProject_Quote_Opportunity'
-            ${Authorization_Header_MyProject}=  Create Dictionary  Ocp-Apim-Subscription-Key  ***REMOVED_SUBSCRIPTION_KEY***
+            ${Authorization_Header_MyProject}=  Create Dictionary  Ocp-Apim-Subscription-Key  17b3380752134c8f8fd8087fc808d15c
             Set Test Variable    ${Authorization_Header_MyProject}
 
             ${CreatedBy_User}=       Create Dictionary
@@ -286,7 +286,7 @@ Initialize Test Data
     END
 
     IF    '${Scenario}' == 'MyProject_Quote_Opportunity_Sale'
-            ${Authorization_Header_MyProject}=  Create Dictionary  Ocp-Apim-Subscription-Key  ***REMOVED_SUBSCRIPTION_KEY***
+            ${Authorization_Header_MyProject}=  Create Dictionary  Ocp-Apim-Subscription-Key  17b3380752134c8f8fd8087fc808d15c
             Set Test Variable    ${Authorization_Header_MyProject}
 
             ${CreatedBy_User}=       Create Dictionary

@@ -25,7 +25,7 @@ ${opportunity_id_withquote}           0062900000DjkVs
 ${opportunity_id_pro_withquote}       0062900000DjkgC
 ${expected_moQuoteId__c_homeowner}    MQ104EPT3AKMPAQ
 ${expected_moQuoteId__c_pro}          MQ104CKBTCGNDLT
-#${ECOMM_URL}                          https://storefront:***REMOVED_ECOMM_PASSWORD***@staging-web-flooranddecor.demandware.net/s/floor-decor/account
+#${ECOMM_URL}                          https://storefront:floordecor2021@staging-web-flooranddecor.demandware.net/s/floor-decor/account
 #${BROWSER}                          Chrome
 ${SKU_Number}                       100268952
 

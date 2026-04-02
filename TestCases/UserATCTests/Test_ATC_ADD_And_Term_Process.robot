@@ -9,7 +9,7 @@ Resource    ../../Resources/FD_Global_Environment_Variables.robot
 ${HOST}                 sftp-dev.floordecor.com
 ${PORT}                 22
 ${USERNAME}             sfatc
-${PASSWORD}             ***REMOVED_SFTP_PASSWORD***
+${PASSWORD}             xomHgoiu8FXPXCklt3RZ
 ${SFTP_Remote_Input_File}           /in/
 ${local_path_to_sf_atc_file}
 ${remote_path_to_sf_atc_file}
