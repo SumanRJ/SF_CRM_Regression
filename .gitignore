@@ -1,5 +1,6 @@
 # Environment secrets
 .env
+Resources/secrets.py
 
 # Robot Framework test outputs
 log.html
