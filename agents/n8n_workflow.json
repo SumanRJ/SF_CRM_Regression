@@ -1,0 +1,178 @@
+{
+  "name": "MARIS Pipeline",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "maris-analyze",
+        "responseMode": "lastNode",
+        "options": {}
+      },
+      "id": "webhook-trigger",
+      "name": "Webhook Trigger",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [250, 300],
+      "webhookId": "maris-analyze"
+    },
+    {
+      "parameters": {
+        "language": "python",
+        "pythonCode": "import xml.etree.ElementTree as ET\nimport json\nfrom pathlib import Path\n\ndef find_deepest_failing_kw(element, chain=None):\n    if chain is None:\n        chain = []\n    deepest = None\n    deepest_chain = []\n    for kw in element.findall('kw'):\n        kw_status = kw.find('status')\n        if kw_status is None or kw_status.get('status') != 'FAIL':\n            continue\n        fail_msg = ''\n        for msg in kw.findall('msg'):\n            if msg.get('level') == 'FAIL':\n                fail_msg = msg.text or ''\n                break\n        current_chain = chain + [kw.get('name', '')]\n        candidate = {\n            'name': kw.get('name', ''),\n            'owner': kw.get('owner', ''),\n            'message': fail_msg,\n            'elapsed': kw_status.get('elapsed', '0'),\n        }\n        deeper, deeper_chain = find_deepest_failing_kw(kw, current_chain)\n        if deeper:\n            deepest = deeper\n            deepest_chain = deeper_chain\n        else:\n            deepest = candidate\n            deepest_chain = current_chain\n    return deepest, deepest_chain\n\n# Get XML path from webhook input\nxml_path = _input.first().json.get('xml_path', 'test-results/output.xml')\nauto_patch = _input.first().json.get('auto_patch', False)\n\ntree = ET.parse(xml_path)\nroot = tree.getroot()\n\nstats_el = root.find('.//statistics/total/stat')\npassed = int(stats_el.get('pass', 0)) if stats_el is not None else 0\nfailed = int(stats_el.get('fail', 0)) if stats_el is not None else 0\ntotal = passed + failed\n\nsuite_el = root.find('suite')\nsuite_name = suite_el.get('name', 'Unknown') if suite_el is not None else 'Unknown'\ngenerated = root.get('generated', '')\n\nfailures = []\nfor test in root.iter('test'):\n    test_status = test.find('status')\n    if test_status is None or test_status.get('status') != 'FAIL':\n        continue\n    tags = [t.text for t in test.findall('.//tag') if t.text]\n    elapsed = float(test_status.get('elapsed', 0))\n    deepest_kw, kw_chain = find_deepest_failing_kw(test)\n    top_msg = test_status.text or ''\n    error_message = deepest_kw['message'] if deepest_kw and deepest_kw.get('message') else top_msg\n    failures.append({\n        'test_name': test.get('name', ''),\n        'tags': tags,\n        'elapsed_seconds': round(elapsed, 2),\n        'failing_keyword': deepest_kw['name'] if deepest_kw else 'Unknown',\n        'keyword_owner': deepest_kw['owner'] if deepest_kw else '',\n        'error_message': error_message,\n        'keyword_chain': kw_chain,\n    })\n\nreturn [{\n    'json': {\n        'run_summary': {\n            'suite_name': suite_name,\n            'generated': generated,\n            'total': total,\n            'passed': passed,\n            'failed': failed,\n        },\n        'failures': failures,\n        'auto_patch': auto_patch,\n    }\n}]"
+      },
+      "id": "log-analyzer",
+      "name": "Agent 1: Log Analyzer",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [480, 300],
+      "notes": "Parses Robot Framework output.xml and extracts all test failures with context"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": { "caseSensitive": true, "leftValue": "" },
+          "conditions": [
+            {
+              "id": "check-failures",
+              "leftValue": "={{ $json.failures.length }}",
+              "rightValue": "0",
+              "operator": { "type": "number", "operation": "gt" }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "has-failures",
+      "name": "Has Failures?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [700, 300]
+    },
+    {
+      "parameters": {
+        "agent": "conversationalAgent",
+        "promptType": "define",
+        "text": "=Classify these Robot Framework test failures.\n\nSuite: {{ $json.run_summary.suite_name }}\nTotal: {{ $json.run_summary.total }} | Passed: {{ $json.run_summary.passed }} | Failed: {{ $json.run_summary.failed }}\n\n{{ $json.failures.map((f, i) => `=== FAILURE ${i+1} ===\\nTest: ${f.test_name}\\nTags: ${f.tags.join(', ')}\\nElapsed: ${f.elapsed_seconds}s\\nFailing KW: ${f.failing_keyword} (${f.keyword_owner})\\nError: ${f.error_message}`).join('\\n\\n') }}\n\nRespond with a JSON array only.",
+        "options": {
+          "systemMessage": "You are an expert QA engineer for Floor & Decor's Robot Framework test suite.\n\nSystems: Ecommerce (Selenium), CRM (Elasticsearch API), Salesforce (REST API), MyProject, IME API, Universal Project Service, PostgreSQL, SFTP.\n\nRespond ONLY with a valid JSON array. For each failure return:\n- test_name: exact test name\n- category: UI_LOCATOR_CHANGE | API_SCHEMA_CHANGE | ENVIRONMENT_DOWN | DATA_MISMATCH | TIMING_ISSUE | TEST_DATA_POLLUTION | MISSING_DEPENDENCY | UNKNOWN\n- affected_system: Ecommerce | CRM | Salesforce | MyProject | IME | ProjectService | PostgreSQL | SFTP | DesignScheduler | N/A\n- priority: HIGH | MEDIUM | LOW\n- root_cause: one sentence\n- suggested_fix_summary: specific actionable fix\n- confidence: 0.0-1.0",
+          "maxIterations": 1
+        }
+      },
+      "id": "bug-classifier",
+      "name": "Agent 2: Bug Classifier",
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 1.7,
+      "position": [960, 200],
+      "notes": "Classifies each failure using Claude with domain-specific prompts"
+    },
+    {
+      "parameters": {
+        "model": "claude-sonnet-4-20250514",
+        "options": {
+          "temperature": 0
+        }
+      },
+      "id": "anthropic-model",
+      "name": "Anthropic Claude",
+      "type": "@n8n/n8n-nodes-langchain.lmChatAnthropic",
+      "typeVersion": 1,
+      "position": [960, 420]
+    },
+    {
+      "parameters": {
+        "language": "python",
+        "pythonCode": "import json\nimport re\n\n# Get classifier output\nresponse_text = _input.first().json.get('output', '')\n\n# Extract JSON array\ndef extract_json(text):\n    try:\n        parsed = json.loads(text)\n        return parsed if isinstance(parsed, list) else [parsed]\n    except json.JSONDecodeError:\n        pass\n    match = re.search(r'\\[.*\\]', text, re.DOTALL)\n    if match:\n        try:\n            return json.loads(match.group())\n        except json.JSONDecodeError:\n            pass\n    return []\n\nclassifications = extract_json(response_text)\n\n# Get original data (passed through from analyzer)\noriginal = _input.first().json\n\nreturn [{'json': {\n    'run_summary': original.get('run_summary', {}),\n    'classifications': classifications,\n    'auto_patch': original.get('auto_patch', False),\n}}]"
+      },
+      "id": "parse-classifications",
+      "name": "Parse Classifications",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [1200, 200],
+      "notes": "Extracts structured JSON classifications from Claude's response"
+    },
+    {
+      "parameters": {
+        "language": "python",
+        "pythonCode": "import json\nfrom datetime import datetime\n\ndata = _input.first().json\nsummary = data.get('run_summary', {})\nclassifications = data.get('classifications', [])\n\npass_rate = f\"{(summary.get('passed', 0) / max(summary.get('total', 1), 1) * 100):.1f}%\"\n\nlines = []\nlines.append(f\"# MARIS Report: {summary.get('suite_name', 'Unknown')}\")\nlines.append(f\"*Generated: {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}*\\n\")\nlines.append('## Summary')\nlines.append('| Metric | Value |')\nlines.append('|--------|-------|')\nlines.append(f\"| Total Tests | {summary.get('total', 0)} |\")\nlines.append(f\"| Passed | {summary.get('passed', 0)} |\")\nlines.append(f\"| Failed | {summary.get('failed', 0)} |\")\nlines.append(f\"| Pass Rate | {pass_rate} |\")\nlines.append('')\n\nif classifications:\n    lines.append('## Failure Classifications\\n')\n    lines.append('| # | Test Name | Category | System | Priority | Root Cause |')\n    lines.append('|---|-----------|----------|--------|----------|------------|')\n    for i, c in enumerate(classifications, 1):\n        lines.append(f\"| {i} | {c.get('test_name', '')[:40]} | {c.get('category', 'UNKNOWN')} | {c.get('affected_system', 'N/A')} | {c.get('priority', 'MEDIUM')} | {c.get('root_cause', '')[:60]} |\")\n    lines.append('')\n    \n    lines.append('## Action Plan\\n')\n    for pri in ['HIGH', 'MEDIUM', 'LOW']:\n        items = [c for c in classifications if c.get('priority') == pri]\n        if items:\n            lines.append(f\"### {pri} Priority\")\n            for c in items:\n                lines.append(f\"1. **{c.get('test_name', '')}** — {c.get('suggested_fix_summary', '')}\")\n            lines.append('')\n\nlines.append('---')\nlines.append('*Generated by MARIS (Multi-Agent Regression Intelligence System)*')\n\nmarkdown_report = '\\n'.join(lines)\n\n# Build Teams card\nfailure_text = ''\nfor c in classifications[:5]:\n    emoji = {'HIGH': '\\U0001f534', 'MEDIUM': '\\U0001f7e1', 'LOW': '\\U0001f7e2'}.get(c.get('priority', ''), '\\u26aa')\n    failure_text += f\"{emoji} **{c.get('test_name', '')[:50]}**\\n  Category: {c.get('category', '')} | System: {c.get('affected_system', '')}\\n  {c.get('root_cause', '')[:80]}\\n\\n\"\n\nteams_card = {\n    '@type': 'MessageCard',\n    '@context': 'http://schema.org/extensions',\n    'themeColor': 'FF0000' if summary.get('failed', 0) > 0 else '00FF00',\n    'summary': f\"MARIS: {summary.get('suite_name', '')} — {summary.get('failed', 0)} failures\",\n    'sections': [{\n        'activityTitle': f\"MARIS Report: {summary.get('suite_name', '')}\",\n        'activitySubtitle': 'Multi-Agent Regression Intelligence System',\n        'facts': [\n            {'name': 'Total Tests', 'value': str(summary.get('total', 0))},\n            {'name': 'Passed', 'value': str(summary.get('passed', 0))},\n            {'name': 'Failed', 'value': str(summary.get('failed', 0))},\n            {'name': 'Pass Rate', 'value': pass_rate},\n        ],\n        'markdown': True,\n        'text': failure_text or 'All tests passed!',\n    }]\n}\n\nreturn [{'json': {\n    'markdown_report': markdown_report,\n    'teams_card': teams_card,\n    'run_summary': summary,\n    'classifications': classifications,\n}}]"
+      },
+      "id": "report-generator",
+      "name": "Agent 5: Report Generator",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [1440, 200],
+      "notes": "Generates markdown report and Teams/Slack notification cards"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $env.MARIS_TEAMS_WEBHOOK }}",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($json.teams_card) }}",
+        "options": {}
+      },
+      "id": "teams-notify",
+      "name": "Send to Teams",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [1680, 200],
+      "notes": "Sends the Connector Card to Microsoft Teams webhook"
+    },
+    {
+      "parameters": {
+        "language": "python",
+        "pythonCode": "return [{'json': {'message': 'All tests passed! No failures to analyze.', 'status': 'success'}}]"
+      },
+      "id": "success-response",
+      "name": "All Passed",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [960, 460]
+    }
+  ],
+  "connections": {
+    "Webhook Trigger": {
+      "main": [
+        [{ "node": "Agent 1: Log Analyzer", "type": "main", "index": 0 }]
+      ]
+    },
+    "Agent 1: Log Analyzer": {
+      "main": [
+        [{ "node": "Has Failures?", "type": "main", "index": 0 }]
+      ]
+    },
+    "Has Failures?": {
+      "main": [
+        [{ "node": "Agent 2: Bug Classifier", "type": "main", "index": 0 }],
+        [{ "node": "All Passed", "type": "main", "index": 0 }]
+      ]
+    },
+    "Agent 2: Bug Classifier": {
+      "main": [
+        [{ "node": "Parse Classifications", "type": "main", "index": 0 }]
+      ]
+    },
+    "Anthropic Claude": {
+      "ai_languageModel": [
+        [{ "node": "Agent 2: Bug Classifier", "type": "ai_languageModel", "index": 0 }]
+      ]
+    },
+    "Parse Classifications": {
+      "main": [
+        [{ "node": "Agent 5: Report Generator", "type": "main", "index": 0 }]
+      ]
+    },
+    "Agent 5: Report Generator": {
+      "main": [
+        [{ "node": "Send to Teams", "type": "main", "index": 0 }]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "tags": [
+    { "name": "MARIS", "id": "maris-tag" }
+  ]
+}

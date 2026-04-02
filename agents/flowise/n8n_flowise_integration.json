@@ -1,0 +1,197 @@
+{
+  "name": "MARIS Pipeline (n8n + Flowise)",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "maris-analyze-flowise",
+        "responseMode": "lastNode",
+        "options": {}
+      },
+      "id": "webhook_trigger",
+      "name": "Webhook Trigger",
+      "type": "n8n-nodes-base.webhook",
+      "position": [180, 300],
+      "typeVersion": 2
+    },
+    {
+      "parameters": {
+        "jsCode": "// Agent 1: Log Analyzer — Parse output.xml\n// This is the same Code node as in the standalone n8n workflow.\n// It reads the XML file and extracts test failures.\n\nconst fs = require('fs');\nconst { parseString } = require('xml2js');\n\nconst xmlPath = $input.first().json.body?.xml_path || 'test-results/output.xml';\n\ntry {\n  const xml = fs.readFileSync(xmlPath, 'utf-8');\n  \n  const result = await new Promise((resolve, reject) => {\n    parseString(xml, { explicitArray: false }, (err, r) => {\n      if (err) reject(err);\n      else resolve(r);\n    });\n  });\n  \n  const robot = result.robot;\n  const stats = robot.statistics?.total?.stat;\n  const statObj = Array.isArray(stats) ? stats[0] : stats;\n  const totalPass = parseInt(statObj?.$?.pass || '0');\n  const totalFail = parseInt(statObj?.$?.fail || '0');\n  \n  // Recursive failure extraction\n  function findFailures(suite, suiteName) {\n    const failures = [];\n    const tests = Array.isArray(suite.test) ? suite.test : suite.test ? [suite.test] : [];\n    \n    for (const test of tests) {\n      if (test.status?.$?.status === 'FAIL') {\n        const kws = Array.isArray(test.kw) ? test.kw : test.kw ? [test.kw] : [];\n        let deepestKw = null;\n        function findDeepest(kwList) {\n          for (const kw of kwList) {\n            if (kw.status?.$?.status === 'FAIL') {\n              deepestKw = kw;\n              const nestedKws = Array.isArray(kw.kw) ? kw.kw : kw.kw ? [kw.kw] : [];\n              if (nestedKws.length) findDeepest(nestedKws);\n            }\n          }\n        }\n        findDeepest(kws);\n        \n        const errorMsg = deepestKw?.msg?._ || deepestKw?.msg || test.status?._ || 'Unknown error';\n        failures.push({\n          test_name: test.$.name,\n          suite_name: suiteName,\n          tags: test.tag ? (Array.isArray(test.tag) ? test.tag : [test.tag]) : [],\n          elapsed_seconds: parseFloat(test.status?.$?.elapsed || '0'),\n          failing_keyword: deepestKw?.$?.name || 'Unknown',\n          keyword_owner: deepestKw?.$?.owner || '',\n          error_message: typeof errorMsg === 'object' ? JSON.stringify(errorMsg) : String(errorMsg)\n        });\n      }\n    }\n    \n    const childSuites = Array.isArray(suite.suite) ? suite.suite : suite.suite ? [suite.suite] : [];\n    for (const child of childSuites) {\n      failures.push(...findFailures(child, child.$.name));\n    }\n    return failures;\n  }\n  \n  const failures = findFailures(robot.suite, robot.suite.$.name);\n  \n  return [{\n    json: {\n      run_summary: {\n        suite_name: robot.suite.$.name,\n        total: totalPass + totalFail,\n        passed: totalPass,\n        failed: totalFail\n      },\n      failures: failures,\n      has_failures: failures.length > 0\n    }\n  }];\n} catch (e) {\n  return [{ json: { error: e.message, failures: [], has_failures: false } }];\n}"
+      },
+      "id": "log_analyzer",
+      "name": "Agent 1: Log Analyzer",
+      "type": "n8n-nodes-base.code",
+      "position": [400, 300],
+      "typeVersion": 2
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "boolean": [{
+            "value1": "={{ $json.has_failures }}",
+            "value2": true
+          }]
+        }
+      },
+      "id": "has_failures_check",
+      "name": "Has Failures?",
+      "type": "n8n-nodes-base.if",
+      "position": [620, 300],
+      "typeVersion": 2
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $env.FLOWISE_CLASSIFIER_URL || 'http://localhost:3000/api/v1/prediction/' + $env.FLOWISE_CLASSIFIER_CHATFLOW_ID }}",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "name": "Authorization",
+              "value": "Bearer {{ $env.FLOWISE_API_KEY }}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "question",
+              "value": "=Suite: {{ $json.run_summary.suite_name }}\nTotal: {{ $json.run_summary.total }} | Passed: {{ $json.run_summary.passed }} | Failed: {{ $json.run_summary.failed }}\n\n{{ $json.failures.map((f, i) => `--- Failure ${i+1} ---\\nTest: ${f.test_name}\\nSuite: ${f.suite_name}\\nKeyword: ${f.failing_keyword}\\nOwner: ${f.keyword_owner}\\nError: ${f.error_message}\\nTags: ${(f.tags || []).join(', ')}`).join('\\n\\n') }}\n\nClassify every failure above."
+            }
+          ]
+        },
+        "options": {
+          "timeout": 120000
+        }
+      },
+      "id": "flowise_classifier",
+      "name": "Agent 2: Flowise Classifier",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [840, 200],
+      "typeVersion": 4
+    },
+    {
+      "parameters": {
+        "jsCode": "// Parse the Flowise classifier response into structured data\nconst response = $input.first().json;\nconst text = response.text || response.data?.text || JSON.stringify(response);\n\ntry {\n  // Try to extract JSON array from the response\n  let classifications;\n  const jsonMatch = text.match(/\\[[\\s\\S]*\\]/);\n  if (jsonMatch) {\n    classifications = JSON.parse(jsonMatch[0]);\n  } else {\n    classifications = JSON.parse(text);\n  }\n  \n  return [{\n    json: {\n      classifications: classifications,\n      run_summary: $('Agent 1: Log Analyzer').first().json.run_summary,\n      failures: $('Agent 1: Log Analyzer').first().json.failures\n    }\n  }];\n} catch (e) {\n  return [{\n    json: {\n      error: `Failed to parse classifier response: ${e.message}`,\n      raw_response: text,\n      classifications: [],\n      run_summary: $('Agent 1: Log Analyzer').first().json.run_summary,\n      failures: $('Agent 1: Log Analyzer').first().json.failures\n    }\n  }];\n}"
+      },
+      "id": "parse_classifications",
+      "name": "Parse Classifications",
+      "type": "n8n-nodes-base.code",
+      "position": [1060, 200],
+      "typeVersion": 2
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $env.FLOWISE_FIX_SUGGESTER_URL || 'http://localhost:3000/api/v1/prediction/' + $env.FLOWISE_FIX_SUGGESTER_CHATFLOW_ID }}",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "name": "Authorization",
+              "value": "Bearer {{ $env.FLOWISE_API_KEY }}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "question",
+              "value": "=Here are the classified failures:\n\n{{ JSON.stringify($json.classifications, null, 2) }}\n\nFor each failure, read the relevant source file using the read_source_file tool, then suggest specific code fixes."
+            }
+          ]
+        },
+        "options": {
+          "timeout": 180000
+        }
+      },
+      "id": "flowise_fix_suggester",
+      "name": "Agent 3: Flowise Fix Suggester",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [1280, 200],
+      "typeVersion": 4
+    },
+    {
+      "parameters": {
+        "jsCode": "// Parse the Flowise fix suggester response\nconst response = $input.first().json;\nconst text = response.text || response.data?.text || JSON.stringify(response);\nconst prevData = $('Parse Classifications').first().json;\n\ntry {\n  let fixes;\n  const jsonMatch = text.match(/\\[?\\{[\\s\\S]*\\}\\]?/);\n  if (jsonMatch) {\n    const parsed = JSON.parse(jsonMatch[0]);\n    fixes = Array.isArray(parsed) ? parsed : [parsed];\n  } else {\n    fixes = [];\n  }\n  \n  return [{\n    json: {\n      classifications: prevData.classifications,\n      fix_suggestions: fixes,\n      run_summary: prevData.run_summary,\n      failures: prevData.failures\n    }\n  }];\n} catch (e) {\n  return [{\n    json: {\n      classifications: prevData.classifications,\n      fix_suggestions: [],\n      fix_error: e.message,\n      run_summary: prevData.run_summary,\n      failures: prevData.failures\n    }\n  }];\n}"
+      },
+      "id": "parse_fixes",
+      "name": "Parse Fix Suggestions",
+      "type": "n8n-nodes-base.code",
+      "position": [1500, 200],
+      "typeVersion": 2
+    },
+    {
+      "parameters": {
+        "jsCode": "// Agent 5: Report Generator\nconst data = $input.first().json;\nconst summary = data.run_summary;\nconst classifications = data.classifications || [];\nconst fixes = data.fix_suggestions || [];\n\nconst now = new Date().toISOString().replace('T', ' ').split('.')[0];\n\nlet report = `# MARIS Analysis Report\\n`;\nreport += `Generated: ${now}\\n\\n`;\nreport += `## Run Summary\\n`;\nreport += `| Metric | Value |\\n|--------|-------|\\n`;\nreport += `| Suite | ${summary.suite_name} |\\n`;\nreport += `| Total | ${summary.total} |\\n`;\nreport += `| Passed | ${summary.passed} |\\n`;\nreport += `| Failed | ${summary.failed} |\\n`;\nreport += `| Pass Rate | ${((summary.passed / summary.total) * 100).toFixed(1)}% |\\n\\n`;\n\nif (classifications.length > 0) {\n  report += `## Classifications\\n\\n`;\n  report += `| Test | Category | System | Priority | Root Cause |\\n`;\n  report += `|------|----------|--------|----------|------------|\\n`;\n  for (const c of classifications) {\n    report += `| ${c.test_name} | ${c.category} | ${c.affected_system} | ${c.priority} | ${c.root_cause} |\\n`;\n  }\n  report += `\\n`;\n}\n\nif (fixes.length > 0) {\n  report += `## Fix Suggestions\\n\\n`;\n  for (const fix of fixes) {\n    report += `### ${fix.fix_description || 'Fix'}\\n`;\n    report += `- Confidence: ${fix.confidence || 'N/A'}\\n`;\n    report += `- Auto-fixable: ${fix.is_auto_fixable ? 'Yes' : 'No'}\\n\\n`;\n  }\n}\n\n// Build Teams card\nconst teamsCard = {\n  '@type': 'MessageCard',\n  '@context': 'http://schema.org/extensions',\n  themeColor: summary.failed > 0 ? 'FF0000' : '00FF00',\n  summary: `MARIS: ${summary.failed} failures in ${summary.suite_name}`,\n  sections: [{\n    activityTitle: `MARIS Analysis: ${summary.suite_name}`,\n    activitySubtitle: now,\n    facts: [\n      { name: 'Total Tests', value: String(summary.total) },\n      { name: 'Passed', value: String(summary.passed) },\n      { name: 'Failed', value: String(summary.failed) },\n      { name: 'Pass Rate', value: `${((summary.passed / summary.total) * 100).toFixed(1)}%` }\n    ],\n    markdown: true\n  }]\n};\n\nif (classifications.length > 0) {\n  const catCounts = {};\n  for (const c of classifications) {\n    catCounts[c.category] = (catCounts[c.category] || 0) + 1;\n  }\n  teamsCard.sections.push({\n    activityTitle: 'Failure Categories',\n    facts: Object.entries(catCounts).map(([k, v]) => ({ name: k, value: String(v) })),\n    markdown: true\n  });\n}\n\nreturn [{\n  json: {\n    markdown_report: report,\n    teams_card: teamsCard,\n    classifications: classifications,\n    fix_suggestions: fixes,\n    run_summary: summary\n  }\n}];"
+      },
+      "id": "reporter",
+      "name": "Agent 5: Reporter",
+      "type": "n8n-nodes-base.code",
+      "position": [1720, 300],
+      "typeVersion": 2
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $env.MARIS_TEAMS_WEBHOOK }}",
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "=",
+              "value": "={{ JSON.stringify($json.teams_card) }}"
+            }
+          ]
+        },
+        "options": {
+          "timeout": 10000
+        }
+      },
+      "id": "teams_notify",
+      "name": "Send to Teams",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [1940, 300],
+      "typeVersion": 4
+    }
+  ],
+  "connections": {
+    "Webhook Trigger": {
+      "main": [[{ "node": "Agent 1: Log Analyzer", "type": "main", "index": 0 }]]
+    },
+    "Agent 1: Log Analyzer": {
+      "main": [[{ "node": "Has Failures?", "type": "main", "index": 0 }]]
+    },
+    "Has Failures?": {
+      "main": [
+        [{ "node": "Agent 2: Flowise Classifier", "type": "main", "index": 0 }],
+        [{ "node": "Agent 5: Reporter", "type": "main", "index": 0 }]
+      ]
+    },
+    "Agent 2: Flowise Classifier": {
+      "main": [[{ "node": "Parse Classifications", "type": "main", "index": 0 }]]
+    },
+    "Parse Classifications": {
+      "main": [[{ "node": "Agent 3: Flowise Fix Suggester", "type": "main", "index": 0 }]]
+    },
+    "Agent 3: Flowise Fix Suggester": {
+      "main": [[{ "node": "Parse Fix Suggestions", "type": "main", "index": 0 }]]
+    },
+    "Parse Fix Suggestions": {
+      "main": [[{ "node": "Agent 5: Reporter", "type": "main", "index": 0 }]]
+    },
+    "Agent 5: Reporter": {
+      "main": [[{ "node": "Send to Teams", "type": "main", "index": 0 }]]
+    }
+  }
+}

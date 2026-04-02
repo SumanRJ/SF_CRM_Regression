@@ -1,0 +1,253 @@
+{
+  "name": "MARIS Pipeline (Complete)",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "maris-analyze",
+        "responseMode": "lastNode",
+        "options": {}
+      },
+      "id": "webhook-trigger",
+      "name": "Webhook Trigger",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [250, 300],
+      "webhookId": "maris-analyze"
+    },
+    {
+      "parameters": {
+        "language": "python",
+        "pythonCode": "import xml.etree.ElementTree as ET\nimport json\n\ndef find_deepest_failing_kw(element, chain=None):\n    if chain is None:\n        chain = []\n    deepest = None\n    deepest_chain = []\n    for kw in element.findall('kw'):\n        kw_status = kw.find('status')\n        if kw_status is None or kw_status.get('status') != 'FAIL':\n            continue\n        fail_msg = ''\n        for msg in kw.findall('msg'):\n            if msg.get('level') == 'FAIL':\n                fail_msg = msg.text or ''\n                break\n        current_chain = chain + [kw.get('name', '')]\n        candidate = {'name': kw.get('name', ''), 'owner': kw.get('owner', ''), 'message': fail_msg, 'elapsed': kw_status.get('elapsed', '0')}\n        deeper, deeper_chain = find_deepest_failing_kw(kw, current_chain)\n        if deeper:\n            deepest = deeper\n            deepest_chain = deeper_chain\n        else:\n            deepest = candidate\n            deepest_chain = current_chain\n    return deepest, deepest_chain\n\nxml_path = _input.first().json.get('xml_path', 'test-results/output.xml')\nauto_patch = _input.first().json.get('auto_patch', False)\nrepo_root = _input.first().json.get('repo_root', '.')\n\ntree = ET.parse(xml_path)\nroot = tree.getroot()\nstats_el = root.find('.//statistics/total/stat')\npassed = int(stats_el.get('pass', 0)) if stats_el is not None else 0\nfailed = int(stats_el.get('fail', 0)) if stats_el is not None else 0\ntotal = passed + failed\nsuite_el = root.find('suite')\nsuite_name = suite_el.get('name', 'Unknown') if suite_el is not None else 'Unknown'\ngenerated = root.get('generated', '')\n\nfailures = []\nfor test in root.iter('test'):\n    test_status = test.find('status')\n    if test_status is None or test_status.get('status') != 'FAIL':\n        continue\n    tags = [t.text for t in test.findall('.//tag') if t.text]\n    elapsed = float(test_status.get('elapsed', 0))\n    deepest_kw, kw_chain = find_deepest_failing_kw(test)\n    top_msg = test_status.text or ''\n    error_message = deepest_kw['message'] if deepest_kw and deepest_kw.get('message') else top_msg\n    failures.append({'test_name': test.get('name', ''), 'tags': tags, 'elapsed_seconds': round(elapsed, 2), 'failing_keyword': deepest_kw['name'] if deepest_kw else 'Unknown', 'keyword_owner': deepest_kw['owner'] if deepest_kw else '', 'error_message': error_message, 'keyword_chain': kw_chain})\n\nreturn [{'json': {'run_summary': {'suite_name': suite_name, 'generated': generated, 'total': total, 'passed': passed, 'failed': failed}, 'failures': failures, 'auto_patch': auto_patch, 'repo_root': repo_root}}]"
+      },
+      "id": "log-analyzer",
+      "name": "Agent 1: Log Analyzer",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [480, 300],
+      "notes": "Parses Robot Framework output.xml and extracts test failures"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": { "caseSensitive": true, "leftValue": "" },
+          "conditions": [{ "id": "check-failures", "leftValue": "={{ $json.failures.length }}", "rightValue": "0", "operator": { "type": "number", "operation": "gt" } }],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "has-failures",
+      "name": "Has Failures?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [700, 300]
+    },
+    {
+      "parameters": {
+        "agent": "conversationalAgent",
+        "promptType": "define",
+        "text": "=Classify these Robot Framework test failures.\n\nSuite: {{ $json.run_summary.suite_name }}\nTotal: {{ $json.run_summary.total }} | Passed: {{ $json.run_summary.passed }} | Failed: {{ $json.run_summary.failed }}\n\n{{ $json.failures.map((f, i) => `=== FAILURE ${i+1} ===\\nTest: ${f.test_name}\\nTags: ${f.tags.join(', ')}\\nElapsed: ${f.elapsed_seconds}s\\nFailing KW: ${f.failing_keyword} (${f.keyword_owner})\\nError: ${f.error_message}`).join('\\n\\n') }}\n\nRespond with a JSON array only.",
+        "options": {
+          "systemMessage": "You are an expert QA engineer for Floor & Decor's Robot Framework test suite.\n\nSystems: Ecommerce (Selenium), CRM (Elasticsearch API), Salesforce (REST API), MyProject, IME API, Universal Project Service, PostgreSQL, SFTP.\n\nRespond ONLY with a valid JSON array. For each failure return:\n- test_name: exact test name\n- category: UI_LOCATOR_CHANGE | API_SCHEMA_CHANGE | ENVIRONMENT_DOWN | DATA_MISMATCH | TIMING_ISSUE | TEST_DATA_POLLUTION | MISSING_DEPENDENCY | UNKNOWN\n- affected_system: Ecommerce | CRM | Salesforce | MyProject | IME | ProjectService | PostgreSQL | SFTP | DesignScheduler | N/A\n- priority: HIGH | MEDIUM | LOW\n- root_cause: one sentence\n- suggested_fix_summary: specific actionable fix\n- confidence: 0.0-1.0",
+          "maxIterations": 1
+        }
+      },
+      "id": "bug-classifier",
+      "name": "Agent 2: Bug Classifier",
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 1.7,
+      "position": [960, 200],
+      "notes": "Classifies failures using Claude with domain-specific prompts"
+    },
+    {
+      "parameters": {
+        "model": "claude-sonnet-4-20250514",
+        "options": { "temperature": 0 }
+      },
+      "id": "anthropic-model-classifier",
+      "name": "Claude (Classifier)",
+      "type": "@n8n/n8n-nodes-langchain.lmChatAnthropic",
+      "typeVersion": 1,
+      "position": [960, 420]
+    },
+    {
+      "parameters": {
+        "language": "python",
+        "pythonCode": "import json, re\nresponse_text = _input.first().json.get('output', '')\ndef extract_json(text):\n    try:\n        parsed = json.loads(text)\n        return parsed if isinstance(parsed, list) else [parsed]\n    except json.JSONDecodeError:\n        pass\n    match = re.search(r'\\[.*\\]', text, re.DOTALL)\n    if match:\n        try: return json.loads(match.group())\n        except json.JSONDecodeError: pass\n    return []\nclassifications = extract_json(response_text)\noriginal = _input.first().json\nreturn [{'json': {'run_summary': original.get('run_summary', {}), 'classifications': classifications, 'auto_patch': original.get('auto_patch', False), 'repo_root': original.get('repo_root', '.')}}]"
+      },
+      "id": "parse-classifications",
+      "name": "Parse Classifications",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [1200, 200],
+      "notes": "Extracts structured JSON from Claude's response"
+    },
+    {
+      "parameters": {
+        "language": "python",
+        "pythonCode": "import os, json\nfrom pathlib import Path\n\ndata = _input.first().json\nclassifications = data.get('classifications', [])\nrepo_root = data.get('repo_root', '.')\n\n# Build keyword_owner -> file path index\nindex = {}\nfor scan_dir in ['PageObjects', 'Resources']:\n    target = Path(repo_root) / scan_dir\n    if not target.exists(): continue\n    for f in target.rglob('*.robot'):\n        index[f.stem] = str(f.relative_to(repo_root))\n    for f in target.rglob('*.Robot'):\n        if f.stem not in index:\n            index[f.stem] = str(f.relative_to(repo_root))\n\n# Read source files for each classification\nenriched = []\nfor c in classifications:\n    owner = c.get('keyword_owner', '') or ''\n    source_content = ''\n    source_path = ''\n    if owner in index:\n        source_path = index[owner]\n        full_path = (Path(repo_root) / source_path).resolve()\n        repo_resolved = Path(repo_root).resolve()\n        if str(full_path).startswith(str(repo_resolved)) and full_path.exists():\n            try: source_content = full_path.read_text(encoding='utf-8', errors='replace')[:5000]\n            except: pass\n    c['source_path'] = source_path\n    c['source_content'] = source_content\n    enriched.append(c)\n\nreturn [{'json': {'run_summary': data.get('run_summary', {}), 'classifications': enriched, 'auto_patch': data.get('auto_patch', False), 'repo_root': repo_root}}]"
+      },
+      "id": "source-reader",
+      "name": "Agent 3a: Read Source Files",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [1440, 200],
+      "notes": "Reads .robot source files for each failing keyword owner"
+    },
+    {
+      "parameters": {
+        "agent": "conversationalAgent",
+        "promptType": "define",
+        "text": "=For each classified failure below, suggest a specific code fix.\n\n{{ $json.classifications.filter(c => c.source_content).map((c, i) => `=== FAILURE ${i+1} ===\\nTest: ${c.test_name}\\nCategory: ${c.category}\\nSystem: ${c.affected_system}\\nError: ${c.root_cause}\\n\\nSOURCE FILE (${c.source_path}):\\n\\`\\`\\`\\n${c.source_content.substring(0, 3000)}\\n\\`\\`\\``).join('\\n\\n') }}\n\nFor EACH failure respond with a JSON array of objects with: test_name, fix_description, original_lines, modified_lines, confidence (0-1), is_auto_fixable (bool).",
+        "options": {
+          "systemMessage": "You are an expert Robot Framework engineer for Floor & Decor's test suite.\nGiven test failures and source code, suggest SPECIFIC code fixes.\nRespond with a valid JSON array only.\nRules:\n- Keep Robot Framework syntax exact (4+ spaces between keywords and arguments)\n- For UI_LOCATOR_CHANGE: suggest more robust locators\n- For TIMING_ISSUE: replace Sleep with Wait Until keywords\n- For DATA_MISMATCH: note if test expectation or system data is wrong\n- For ENVIRONMENT_DOWN/TEST_DATA_POLLUTION: set is_auto_fixable=false\n- If unsure: confidence < 0.5, is_auto_fixable=false\n- Never fabricate file paths or keyword names",
+          "maxIterations": 1
+        }
+      },
+      "id": "fix-suggester",
+      "name": "Agent 3b: Fix Suggester",
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 1.7,
+      "position": [1680, 200],
+      "notes": "Uses Claude to suggest specific code fixes with diffs"
+    },
+    {
+      "parameters": {
+        "model": "claude-sonnet-4-20250514",
+        "options": { "temperature": 0 }
+      },
+      "id": "anthropic-model-fixer",
+      "name": "Claude (Fix Suggester)",
+      "type": "@n8n/n8n-nodes-langchain.lmChatAnthropic",
+      "typeVersion": 1,
+      "position": [1680, 420]
+    },
+    {
+      "parameters": {
+        "language": "python",
+        "pythonCode": "import json, re\nresponse_text = _input.first().json.get('output', '')\ndef extract_json(text):\n    try:\n        parsed = json.loads(text)\n        return parsed if isinstance(parsed, list) else [parsed]\n    except json.JSONDecodeError:\n        pass\n    match = re.search(r'\\[.*\\]', text, re.DOTALL)\n    if match:\n        try: return json.loads(match.group())\n        except json.JSONDecodeError: pass\n    return []\nfixes = extract_json(response_text)\noriginal = _input.first().json\nreturn [{'json': {'run_summary': original.get('run_summary', {}), 'classifications': original.get('classifications', []), 'fixes': fixes, 'auto_patch': original.get('auto_patch', False), 'repo_root': original.get('repo_root', '.')}}]"
+      },
+      "id": "parse-fixes",
+      "name": "Parse Fix Suggestions",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [1920, 200],
+      "notes": "Parses fix suggestions from Claude response"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": { "caseSensitive": true },
+          "conditions": [{ "id": "check-auto-patch", "leftValue": "={{ $json.auto_patch }}", "rightValue": "true", "operator": { "type": "boolean", "operation": "true" } }],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "should-patch",
+      "name": "Auto-Patch?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [2160, 200]
+    },
+    {
+      "parameters": {
+        "language": "python",
+        "pythonCode": "import subprocess, json\nfrom pathlib import Path\nfrom datetime import datetime\n\ndata = _input.first().json\nfixes = data.get('fixes', [])\nrepo_root = data.get('repo_root', '.')\nresults = []\n\nauto_fixes = [f for f in fixes if f.get('is_auto_fixable') and f.get('confidence', 0) >= 0.7]\nif not auto_fixes:\n    return [{'json': {**data, 'patch_results': [], 'patch_branch': ''}}]\n\n# Create branch\nbranch = f\"auto-fix/{datetime.now().strftime('%Y%m%d_%H%M%S')}\"\ntry:\n    subprocess.run(['git', '-C', repo_root, 'checkout', '-b', branch], capture_output=True, timeout=30)\nexcept: pass\n\nfor fix in auto_fixes:\n    status = 'SKIPPED'\n    original = fix.get('original_lines', '')\n    modified = fix.get('modified_lines', '')\n    # Find which source file to patch from classifications\n    test_name = fix.get('test_name', '')\n    matching = [c for c in data.get('classifications', []) if c.get('test_name') == test_name and c.get('source_path')]\n    if matching and original and modified:\n        source_path = matching[0]['source_path']\n        full_path = Path(repo_root) / source_path\n        if full_path.exists():\n            content = full_path.read_text(encoding='utf-8')\n            if original in content:\n                new_content = content.replace(original, modified, 1)\n                full_path.write_text(new_content, encoding='utf-8')\n                status = 'SUCCESS'\n            else:\n                status = 'FAILED'\n    results.append({'test_name': test_name, 'status': status, 'fix_description': fix.get('fix_description', '')})\n\nreturn [{'json': {**data, 'patch_results': results, 'patch_branch': branch}}]"
+      },
+      "id": "code-patcher",
+      "name": "Agent 4: Code Patcher",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [2400, 100],
+      "notes": "Applies auto-fixable patches and creates a git branch"
+    },
+    {
+      "parameters": {
+        "language": "python",
+        "pythonCode": "import json\nfrom datetime import datetime\n\ndata = _input.first().json\nsummary = data.get('run_summary', {})\nclassifications = data.get('classifications', [])\nfixes = data.get('fixes', [])\npatch_results = data.get('patch_results', [])\n\npass_rate = f\"{(summary.get('passed', 0) / max(summary.get('total', 1), 1) * 100):.1f}%\"\n\nlines = []\nlines.append(f\"# MARIS Report: {summary.get('suite_name', 'Unknown')}\")\nlines.append(f\"*Generated: {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}*\\n\")\nlines.append('## Summary')\nlines.append('| Metric | Value |')\nlines.append('|--------|-------|')\nlines.append(f\"| Total Tests | {summary.get('total', 0)} |\")\nlines.append(f\"| Passed | {summary.get('passed', 0)} |\")\nlines.append(f\"| Failed | {summary.get('failed', 0)} |\")\nlines.append(f\"| Pass Rate | {pass_rate} |\")\nlines.append('')\n\nif classifications:\n    lines.append('## Failure Classifications\\n')\n    lines.append('| # | Test Name | Category | System | Priority |')\n    lines.append('|---|-----------|----------|--------|----------|')\n    for i, c in enumerate(classifications, 1):\n        lines.append(f\"| {i} | {c.get('test_name', '')[:40]} | {c.get('category', 'UNKNOWN')} | {c.get('affected_system', 'N/A')} | {c.get('priority', 'MEDIUM')} |\")\n    lines.append('')\n\nif fixes:\n    lines.append('## Suggested Fixes\\n')\n    for f in fixes:\n        auto = 'Yes' if f.get('is_auto_fixable') else 'No'\n        lines.append(f\"- **{f.get('test_name', '')}**: {f.get('fix_description', '')} (auto-fixable: {auto}, confidence: {f.get('confidence', 0):.0%})\")\n    lines.append('')\n\nif patch_results:\n    lines.append('## Patch Results\\n')\n    for p in patch_results:\n        emoji = {'SUCCESS': 'Y', 'FAILED': 'N', 'SKIPPED': '-'}.get(p.get('status', ''), '?')\n        lines.append(f\"- [{emoji}] {p.get('test_name', '')}: {p.get('status', '')}\")\n    lines.append(f\"\\nBranch: `{data.get('patch_branch', 'N/A')}`\")\n    lines.append('')\n\nlines.append('---')\nlines.append('*Generated by MARIS (Multi-Agent Regression Intelligence System)*')\nmarkdown_report = '\\n'.join(lines)\n\nteams_card = {'@type': 'MessageCard', '@context': 'http://schema.org/extensions', 'themeColor': 'FF0000' if summary.get('failed', 0) > 0 else '00FF00', 'summary': f\"MARIS: {summary.get('suite_name', '')} - {summary.get('failed', 0)} failures\", 'sections': [{'activityTitle': f\"MARIS Report: {summary.get('suite_name', '')}\", 'activitySubtitle': 'Multi-Agent Regression Intelligence System', 'facts': [{'name': 'Total', 'value': str(summary.get('total', 0))}, {'name': 'Passed', 'value': str(summary.get('passed', 0))}, {'name': 'Failed', 'value': str(summary.get('failed', 0))}, {'name': 'Pass Rate', 'value': pass_rate}], 'markdown': True}]}\n\nreturn [{'json': {'markdown_report': markdown_report, 'teams_card': teams_card, 'run_summary': summary, 'classifications': classifications, 'fixes': fixes, 'patch_results': patch_results}}]"
+      },
+      "id": "report-generator",
+      "name": "Agent 5: Reporter",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [2640, 300],
+      "notes": "Generates markdown report and Teams notification card"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $env.MARIS_TEAMS_WEBHOOK }}",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($json.teams_card) }}",
+        "options": {}
+      },
+      "id": "teams-notify",
+      "name": "Send to Teams",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [2880, 300],
+      "notes": "Sends Connector Card to Microsoft Teams"
+    },
+    {
+      "parameters": {
+        "language": "python",
+        "pythonCode": "return [{'json': {'message': 'All tests passed! No failures to analyze.', 'status': 'success'}}]"
+      },
+      "id": "success-response",
+      "name": "All Passed",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [960, 500]
+    }
+  ],
+  "connections": {
+    "Webhook Trigger": {
+      "main": [[{ "node": "Agent 1: Log Analyzer", "type": "main", "index": 0 }]]
+    },
+    "Agent 1: Log Analyzer": {
+      "main": [[{ "node": "Has Failures?", "type": "main", "index": 0 }]]
+    },
+    "Has Failures?": {
+      "main": [
+        [{ "node": "Agent 2: Bug Classifier", "type": "main", "index": 0 }],
+        [{ "node": "All Passed", "type": "main", "index": 0 }]
+      ]
+    },
+    "Agent 2: Bug Classifier": {
+      "main": [[{ "node": "Parse Classifications", "type": "main", "index": 0 }]]
+    },
+    "Claude (Classifier)": {
+      "ai_languageModel": [[{ "node": "Agent 2: Bug Classifier", "type": "ai_languageModel", "index": 0 }]]
+    },
+    "Parse Classifications": {
+      "main": [[{ "node": "Agent 3a: Read Source Files", "type": "main", "index": 0 }]]
+    },
+    "Agent 3a: Read Source Files": {
+      "main": [[{ "node": "Agent 3b: Fix Suggester", "type": "main", "index": 0 }]]
+    },
+    "Agent 3b: Fix Suggester": {
+      "main": [[{ "node": "Parse Fix Suggestions", "type": "main", "index": 0 }]]
+    },
+    "Claude (Fix Suggester)": {
+      "ai_languageModel": [[{ "node": "Agent 3b: Fix Suggester", "type": "ai_languageModel", "index": 0 }]]
+    },
+    "Parse Fix Suggestions": {
+      "main": [[{ "node": "Auto-Patch?", "type": "main", "index": 0 }]]
+    },
+    "Auto-Patch?": {
+      "main": [
+        [{ "node": "Agent 4: Code Patcher", "type": "main", "index": 0 }],
+        [{ "node": "Agent 5: Reporter", "type": "main", "index": 0 }]
+      ]
+    },
+    "Agent 4: Code Patcher": {
+      "main": [[{ "node": "Agent 5: Reporter", "type": "main", "index": 0 }]]
+    },
+    "Agent 5: Reporter": {
+      "main": [[{ "node": "Send to Teams", "type": "main", "index": 0 }]]
+    }
+  },
+  "settings": { "executionOrder": "v1" },
+  "tags": [{ "name": "MARIS", "id": "maris-tag" }]
+}

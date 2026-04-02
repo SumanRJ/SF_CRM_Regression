@@ -1,0 +1,30 @@
+[
+  {
+    "test_name": "Verify Customer Registration As Homeowner In Ecomm Through Guest Checkout",
+    "expected_category": "UI_LOCATOR_CHANGE",
+    "expected_system": "Ecommerce",
+    "expected_priority": "HIGH",
+    "error_snippet": "Element with locator 'xpath://input[@id=\"dwfrm_newsletter_firstname\"]' not found"
+  },
+  {
+    "test_name": "Verify Customer Registration As Pro In Ecomm Through Guest Checkout",
+    "expected_category": "ENVIRONMENT_DOWN",
+    "expected_system": "CRM",
+    "expected_priority": "HIGH",
+    "error_snippet": "500 Server Error"
+  },
+  {
+    "test_name": "Verify Customer Data In Salesforce After Creation",
+    "expected_category": "DATA_MISMATCH",
+    "expected_system": "Salesforce",
+    "expected_priority": "MEDIUM",
+    "error_snippet": "Homeowner != Pro"
+  },
+  {
+    "test_name": "Verify Customer Newsletter Signup",
+    "expected_category": "TIMING_ISSUE",
+    "expected_system": "Ecommerce",
+    "expected_priority": "MEDIUM",
+    "error_snippet": "StaleElementReferenceException"
+  }
+]

@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<robot generator="Robot 7.4.1" generated="2026-03-04T10:00:00.000000" schemaversion="5">
+  <suite id="s1" name="Test Customer Creation" source="/path/to/TestCases/CustomerCreationTestCases">
+    <suite id="s1-s1" name="Test Customer Creation From Ecomm Through Guest Checkout" source="/path/to/test.robot">
+      <test id="s1-s1-t1" name="Verify Customer Registration As Homeowner In Ecomm Through Guest Checkout" line="25">
+        <kw name="Initialize Test Data Homeowner" owner="Test Customer Creation From Ecomm Through Guest Checkout">
+          <status status="PASS" start="2026-03-04T10:00:01" elapsed="0.5"></status>
+        </kw>
+        <kw name="Open The Staging Ecomm" owner="EcommLibrary">
+          <status status="PASS" start="2026-03-04T10:00:02" elapsed="5.0"></status>
+        </kw>
+        <kw name="Register A Customer In Ecomm Through Guest Checkout As" owner="GuestCheckoutLibrary">
+          <kw name="Input Text" owner="SeleniumLibrary">
+            <kw name="Find Element" owner="SeleniumLibrary">
+              <msg level="FAIL" timestamp="2026-03-04T10:00:10">Element with locator 'xpath://input[@id=&quot;dwfrm_newsletter_firstname&quot;]' not found.</msg>
+              <status status="FAIL" start="2026-03-04T10:00:08" elapsed="15.0">Element with locator 'xpath://input[@id="dwfrm_newsletter_firstname"]' not found.</status>
+            </kw>
+            <status status="FAIL" start="2026-03-04T10:00:08" elapsed="15.0"></status>
+          </kw>
+          <status status="FAIL" start="2026-03-04T10:00:07" elapsed="16.0"></status>
+        </kw>
+        <tag>test_homeowner</tag>
+        <tag>Regression_Ecomm</tag>
+        <tag>Smoke_Suite</tag>
+        <tag>CRM_Regression</tag>
+        <status status="FAIL" start="2026-03-04T10:00:00" elapsed="22.0">Element with locator 'xpath://input[@id="dwfrm_newsletter_firstname"]' not found.</status>
+      </test>
+
+      <test id="s1-s1-t2" name="Verify Customer Registration As Pro In Ecomm Through Guest Checkout" line="41">
+        <kw name="Initialize Test Data Pro" owner="Test Customer Creation From Ecomm Through Guest Checkout">
+          <status status="PASS" start="2026-03-04T10:01:00" elapsed="0.5"></status>
+        </kw>
+        <kw name="Open The Staging Ecomm" owner="EcommLibrary">
+          <status status="PASS" start="2026-03-04T10:01:01" elapsed="5.0"></status>
+        </kw>
+        <kw name="Register A Customer In Ecomm Through Guest Checkout As" owner="GuestCheckoutLibrary">
+          <status status="PASS" start="2026-03-04T10:01:06" elapsed="10.0"></status>
+        </kw>
+        <kw name="Make A Get Request To ES CRM API TO Get Contact Details By Email" owner="CRMAPILibrary">
+          <kw name="GET" owner="RequestsLibrary">
+            <msg level="FAIL" timestamp="2026-03-04T10:01:20">HTTPError: 500 Server Error: Internal Server Error for url: https://api-dev.flooranddecor.com/crm-elasticsearch-services/v1/es/search-email</msg>
+            <status status="FAIL" start="2026-03-04T10:01:16" elapsed="4.0">HTTPError: 500 Server Error</status>
+          </kw>
+          <status status="FAIL" start="2026-03-04T10:01:16" elapsed="4.5"></status>
+        </kw>
+        <tag>test_pro</tag>
+        <tag>Regression_Ecomm</tag>
+        <tag>Smoke_Suite</tag>
+        <tag>CRM_Regression</tag>
+        <status status="FAIL" start="2026-03-04T10:01:00" elapsed="20.5">HTTPError: 500 Server Error: Internal Server Error for url: https://api-dev.flooranddecor.com/crm-elasticsearch-services/v1/es/search-email</status>
+      </test>
+
+      <test id="s1-s1-t3" name="Verify Customer Data In Salesforce After Creation" line="55">
+        <kw name="Validate The Customer Contact Details In Salesforce" owner="SalesforceContactAPI">
+          <kw name="Should Be Equal As Strings" owner="BuiltIn">
+            <msg level="FAIL" timestamp="2026-03-04T10:02:10">Homeowner != Pro</msg>
+            <status status="FAIL" start="2026-03-04T10:02:10" elapsed="0.01">Homeowner != Pro</status>
+          </kw>
+          <status status="FAIL" start="2026-03-04T10:02:05" elapsed="5.0"></status>
+        </kw>
+        <tag>Regression_Ecomm</tag>
+        <tag>Smoke_Suite</tag>
+        <status status="FAIL" start="2026-03-04T10:02:00" elapsed="10.0">Homeowner != Pro</status>
+      </test>
+
+      <test id="s1-s1-t4" name="Verify Customer Newsletter Signup" line="70">
+        <kw name="Open The Staging Ecomm" owner="EcommLibrary">
+          <status status="PASS" start="2026-03-04T10:03:00" elapsed="5.0"></status>
+        </kw>
+        <kw name="Click Element" owner="SeleniumLibrary">
+          <msg level="FAIL" timestamp="2026-03-04T10:03:10">StaleElementReferenceException: stale element reference: element is not attached to the page document</msg>
+          <status status="FAIL" start="2026-03-04T10:03:08" elapsed="2.0">StaleElementReferenceException: stale element reference</status>
+        </kw>
+        <tag>Regression_Ecomm</tag>
+        <status status="FAIL" start="2026-03-04T10:03:00" elapsed="12.0">StaleElementReferenceException: stale element reference: element is not attached to the page document</status>
+      </test>
+
+      <test id="s1-s1-t5" name="Verify Successful Customer Registration" line="85">
+        <kw name="Register A Customer In Ecomm" owner="RegisterCustomerPage">
+          <status status="PASS" start="2026-03-04T10:04:00" elapsed="8.0"></status>
+        </kw>
+        <kw name="Verify Customer In CRM" owner="CRMAPILibrary">
+          <status status="PASS" start="2026-03-04T10:04:10" elapsed="3.0"></status>
+        </kw>
+        <tag>Regression_Ecomm</tag>
+        <tag>Smoke_Suite</tag>
+        <status status="PASS" start="2026-03-04T10:04:00" elapsed="11.0"></status>
+      </test>
+    </suite>
+    <status status="FAIL" start="2026-03-04T10:00:00" elapsed="300.0"></status>
+  </suite>
+  <statistics>
+    <total>
+      <stat pass="1" fail="4" skip="0">All Tests</stat>
+    </total>
+    <tag>
+      <stat pass="1" fail="4" skip="0">Regression_Ecomm</stat>
+      <stat pass="0" fail="3" skip="0">Smoke_Suite</stat>
+      <stat pass="0" fail="2" skip="0">CRM_Regression</stat>
+    </tag>
+  </statistics>
+</robot>

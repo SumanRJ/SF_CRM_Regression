@@ -1,0 +1,190 @@
+{
+  "name": "MARIS Fix Suggester",
+  "description": "Suggests specific code fixes for classified Robot Framework test failures. Reads source files and uses Claude to generate targeted fixes with actual code changes.",
+  "nodes": [
+    {
+      "id": "chatAnthropic_0",
+      "position": { "x": 600, "y": 200 },
+      "type": "customNode",
+      "data": {
+        "id": "chatAnthropic_0",
+        "label": "ChatAnthropic",
+        "name": "chatAnthropic",
+        "type": "ChatAnthropic",
+        "category": "Chat Models",
+        "inputs": {
+          "modelName": "claude-sonnet-4-20250514",
+          "temperature": 0,
+          "maxTokensToSample": 4096,
+          "topP": 1,
+          "topK": 0,
+          "anthropicApiKey": "{{ANTHROPIC_API_KEY}}"
+        },
+        "outputs": {},
+        "inputAnchors": [],
+        "outputAnchors": [
+          {
+            "id": "chatAnthropic_0-output-chatAnthropic-ChatAnthropic",
+            "name": "chatAnthropic",
+            "label": "ChatAnthropic",
+            "type": "ChatAnthropic"
+          }
+        ]
+      }
+    },
+    {
+      "id": "systemMessage_0",
+      "position": { "x": 200, "y": 200 },
+      "type": "customNode",
+      "data": {
+        "id": "systemMessage_0",
+        "label": "System Message",
+        "name": "systemMessagePrompt",
+        "type": "SystemMessagePrompt",
+        "category": "Prompts",
+        "inputs": {
+          "systemMessage": "You are an expert Robot Framework engineer for Floor & Decor's test suite.\n\nGiven a test failure and the source code of the failing keyword's file, suggest a SPECIFIC code fix. You must respond with valid JSON only.\n\nResponse schema:\n{\n  \"fix_description\": \"What the fix does and why\",\n  \"original_lines\": \"The exact lines from the source file to replace (copy-paste exact text)\",\n  \"modified_lines\": \"The replacement lines with the fix applied\",\n  \"confidence\": 0.0-1.0,\n  \"is_auto_fixable\": true/false\n}\n\nRules:\n- Keep Robot Framework syntax exact (spacing matters: use 4+ spaces or tabs between keywords and arguments)\n- For UI_LOCATOR_CHANGE: suggest a more robust locator (prefer data-testid, id, then css over xpath)\n- For TIMING_ISSUE: replace Sleep with Wait Until Element Is Visible or increase timeout\n- For DATA_MISMATCH: note whether the test expectation or the system data is wrong\n- For categories you can't fix (ENVIRONMENT_DOWN, TEST_DATA_POLLUTION): set is_auto_fixable=false\n- If unsure, set confidence < 0.5 and is_auto_fixable=false\n- Never fabricate file paths or keyword names that don't exist in the source"
+        },
+        "outputs": {},
+        "inputAnchors": [],
+        "outputAnchors": [
+          {
+            "id": "systemMessage_0-output-systemMessagePrompt-SystemMessagePrompt",
+            "name": "systemMessagePrompt",
+            "label": "SystemMessagePrompt",
+            "type": "SystemMessagePrompt"
+          }
+        ]
+      }
+    },
+    {
+      "id": "customTool_0",
+      "position": { "x": 200, "y": 500 },
+      "type": "customNode",
+      "data": {
+        "id": "customTool_0",
+        "label": "Custom Tool: Read Source File",
+        "name": "customTool",
+        "type": "CustomTool",
+        "category": "Tools",
+        "inputs": {
+          "toolName": "read_source_file",
+          "toolDescription": "Read a Robot Framework .robot file or Python library file from the Floor & Decor test suite repository. Provide the relative file path from the repo root (e.g., 'PageObjects/EcommPageObjects/HomePage.robot' or 'Lib/CustomLib.py'). Returns the file contents or an error if the file is not found. IMPORTANT: Never read files outside the repo root for security.",
+          "toolFunc": "const fs = require('fs');\nconst path = require('path');\n\nconst repoRoot = process.env.MARIS_REPO_ROOT || '.';\nconst filePath = path.resolve(repoRoot, $input);\n\n// Security: block path traversal\nif (!filePath.startsWith(path.resolve(repoRoot))) {\n  return 'ERROR: Path traversal blocked. File must be within the repo root.';\n}\n\ntry {\n  const content = fs.readFileSync(filePath, 'utf8');\n  return content.substring(0, 10000); // Limit to 10KB\n} catch (e) {\n  return `ERROR: File not found: ${$input}`;\n}",
+          "toolSchema": "{\n  \"type\": \"object\",\n  \"properties\": {\n    \"file_path\": {\n      \"type\": \"string\",\n      \"description\": \"Relative path to the source file from repo root, e.g. PageObjects/EcommPageObjects/HomePage.robot\"\n    }\n  },\n  \"required\": [\"file_path\"]\n}"
+        },
+        "outputs": {},
+        "inputAnchors": [],
+        "outputAnchors": [
+          {
+            "id": "customTool_0-output-customTool-CustomTool",
+            "name": "customTool",
+            "label": "CustomTool",
+            "type": "CustomTool"
+          }
+        ]
+      }
+    },
+    {
+      "id": "structuredOutputParser_0",
+      "position": { "x": 600, "y": 500 },
+      "type": "customNode",
+      "data": {
+        "id": "structuredOutputParser_0",
+        "label": "Structured Output Parser",
+        "name": "structuredOutputParser",
+        "type": "StructuredOutputParser",
+        "category": "Output Parsers",
+        "inputs": {
+          "jsonStructure": "{\n  \"fix_description\": \"string - what the fix does and why\",\n  \"original_lines\": \"string - exact lines from source file to replace\",\n  \"modified_lines\": \"string - replacement lines with fix applied\",\n  \"confidence\": \"number - 0.0 to 1.0\",\n  \"is_auto_fixable\": \"boolean - whether this fix can be automatically applied\"\n}",
+          "autoFix": true
+        },
+        "outputs": {},
+        "inputAnchors": [],
+        "outputAnchors": [
+          {
+            "id": "structuredOutputParser_0-output-structuredOutputParser-StructuredOutputParser",
+            "name": "structuredOutputParser",
+            "label": "StructuredOutputParser",
+            "type": "StructuredOutputParser"
+          }
+        ]
+      }
+    },
+    {
+      "id": "agentNode_0",
+      "position": { "x": 1000, "y": 350 },
+      "type": "customNode",
+      "data": {
+        "id": "agentNode_0",
+        "label": "Tool Agent",
+        "name": "toolAgent",
+        "type": "AgentExecutor",
+        "category": "Agents",
+        "inputs": {},
+        "outputs": {},
+        "inputAnchors": [
+          {
+            "id": "agentNode_0-input-model-BaseLanguageModel",
+            "name": "model",
+            "label": "Language Model",
+            "type": "BaseLanguageModel"
+          },
+          {
+            "id": "agentNode_0-input-tools-Tool",
+            "name": "tools",
+            "label": "Tools",
+            "type": "Tool",
+            "list": true
+          },
+          {
+            "id": "agentNode_0-input-systemMessage-SystemMessagePrompt",
+            "name": "systemMessage",
+            "label": "System Message",
+            "type": "SystemMessagePrompt"
+          },
+          {
+            "id": "agentNode_0-input-outputParser-BaseLLMOutputParser",
+            "name": "outputParser",
+            "label": "Output Parser",
+            "type": "BaseLLMOutputParser"
+          }
+        ],
+        "outputAnchors": [
+          {
+            "id": "agentNode_0-output-agentExecutor-AgentExecutor",
+            "name": "agentExecutor",
+            "label": "AgentExecutor",
+            "type": "AgentExecutor"
+          }
+        ]
+      }
+    }
+  ],
+  "edges": [
+    {
+      "source": "chatAnthropic_0",
+      "sourceHandle": "chatAnthropic_0-output-chatAnthropic-ChatAnthropic",
+      "target": "agentNode_0",
+      "targetHandle": "agentNode_0-input-model-BaseLanguageModel"
+    },
+    {
+      "source": "systemMessage_0",
+      "sourceHandle": "systemMessage_0-output-systemMessagePrompt-SystemMessagePrompt",
+      "target": "agentNode_0",
+      "targetHandle": "agentNode_0-input-systemMessage-SystemMessagePrompt"
+    },
+    {
+      "source": "customTool_0",
+      "sourceHandle": "customTool_0-output-customTool-CustomTool",
+      "target": "agentNode_0",
+      "targetHandle": "agentNode_0-input-tools-Tool"
+    },
+    {
+      "source": "structuredOutputParser_0",
+      "sourceHandle": "structuredOutputParser_0-output-structuredOutputParser-StructuredOutputParser",
+      "target": "agentNode_0",
+      "targetHandle": "agentNode_0-input-outputParser-BaseLLMOutputParser"
+    }
+  ]
+}

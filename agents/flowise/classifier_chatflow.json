@@ -1,0 +1,151 @@
+{
+  "name": "MARIS Bug Classifier",
+  "description": "Classifies Robot Framework test failures using Claude AI. Takes failure data as input and returns structured classification with category, affected system, priority, and root cause.",
+  "nodes": [
+    {
+      "id": "chatAnthropic_0",
+      "position": { "x": 600, "y": 200 },
+      "type": "customNode",
+      "data": {
+        "id": "chatAnthropic_0",
+        "label": "ChatAnthropic",
+        "name": "chatAnthropic",
+        "type": "ChatAnthropic",
+        "category": "Chat Models",
+        "inputs": {
+          "modelName": "claude-sonnet-4-20250514",
+          "temperature": 0,
+          "maxTokensToSample": 4096,
+          "topP": 1,
+          "topK": 0,
+          "anthropicApiKey": "{{ANTHROPIC_API_KEY}}"
+        },
+        "outputs": {},
+        "inputAnchors": [],
+        "outputAnchors": [
+          {
+            "id": "chatAnthropic_0-output-chatAnthropic-ChatAnthropic",
+            "name": "chatAnthropic",
+            "label": "ChatAnthropic",
+            "type": "ChatAnthropic"
+          }
+        ]
+      }
+    },
+    {
+      "id": "systemMessage_0",
+      "position": { "x": 200, "y": 200 },
+      "type": "customNode",
+      "data": {
+        "id": "systemMessage_0",
+        "label": "System Message",
+        "name": "systemMessagePrompt",
+        "type": "SystemMessagePrompt",
+        "category": "Prompts",
+        "inputs": {
+          "systemMessage": "You are an expert QA engineer specializing in Robot Framework test suites for Floor & Decor's e-commerce and CRM platform.\n\nThe test suite integrates with these systems:\n- **Ecommerce** (Selenium browser tests against https://xdn-stg.flooranddecor.com)\n- **CRM** (Elasticsearch REST API at api-dev.flooranddecor.com/crm-elasticsearch-services)\n- **Salesforce** (REST API at flooranddecor--devint.sandbox.my.salesforce.com)\n- **MyProject App** (Selenium browser + REST APIs)\n- **IME API** (Integration Management Engine at api-dev.flooranddecor.com/ime-customer-feed-service)\n- **Universal Project Service** (REST + GraphQL)\n- **PostgreSQL** (Azure-hosted ATC requests database)\n- **SFTP** (sftp-dev.floordecor.com for CSV batch operations)\n\nTests use these Robot Framework libraries:\n- SeleniumLibrary (browser automation with Chrome)\n- RequestsLibrary (REST API calls)\n- DatabaseLibrary (PostgreSQL queries)\n- SSHLibrary (SFTP operations)\n\nYou must respond ONLY with a valid JSON array. No other text before or after.\n\nFor EACH failure, return a JSON object with these exact fields:\n- \"test_name\": (string) exact test name from the input\n- \"category\": one of: UI_LOCATOR_CHANGE, API_SCHEMA_CHANGE, ENVIRONMENT_DOWN, DATA_MISMATCH, TIMING_ISSUE, TEST_DATA_POLLUTION, MISSING_DEPENDENCY, UNKNOWN\n- \"affected_system\": one of: Ecommerce, CRM, Salesforce, MyProject, IME, ProjectService, PostgreSQL, SFTP, DesignScheduler, N/A\n- \"priority\": one of: HIGH, MEDIUM, LOW\n- \"root_cause\": (string) one clear sentence explaining why it failed\n- \"suggested_fix_summary\": (string) specific actionable fix, include the file name if you can infer it\n- \"confidence\": (float 0.0-1.0) how confident you are in this classification\n\nCategory definitions:\n- UI_LOCATOR_CHANGE: Selenium element not found / locator broken (HTML changed)\n- API_SCHEMA_CHANGE: Unexpected key/value in API response / JSON structure changed\n- ENVIRONMENT_DOWN: Connection refused, timeout, 500/503 error\n- DATA_MISMATCH: Assertion failed, returned value doesn't match expected\n- TIMING_ISSUE: StaleElementReference, page not loaded, race condition\n- TEST_DATA_POLLUTION: Duplicate record from previous failed run\n- MISSING_DEPENDENCY: Missing library, import error, keyword not found\n- UNKNOWN: Cannot determine from error message alone"
+        },
+        "outputs": {},
+        "inputAnchors": [],
+        "outputAnchors": [
+          {
+            "id": "systemMessage_0-output-systemMessagePrompt-SystemMessagePrompt",
+            "name": "systemMessagePrompt",
+            "label": "SystemMessagePrompt",
+            "type": "SystemMessagePrompt"
+          }
+        ]
+      }
+    },
+    {
+      "id": "structuredOutputParser_0",
+      "position": { "x": 200, "y": 500 },
+      "type": "customNode",
+      "data": {
+        "id": "structuredOutputParser_0",
+        "label": "Structured Output Parser",
+        "name": "structuredOutputParser",
+        "type": "StructuredOutputParser",
+        "category": "Output Parsers",
+        "inputs": {
+          "jsonStructure": "[\n  {\n    \"test_name\": \"string - exact test name\",\n    \"category\": \"string - one of: UI_LOCATOR_CHANGE, API_SCHEMA_CHANGE, ENVIRONMENT_DOWN, DATA_MISMATCH, TIMING_ISSUE, TEST_DATA_POLLUTION, MISSING_DEPENDENCY, UNKNOWN\",\n    \"affected_system\": \"string - one of: Ecommerce, CRM, Salesforce, MyProject, IME, ProjectService, PostgreSQL, SFTP, DesignScheduler, N/A\",\n    \"priority\": \"string - one of: HIGH, MEDIUM, LOW\",\n    \"root_cause\": \"string - one clear sentence explaining why it failed\",\n    \"suggested_fix_summary\": \"string - specific actionable fix\",\n    \"confidence\": \"number - 0.0 to 1.0\"\n  }\n]",
+          "autoFix": true
+        },
+        "outputs": {},
+        "inputAnchors": [],
+        "outputAnchors": [
+          {
+            "id": "structuredOutputParser_0-output-structuredOutputParser-StructuredOutputParser",
+            "name": "structuredOutputParser",
+            "label": "StructuredOutputParser",
+            "type": "StructuredOutputParser"
+          }
+        ]
+      }
+    },
+    {
+      "id": "llmChain_0",
+      "position": { "x": 600, "y": 500 },
+      "type": "customNode",
+      "data": {
+        "id": "llmChain_0",
+        "label": "LLM Chain",
+        "name": "llmChain",
+        "type": "LLMChain",
+        "category": "Chains",
+        "inputs": {
+          "inputVariables": "failures"
+        },
+        "outputs": {},
+        "inputAnchors": [
+          {
+            "id": "llmChain_0-input-model-BaseLanguageModel",
+            "name": "model",
+            "label": "Language Model",
+            "type": "BaseLanguageModel"
+          },
+          {
+            "id": "llmChain_0-input-prompt-BasePromptTemplate",
+            "name": "prompt",
+            "label": "Prompt",
+            "type": "BasePromptTemplate"
+          },
+          {
+            "id": "llmChain_0-input-outputParser-BaseLLMOutputParser",
+            "name": "outputParser",
+            "label": "Output Parser",
+            "type": "BaseLLMOutputParser"
+          }
+        ],
+        "outputAnchors": [
+          {
+            "id": "llmChain_0-output-llmChain-LLMChain",
+            "name": "llmChain",
+            "label": "LLMChain",
+            "type": "LLMChain"
+          }
+        ]
+      }
+    }
+  ],
+  "edges": [
+    {
+      "source": "chatAnthropic_0",
+      "sourceHandle": "chatAnthropic_0-output-chatAnthropic-ChatAnthropic",
+      "target": "llmChain_0",
+      "targetHandle": "llmChain_0-input-model-BaseLanguageModel"
+    },
+    {
+      "source": "systemMessage_0",
+      "sourceHandle": "systemMessage_0-output-systemMessagePrompt-SystemMessagePrompt",
+      "target": "llmChain_0",
+      "targetHandle": "llmChain_0-input-prompt-BasePromptTemplate"
+    },
+    {
+      "source": "structuredOutputParser_0",
+      "sourceHandle": "structuredOutputParser_0-output-structuredOutputParser-StructuredOutputParser",
+      "target": "llmChain_0",
+      "targetHandle": "llmChain_0-input-outputParser-BaseLLMOutputParser"
+    }
+  ]
+}
